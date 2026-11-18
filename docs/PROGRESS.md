@@ -12,9 +12,10 @@ Last updated: 2026-11-18
 - Environment: `.venv` with pinned `requirements.txt`; local git repository without a remote.
 - Code: data split, judge classifiers, class-conditional DDPM with a signal-recording sampler, signals, metrics.
 - Smoke test passed end to end (see `results/smoke/README.md`).
+- Local work pushed to the team repository on `feature/mnist-pipeline`; PR #1 opened into `main`.
 
 ## In progress
-- Nothing running.
+- PR #1 waits for the project owner's review and merge.
 
 ## Next
 - With the project owner's go-ahead: train the judges (LeNet-5, ResNet-18) and the full DDPM.

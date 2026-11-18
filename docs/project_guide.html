@@ -195,6 +195,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <div class="steps">
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認簡報日期和講稿需求</div><div class="d">今天就是第一個簡報日。要準備講稿的話，告訴我，我會寫進「報告」分頁並附複製按鈕。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認計劃書是否已在 10/25 提交，交的是哪一版</div><div class="d">指南目前顯示的是 <code>proposal_2page.tex</code>；交出的版本若不同，請給我最終 PDF 或 .tex。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">檢視並合併 PR #1</div><div class="d"><a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/1" target="_blank" rel="noopener">PR #1</a>：環境、程式、文件和 smoke test 紀錄。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">同意開始正式訓練</div><div class="d">兩個分類器和 DDPM 的正式訓練會長時間佔用 GPU。smoke test 實測：DDPM 每步 0.076 秒（batch 128）。</div></div></div>
     </div>
   </section>
@@ -207,7 +208,8 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">計劃書提交</div><div class="d">沒有提交紀錄，等你確認。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">專案規則與專題指南</div><div class="d">改寫 <code>AGENTS.md</code>；建立本指南並發佈為 Claude Artifact。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">簡報（11/18、11/25）</div><div class="d">還沒有投影片或講稿。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">實驗環境與 code repo</div><div class="d"><code>.venv</code>、<code>requirements.txt</code>、本地 git repo（沒有 remote）。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">實驗環境與 code repo</div><div class="d"><code>.venv</code>、<code>requirements.txt</code>；團隊 repo <code>Ho-Fu-Hong/26-27_CISC7402_Project</code>，branch <code>feature/mnist-pipeline</code>。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">PR #1 合入 main</div><div class="d">已開 <a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/1" target="_blank" rel="noopener">PR #1</a>，等你檢視和合併。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分標準套用方式與 smoke test</div><div class="d">Q1–Q4 都選 A；smoke test 全部流程跑通，見 <code>results/smoke/README.md</code>。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM 正式訓練</div><div class="d">程式已寫好，等你同意後開始。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">尚未開始。</div></div></div>
@@ -233,6 +235,16 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-18T18:19+08:00">2026-11-18 18:19</time>
+      <ul>
+        <li>本地 repo 接上團隊 repo <code>Ho-Fu-Hong/26-27_CISC7402_Project</code>（私人）</li>
+        <li>從 <code>origin/main</code> 開 <code>feature/mnist-pipeline</code>，把本地 commit 接上去，README 以專案版本為準</li>
+        <li>開了 PR #1 合入 <code>main</code>，目前沒有 CI 檢查</li>
+        <li><code>AGENTS.md</code> 的 Git 規則改成 feature branch 加 PR 的流程</li>
+        <li>PR 何時合併由你決定</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-18T18:05+08:00">2026-11-18 18:05</time>
       <ul>
