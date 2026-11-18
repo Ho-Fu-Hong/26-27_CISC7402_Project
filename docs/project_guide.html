@@ -144,8 +144,23 @@ details { background: var(--surface); border: 1px solid var(--line); border-radi
 details > summary { cursor: pointer; padding: 10px 14px; font-weight: 700; }
 details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
 
+/* Learning units */
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; display: grid; gap: 6px; }
+.box ul, .box ol { margin: 0; padding-left: 1.3em; display: grid; gap: 2px; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+.flow .node { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 0.86rem; flex: 1 1 110px; display: grid; gap: 2px; align-content: start; }
+.flow .node b { font-size: 0.9rem; }
+.flow .node > span:not(.tag) { color: var(--muted); font-size: 0.8rem; }
+.flow .node > .tag { justify-self: start; margin-top: 2px; }
+.flow .node.here { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); }
+.qa { display: grid; gap: 8px; }
+.qa p { margin: 0; }
+
 @media (max-width: 560px) {
   h1 { font-size: 1.35rem; }
+  .flow { flex-direction: column; }
+  .flow .arrow { transform: rotate(90deg); }
   .title-row .sub { display: none; }
   .step { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .paper dl { grid-template-columns: minmax(0, 1fr); }
@@ -185,6 +200,33 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   </section>
 
   <section>
+    <h2>你現在在哪裡</h2>
+    <p class="small muted">三個設定中，現在只做 MNIST（核心）。2D Gaussian mixture（理論）之後做，Stable Diffusion 1.5 時間允許才做。</p>
+    <div class="flow">
+      <div class="node"><b>① 計劃書</b><span>題目、三篇精讀、方法</span><span class="tag ok">完成</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node here"><b>② 定義「壞圖」和評分方式</b><span>學習單元 1：3.4、3.5 的評分機制</span><span class="tag run">進行中</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>③ 訓練評分器和 DDPM</b><span>程式已寫好，smoke test 通過</span><span class="tag wait">等你</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>④ 生成並記錄訊號</b><span>每一步記下 x̂₀、Hal 等</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>⑤ 可預測度曲線與上限</b><span>AUC 對 t、cloning、speciation</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>⑥ 簡報與報告</b><span>12/15 交報告</span></div>
+    </div>
+    <div class="box">
+      <b>工作方式：先懂，再做</b>
+      <ol>
+        <li>每一步先由我用簡短的講解和表格說明。</li>
+        <li>你用自己的話回答確認問題，我逐題回饋。</li>
+        <li>你答得出來，才開始動手。能由你做的部分（跑指令、讀輸出、做決定）由你自己做。</li>
+        <li>每個單元記下你做了什麼、AI 做了什麼；期末報告要寫 AI 使用說明時會用到。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
     <h2>截止日</h2>
     <div class="cards" id="deadlines"></div>
     <p class="small muted">日期來自 <code>course_project_guidelines.pdf</code> 第 1 節。第 5 節另寫「December 4」報告成果，兩處不一致。</p>
@@ -193,10 +235,11 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：3.4、3.5 的評分機制</div><div class="d">在<a href="#papers">「論文」分頁</a>最上方。先在 chat 用自己的話回答 4 題確認問題。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認簡報日期和講稿需求</div><div class="d">今天就是第一個簡報日。要準備講稿的話，告訴我，我會寫進「報告」分頁並附複製按鈕。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認計劃書是否已在 10/25 提交，交的是哪一版</div><div class="d">指南目前顯示的是 <code>proposal_2page.tex</code>；交出的版本若不同，請給我最終 PDF 或 .tex。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">檢視並合併 PR #2</div><div class="d"><a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>：從 <code>max-branch</code> 合入 <code>master</code>，內容是環境、程式、文件和 smoke test 紀錄。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">同意開始正式訓練</div><div class="d">兩個分類器和 DDPM 的正式訓練會長時間佔用 GPU。smoke test 實測：DDPM 每步 0.076 秒（batch 128）。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">正式訓練（單元 2 起由你執行）</div><div class="d">單元 1 完成後開始：先由你執行分類器的訓練指令並讀結果，再訓練 DDPM。smoke test 實測：DDPM 每步 0.076 秒（batch 128）。</div></div></div>
     </div>
   </section>
 
@@ -211,6 +254,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">實驗環境與 code repo</div><div class="d"><code>.venv</code>、<code>requirements.txt</code>；團隊 repo <code>Ho-Fu-Hong/26-27_CISC7402_Project</code>；<code>max-branch</code>（你的個人 branch，我在這裡 commit）每完成一個階段，就用 PR 合入 <code>master</code>（全隊主工作區）；<code>main</code> 保持不動。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">PR #2 合入 master</div><div class="d">已開 <a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>，等你檢視和合併。PR #1 已關閉。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分標準套用方式與 smoke test</div><div class="d">Q1–Q4 都選 A；smoke test 全部流程跑通，見 <code>results/smoke/README.md</code>。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：評分機制</div><div class="d">講解已寫進「論文」分頁；等你回答確認問題。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM 正式訓練</div><div class="d">程式已寫好，等你同意後開始。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">尚未開始。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">訊號、probe、cloning ceiling 與 speciation 對照</div><div class="d">尚未開始。</div></div></div>
@@ -235,6 +279,16 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-18T19:53+08:00">2026-11-18 19:53</time>
+      <ul>
+        <li>工作方式改成「先懂，再做」：先講解，你回答確認問題，再動手</li>
+        <li>總覽新增「你現在在哪裡」，標出目前在第 ② 步</li>
+        <li>「論文」分頁最上方新增學習單元 1：3.4、3.5 的評分機制怎麼用在 MNIST</li>
+        <li>單元 1 用四個問題對照兩篇論文和我們的做法，並附 4 題確認問題</li>
+        <li>正式訓練改在單元 2 由你自己執行</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-18T19:46+08:00">2026-11-18 19:46</time>
       <ul>
@@ -409,6 +463,82 @@ python -m scripts.smoke_test</pre><button class="btn" type="button" data-copy="c
   <section>
     <h1>論文</h1>
     <p class="lede">計劃書引用的六篇論文。紫色區塊是論文報告的數字，附出處；我們自己的實驗數字不會放在這裡。</p>
+  </section>
+
+  <section>
+    <span class="tag run">進行中</span>
+    <h2>學習單元 1：3.4、3.5 的評分機制怎麼用在 MNIST</h2>
+    <div class="box">
+      <b>讀完後，你應該能用自己的話說出</b>
+      <ul>
+        <li>任何評分機制都要回答的四個問題</li>
+        <li>3.4（Guo et al.）和 3.5（Aithal et al.）各自怎麼回答這四個問題</li>
+        <li>我們換掉了什麼、保留了什麼，以及原因</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h3>先看全貌：「早期預測」在預測什麼</h3>
+    <div class="flow">
+      <div class="node"><b>x<sub>T</sub></b><span>純雜訊</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node here"><b>第 t 步</b><span>x<sub>t</sub>、x̂₀、中間層特徵</span><span>預測器只能看這裡</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>x<sub>0</sub></b><span>完成的圖</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>評分器</b><span>給出「答案」</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>分數／壞圖標籤</b><span>預測的目標</span></div>
+    </div>
+    <p>「早期預測」就是只看第 t 步的東西，猜最後評分器會給什麼答案。t 越大（越早），越難猜。我們要畫的「可預測度曲線」，就是每個 t 能猜得多準。</p>
+  </section>
+
+  <section>
+    <h3>任何評分機制都要回答四個問題</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>問題</th><th>3.4 Guo et al.（Probe-Select）</th><th>3.5 Aithal et al.（Hal）</th><th>我們（MNIST）</th></tr></thead>
+        <tbody>
+          <tr><td>① 評什麼</td><td>同一條 prompt、不同 seed 生成的圖</td><td>生成的樣本有沒有落在資料分布外（hallucination）</td><td>同一個類別 c、不同 seed 生成的數字</td></tr>
+          <tr><td>② 答案從哪來（評分器）</td><td>8 個預訓練的外部評分器，例如 ImageReward；都要讀文字 prompt</td><td>用資料本身的已知結構判斷，例如樣本落在兩個 mode 之間、同一形狀出現兩次；Hands 用人工標註</td><td>自己訓練的分類器（LeNet-5、ResNet-18）。分數是 p(c | x)；壞圖是判成別的類別，或 p(c | x) 低於門檻 τ</td></tr>
+          <tr><td>③ 早期預測器</td><td>監督式 probe：讀中間層特徵，需要大量帶分數的軌跡來訓練，學評分器分數的排序</td><td>免訓練：Hal(x) 是 x̂₀ 在一段步數內的變異數（Eq. 4）。晃得越厲害，越可能是壞圖</td><td>主角是三個免訓練訊號（Hal、condition strength、perturbation sensitivity），加上「分類器直接評早期的 x̂₀」。參照組是簡單的 per-step probe（監督式），上限是 cloning ceiling</td></tr>
+          <tr><td>④ 怎麼算預測得好</td><td>Spearman：預測分數和真實分數的排名有多一致。選 seed：5 條只把最好的 1 條跑完（Table 2），看分數提高多少、省多少計算</td><td>設一個門檻：壞圖擋掉多少（removal），好圖保留多少（retention）</td><td>對每個 t，在同一類別內算 AUC 和 Spearman，畫成可預測度曲線。另外算 removal／retention 和 5 選 1，並附 oracle（全部跑完再挑）當對照</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">論文細節見下方兩張論文卡片和 <code>reading_notes.md</code>；設計決定記在 <code>DECISIONS.md</code>（2026-11-18）。</p>
+  </section>
+
+  <section>
+    <h3>我們改了三件事</h3>
+    <div class="steps">
+      <div class="step"><span class="muted"><b>改動 1</b></span><div><div class="t">評分器：ImageReward 等 → 分類器</div><div class="d">那些評分器讀的是「圖＋文字」，MNIST 的條件只是一個數字類別。分類器回答的是同一個問題：這張圖符不符合要求？分類器用真實 MNIST 訓練，和 diffusion model 無關，所以是獨立的裁判。</div></div></div>
+      <div class="step"><span class="muted"><b>改動 2</b></span><div><div class="t">評估範圍：全部混在一起 → 同一類別內</div><div class="d">混在一起算時，預測器只要知道「8 比 1 難畫」就能拿高分，卻分不出同一類別的不同 seed。我們的題目問的是 seed。3.4 沒寫清楚它是怎麼算的，這是我們對它的主要批評。</div></div></div>
+      <div class="step"><span class="muted"><b>改動 3</b></span><div><div class="t">Hal 的窗口：事後窗口 → 到第 t 步為止，掃過所有 t</div><div class="d">3.5 的 MNIST 設定要先有完成的圖，再重新加雜訊計算，這不算「早期」。作者也承認窗口要手動挑。我們改成只用到第 t 步為止的資訊，並把原設定重現一次當對照。</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>確認問題</h3>
+    <p>先不要展開答案。在 chat 用自己的話回答，一兩句就好，我會逐題回饋。</p>
+    <div class="qa">
+      <details><summary>Q1　3.4 的評分器為什麼不能直接用在 MNIST？我們用什麼取代？兩者在回答什麼共同的問題？</summary><div><p>它們讀「圖＋文字 prompt」，而且是用自然圖片和人類偏好訓練的；MNIST 的條件是一個類別，圖是 28×28 的手寫數字。我們用自己訓練的分類器取代，分數是 p(c | x)。兩者都在回答：「這張圖符不符合要求、像不像樣？」</p></div></details>
+      <details><summary>Q2　3.4 的 probe 和 3.5 的 Hal(x) 都是早期預測器，最大的分別是什麼？為什麼這個分別對我們的題目重要？</summary><div><p>probe 是監督式的，要先有最終分數當標籤才能訓練；Hal 不用訓練，只看模型自己預測的 x̂₀ 怎麼變化。我們的題目問「模型能不能認出自己的壞圖」，所以免訓練的內部訊號是主角；probe 只用來顯示「中間狀態裡最多藏了多少資訊」。</p></div></details>
+      <details><summary>Q3　為什麼要在同一個類別內算 AUC 和 Spearman，而不是 10 類混在一起算？</summary><div><p>混在一起算時，類別本身的難易度會撐高分數：預測器只要知道「8 比較難」就能排得不錯，卻分不出同一類別裡哪個 seed 會壞。我們要回答的是「固定條件、只換 seed」的情況。</p></div></details>
+      <details><summary>Q4　3.5 在 MNIST 用的窗口是事後算的。為什麼我們的主要結果不能照抄？我們怎麼改？</summary><div><p>事後窗口要先有完成的圖，再重新加雜訊，等於已經跑完整個過程，不能用來提早停止、也省不了計算。我們只用到第 t 步為止的 x̂₀，並對每個 t 都算一次，畫成曲線；這也解決了作者說的「窗口要手動挑」。原設定仍會重現一次，確認我們的實作沒有問題。</p></div></details>
+    </div>
+  </section>
+
+  <section>
+    <h3>你自己做</h3>
+    <div class="steps">
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">回答 Q1–Q4</div><div class="d">在 chat 用自己的話回答，先不要看答案。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">找出 Hal 的公式</div><div class="d">打開 <code>paper/3.5.pdf</code> 找 Eq. 4，自己把 Hal(x) 寫一次，標出窗口的兩端和「逐維平均」在哪裡。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">對照程式</div><div class="d">打開 <code>src/signals.py</code> 的 <code>hal_variance</code>（第 5–15 行），指出哪一行是「變異數」，哪一行是「逐維平均」。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">找出 3.4 的基準方法</div><div class="d">打開 <code>paper/3.4.pdf</code> 找 §8.5，看它怎麼把早期的 x̂₀ 直接交給評分器。這就是我們的 <code>judge_x0</code> 訊號。</div></div></div>
+    </div>
+    <p class="small muted">下一個單元：訓練評分器。由你自己執行分類器的訓練指令、讀 validation accuracy，並理解門檻 τ 為什麼只能用 validation set 決定。</p>
   </section>
 
   <section class="paper">
