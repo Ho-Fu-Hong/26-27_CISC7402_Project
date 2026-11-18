@@ -25,6 +25,9 @@
   - `references.bib`：已用官方來源核對過的參考文獻。
   - `reading_notes.md`：三篇論文的精讀筆記。
   - `docs/project_guide.html`：個人專題指南。
+  - `README.md`、`DECISIONS.md`：程式說明與設計決定（英文）。
+  - `src/`、`scripts/`：實驗程式；`results/`：執行紀錄；`data/splits/`：固定的資料切分。
+  - `paper/`：論文 PDF，只留在本機，不進 repo。
   - `project_hub.html`：舊的專題手冊，已不再更新。
 - 方法摘要：2D Gaussian mixture（理論）→ class-conditional DDPM on MNIST（核心）→ Stable Diffusion 1.5（延伸，時間允許才做）。壞圖由 classifier 判斷；比較三個 training-free 訊號、per-step probe 與 cloning ceiling；在同一個 condition 內計算 AUC；把可預測的時間點對照 speciation time（DDPM 寫法為 ᾱ_t = 1/Λ）。
 - 時間慣例：程式內一律使用 DDPM 索引（t 越大雜訊越多）。三篇核心論文的 t 方向各不相同，引用時要換算。
@@ -34,8 +37,10 @@
 - 換 agent 或結束工作時，更新 `docs\PROGRESS.md`（英文），寫明已完成、進行中、下一步。
 
 ## Git 與 PR
-- 目前資料夾不是 git repo。建立 repo、設定 remote、push、開 PR、merge 前都要先取得使用者同意。
-- 建立 repo 之後，每完成一個步驟就 git commit，commit message 用英文。改寫歷史只限尚未 push 的本地 branch。
+- 團隊 repo 是 `Ho-Fu-Hong/26-27_CISC7402_Project`（私人 repo，remote `origin`），主要 branch 是 `main`。
+- 每個任務從最新的 `origin/main` 開 feature branch，完成後用 PR 合入 `main`。`main` 只透過 PR 更新；何時合併由使用者決定。
+- push、開 PR、merge 前先取得使用者同意。改寫歷史只限尚未 push 的本地 branch。
+- 每完成一個步驟就 git commit，commit message 用英文。
 - 隊友的 branch 只讀不寫。
 
 ## 實驗紀律
