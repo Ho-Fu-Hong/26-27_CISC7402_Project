@@ -1,0 +1,40 @@
+% Sections 4-5 of the proposal, from grill rounds 1-2 (Q6-Q10 all A) and the in-depth reading
+% of guo2026early, aithal2024hallucination and biroli2024dynamical.
+% Paste after Section 3 of proposal_sec1-3.tex. Needs references.bib.
+
+\section{Planned Approach}
+
+\paragraph{Settings.}
+(i) A Gaussian mixture, where the true score and the posterior over modes are known in closed form; we compare sampling with the true score against a small trained network, whose samples between modes count as bad \citep{aithal2024hallucination}.
+(ii) Our core setting: a class-conditional DDPM \citep{ho2020ddpm} trained on MNIST with condition dropout \citep{ho2022cfg}, as in \citet{aithal2024hallucination}; a sample is bad if a pretrained MNIST classifier assigns it the wrong class or low confidence.
+(iii) An extension, if time allows: Stable Diffusion 1.5 on multi-object prompts, where a sample is bad if an object is missing or miscounted according to an open-vocabulary detector, with ImageReward as a secondary label.
+We use a stochastic sampler and record the internal states of every step for many seeds per condition.
+
+\paragraph{Signals and ceiling.}
+At each step $t$ we compute three training-free signals:
+(1) \emph{$\hat{x}_0$ stability}, the variance of $\hat{x}_0$ of \citet{aithal2024hallucination} over a window that ends at $t$, so that it is available at $t$;
+(2) \emph{condition strength}, $\lVert \epsilon_\theta(x_t, c) - \epsilon_\theta(x_t, \varnothing) \rVert$, plus cross-attention to the object tokens for Stable Diffusion, the input used by \citet{huang2026diffusionprobe};
+(3) \emph{perturbation sensitivity}, the variance of $\hat{x}_0$ when $x_t$ is perturbed by small noise.
+As a supervised upper bound we train a logistic-regression and a small MLP probe per step on the same features, a simplified version of \citet{guo2026early}.
+As a ceiling for any predictor, we adapt the cloning protocol of \citet{biroli2024dynamical}: for a subset of trajectories we continue $k$ copies from the same $x_t$ with fresh noise, and the fraction of bad outcomes estimates $P(\text{bad} \mid x_t)$, the Bayes-optimal score.
+
+\paragraph{Evaluation.}
+For every signal and failure type we plot AUC-ROC and Spearman correlation against $t$, the \emph{predictability curve}.
+We compute them \emph{within} each condition, across seeds, so that differences between conditions cannot inflate them, and report pooled values for comparison with prior work.
+For the practical use we report the failure rate of top-1-of-$N$ seed selection against the number of network evaluations, next to the oracle best-of-$N$.
+
+\paragraph{Theory.}
+For a Gaussian mixture $p_0 = \sum_k \pi_k \mathcal{N}(\mu_k, \Sigma_k)$ with $x_t = \alpha_t x_0 + \sigma_t \varepsilon$, the posterior mean given by Tweedie's formula \citep{efron2011tweedie} decomposes as $\hat{x}_0(x_t) = \sum_k P(k \mid x_t)\, \mathbb{E}[x_0 \mid x_t, k]$, with both terms in closed form.
+We derive the \emph{commitment time} at which $\max_k P(k \mid x_t)$ exceeds a threshold and compare it with the speciation time of \citet{biroli2024dynamical}, which in DDPM notation is the step where $\bar{\alpha}_t = 1/\Lambda$.
+We then compute $\Lambda$ from the MNIST covariance and test whether the knee of the MNIST predictability curve falls near the predicted step.
+
+\paragraph{Milestones.}
+Settings (i)--(ii), the three signals and the ceiling by the presentation (Nov 18/25); probes, theory and, if time allows, setting (iii) by the report (Dec 15).
+
+\section{Expected Findings}
+
+(1) Wrong-class and unrecognizable MNIST samples become predictable near the speciation step, where the cloning ceiling rises sharply, as the correlations of \citet{guo2026early} jump between 5\% and 20\% of the trajectory.
+(2) $\hat{x}_0$ stability is the best training-free signal for between-class samples and, as in the synthetic-shapes experiment of \citet{aithal2024hallucination}, is informative well before the last steps; condition strength is best for wrong-class samples.
+(3) For these failures the training-free signals reach a large fraction of the probe and of the ceiling, while fine-detail failures are predictable only late.
+(4) Within-condition correlations are clearly lower than pooled ones.
+If the training-free signals carry little information, that is also a clear answer: early recognition would then come from the external evaluator, not from the model.
