@@ -195,8 +195,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <div class="steps">
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認簡報日期和講稿需求</div><div class="d">今天就是第一個簡報日。要準備講稿的話，告訴我，我會寫進「報告」分頁並附複製按鈕。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認計劃書是否已在 10/25 提交，交的是哪一版</div><div class="d">指南目前顯示的是 <code>proposal_2page.tex</code>；交出的版本若不同，請給我最終 PDF 或 .tex。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">決定 branch 流程（3 題）</div><div class="d"><code>main</code> 是否保留為預設、PR #1 改合入哪裡、之後在哪個 branch 工作。答完我才改 <code>AGENTS.md</code>。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">檢視並合併 PR #1</div><div class="d"><a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/1" target="_blank" rel="noopener">PR #1</a>：環境、程式、文件和 smoke test 紀錄。目前合入 <code>main</code>，可能改成 <code>master</code>。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">檢視並合併 PR #2</div><div class="d"><a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>：從 <code>max-branch</code> 合入 <code>master</code>，內容是環境、程式、文件和 smoke test 紀錄。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">同意開始正式訓練</div><div class="d">兩個分類器和 DDPM 的正式訓練會長時間佔用 GPU。smoke test 實測：DDPM 每步 0.076 秒（batch 128）。</div></div></div>
     </div>
   </section>
@@ -209,8 +208,8 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">計劃書提交</div><div class="d">沒有提交紀錄，等你確認。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">專案規則與專題指南</div><div class="d">改寫 <code>AGENTS.md</code>；建立本指南並發佈為 Claude Artifact。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">簡報（11/18、11/25）</div><div class="d">還沒有投影片或講稿。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">實驗環境與 code repo</div><div class="d"><code>.venv</code>、<code>requirements.txt</code>；團隊 repo <code>Ho-Fu-Hong/26-27_CISC7402_Project</code>；branch <code>master</code>（全隊主工作區）、<code>max-branch</code>（你的個人 branch）、<code>feature/mnist-pipeline</code>（PR #1）。</div></div></div>
-      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">PR #1 合併</div><div class="d">已開 <a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/1" target="_blank" rel="noopener">PR #1</a>，目前合入 <code>main</code>；等你決定 branch 流程後再檢視和合併。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">實驗環境與 code repo</div><div class="d"><code>.venv</code>、<code>requirements.txt</code>；團隊 repo <code>Ho-Fu-Hong/26-27_CISC7402_Project</code>；<code>max-branch</code>（你的個人 branch，我在這裡 commit）每完成一個階段，就用 PR 合入 <code>master</code>（全隊主工作區）；<code>main</code> 保持不動。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">PR #2 合入 master</div><div class="d">已開 <a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>，等你檢視和合併。PR #1 已關閉。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分標準套用方式與 smoke test</div><div class="d">Q1–Q4 都選 A；smoke test 全部流程跑通，見 <code>results/smoke/README.md</code>。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM 正式訓練</div><div class="d">程式已寫好，等你同意後開始。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">尚未開始。</div></div></div>
@@ -236,6 +235,17 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-18T19:46+08:00">2026-11-18 19:46</time>
+      <ul>
+        <li>Branch 流程三題：1C、2B、3A</li>
+        <li><code>main</code> 維持 GitHub 預設 branch，保持不動</li>
+        <li>PR #1 的 commit 原封不動移到 <code>max-branch</code>（fast-forward），PR #1 已關閉</li>
+        <li>開了 PR #2，從 <code>max-branch</code> 合入 <code>master</code></li>
+        <li>之後我直接在 <code>max-branch</code> 上 commit，每完成一個階段開一個 PR 合入 <code>master</code></li>
+        <li><code>AGENTS.md</code> 的 Git 規則已改成這個流程</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-18T19:40+08:00">2026-11-18 19:40</time>
       <ul>
