@@ -195,8 +195,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <div class="steps">
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認簡報日期和講稿需求</div><div class="d">今天就是第一個簡報日。要準備講稿的話，告訴我，我會寫進「報告」分頁並附複製按鈕。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認計劃書是否已在 10/25 提交，交的是哪一版</div><div class="d">指南目前顯示的是 <code>proposal_2page.tex</code>；交出的版本若不同，請給我最終 PDF 或 .tex。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">決定兩篇評分標準怎麼套用到 MNIST</div><div class="d">四個問題（標籤、Hal 窗口、probe、環境）等你回答，見對話。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">決定何時開始實驗</div><div class="d">要先建立 <code>.venv</code> 和 <code>requirements.txt</code>；依 AGENTS.md，安裝套件和建立 git repo 都要先問你。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">同意開始正式訓練</div><div class="d">兩個分類器和 DDPM 的正式訓練會長時間佔用 GPU。smoke test 實測：DDPM 每步 0.076 秒（batch 128）。</div></div></div>
     </div>
   </section>
 
@@ -208,8 +207,10 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">計劃書提交</div><div class="d">沒有提交紀錄，等你確認。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">專案規則與專題指南</div><div class="d">改寫 <code>AGENTS.md</code>；建立本指南並發佈為 Claude Artifact。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">簡報（11/18、11/25）</div><div class="d">還沒有投影片或講稿。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">實驗環境與 code repo</div><div class="d">需要你同意才建立。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture 與 MNIST DDPM</div><div class="d">尚未開始。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">實驗環境與 code repo</div><div class="d"><code>.venv</code>、<code>requirements.txt</code>、本地 git repo（沒有 remote）。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分標準套用方式與 smoke test</div><div class="d">Q1–Q4 都選 A；smoke test 全部流程跑通，見 <code>results/smoke/README.md</code>。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM 正式訓練</div><div class="d">程式已寫好，等你同意後開始。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">尚未開始。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">訊號、probe、cloning ceiling 與 speciation 對照</div><div class="d">尚未開始。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">期末報告（12/15）</div><div class="d">尚未開始。</div></div></div>
     </div>
@@ -218,7 +219,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>注意事項</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">還沒有任何實驗紀錄</div><div class="d">專案資料夾內沒有程式和 <code>results/</code>，所以指南不會出現我們自己的實驗數字。</div></div></div>
+      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">還沒有正式實驗結果</div><div class="d">目前只有 smoke test 紀錄（<code>results/smoke/</code>）。它只用 8 張圖和沒訓練完的模型，數字不能當結果引用。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">簡報日期在課程指引中前後不一致</div><div class="d">第 1 節寫 11/18、11/25，第 5 節寫 12/4，以 TA 公告為準。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">舊手冊停止更新</div><div class="d"><code>project_hub.html</code> 和它的 Artifact 保留備查，之後只更新本指南。</div></div></div>
     </div>
@@ -232,6 +233,18 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-18T18:05+08:00">2026-11-18 18:05</time>
+      <ul>
+        <li>評分標準的四個問題都選 A，記在 <code>DECISIONS.md</code></li>
+        <li>建立 <code>.venv</code>，安裝 torch 2.5.1+cu121 等套件，CUDA 可用（RTX 3070 Laptop）</li>
+        <li>建立本地 git repo，沒有設定 remote</li>
+        <li>寫好資料切分、兩個分類器、條件式 DDPM、三個訊號和評估指標的程式</li>
+        <li>smoke test 第一次樣本全是雜訊，原因是 EMA 權重還停在初始值，已加上 EMA warmup</li>
+        <li>smoke test 第二次全部流程跑通，紀錄在 <code>results/smoke/README.md</code></li>
+        <li>smoke test 的數字只代表程式能跑，不是實驗結果</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-18T17:51+08:00">2026-11-18 17:51</time>
       <ul>
@@ -312,6 +325,11 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
           <tr><td><code>proposal_2page.tex</code></td><td>計劃書兩頁版</td></tr>
           <tr><td><code>proposal_sec1-3.tex</code>、<code>proposal_sec4-5.tex</code></td><td>計劃書完整版，寫期末報告時參考</td></tr>
           <tr><td><code>references.bib</code></td><td>已核對的參考文獻</td></tr>
+          <tr><td><code>README.md</code>、<code>DECISIONS.md</code></td><td>程式說明與設計決定（英文）</td></tr>
+          <tr><td><code>src/</code></td><td>資料、模型、DDPM 取樣器、訊號、評估指標、訓練迴圈</td></tr>
+          <tr><td><code>scripts/</code></td><td><code>smoke_test.py</code>、<code>train_classifier.py</code>、<code>train_ddpm.py</code></td></tr>
+          <tr><td><code>results/</code></td><td>每次執行的紀錄（指令、seed、輸出）</td></tr>
+          <tr><td><code>env.ps1</code>、<code>requirements.txt</code></td><td>啟用 <code>.venv</code> 並把快取放在 <code>.cache/</code>；套件版本</td></tr>
           <tr><td><code>paper/</code></td><td>論文 PDF：<code>3.3.pdf</code> De Vita、<code>3.4.pdf</code> Guo、<code>3.5.pdf</code> Aithal（檔名對應計劃書小節）</td></tr>
           <tr><td><code>reading_notes.md</code></td><td>三篇精讀筆記</td></tr>
           <tr><td><code>docs/project_guide.html</code></td><td>本指南</td></tr>
@@ -346,8 +364,10 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <li>主要實驗用 stochastic sampler；用 DDIM 時 x<sub>t</sub> 已決定結果，cloning ceiling 沒有意義。</li>
       <li>建立 <code>.venv</code>，不可全域安裝套件；新套件先問使用者，再寫進 <code>requirements.txt</code>。</li>
       <li>長時間執行前先做 smoke test；門檻和超參數只用 validation set 決定。</li>
-      <li>使用 GPU 前建立 <code>results\GPU.lock</code>，結束後刪除。</li>
+      <li>使用 GPU 前建立 <code>results\GPU.lock</code>，結束後刪除（訓練腳本會自動處理）。</li>
     </ul>
+    <div class="copy"><span class="label">PowerShell：在專案根目錄執行 smoke test</span><pre id="copy-smoke">. .\env.ps1
+python -m scripts.smoke_test</pre><button class="btn" type="button" data-copy="copy-smoke">複製</button></div>
   </section>
 </article>
 

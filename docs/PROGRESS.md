@@ -6,18 +6,22 @@ Last updated: 2026-11-18
 - Topic chosen: course direction 3.1.2, "Can a diffusion model recognize its own bad generations?"
 - Three papers read in full (Guo et al. 2026, Aithal et al. 2024, Biroli et al. 2024); notes in `reading_notes.md`.
 - Two-page proposal drafted in `proposal_2page.tex`; long version kept in `proposal_sec1-3.tex` and `proposal_sec4-5.tex`; citations verified in `references.bib`.
-- `AGENTS.md` adapted to this course project.
-- Personal project guide created at `docs/project_guide.html` and published as a Claude Artifact.
+- `AGENTS.md` adapted to this course project; personal project guide at `docs/project_guide.html`.
+- Local PDFs in `paper/` confirmed to be the same papers as proposal sections 3.4 and 3.5.
+- Scoring criteria of Guo et al. and Aithal et al. mapped to MNIST (see `DECISIONS.md`).
+- Environment: `.venv` with pinned `requirements.txt`; local git repository without a remote.
+- Code: data split, judge classifiers, class-conditional DDPM with a signal-recording sampler, signals, metrics.
+- Smoke test passed end to end (see `results/smoke/README.md`).
 
 ## In progress
 - Nothing running.
 
 ## Next
-- Confirm with the project owner whether the proposal was submitted and which version.
-- Confirm the presentation date and whether slides or a script are needed.
-- With the project owner's approval: create the code repo, `.venv` and `requirements.txt`.
-- Start the experiments: 2D Gaussian mixture, then the class-conditional DDPM on MNIST.
+- With the project owner's go-ahead: train the judges (LeNet-5, ResNet-18) and the full DDPM.
+- Generate trajectories for all ten classes and compute predictability curves.
+- Reproduce the post-hoc MNIST Hal setting of Aithal et al. as a sanity check.
+- Per-step probes, cloning ceiling, and the Gaussian mixture theory part.
 
 ## Notes
-- No experiment code or results exist yet, so no experimental numbers have been reported anywhere.
+- No experimental results yet; smoke-test numbers only show that the pipeline runs.
 - `project_hub.html` is the old handbook and is no longer updated.
