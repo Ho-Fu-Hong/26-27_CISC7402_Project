@@ -37,8 +37,13 @@
 - 換 agent 或結束工作時，更新 `docs\PROGRESS.md`（英文），寫明已完成、進行中、下一步。
 
 ## Git 與 PR
-- 團隊 repo 是 `Ho-Fu-Hong/26-27_CISC7402_Project`（私人 repo，remote `origin`），主要 branch 是 `main`。
-- 每個任務從最新的 `origin/main` 開 feature branch，完成後用 PR 合入 `main`。`main` 只透過 PR 更新；何時合併由使用者決定。
+- 團隊 repo 是 `Ho-Fu-Hong/26-27_CISC7402_Project`（私人 repo，remote `origin`）。
+- Branch 分工：
+  - `master`：全隊的主工作區，只透過 PR 更新。
+  - `max-branch`：使用者的個人 branch。替使用者工作的 agent 直接在這裡 commit，每完成一個階段就開 PR 從 `max-branch` 合入 `master`。
+  - `main`：GitHub 預設 branch，保持不動；是否以及何時更新由使用者決定。
+- 開始工作前先 `git fetch`；`master` 有新內容時，先合入 `max-branch` 再繼續。
+- 何時合併 PR 由使用者決定。
 - push、開 PR、merge 前先取得使用者同意。改寫歷史只限尚未 push 的本地 branch。
 - 每完成一個步驟就 git commit，commit message 用英文。
 - 隊友的 branch 只讀不寫。

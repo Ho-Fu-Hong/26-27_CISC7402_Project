@@ -14,10 +14,11 @@ Last updated: 2026-11-18
 - Smoke test passed end to end (see `results/smoke/README.md`).
 - Local work pushed to the team repository on `feature/mnist-pipeline`; PR #1 opened into `main`.
 - Branches `master` (team integration branch) and `max-branch` (project owner's personal branch) created from `main`.
+- Branch workflow set in `AGENTS.md`: agent work for the project owner is committed on `max-branch`; each finished stage goes to `master` through a PR; `main` stays the GitHub default branch and is left untouched.
+- Work from `feature/mnist-pipeline` moved to `max-branch` (fast-forward, same commits).
 
 ## In progress
-- Branch workflow waits for the project owner's decision: default branch (`main` or `master`), target of PR #1, and where agent work is committed. `AGENTS.md` is updated after that.
-- PR #1 waits for the project owner's review and merge.
+- PR from `max-branch` into `master` waits for the project owner's review and merge.
 
 ## Next
 - With the project owner's go-ahead: train the judges (LeNet-5, ResNet-18) and the full DDPM.
