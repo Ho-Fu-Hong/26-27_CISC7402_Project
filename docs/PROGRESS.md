@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-19
+Last updated: 2026-11-20
 
 ## Done
 - Topic chosen: course direction 3.1.2, "Can a diffusion model recognize its own bad generations?"
@@ -19,16 +19,17 @@ Last updated: 2026-11-19
 - Fetched `origin` and confirmed that `max-branch` contains the current `origin/master`.
 - Read `origin/branche_astral` at `b214c38` and documented the notebook's conditional DDPM, CFG sweep, and FID/IS input and accumulation issues.
 - Reviewed the original scoring methods and alternatives against primary sources. The standalone memo in `docs/mnist_scoring_review.html` recommends retaining the MNIST judge, causal Hal, and a supervised probe baseline with a held-out validation protocol.
+- Verified the fixed train and validation split is disjoint and covers the full MNIST training set. Added `--validation-only` to classifier training and verified on CPU with synthetic data that the flag skips test data and test accuracy logging. The default still reports both metrics. No trained checkpoints are available yet.
 
 ## In progress
 - PR #2 (`max-branch` into `master`) waits for the project owner's review and merge.
 - Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Full training has yet to start.
-- The HTML memo is available locally. Browser file access prevented uploading it to ChatGPT Library.
+- The HTML memo is available locally. A second upload attempt confirmed that the Chrome extension lacks local file access.
 
 ## Next
 - Start with Q1 on the final-image judge, then give feedback on the remaining answers before the project owner works through the Hal equation and implementation.
 - Review the label audit, validation-only choices, and within-class baseline comparisons in the scoring memo before formal evaluation.
-- In Learning Unit 2, the project owner runs judge training (LeNet-5, ResNet-18) and reads validation accuracy. Train the full DDPM afterward with the project owner's go-ahead.
+- In Learning Unit 2, the project owner runs judge training (LeNet-5, ResNet-18) with `--validation-only` and reads validation accuracy. Train the full DDPM afterward with the project owner's go-ahead.
 - Generate trajectories for all ten classes and compute predictability curves.
 - Reproduce the post-hoc MNIST Hal setting of Aithal et al. as a sanity check.
 - Per-step probes, cloning ceiling, and the Gaussian mixture theory part.

@@ -239,7 +239,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認簡報日期和講稿需求</div><div class="d">簡報場次以 TA 公告為準。要準備講稿的話，告訴我，我會寫進「報告」分頁並附複製按鈕。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認計劃書是否已在 10/25 提交，交的是哪一版</div><div class="d">指南目前顯示的是 <code>proposal_2page.tex</code>；交出的版本若不同，請給我最終 PDF 或 .tex。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">檢視並合併 PR #2</div><div class="d"><a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>：從 <code>max-branch</code> 合入 <code>master</code>，內容是環境、程式、文件和 smoke test 紀錄。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">正式訓練（單元 2 起由你執行）</div><div class="d">單元 1 完成後開始：先由你執行分類器的訓練指令並讀結果，再訓練 DDPM。smoke test 實測：DDPM 每步 0.076 秒（batch 128）。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">正式訓練（單元 2 起由你執行）</div><div class="d">單元 1 完成後，從<a href="#quickstart">「快速上手」</a>複製 LeNet-5 指令，用 <code>--validation-only</code> 先看 validation accuracy，再準備 DDPM。</div></div></div>
     </div>
   </section>
 
@@ -280,6 +280,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-20T00:06+08:00">2026-11-20 00:06</time>
+      <ul>
+        <li>已核對固定的 MNIST train 與 validation 切分，兩者沒有重疊</li>
+        <li>分類器新增 <code>--validation-only</code>，以 CPU 合成資料驗證會略過 test set</li>
+        <li>「快速上手」加入單元 2 的 LeNet-5 指令，正式訓練等你開始</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-19T23:50+08:00">2026-11-19 23:50</time>
       <ul>
@@ -474,6 +482,9 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     </ul>
     <div class="copy"><span class="label">PowerShell：在專案根目錄執行 smoke test</span><pre id="copy-smoke">. .\env.ps1
 python -m scripts.smoke_test</pre><button class="btn" type="button" data-copy="copy-smoke">複製</button></div>
+    <div class="copy"><span class="label">單元 2：先訓練 LeNet-5，只讀 validation accuracy</span><pre id="copy-judge-validation">. .\env.ps1
+python -m scripts.train_classifier --name lenet5 --epochs 5 --validation-only</pre><button class="btn" type="button" data-copy="copy-judge-validation">複製</button></div>
+    <p class="small muted">完成後讀終端的 <code>val_acc</code>。同一個 seed 的執行紀錄會寫到 <code>results/classifiers/lenet5_seed0.json</code>，模型會存到 <code>checkpoints/lenet5_seed0.pt</code>。</p>
   </section>
 </article>
 

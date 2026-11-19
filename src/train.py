@@ -23,8 +23,8 @@ def accuracy(model, data_loader, dev):
 
 
 def train_classifier(name: str, dev, epochs: int = 5, batch_size: int = 128, lr: float = 1e-3,
-                     max_steps: int | None = None, seed: int = 0):
-    train_set, val_set, test_set = get_subsets()
+                     max_steps: int | None = None, seed: int = 0, *, evaluate_test: bool = True):
+    train_set, val_set, test_set = get_subsets(include_test=evaluate_test)
     model = CLASSIFIERS[name]().to(dev)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
     steps = 0
@@ -44,15 +44,16 @@ def train_classifier(name: str, dev, epochs: int = 5, batch_size: int = 128, lr:
     metrics = {
         "name": name, "steps": steps, "train_seconds": tm.seconds,
         "val_acc": accuracy(model, loader(val_set, 512, shuffle=False), dev),
-        "test_acc": accuracy(model, loader(test_set, 512, shuffle=False), dev),
     }
+    if test_set is not None:
+        metrics["test_acc"] = accuracy(model, loader(test_set, 512, shuffle=False), dev)
     model.eval()
     return model, metrics
 
 
 def train_ddpm(cfg: DiffusionConfig, dev, steps: int, batch_size: int = 128, lr: float = 2e-4,
                ema_decay: float = 0.999, seed: int = 0, log_every: int = 100):
-    train_set, _, _ = get_subsets()
+    train_set, _, _ = get_subsets(include_test=False)
     model = ConditionalUNet(base=cfg.base_channels).to(dev)
     ema = copy.deepcopy(model).eval()
     diffusion = Diffusion(cfg, dev)
