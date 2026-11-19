@@ -20,20 +20,21 @@ Last updated: 2026-11-20
 - Read `origin/branche_astral` at `b214c38` and documented the notebook's conditional DDPM, CFG sweep, and FID/IS input and accumulation issues.
 - Reviewed the original scoring methods and alternatives against primary sources. The standalone memo in `docs/mnist_scoring_review.html` recommends retaining the MNIST judge, causal Hal, and a supervised probe baseline with a held-out validation protocol.
 - Verified the fixed train and validation split is disjoint and covers the full MNIST training set. Added `--validation-only` to classifier training and verified on CPU with synthetic data that the flag skips test data and test accuracy logging. The default still reports both metrics. No trained checkpoints are available yet.
+- Computed the MNIST training-split covariance reference on CPU with `python -m scripts.mnist_speciation`. Under the project's 500-step schedule, the pooled reference falls at DDPM `t=385` (114 updates completed before that step). Per-digit covariance diagnostics range from `t=381` to `417`. The run inputs and outputs are in `results/speciation/mnist_train.json`.
 
 ## In progress
 - PR #2 (`max-branch` into `master`) waits for the project owner's review and merge.
 - Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Full training has yet to start.
-- The HTML memo is available locally. A second upload attempt confirmed that the Chrome extension lacks local file access.
+- The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
 - Start with Q1 on the final-image judge, then give feedback on the remaining answers before the project owner works through the Hal equation and implementation.
 - Review the label audit, validation-only choices, and within-class baseline comparisons in the scoring memo before formal evaluation.
 - In Learning Unit 2, the project owner runs judge training (LeNet-5, ResNet-18) with `--validation-only` and reads validation accuracy. Train the full DDPM afterward with the project owner's go-ahead.
-- Generate trajectories for all ten classes and compute predictability curves.
+- Generate trajectories for all ten classes and compute predictability curves. Compare the measured within-class AUC curves with the fixed training-covariance reference.
 - Reproduce the post-hoc MNIST Hal setting of Aithal et al. as a sanity check.
 - Per-step probes, cloning ceiling, and the Gaussian mixture theory part.
 
 ## Notes
-- No experimental results yet; smoke-test numbers only show that the pipeline runs.
+- Trained-model evaluation is pending. The covariance reference describes the data and schedule. Smoke-test outputs verify that the pipeline runs.
 - `project_hub.html` is the old handbook and is no longer updated.

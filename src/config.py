@@ -18,7 +18,8 @@ VAL_SIZE = 5000
 
 @dataclass
 class DiffusionConfig:
-    # T = 500 and a linear schedule follow the MNIST setup of Aithal et al. (2024), Appendix A.3.
+    # Appendix A.3 of the mode interpolation paper specifies T = 500 for MNIST.
+    # The linear beta schedule is a project setting.
     timesteps: int = 500
     beta_start: float = 1e-4
     beta_end: float = 0.02

@@ -258,7 +258,8 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：評分機制</div><div class="d">講解在「論文」分頁，目前等你回答第一題。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM 正式訓練</div><div class="d">程式已寫好，等你同意後開始。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">尚未開始。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">訊號、probe、cloning ceiling 與 speciation 對照</div><div class="d">尚未開始。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST speciation 參考步數</div><div class="d">用 train split 的 pixel covariance 計算。合併數字類別的基準是 DDPM <code>t=385</code>，到這一步前已去噪 114 次。逐類別診斷在 <code>t=381–417</code>。<a href="../results/speciation/mnist_train.json">計算紀錄</a></div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">訊號、probe 與 cloning ceiling</div><div class="d">等正式生成軌跡後，才可把同類別 AUC 曲線與 covariance 參考步數對照。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">期末報告（12/15）</div><div class="d">尚未開始。</div></div></div>
     </div>
   </section>
@@ -280,6 +281,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-20T00:25+08:00">2026-11-20 00:25</time>
+      <ul>
+        <li>以 CPU 和 55,000 張 MNIST train split 圖計算 covariance，最大特徵值 Λ 約為 20.4401</li>
+        <li>用現有 DDPM 排程找 ᾱ<sub>t</sub>Λ 首次達到 1 的反向步數，得到 <code>t=385</code></li>
+        <li>逐類別 covariance 參考範圍為 <code>t=381–417</code>，壞圖何時可預測要等同類別 AUC 實測</li>
+        <li>ChatGPT Library 上傳先暫停</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-20T00:06+08:00">2026-11-20 00:06</time>
       <ul>
