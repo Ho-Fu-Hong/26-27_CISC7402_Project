@@ -235,8 +235,8 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：3.4、3.5 的評分機制</div><div class="d">在<a href="#papers">「論文」分頁</a>最上方。先在 chat 用自己的話回答 4 題確認問題。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認簡報日期和講稿需求</div><div class="d">今天就是第一個簡報日。要準備講稿的話，告訴我，我會寫進「報告」分頁並附複製按鈕。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：先回答 Q1</div><div class="d">到<a href="#papers">「論文」分頁</a>上方看評分機制，先用自己的話解釋 MNIST 的最終評分。逐題確認後，再對照 Hal 公式和程式。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認簡報日期和講稿需求</div><div class="d">簡報場次以 TA 公告為準。要準備講稿的話，告訴我，我會寫進「報告」分頁並附複製按鈕。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認計劃書是否已在 10/25 提交，交的是哪一版</div><div class="d">指南目前顯示的是 <code>proposal_2page.tex</code>；交出的版本若不同，請給我最終 PDF 或 .tex。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">檢視並合併 PR #2</div><div class="d"><a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>：從 <code>max-branch</code> 合入 <code>master</code>，內容是環境、程式、文件和 smoke test 紀錄。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">正式訓練（單元 2 起由你執行）</div><div class="d">單元 1 完成後開始：先由你執行分類器的訓練指令並讀結果，再訓練 DDPM。smoke test 實測：DDPM 每步 0.076 秒（batch 128）。</div></div></div>
@@ -253,8 +253,8 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">簡報（11/18、11/25）</div><div class="d">還沒有投影片或講稿。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">實驗環境與 code repo</div><div class="d"><code>.venv</code>、<code>requirements.txt</code>；團隊 repo <code>Ho-Fu-Hong/26-27_CISC7402_Project</code>；<code>max-branch</code>（你的個人 branch，我在這裡 commit）每完成一個階段，就用 PR 合入 <code>master</code>（全隊主工作區）；<code>main</code> 保持不動。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">PR #2 合入 master</div><div class="d">已開 <a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>，等你檢視和合併。PR #1 已關閉。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分標準套用方式與 smoke test</div><div class="d">Q1–Q4 都選 A；smoke test 全部流程跑通，見 <code>results/smoke/README.md</code>。</div></div></div>
-      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：評分機制</div><div class="d">講解已寫進「論文」分頁；等你回答確認問題。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分標準套用方式與 smoke test</div><div class="d">評分設計記在 <code>DECISIONS.md</code>，smoke test 紀錄見 <code>results/smoke/README.md</code>。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：評分機制</div><div class="d">講解在「論文」分頁，目前等你回答第一題。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM 正式訓練</div><div class="d">程式已寫好，等你同意後開始。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">尚未開始。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">訊號、probe、cloning ceiling 與 speciation 對照</div><div class="d">尚未開始。</div></div></div>
@@ -279,6 +279,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-19T23:20+08:00">2026-11-19 23:20</time>
+      <ul>
+        <li>Codex 已讀取交接紀錄和評分決定，並確認 <code>max-branch</code> 已包含 <code>origin/master</code> 的最新 commit</li>
+        <li>學習單元 1 從 Q1 開始，先用自己的話解釋評分器怎麼判定 MNIST 的完成圖</li>
+        <li>補充 probe 的參照角色，以及 Hal 窗口長度只能用 validation set 調整</li>
+        <li>正式訓練尚未開始，預定在單元 2 由你執行</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-18T19:53+08:00">2026-11-18 19:53</time>
       <ul>
@@ -501,7 +510,7 @@ python -m scripts.smoke_test</pre><button class="btn" type="button" data-copy="c
         <thead><tr><th>問題</th><th>3.4 Guo et al.（Probe-Select）</th><th>3.5 Aithal et al.（Hal）</th><th>我們（MNIST）</th></tr></thead>
         <tbody>
           <tr><td>① 評什麼</td><td>同一條 prompt、不同 seed 生成的圖</td><td>生成的樣本有沒有落在資料分布外（hallucination）</td><td>同一個類別 c、不同 seed 生成的數字</td></tr>
-          <tr><td>② 答案從哪來（評分器）</td><td>8 個預訓練的外部評分器，例如 ImageReward；都要讀文字 prompt</td><td>用資料本身的已知結構判斷，例如樣本落在兩個 mode 之間、同一形狀出現兩次；Hands 用人工標註</td><td>自己訓練的分類器（LeNet-5、ResNet-18）。分數是 p(c | x)；壞圖是判成別的類別，或 p(c | x) 低於門檻 τ</td></tr>
+          <tr><td>② 答案從哪來（評分器）</td><td>8 個預訓練的外部評分器，例如讀取圖和文字 prompt 的 ImageReward</td><td>用資料本身的已知結構判斷，例如樣本落在兩個 mode 之間、同一形狀出現兩次；Hands 用人工標註</td><td>自己訓練的分類器（LeNet-5、ResNet-18）。分數是 p(c | x)；壞圖是判成別的類別，或 p(c | x) 低於門檻 τ</td></tr>
           <tr><td>③ 早期預測器</td><td>監督式 probe：讀中間層特徵，需要大量帶分數的軌跡來訓練，學評分器分數的排序</td><td>免訓練：Hal(x) 是 x̂₀ 在一段步數內的變異數（Eq. 4）。晃得越厲害，越可能是壞圖</td><td>主角是三個免訓練訊號（Hal、condition strength、perturbation sensitivity），加上「分類器直接評早期的 x̂₀」。參照組是簡單的 per-step probe（監督式），上限是 cloning ceiling</td></tr>
           <tr><td>④ 怎麼算預測得好</td><td>Spearman：預測分數和真實分數的排名有多一致。選 seed：5 條只把最好的 1 條跑完（Table 2），看分數提高多少、省多少計算</td><td>設一個門檻：壞圖擋掉多少（removal），好圖保留多少（retention）</td><td>對每個 t，在同一類別內算 AUC 和 Spearman，畫成可預測度曲線。另外算 removal／retention 和 5 選 1，並附 oracle（全部跑完再挑）當對照</td></tr>
         </tbody>
@@ -513,7 +522,7 @@ python -m scripts.smoke_test</pre><button class="btn" type="button" data-copy="c
   <section>
     <h3>我們改了三件事</h3>
     <div class="steps">
-      <div class="step"><span class="muted"><b>改動 1</b></span><div><div class="t">評分器：ImageReward 等 → 分類器</div><div class="d">那些評分器讀的是「圖＋文字」，MNIST 的條件只是一個數字類別。分類器回答的是同一個問題：這張圖符不符合要求？分類器用真實 MNIST 訓練，和 diffusion model 無關，所以是獨立的裁判。</div></div></div>
+      <div class="step"><span class="muted"><b>改動 1</b></span><div><div class="t">評分器：ImageReward 等 → 分類器</div><div class="d">ImageReward 可以評估圖像是否符合文字 prompt。MNIST 的條件是一個數字類別，因此用真實 MNIST 訓練獨立的分類器，評估生成圖符合指定類別的程度。</div></div></div>
       <div class="step"><span class="muted"><b>改動 2</b></span><div><div class="t">評估範圍：全部混在一起 → 同一類別內</div><div class="d">混在一起算時，預測器只要知道「8 比 1 難畫」就能拿高分，卻分不出同一類別的不同 seed。我們的題目問的是 seed。3.4 沒寫清楚它是怎麼算的，這是我們對它的主要批評。</div></div></div>
       <div class="step"><span class="muted"><b>改動 3</b></span><div><div class="t">Hal 的窗口：事後窗口 → 到第 t 步為止，掃過所有 t</div><div class="d">3.5 的 MNIST 設定要先有完成的圖，再重新加雜訊計算，這不算「早期」。作者也承認窗口要手動挑。我們改成只用到第 t 步為止的資訊，並把原設定重現一次當對照。</div></div></div>
     </div>
@@ -523,10 +532,10 @@ python -m scripts.smoke_test</pre><button class="btn" type="button" data-copy="c
     <h3>確認問題</h3>
     <p>先不要展開答案。在 chat 用自己的話回答，一兩句就好，我會逐題回饋。</p>
     <div class="qa">
-      <details><summary>Q1　3.4 的評分器為什麼不能直接用在 MNIST？我們用什麼取代？兩者在回答什麼共同的問題？</summary><div><p>它們讀「圖＋文字 prompt」，而且是用自然圖片和人類偏好訓練的；MNIST 的條件是一個類別，圖是 28×28 的手寫數字。我們用自己訓練的分類器取代，分數是 p(c | x)。兩者都在回答：「這張圖符不符合要求、像不像樣？」</p></div></details>
-      <details><summary>Q2　3.4 的 probe 和 3.5 的 Hal(x) 都是早期預測器，最大的分別是什麼？為什麼這個分別對我們的題目重要？</summary><div><p>probe 是監督式的，要先有最終分數當標籤才能訓練；Hal 不用訓練，只看模型自己預測的 x̂₀ 怎麼變化。我們的題目問「模型能不能認出自己的壞圖」，所以免訓練的內部訊號是主角；probe 只用來顯示「中間狀態裡最多藏了多少資訊」。</p></div></details>
+      <details><summary>Q1　以 ImageReward 為例，為什麼 MNIST 要換評分器？我們用什麼取代？兩者在回答什麼共同的問題？</summary><div><p>ImageReward 接收圖像和文字 prompt。MNIST 的圖是 28×28 手寫數字，條件是指定類別 c。我們用獨立的 MNIST 分類器給完成圖 x₀ 打分，取 p(c | x₀)。兩者都可以評估生成圖是否符合指定條件。</p></div></details>
+      <details><summary>Q2　3.4 的 probe 和 3.5 的 Hal(x) 都能用來評分，最大的分別是什麼？為什麼這個分別對我們的題目重要？</summary><div><p>probe 用最終分數做監督訓練。Hal 直接量度模型預測的 x̂₀ 在一段步數內的變動，免訓練。專題以免訓練的內部訊號為主，並以 probe 作為監督式參照，檢驗中間層特徵能否學出可用的預測。</p></div></details>
       <details><summary>Q3　為什麼要在同一個類別內算 AUC 和 Spearman，而不是 10 類混在一起算？</summary><div><p>混在一起算時，類別本身的難易度會撐高分數：預測器只要知道「8 比較難」就能排得不錯，卻分不出同一類別裡哪個 seed 會壞。我們要回答的是「固定條件、只換 seed」的情況。</p></div></details>
-      <details><summary>Q4　3.5 在 MNIST 用的窗口是事後算的。為什麼我們的主要結果不能照抄？我們怎麼改？</summary><div><p>事後窗口要先有完成的圖，再重新加雜訊，等於已經跑完整個過程，不能用來提早停止、也省不了計算。我們只用到第 t 步為止的 x̂₀，並對每個 t 都算一次，畫成曲線；這也解決了作者說的「窗口要手動挑」。原設定仍會重現一次，確認我們的實作沒有問題。</p></div></details>
+      <details><summary>Q4　3.5 在 MNIST 用的窗口是事後算的。為什麼我們的主要結果不能照抄？我們怎麼改？</summary><div><p>事後窗口要先有完成的圖，再重新加雜訊。早期預測只能用反向去噪已走過的步數，所以每個 t 的窗口在當前步結束。掃過各個 t 可以畫出曲線，窗口長度若要調整，只用 validation set。論文原設定會重現一次作為對照。</p></div></details>
     </div>
   </section>
 

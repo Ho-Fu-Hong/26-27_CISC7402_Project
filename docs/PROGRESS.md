@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-18
+Last updated: 2026-11-19
 
 ## Done
 - Topic chosen: course direction 3.1.2, "Can a diffusion model recognize its own bad generations?"
@@ -9,19 +9,22 @@ Last updated: 2026-11-18
 - `AGENTS.md` adapted to this course project; personal project guide at `docs/project_guide.html`.
 - Local PDFs in `paper/` confirmed to be the same papers as proposal sections 3.4 and 3.5.
 - Scoring criteria of Guo et al. and Aithal et al. mapped to MNIST (see `DECISIONS.md`).
-- Environment: `.venv` with pinned `requirements.txt`; local git repository without a remote.
+- Environment: project-local `.venv` with pinned `requirements.txt`.
 - Code: data split, judge classifiers, class-conditional DDPM with a signal-recording sampler, signals, metrics.
 - Smoke test passed end to end (see `results/smoke/README.md`).
 - Local work pushed to the team repository on `feature/mnist-pipeline`; PR #1 opened into `main` (closed, superseded by PR #2).
 - Branches `master` (team integration branch) and `max-branch` (project owner's personal branch) created from `main`.
 - Branch workflow set in `AGENTS.md`: agent work for the project owner is committed on `max-branch`; each finished stage goes to `master` through a PR; `main` stays the GitHub default branch and is left untouched.
 - Work from `feature/mnist-pipeline` moved to `max-branch` (fast-forward, same commits); PR #2 opened from `max-branch` into `master`.
+- Fetched `origin` and confirmed that `max-branch` contains the current `origin/master`.
 
 ## In progress
 - PR #2 (`max-branch` into `master`) waits for the project owner's review and merge.
+- Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Full training has yet to start.
 
 ## Next
-- With the project owner's go-ahead: train the judges (LeNet-5, ResNet-18) and the full DDPM.
+- Start with Q1 on the final-image judge, then give feedback on the remaining answers before the project owner works through the Hal equation and implementation.
+- In Learning Unit 2, the project owner runs judge training (LeNet-5, ResNet-18) and reads validation accuracy. Train the full DDPM afterward with the project owner's go-ahead.
 - Generate trajectories for all ten classes and compute predictability curves.
 - Reproduce the post-hoc MNIST Hal setting of Aithal et al. as a sanity check.
 - Per-step probes, cloning ceiling, and the Gaussian mixture theory part.
