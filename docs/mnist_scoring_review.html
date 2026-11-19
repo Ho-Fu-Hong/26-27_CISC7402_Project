@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>MNIST diffusion scoring review</title>
+  <style>
+    :root {
+      --paper: #f3f1e9;
+      --surface: #fdfbf7;
+      --ink: #182a27;
+      --muted: #4d615b;
+      --line: #cbd3c8;
+      --accent: #155b4c;
+      --wash: #e2eee4;
+      --caution: #7a4b1b;
+      --caution-bg: #f4e9d5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #212b29;
+        --surface: #293633;
+        --ink: #ebf1e7;
+        --muted: #bccbc2;
+        --line: #4d6258;
+        --accent: #a6e3c7;
+        --wash: #324941;
+        --caution: #f0c88c;
+        --caution-bg: #493e2d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    .wrap { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
+    header { padding: clamp(2rem, 6vw, 4rem) 0 1.5rem; }
+    header p { max-width: 56rem; }
+    main { padding-bottom: 3rem; }
+    h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+    h1 { margin: .45rem 0 .75rem; font: 700 clamp(2.4rem, 6vw, 4.4rem)/1.03 Georgia, serif; }
+    h2 { margin: 0 0 .9rem; font: 700 clamp(1.55rem, 4vw, 2.15rem)/1.15 Georgia, serif; }
+    h3 { margin: 1.25rem 0 .4rem; font-size: 1.09rem; }
+    p { margin-block: .65rem; }
+    ul, ol { padding-left: 1.3rem; }
+    li + li { margin-top: .45rem; }
+    a { color: var(--accent); text-underline-offset: .16em; overflow-wrap: anywhere; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    code { font-size: .92em; overflow-wrap: anywhere; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: .9rem;
+      margin-block: 1rem;
+      padding: clamp(1rem, 3.5vw, 2rem);
+      scroll-margin-top: 1rem;
+    }
+    .meta, .small { font-size: .9rem; color: var(--muted); }
+    .meta { font-weight: 650; letter-spacing: .035em; }
+    .lead { font-size: 1.17rem; }
+    nav { display: flex; gap: .45rem 1.15rem; flex-wrap: wrap; padding-top: .8rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; }
+    .card { padding: .85rem 1rem; background: var(--wash); border-radius: .55rem; }
+    .card h3, .card p:last-child { margin: 0; }
+    .card h3 + p { margin-top: .3rem; }
+    .note { padding: .65rem .85rem; border-left: .24rem solid var(--accent); background: var(--wash); }
+    .caution { border-color: var(--caution); background: var(--caution-bg); }
+    .formula { padding: .55rem .8rem; background: var(--wash); border-radius: .4rem; overflow-wrap: anywhere; }
+    .formula code { font-size: 1em; }
+    .table-wrap { max-width: 100%; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 37rem; }
+    th, td { border-bottom: 1px solid var(--line); padding: .65rem .7rem; vertical-align: top; text-align: left; }
+    thead { background: var(--wash); }
+    tbody th { width: 24%; }
+    details { margin-block: .9rem; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: .45rem; }
+    summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+    .sources li { scroll-margin-top: 1rem; }
+    @media print {
+      :root { color-scheme: light; --paper: #fff; --surface: #fff; --ink: #172420; --muted: #45514d; --line: #ddd; --accent: #155b4c; --wash: #eff4ef; --caution: #7a4b1b; --caution-bg: #fbf5eb; }
+      .wrap { width: 100%; }
+      header { padding: 0 0 .6rem; }
+      section { padding: .8rem; }
+      h2, h3 { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <p class="meta">CISC 7402 · Research memo · <time datetime="2026-11-19">19 November 2026</time></p>
+    <h1>Scoring MNIST diffusion failures</h1>
+    <p class="lead">With the requested digit held fixed, can information available during denoising distinguish seeds that will generate a bad sample?</p>
+    <nav aria-label="Contents">
+      <a href="#recommendation">Recommendation</a>
+      <a href="#evidence">Paper evidence</a>
+      <a href="#alternatives">Alternatives</a>
+      <a href="#protocol">Validation protocol</a>
+      <a href="#notebook">Teammate notebook</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section id="recommendation" aria-labelledby="recommendation-title">
+      <h2 id="recommendation-title">Recommended scoring design</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Final-image judge</h3>
+          <p>Use a frozen LeNet-5 on the completed image. Report the requested-class score and the planned failure label. Repeat the analysis independently with ResNet-18.</p>
+        </div>
+        <div class="card">
+          <h3>Early signals</h3>
+          <p>Keep causal rolling Hal, condition strength and perturbation sensitivity as hypotheses. Compare them with a direct early-image judge and a supervised per-step probe.</p>
+        </div>
+        <div class="card">
+          <h3>Evaluation</h3>
+          <p>Compare seeds within each requested digit on held-out trajectories. Use stochastic cloning as a reference for how much the future noise still matters.</p>
+        </div>
+      </div>
+      <p class="note">This is a literature-based design recommendation. Transfer to class-conditional MNIST and the earliest usable timestep remain empirical questions.</p>
+    </section>
+
+    <section id="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">What proposal §§3.4 and 3.5 establish</h2>
+      <h3>§3.4 · Probe-Select</h3>
+      <p>The study learns to predict a completed text-to-image sample’s score from an intermediate denoiser activation. It uses eight offline targets, including prompt-aware ImageReward and BLIP-ITM, and the image-only Aesthetic Score. Probe training uses a ranking objective with an auxiliary text alignment term for prompt-dependent targets. The deployment experiment ranks five seeds for the same caption and completes one. Table 1 reports Spearman against the evaluator scores. It does not specify the grouping for that statistic. The public validation and test logger accumulates predictions and targets across batches without caption grouping. The released logger alone cannot establish how every table entry was computed. <a href="#s1">[1, §§3.3, 5.1, 5.3–5.4 and App. 7]</a> <a href="#s2">[2, released logger]</a></p>
+      <p><strong>Transfer verdict.</strong> Use the idea of predicting a fixed outcome from intermediate features. Choose the target to match digit fidelity. Use a small logistic probe on the conditional bottleneck for the binary label, with the planned small MLP as a secondary check. The rank of the logistic scores can also be compared with the continuous final risk score. Text embeddings and natural-image reward scores add no direct measurement of MNIST digit fidelity. The paper’s §8.5 early-decoded-image baseline supports including <code>judge_x0</code> as a comparison. A classifier trained on clean images may respond differently to early reconstructions. <a href="#s1">[1, App. §8.5]</a></p>
+      <p class="small"><strong>Reported evidence.</strong> On SD3.5-Large, the probe’s ImageReward Spearman is 0.29 after 5% of the trajectory and 0.99 after 20% (Table 4). These numbers describe rank agreement on that setup. The project still needs its own within-digit AUC curves and checkpoint comparison. <a href="#s1">[1, App. §8.3, Table 4]</a></p>
+
+      <h3>§3.5 · Hal and mode interpolation</h3>
+      <p>Hal computes the variance of the model’s predicted clean sample across a window of denoising estimates. The multidimensional Gaussian experiment averages the per-coordinate variances. The paper describes both logging the reverse trajectory and re-noising an available sample. For its MNIST experiment, it completes each sample first, uses ten timesteps in the DDPM index range 100–150 out of 500, and re-noises that sample to form the estimates. It compares filtering with random selection in recursive retraining and measures later generations using LeNet-feature FID. This is evidence on batch distribution quality under recursive training. It does not measure sample-level, within-digit early failure prediction. <a href="#s3">[3, §5.2 Eq. 4, §6 Fig. 8c and App. A.3]</a></p>
+      <p><strong>Transfer verdict.</strong> Keep the reverse-trajectory version for the main question. With DDPM indices decreasing during generation, use a recent window ending at the current step. For a full window of width <var>w</var>, the observed indices are <code>t+w−1, …, t+1, t</code>. Compute the population variance over the observed estimates for each pixel, then average across pixels. A trajectory can settle on a wrong digit and have low Hal. A correct digit can change substantially on its way to a usable result. Both cases should appear in a qualitative error audit if present. <a href="#s3">[3, §5.2]</a></p>
+      <div class="formula" aria-label="Rolling Hal formula">
+        <code>Hal(t) = mean over pixels of Var over j ∈ {t,…,t+w−1} of x̂₀(xⱼ, j, c)</code>
+      </div>
+      <p>Use the post-hoc method as an offline check if time permits. For replication, document the selected ten indices, noise coupling and seeds, feature layer, and any settings that Appendix A.3 does not specify. The appendix confirms 500 steps for MNIST. It does not establish the repository’s linear schedule for that dataset. A one-generation filtering comparison is a sanity check. Reproducing Figure 8c would also require the recursive retraining protocol. <a href="#s3">[3, §6 and App. A.1, A.3]</a> <a href="#s4">[4, released experiments]</a></p>
+    </section>
+
+    <section id="alternatives" aria-labelledby="alternatives-title">
+      <h2 id="alternatives-title">Additional methods screened</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of additional scoring methods">
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col">What the paper measures</th><th scope="col">Use on this project</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Temperature scaling and shift checks</th>
+              <td>A positive temperature fit on validation logits changes confidence while preserving the predicted class. A shift benchmark shows that validation calibration may fail on shifted data. <a href="#s5">[5, §4.2]</a> <a href="#s6">[6, §§4.1–4.2]</a></td>
+              <td>Use calibration only if interpreting scores as probabilities. Check generated validation images with an independent judge and a small blind audit before relying on the low-confidence branch of the label.</td>
+            </tr>
+            <tr>
+              <th scope="row">Same-timestep uncertainty</th>
+              <td>Re-noise a current clean estimate with the forward schedule and measure the variance of repeated noise predictions at the same timestep. <a href="#s7">[7, §3.4, Eqs. 7–8]</a></td>
+              <td>Keep the cheaper-to-implement repo variant first. It adds small Gaussian perturbations directly to <code>x_t</code> and measures clean-estimate variance. Both approaches add denoiser evaluations. Try the paper’s schedule-aware variant only if validation motivates it.</td>
+            </tr>
+            <tr>
+              <th scope="row">HEaD+</th>
+              <td>Uses the predicted final image and text cross-attention to forecast missing requested objects. Its binary labels come from a detector on completed images. <a href="#s8">[8, §§4–5, preprint]</a></td>
+              <td>Supports the structure of an outcome-specific supervised baseline. For a class label, use the independent digit judge, <code>judge_x0</code> and a small per-step probe. The full text-attention architecture is designed for a different condition type.</td>
+            </tr>
+            <tr>
+              <th scope="row">Feature-space realism</th>
+              <td>Uses distances to neighborhoods of real samples in feature space to assign a per-image realism score. <a href="#s9">[9, §5]</a></td>
+              <td>Reserve a class-conditional version in MNIST classifier embeddings for recognizability cases missed by both judges. Validate the feature layer and neighborhood size with an audit. Rare valid handwriting can sit outside dense neighborhoods.</td>
+            </tr>
+            <tr>
+              <th scope="row">FID or Inception Score</th>
+              <td>Both are statistics of generated sets and have finite-sample bias. Aithal’s MNIST study uses LeNet features for its distribution comparison. <a href="#s10">[10, §§2–3]</a> <a href="#s3">[3, §6]</a></td>
+              <td>Use LeNet-feature FID only as optional distribution context, with a fixed held-out real reference, comparable sample counts and recorded preprocessing. Per-seed prediction needs an image-level outcome.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="protocol" aria-labelledby="protocol-title">
+      <h2 id="protocol-title">Validation protocol for the full run</h2>
+      <ol>
+        <li><strong>Define the final outcome.</strong> For requested digit <var>c</var> and completed image <code>x₀</code>, let <code>q = p_judge(c | x₀)</code>. Label the image bad if <code>argmax p_judge(· | x₀) ≠ c</code> or <code>q &lt; τ</code>. Report wrong-digit and correct-digit/low-confidence counts separately. The score is a proxy for class fidelity. Audit legibility independently by having reviewers label the visible digit or mark it illegible before revealing the requested class, judge output and early scores. Include a random subset for agreement and a targeted subset for disagreements and high-confidence errors. Keep targeted cases separate when estimating overall agreement. <a href="#s5">[5]</a> <a href="#s6">[6]</a></li>
+        <li><strong>Freeze design on validation.</strong> Use the fixed real MNIST split for training the judges, and disjoint generated seed sets for probe fitting, validation and final testing. All checkpoints and continuations from a seed stay in the same split. For the low-confidence rule, select <var>τ</var> on validation with a documented acceptable rejection rate for recognizable correct digits, aided by the generated audit. Freeze the judge checkpoint, risk directions, window length, checkpoints, probe settings and selection policy before evaluation. If either outcome is sparse for a digit, record the limitation and set the sampling plan on validation.</li>
+        <li><strong>Compare on matched trajectories.</strong> Use the same stochastic sampler, schedule, checkpoint, initial seeds and guidance for every method. Start with the existing Hal window and mark warm-up until the full window exists. For <code>judge_x0</code>, score <code>−p_judge(c | clamp(x̂₀))</code>. Check the sign of the other signals on validation, then keep it fixed. Review whether Hal changes with noise level because the conversion from noise prediction to <code>x̂₀</code> divides by <code>√ᾱ_t</code>. Fix the primary checkpoints before test, and use the plotted sweep to show the rest of the trajectory.</li>
+        <li><strong>Measure ranking and decisions separately.</strong> Compute ROC AUC for each requested digit with both outcomes present, and average those digit AUCs equally. Report class counts, excluded classes and uncertainty intervals from paired seed-level resampling. For Spearman, align high early risk with high final risk (<code>−q</code>). Report held-out removal and retention at a validation-chosen operating point. Use the same seed groups for top-one selection, random continuation, and the full-run oracle. For <var>N</var> candidates and <var>m</var> completed updates before selection, baseline denoising work is <code>Nm + (T−m)</code> updates. Count method-specific extra denoiser and classifier calls, and measure wall time with the same batching.</li>
+        <li><strong>Estimate the cloning reference.</strong> At a fixed <code>(x_t, t, c)</code>, continue independent stochastic suffixes with the same sampler, guidance and judge. Their bad fraction estimates <code>P(bad | x_t, t, c)</code>. Score the original, independent continuation using this estimate. Under a fixed Markov sampler this conditional probability gives the Bayes ranking, while the finite-clone estimate can be noisy. Record clone counts and compare scores on the same sampled states. Save adequate state precision and reproduce the same step at restart. <a href="#s11">[11, cloning protocol]</a></li>
+        <li><strong>Compare timing with speciation.</strong> Report DDPM <var>t</var>, fraction of denoising updates completed, and <code>ᾱ_t</code> for every comparison. The proposal’s <code>ᾱ_t Λ ≈ 1</code> uses the paper’s large-eigenvalue convention. The associated covariance comparison is <code>ᾱ_t Λ ≈ 1−ᾱ_t</code>. Estimate the reference on the train split using the actual pixel scaling. Pooled digit structure and within-digit handwriting modes can have different transition times. Test the theory on the Gaussian mixture and describe alignment with MNIST curves as an empirical comparison. <a href="#s11">[11, covariance criterion]</a></li>
+      </ol>
+      <details>
+        <summary>What the current smoke test already checks</summary>
+        <p><code>src/diffusion.py</code> records the rolling window, current state, bottleneck features and optional early judge score. <code>src/metrics.py</code> provides within-class AUC and Spearman. <code>scripts/smoke_test.py</code> uses a single middle cloning checkpoint, stores cloned states at half precision, and reports pooled AUC for cloning and the early judge. It also replaces missing signal values for the smoke run. The formal evaluation needs within-class metrics for every method, explicit handling of unavailable scores, independent seed splits and validation-based cutoffs.</p>
+      </details>
+      <p class="note caution">A low AUC on both judges is interpretable only with the bad counts, score coverage and cloning reference. When the clone estimate is informative but the early signals are near chance, test whether the supervised probe can use information the hand-designed signals miss. When even the clone reference is uncertain or near chance, qualify conclusions about that checkpoint.</p>
+    </section>
+
+    <section id="notebook" aria-labelledby="notebook-title">
+      <h2 id="notebook-title">What the teammate notebook contributes</h2>
+      <p>Reviewed <code>origin/branche_astral</code> at <code>b214c38</code>, read-only. The added <code>decrepat.ipynb</code> trains a class-conditioned Diffusers U-Net on MNIST resized to 32×32, with a 1,000-step DDPM scheduler and condition dropout. It saves checkpoints, samples digits 0–9 with and without classifier-free guidance, and plots samples for a sweep of CFG scales. It can serve as a second implementation and a qualitative CFG comparison.</p>
+      <p>The notebook uses 30 generated images per setting and the first real training batch for its FID computation. The FID instance is configured with <code>normalize=True</code>, which expects float images in <code>[0,1]</code> with the default feature extractor, while the notebook scales them to <code>[0,255]</code>. Both metric instances are created before the CFG loop, so updates accumulate across the settings. Reinitialize the metric state and use the proper input range before interpreting the sweep. Finite sample size and the choice of feature extractor also affect the result. <a href="#s10">[10]</a> <a href="#s12">[12, metric implementations]</a></p>
+      <p>The notebook has a different image size, data protocol, schedule length and architecture from <code>max-branch</code>. It does not log per-seed intermediate predictions or define final per-image labels. To use it as an independent replication, first match data splits and judge preprocessing, record per-seed trajectories, and align checkpoints by <code>ᾱ_t</code> when comparing noise levels. The CFG expressions also use different parameters: the notebook’s scale <code>s</code> corresponds algebraically to <code>guidance = s−1</code> in <code>src/diffusion.py</code>, when applied to matching conditional and unconditional predictions.</p>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Primary sources</h2>
+      <ol class="sources">
+        <li id="s1"><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Guo_Toward_Early_Quality_Assessment_of_Text-to-Image_Diffusion_Models_CVPR_2026_paper.pdf">Toward Early Quality Assessment of Text-to-Image Diffusion Models</a>, CVPR 2026, pp. 38410–38419. <a href="https://arxiv.org/html/2603.02829v1">Full text with appendices</a>.</li>
+        <li id="s2"><a href="https://github.com/Guhuary/ProbeSelect/blob/db757424ccd2fceae5a19939020e7ce62c7f1791/src/models/latent_module.py#L156-L207">Probe-Select release, validation and test aggregation</a>.</li>
+        <li id="s3"><a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/f29369d192b13184b65c6d2515474d78-Paper-Conference.pdf">Understanding Hallucinations in Diffusion Models through Mode Interpolation</a>, NeurIPS 2024.</li>
+        <li id="s4"><a href="https://github.com/locuslab/diffusion-model-hallucination">Mode Interpolation authors’ public experiment repository</a>.</li>
+        <li id="s5"><a href="https://proceedings.mlr.press/v70/guo17a/guo17a.pdf">On Calibration of Modern Neural Networks</a>, ICML 2017, pp. 1321–1330.</li>
+        <li id="s6"><a href="https://proceedings.neurips.cc/paper_files/paper/2019/file/8558cb408c1d76621371888657d2eb1d-Paper.pdf">Can You Trust Your Model’s Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift</a>, NeurIPS 2019.</li>
+        <li id="s7"><a href="https://openaccess.thecvf.com/content/WACV2025/papers/De_Vita_Diffusion_Model_Guided_Sampling_with_Pixel-Wise_Aleatoric_Uncertainty_Estimation_WACV_2025_paper.pdf">Diffusion Model Guided Sampling with Pixel-Wise Aleatoric Uncertainty Estimation</a>, WACV 2025, pp. 3844–3854.</li>
+        <li id="s8"><a href="https://arxiv.org/html/2604.20354v1">Hallucination Early Detection in Diffusion Models</a>, arXiv preprint, 2026.</li>
+        <li id="s9"><a href="https://arxiv.org/abs/1904.06991">Improved Precision and Recall Metric for Assessing Generative Models</a>, NeurIPS 2019, §5.</li>
+        <li id="s10"><a href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Chong_Effectively_Unbiased_FID_and_Inception_Score_and_Where_to_Find_CVPR_2020_paper.pdf">Effectively Unbiased FID and Inception Score and Where to Find Them</a>, CVPR 2020, pp. 6070–6079.</li>
+        <li id="s11"><a href="https://arxiv.org/html/2402.18491">Dynamical Regimes of Diffusion Models</a>, full text. <a href="https://doi.org/10.1038/s41467-024-54281-3">Nature Communications 15, 9957 (2024)</a>.</li>
+        <li id="s12"><a href="https://api.lightning.ai/docs/torchmetrics/stable/image/frechet_inception_distance.html">TorchMetrics FID documentation</a>, <a href="https://github.com/Lightning-AI/torchmetrics/blob/master/src/torchmetrics/image/fid.py">FID source</a> and <a href="https://github.com/Lightning-AI/torchmetrics/blob/master/src/torchmetrics/image/inception.py">Inception Score source</a>.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

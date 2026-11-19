@@ -254,6 +254,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">實驗環境與 code repo</div><div class="d"><code>.venv</code>、<code>requirements.txt</code>；團隊 repo <code>Ho-Fu-Hong/26-27_CISC7402_Project</code>；<code>max-branch</code>（你的個人 branch，我在這裡 commit）每完成一個階段，就用 PR 合入 <code>master</code>（全隊主工作區）；<code>main</code> 保持不動。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">PR #2 合入 master</div><div class="d">已開 <a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>，等你檢視和合併。PR #1 已關閉。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分標準套用方式與 smoke test</div><div class="d">評分設計記在 <code>DECISIONS.md</code>，smoke test 紀錄見 <code>results/smoke/README.md</code>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分文獻與隊友 notebook 核對</div><div class="d">建議用獨立 MNIST 分類器判定成品，測試 causal Hal，並以 <span lang="en">per-step probe</span> 作監督式基準。驗證流程與 CFG notebook 的限制見<a href="mnist_scoring_review.html">研究備忘錄</a>。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：評分機制</div><div class="d">講解在「論文」分頁，目前等你回答第一題。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM 正式訓練</div><div class="d">程式已寫好，等你同意後開始。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">尚未開始。</div></div></div>
@@ -279,6 +280,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-19T23:50+08:00">2026-11-19 23:50</time>
+      <ul>
+        <li>核對 <code>branche_astral</code> 的 <code>decrepat.ipynb</code>，記下 CFG sweep 的用途及 FID／IS 的輸入與累積問題</li>
+        <li>3.4 的 probe 適合作監督式基準，3.5 的 Hal 可改用當前步以前的估計來測試早期預測</li>
+        <li>研究備忘錄列出替代方法、validation 流程和同類別 AUC 的比較方式</li>
+        <li>HTML 已存入 <code>docs/mnist_scoring_review.html</code>，ChatGPT Library 上傳待處理</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-19T23:20+08:00">2026-11-19 23:20</time>
       <ul>
