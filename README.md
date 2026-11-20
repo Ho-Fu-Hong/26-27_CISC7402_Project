@@ -74,6 +74,22 @@ Find the clone counts in `samples.npz` and the paired AUC comparisons in `summar
 `cloning`. Each pair uses the same eligible originals. A finite number of repeats gives a
 sampled reference whose precision depends on the number of repeats.
 
+### Per-step logistic probe
+
+Reuse the generated validation run and generate a separate fitting archive with the same DDPM
+and judge checkpoints. Add `--split probe-train` to the sampling command and leave out cloning
+options. For example, given run folders named `probe_train` and `pilot`:
+
+```powershell
+python -m scripts.mnist_probe --train results/mnist_validation/probe_train --validation results/mnist_validation/pilot
+```
+
+The fitting and validation modes use separate configured seed ranges. The probe applies the
+validation run's failure rule to both sets. It fits a logistic model and a feature scaler on
+the fitting archive at each recorded step, then reports scores on the validation rows only.
+The report includes matched AUC comparisons with the existing signals and any saved cloning
+reference. Steps with a single fitting outcome have no probe score.
+
 ## Conventions
 
 - Time uses the DDPM index: larger `t` means more noise.

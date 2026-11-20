@@ -24,6 +24,8 @@ Last updated: 2026-11-20
 - Added `scripts/mnist_validation.py` to sample all ten digits from saved checkpoints, compute within-digit AUC, and save a blind audit sheet and per-step arrays. The AUC chart marks the covariance reference when the schedule matches.
 - Verified the validation runner on CPU and CUDA with untrained checkpoints. Verified CUDA lock cleanup and identical denoising trajectories when switching judges under the same CUDA settings. Commands and smoke checks are recorded in `results/smoke/mnist_validation.md`.
 - Added optional single-checkpoint stochastic cloning. The runner keeps the parent state at full precision, estimates failure risk with fresh suffix noise, and compares within-digit AUC on the same eligible originals. CPU and CUDA checks are recorded in `results/smoke/mnist_validation.md`.
+- Added `scripts/mnist_probe.py` for per-step logistic regression on denoiser features. The runner uses a separately seeded fitting archive, checks checkpoint compatibility, and evaluates probe, signals and cloning on matched validation rows.
+- Verified the probe on CPU with untrained checkpoint archives, including 50 fitted models on full-schedule fixtures and a degenerate run that correctly omitted every probe score.
 
 ## In progress
 - PR #2 (`max-branch` into `master`) waits for the project owner's review and merge.
@@ -36,8 +38,9 @@ Last updated: 2026-11-20
 - In Learning Unit 2, the project owner runs judge training (LeNet-5, ResNet-18) with `--validation-only` and reads validation accuracy. Train the full DDPM afterward with the project owner's go-ahead.
 - Run `scripts/mnist_validation.py` with the trained checkpoints. Start with wrong-digit labels, review the blind sheet, and use only generated validation samples to assess any confidence cutoff. Compare within-class AUC with the fixed training-covariance reference.
 - Use the optional cloning check near the covariance reference on generated validation trajectories. Revisit the number of continuations if the estimated ranking is unstable.
+- Generate a separate `--split probe-train` archive and run the logistic probe against the validation archive using the frozen validation label rule.
 - Reproduce the post-hoc MNIST Hal setting of Aithal et al. as a sanity check.
-- Per-step probes and the Gaussian mixture theory part.
+- The small MLP comparison and the Gaussian mixture theory part.
 
 ## Notes
 - Trained-model evaluation is pending. The covariance reference describes the data and schedule. Smoke-test outputs verify that the pipeline runs.

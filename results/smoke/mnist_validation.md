@@ -89,3 +89,32 @@ python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_short.pt" --j
 python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_short.pt" --judge "$fixture/untrained_judge.pt" --device cpu --seeds-per-class 2 --clone-step 20 --clones 2 --tau 1 --output-dir "$output/smoke_clone_cpu_null"
 python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_default.pt" --judge "$fixture/untrained_judge.pt" --device cuda --clone-step 380 --clones 2 --output-dir "$output/smoke_clone_cuda_reference"
 ```
+
+## Per-step logistic probe
+
+The fitting and validation base seeds were 2000 and 1000. The checks used the untrained
+checkpoints above. Two separate sample archives were generated for each normal comparison.
+
+| Probe run | Fitting samples | Validation samples | Fits | Check |
+| --- | ---: | ---: | ---: | --- |
+| `smoke_probe_cpu_final` | 50 | 50 | 3 of 3 | Independent seeds and matched comparisons, including cloning at t=10 |
+| `smoke_probe_cpu_final_null` | 50 | 20 | 0 of 3 | The validation cutoff of 1 made every fitting outcome bad, so scores stayed unavailable |
+| `smoke_probe_cuda_pair` | 80 | 80 | 50 of 50 | Full-schedule bottleneck features generated on CUDA and logistic fitting on CPU, with a cloning comparison at t=380 |
+
+The probe tests verify disjoint seeds, consistent checkpoints, and isolation of the fitting
+procedure from changes in validation labels or unrelated validation features. The CLI rejected
+a validation directory supplied as the fitting run. Re-running validation after adding the
+fitting split reproduced the original arrays and the cloning summary exactly on CPU.
+
+```powershell
+. .\env.ps1
+python -m unittest discover -s tests -v
+$fixture = '.cache/mnist_validation_smoke'
+$output = 'results/mnist_validation'
+python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_short.pt" --judge "$fixture/untrained_judge.pt" --device cpu --seeds-per-class 5 --split probe-train --output-dir "$output/smoke_probe_cpu_train"
+python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_short.pt" --judge "$fixture/untrained_judge.pt" --device cpu --seeds-per-class 5 --clone-step 10 --clones 3 --output-dir "$output/smoke_probe_cpu_validation"
+python -m scripts.mnist_probe --train "$output/smoke_probe_cpu_train" --validation "$output/smoke_probe_cpu_validation" --output-dir "$output/smoke_probe_cpu_final"
+python -m scripts.mnist_probe --train "$output/smoke_probe_cpu_train" --validation "$output/smoke_clone_cpu_null" --output-dir "$output/smoke_probe_cpu_final_null"
+python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_default.pt" --judge "$fixture/untrained_judge.pt" --device cuda --split probe-train --output-dir "$output/smoke_probe_cuda_train"
+python -m scripts.mnist_probe --train "$output/smoke_probe_cuda_train" --validation "$output/smoke_clone_cuda_reference" --output-dir "$output/smoke_probe_cuda_pair"
+```

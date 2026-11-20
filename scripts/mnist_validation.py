@@ -15,7 +15,8 @@ import numpy as np
 import torch
 
 from src.config import (
-    NUM_CLASSES, RESULTS_DIR, ROOT, VALIDATION_CLONE_SEED, VALIDATION_SEED, DiffusionConfig, SignalConfig,
+    NUM_CLASSES, PROBE_TRAIN_SEED, RESULTS_DIR, ROOT, VALIDATION_CLONE_SEED, VALIDATION_SEED,
+    DiffusionConfig, SignalConfig,
 )
 from src.diffusion import Diffusion
 from src.metrics import auc_pooled, auc_within, spearman_within
@@ -60,13 +61,13 @@ def count_bad_continuations(model, judge, diffusion, x_t, digits, step, num_clon
 
 
 @torch.no_grad()
-def collect_samples(model, judge, diffusion, signals, seeds_per_class, *, clone_step=None,
+def collect_samples(model, judge, diffusion, signals, seeds_per_class, *, seed=VALIDATION_SEED, clone_step=None,
                     num_clones=DEFAULT_CLONES, tau=None):
     batches = []
     seed_log = {}
     dev = diffusion.device
     for digit in range(NUM_CLASSES):
-        trajectory_seed = VALIDATION_SEED + 2 * digit
+        trajectory_seed = seed + 2 * digit
         perturbation_seed = trajectory_seed + 1
         seed_log[str(digit)] = {"trajectory": trajectory_seed, "perturbation": perturbation_seed}
         labels = torch.full((seeds_per_class,), digit, device=dev)
@@ -125,7 +126,13 @@ def ranking_metrics(risk, bad, digits, probability):
     }
 
 
-def summarize_scores(steps, samples, alpha_bar, tau):
+def paired_ranking_metrics(first, second, bad, digits, probability):
+    common = np.isfinite(first) & np.isfinite(second)
+    targets = bad[common], digits[common], probability[common]
+    return ranking_metrics(first[common], *targets), ranking_metrics(second[common], *targets)
+
+
+def label_samples(samples, tau):
     digits = samples["digit"]
     probability = samples["p_requested"]
     wrong = samples["predicted_digit"] != digits
@@ -141,12 +148,17 @@ def summarize_scores(steps, samples, alpha_bar, tau):
             "low_confidence": int(low[mask].sum()),
             "bad": int(bad[mask].sum()),
         }
+    return counts
 
+
+def summarize_scores(steps, samples, alpha_bar, tau):
+    counts = label_samples(samples, tau)
+    targets = samples["bad"], samples["digit"], samples["p_requested"]
     per_step = []
     for i, t in enumerate(steps):
         checkpoint = {"t": int(t), "alpha_bar": float(alpha_bar[t]), "is_early": bool(t > 0), "signals": {}}
         for key, direction in RISK_DIRECTIONS.items():
-            checkpoint["signals"][key] = ranking_metrics(direction * samples[key][:, i], bad, digits, probability)
+            checkpoint["signals"][key] = ranking_metrics(direction * samples[key][:, i], *targets)
         per_step.append(checkpoint)
     return counts, per_step
 
@@ -162,12 +174,8 @@ def summarize_cloning(steps, samples, step, num_clones):
     paired = {}
     for key, direction in RISK_DIRECTIONS.items():
         signal = direction * samples[key][parent, step_index]
-        common = np.isfinite(signal)
-        target = original_bad[common], digits[common], original_probability[common]
-        paired[key] = {
-            "signal": ranking_metrics(signal[common], *target),
-            "cloning": ranking_metrics(risk[common], *target),
-        }
+        signal_metrics, clone_metrics = paired_ranking_metrics(signal, risk, original_bad, digits, original_probability)
+        paired[key] = {"signal": signal_metrics, "cloning": clone_metrics}
     per_digit = {}
     for digit in range(NUM_CLASSES):
         mask = digits == digit
@@ -256,6 +264,8 @@ def main():
     parser.add_argument("--judge", type=Path, required=True, help="Path to the saved classifier state dict.")
     parser.add_argument("--judge-name", choices=CLASSIFIERS, default="lenet5")
     parser.add_argument("--seeds-per-class", type=int, default=8)
+    parser.add_argument("--split", choices=("validation", "probe-train"), default="validation",
+                        help="Use a separate seed range for fitting the supervised probe.")
     parser.add_argument("--tau", type=float, help="Optional validation-only cutoff for low confidence.")
     parser.add_argument("--clone-step", type=int, help="Optional recorded DDPM step above zero for stochastic cloning.")
     parser.add_argument("--clones", type=int, help=f"Independent continuations per parent (default {DEFAULT_CLONES}).")
@@ -269,6 +279,10 @@ def main():
         parser.error("--tau must be between 0 and 1.")
     if args.clones is not None and (args.clone_step is None or args.clones < 2):
         parser.error("--clones requires --clone-step and must be at least 2.")
+    validation = args.split == "validation"
+    if not validation and args.clone_step is not None:
+        parser.error("--clone-step is available only on the validation split.")
+    generation_seed = VALIDATION_SEED if validation else PROBE_TRAIN_SEED
     num_clones = args.clones if args.clones is not None else DEFAULT_CLONES
     started = datetime.now().astimezone()
     output_root = RESULTS_DIR / "mnist_validation"
@@ -306,7 +320,7 @@ def main():
         diffusion = Diffusion(config, dev)
         steps, samples, seeds = collect_samples(
             model.to(dev), judge.to(dev), diffusion, signals, args.seeds_per_class,
-            clone_step=args.clone_step, num_clones=num_clones, tau=args.tau,
+            seed=generation_seed, clone_step=args.clone_step, num_clones=num_clones, tau=args.tau,
         )
         alpha_bar = diffusion.abar.cpu().numpy()
         model.cpu()
@@ -315,8 +329,12 @@ def main():
         if dev.type == "cuda":
             torch.cuda.empty_cache()
 
-    counts, per_step = summarize_scores(steps, samples, alpha_bar, args.tau)
-    reference_t = matching_reference_step(config)
+    if validation:
+        counts, per_step = summarize_scores(steps, samples, alpha_bar, args.tau)
+        reference_t = matching_reference_step(config)
+    else:
+        counts, per_step = label_samples(samples, args.tau), []
+        reference_t = None
     relative_ddpm, relative_judge = ddpm_path.relative_to(ROOT).as_posix(), judge_path.relative_to(ROOT).as_posix()
     command = [
         "python", "-m", "scripts.mnist_validation", "--ddpm", relative_ddpm, "--judge", relative_judge,
@@ -327,14 +345,15 @@ def main():
         command.extend(("--tau", str(args.tau)))
     if args.clone_step is not None:
         command.extend(("--clone-step", str(args.clone_step), "--clones", str(num_clones)))
+    if not validation:
+        command.extend(("--split", args.split))
     summary = {
         "command": subprocess.list2cmdline(command),
         "started": started.isoformat(timespec="seconds"),
         "device": str(dev),
         "torch": str(torch.__version__),
         "deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
-        "coverage": "generated_validation",
-        "validation_seed": VALIDATION_SEED,
+        "coverage": "generated_validation" if validation else "generated_probe_train",
         "batch_seeds": seeds,
         "seeds_per_class": args.seeds_per_class,
         "ddpm_checkpoint": {"path": relative_ddpm, "sha256": ddpm_hash},
@@ -349,18 +368,24 @@ def main():
         "per_digit": counts,
         "per_step": per_step,
     }
+    summary["validation_seed" if validation else "probe_train_seed"] = generation_seed
     if args.clone_step is not None:
         summary["cloning"] = summarize_cloning(steps, samples, args.clone_step, num_clones)
     output.mkdir(parents=True, exist_ok=False)
-    audit_seed = VALIDATION_SEED + 2 * NUM_CLASSES
-    audit_indices = save_blind_audit(output / "blind_audit.png", samples["images"], audit_seed)
-    np.savez_compressed(output / "samples.npz", steps=steps, audit_indices=audit_indices, **samples)
-    summary["blind_audit"] = {"seed": audit_seed, "n_images": len(audit_indices), "file": "blind_audit.png"}
-    summary["auc_plot"] = save_auc_plot(output / "within_class_auc.png", per_step, reference_t)
+    if validation:
+        audit_seed = generation_seed + 2 * NUM_CLASSES
+        audit_indices = save_blind_audit(output / "blind_audit.png", samples["images"], audit_seed)
+        samples["audit_indices"] = audit_indices
+        summary["blind_audit"] = {"seed": audit_seed, "n_images": len(audit_indices), "file": "blind_audit.png"}
+        summary["auc_plot"] = save_auc_plot(output / "within_class_auc.png", per_step, reference_t)
+    np.savez_compressed(output / "samples.npz", steps=steps, **samples)
     pending = output / "summary.partial.json"
     write_json(pending, summary)
     pending.replace(output / "summary.json")
-    print(f"Scored {len(samples['digit'])} generated validation samples at {len(steps)} checkpoints.")
+    if validation:
+        print(f"Scored {len(samples['digit'])} generated validation samples at {len(steps)} checkpoints.")
+    else:
+        print(f"Recorded {len(samples['digit'])} probe-training samples at {len(steps)} checkpoints.")
     if args.clone_step is not None:
         cloning = summary["cloning"]
         print(f"Cloning at t={cloning['t']}: {cloning['parents']} parents, {cloning['continuations']} continuations.")
