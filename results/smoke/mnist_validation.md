@@ -1,0 +1,65 @@
+# MNIST generated-validation smoke run
+
+Run on 2026-11-20 with PyTorch 2.5.1+cu121. The checkpoints contain randomly initialized
+weights, so the measurements below verify the runner and its files. Trained-model performance
+remains pending. Model initialization used the project seed, 0. Validation used the configured
+seed 1000, with separate trajectory and perturbation streams for each digit.
+
+## Checks performed
+
+| Run | Images | Recorded checkpoints | Check |
+| --- | ---: | ---: | --- |
+| `smoke_cpu_complete` | 20 | 50 | All ten digits, full schedule, strict JSON, blind-image ID mapping, and an early AUC figure |
+| `smoke_cpu_complete_short` | 20 | 3 | Low-confidence branch, unavailable Hal during window warm-up, and a missing AUC when every image was labeled bad |
+| `smoke_cuda_repeat_lenet` and `smoke_cuda_repeat_resnet` | 20 each | 3 each | Replacing the judge preserved the images, features, internal scores and audit order exactly in these runs |
+| `smoke_cuda_complete` | 80 | 50 | Default architecture and batch size on CUDA, then shared GPU lock cleanup |
+
+An additional CPU repeat matched the images and internal scores after changing the confidence
+cutoff. A synthetic metric check showed the difference between within-digit and pooled AUC.
+Two simultaneous lock attempts admitted one owner. A duplicate output directory was rejected
+and the existing report hash stayed the same.
+
+## Reproduce the CLI smoke runs
+
+Run from the project root. Each output directory must be new. The local run directories under
+`results/mnist_validation/` hold the exact invocation, checkpoint hashes, seeds and outputs.
+
+```powershell
+. .\env.ps1
+$env:OMP_NUM_THREADS = '2'
+$env:MKL_NUM_THREADS = '2'
+@'
+from dataclasses import asdict
+from pathlib import Path
+import torch
+from src.config import SEED, DiffusionConfig
+from src.models import ConditionalUNet, LeNet5, ResNet18MNIST
+
+root = Path(".cache/mnist_validation_smoke")
+root.mkdir(parents=True, exist_ok=True)
+torch.manual_seed(SEED)
+small = DiffusionConfig(base_channels=8)
+weights = ConditionalUNet(base=small.base_channels).state_dict()
+torch.save({"config": asdict(small), "state_dict": weights}, root / "untrained_ddpm.pt")
+torch.save(LeNet5().state_dict(), root / "untrained_judge.pt")
+short = DiffusionConfig(timesteps=21, base_channels=8)
+torch.save({"config": asdict(short), "state_dict": weights}, root / "untrained_ddpm_short.pt")
+torch.manual_seed(SEED)
+default = DiffusionConfig()
+weights = ConditionalUNet(base=default.base_channels).state_dict()
+torch.save({"config": asdict(default), "state_dict": weights}, root / "untrained_ddpm_default.pt")
+torch.save(ResNet18MNIST().state_dict(), root / "untrained_resnet18.pt")
+'@ | python -
+
+$fixture = '.cache/mnist_validation_smoke'
+$output = 'results/mnist_validation'
+python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm.pt" --judge "$fixture/untrained_judge.pt" --device cpu --seeds-per-class 2 --output-dir "$output/smoke_cpu_complete"
+python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_short.pt" --judge "$fixture/untrained_judge.pt" --device cpu --seeds-per-class 2 --tau 0.5 --output-dir "$output/smoke_cpu_complete_short"
+python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_short.pt" --judge "$fixture/untrained_judge.pt" --device cuda --seeds-per-class 2 --output-dir "$output/smoke_cuda_repeat_lenet"
+python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_short.pt" --judge "$fixture/untrained_resnet18.pt" --judge-name resnet18 --device cuda --seeds-per-class 2 --output-dir "$output/smoke_cuda_repeat_resnet"
+python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_default.pt" --judge "$fixture/untrained_judge.pt" --output-dir "$output/smoke_cuda_complete"
+```
+
+The CUDA rerun used deterministic algorithms after an earlier comparison showed small
+floating-point differences. Compare judges on the same hardware and software with the same
+DDPM checkpoint and sample count. [PyTorch 2.5.1 reproducibility notes](https://github.com/pytorch/pytorch/blob/v2.5.1/docs/source/notes/randomness.rst)

@@ -26,12 +26,15 @@ def device():
 
 @contextlib.contextmanager
 def gpu_lock(owner: str):
-    """Only one agent trains on the GPU at a time (see AGENTS.md)."""
-    if GPU_LOCK.exists():
-        raise RuntimeError(f"{GPU_LOCK} exists: another run holds the GPU. Content: {GPU_LOCK.read_text()}")
+    """Acquire the shared GPU lock before allocating GPU resources."""
     GPU_LOCK.parent.mkdir(parents=True, exist_ok=True)
-    GPU_LOCK.write_text(f"{owner} {datetime.now().isoformat(timespec='seconds')}\n")
     try:
+        lock_file = GPU_LOCK.open("x", encoding="utf-8")
+    except FileExistsError as exc:
+        raise RuntimeError(f"{GPU_LOCK} exists: another run holds the GPU.") from exc
+    try:
+        with lock_file:
+            lock_file.write(f"{owner} {datetime.now().isoformat(timespec='seconds')}\n")
         yield
     finally:
         GPU_LOCK.unlink(missing_ok=True)

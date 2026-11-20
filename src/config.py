@@ -11,6 +11,7 @@ RESULTS_DIR = ROOT / "results"
 GPU_LOCK = RESULTS_DIR / "GPU.lock"
 
 SEED = 0
+VALIDATION_SEED = SEED + 1_000
 NUM_CLASSES = 10
 NULL_CLASS = NUM_CLASSES  # label used for the unconditional branch
 VAL_SIZE = 5000

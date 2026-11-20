@@ -240,6 +240,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認計劃書是否已在 10/25 提交，交的是哪一版</div><div class="d">指南目前顯示的是 <code>proposal_2page.tex</code>；交出的版本若不同，請給我最終 PDF 或 .tex。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">檢視並合併 PR #2</div><div class="d"><a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>：從 <code>max-branch</code> 合入 <code>master</code>，內容是環境、程式、文件和 smoke test 紀錄。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">正式訓練（單元 2 起由你執行）</div><div class="d">單元 1 完成後，從<a href="#quickstart">「快速上手」</a>複製 LeNet-5 指令，用 <code>--validation-only</code> 先看 validation accuracy，再準備 DDPM。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">用訓練完成的 checkpoint 跑首輪驗證</div><div class="d">拿到分類器和 DDPM checkpoint 後，先從<a href="#quickstart">「快速上手」</a>跑小批樣本，看盲審圖和同類別 AUC，再決定低信心門檻。</div></div></div>
     </div>
   </section>
 
@@ -259,6 +260,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM 正式訓練</div><div class="d">程式已寫好，等你同意後開始。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">尚未開始。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST speciation 參考步數</div><div class="d">用 train split 的 pixel covariance 計算。合併數字類別的基準是 DDPM <code>t=385</code>，到這一步前已去噪 114 次。逐類別診斷在 <code>t=381–417</code>。<a href="../results/speciation/mnist_train.json">計算紀錄</a></div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST 首輪驗證程式</div><div class="d">可用一條指令生成盲審圖、同類別 AUC 和供 probe 使用的特徵。已用未訓練的 checkpoint 做 CPU 與 GPU 功能測試。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">訊號、probe 與 cloning ceiling</div><div class="d">等正式生成軌跡後，才可把同類別 AUC 曲線與 covariance 參考步數對照。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">期末報告（12/15）</div><div class="d">尚未開始。</div></div></div>
     </div>
@@ -281,6 +283,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-20T14:49+08:00">2026-11-20 14:49</time>
+      <ul>
+        <li>新增 <code>scripts.mnist_validation</code>，可讀取已訓練的分類器和 DDPM checkpoint</li>
+        <li>首輪驗證以認錯數字作壞圖定義，可在生成 validation set 上另試低信心門檻</li>
+        <li>輸出包括只顯示圖像與 ID 的盲審圖，以及在資料足夠時繪製的同類別 AUC 圖</li>
+        <li>CPU 與 GPU 功能測試已通過，正式效能等訓練後再實測</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-20T00:25+08:00">2026-11-20 00:25</time>
       <ul>
@@ -495,6 +506,11 @@ python -m scripts.smoke_test</pre><button class="btn" type="button" data-copy="c
     <div class="copy"><span class="label">單元 2：先訓練 LeNet-5，只讀 validation accuracy</span><pre id="copy-judge-validation">. .\env.ps1
 python -m scripts.train_classifier --name lenet5 --epochs 5 --validation-only</pre><button class="btn" type="button" data-copy="copy-judge-validation">複製</button></div>
     <p class="small muted">完成後讀終端的 <code>val_acc</code>。同一個 seed 的執行紀錄會寫到 <code>results/classifiers/lenet5_seed0.json</code>，模型會存到 <code>checkpoints/lenet5_seed0.pt</code>。</p>
+    <h3>分類器與 DDPM 訓練後的首輪驗證</h3>
+    <p>以下是檔名範例，請換成實際的 checkpoint。預設每個數字生成 8 張，先看認錯數字的情況。</p>
+    <div class="copy"><span class="label">PowerShell：讀取 checkpoint 並生成驗證樣本</span><pre id="copy-mnist-validation">. .\env.ps1
+python -m scripts.mnist_validation --judge checkpoints/lenet5_seed0.pt --ddpm checkpoints/ddpm_base64_steps30000_seed0.pt</pre><button class="btn" type="button" data-copy="copy-mnist-validation">複製</button></div>
+    <p>結果在 <code>results/mnist_validation/</code>。先看 <code>blind_audit.png</code>，按 ID 寫下你辨認的數字或「看不清」，之後再對照分類器。<code>summary.json</code> 會列出每類的好圖與壞圖數量。若有類別同時具備兩種結果，程式會繪製同類別 AUC 曲線，並標出可用的類別數。</p>
   </section>
 </article>
 

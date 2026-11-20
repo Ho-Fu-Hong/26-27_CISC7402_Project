@@ -1,0 +1,277 @@
+"""Score the first generated-validation trajectories from saved MNIST checkpoints."""
+import argparse
+from contextlib import nullcontext
+from dataclasses import asdict
+from datetime import datetime
+import hashlib
+import io
+import json
+from math import ceil
+import os
+from pathlib import Path
+import subprocess
+
+import numpy as np
+import torch
+
+from src.config import NUM_CLASSES, RESULTS_DIR, ROOT, VALIDATION_SEED, DiffusionConfig, SignalConfig
+from src.diffusion import Diffusion
+from src.metrics import auc_pooled, auc_within, spearman_within
+from src.models import CLASSIFIERS, ConditionalUNet
+from src.utils import Timer, device, gpu_lock, write_json
+
+
+RISK_DIRECTIONS = {"hal": 1, "cond": -1, "pert": 1, "judge_x0": -1}
+AUDIT_SAMPLE_LIMIT = 40
+SIGNAL_LABELS = {"hal": "Hal", "cond": "Condition strength", "pert": "Perturbation", "judge_x0": "Early judge"}
+
+
+def read_checkpoint(path):
+    contents = path.read_bytes()
+    weights = torch.load(io.BytesIO(contents), map_location="cpu", weights_only=True)
+    return weights, hashlib.sha256(contents).hexdigest()
+
+
+@torch.no_grad()
+def collect_samples(model, judge, diffusion, signals, seeds_per_class):
+    batches = []
+    seed_log = {}
+    dev = diffusion.device
+    for digit in range(NUM_CLASSES):
+        trajectory_seed = VALIDATION_SEED + 2 * digit
+        perturbation_seed = trajectory_seed + 1
+        seed_log[str(digit)] = {"trajectory": trajectory_seed, "perturbation": perturbation_seed}
+        labels = torch.full((seeds_per_class,), digit, device=dev)
+        trajectory_rng = torch.Generator(device=dev).manual_seed(trajectory_seed)
+        perturbation_rng = torch.Generator(device=dev).manual_seed(perturbation_seed)
+        sampled = diffusion.sample(
+            model, labels, trajectory_rng, sig=signals, judge=judge, perturb_generator=perturbation_rng,
+        )
+        probability = judge(sampled["x0"]).softmax(dim=1)
+        if not torch.isfinite(probability).all():
+            raise ValueError(f"Judge returned a nonfinite final probability for digit {digit}.")
+        batch = {
+            "digit": labels,
+            "within_digit_index": torch.arange(seeds_per_class),
+            "predicted_digit": probability.argmax(dim=1),
+            "p_requested": probability[:, digit],
+            "images": sampled["x0"],
+            "features": sampled["feat"].transpose(0, 1),
+        }
+        batch.update({key: sampled[key].transpose(0, 1) for key in RISK_DIRECTIONS})
+        batches.append({key: values.cpu().numpy() for key, values in batch.items()})
+
+    samples = {key: np.concatenate([batch[key] for batch in batches]) for key in batches[0]}
+    steps = sampled["step"]
+    full_hal_window = diffusion.T - steps >= signals.hal_window
+    samples["hal"][:, ~full_hal_window] = np.nan
+    return steps, samples, seed_log
+
+
+def finite_value(value):
+    return float(value) if np.isfinite(value) else None
+
+
+def summarize_scores(steps, samples, alpha_bar, tau):
+    digits = samples["digit"]
+    probability = samples["p_requested"]
+    wrong = samples["predicted_digit"] != digits
+    low = ~wrong & (probability < tau) if tau is not None else np.zeros_like(wrong)
+    samples.update(wrong_class=wrong, low_confidence=low, bad=wrong | low)
+    counts = {}
+    for digit in range(NUM_CLASSES):
+        mask = digits == digit
+        counts[str(digit)] = {
+            "total": int(mask.sum()),
+            "wrong_class": int(wrong[mask].sum()),
+            "low_confidence": int(low[mask].sum()),
+            "bad": int(samples["bad"][mask].sum()),
+        }
+
+    per_step = []
+    for i, t in enumerate(steps):
+        checkpoint = {"t": int(t), "alpha_bar": float(alpha_bar[t]), "is_early": bool(t > 0), "signals": {}}
+        for key, direction in RISK_DIRECTIONS.items():
+            risk = direction * samples[key][:, i]
+            valid = np.isfinite(risk)
+            score, bad, groups = risk[valid], samples["bad"][valid], digits[valid]
+            auc, auc_classes = auc_within(score, bad, groups)
+            rho, spearman_classes = spearman_within(score, -probability[valid], groups)
+            checkpoint["signals"][key] = {
+                "valid_samples": int(valid.sum()),
+                "auc_within": finite_value(auc),
+                "auc_classes": auc_classes,
+                "auc_pooled": finite_value(auc_pooled(score, bad)),
+                "spearman_within": finite_value(rho),
+                "spearman_classes": spearman_classes,
+            }
+        per_step.append(checkpoint)
+    return counts, per_step
+
+
+def save_blind_audit(path, images, seed):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    rng = np.random.default_rng(seed)
+    selected = rng.choice(len(images), size=min(AUDIT_SAMPLE_LIMIT, len(images)), replace=False)
+    columns = min(8, len(selected))
+    rows = ceil(len(selected) / columns)
+    fig, axes = plt.subplots(rows, columns, figsize=(1.1 * columns, 1.45 * rows), squeeze=False)
+    for ax in axes.flat:
+        ax.axis("off")
+    for idx, (ax, sample_index) in enumerate(zip(axes.flat, selected), start=1):
+        ax.imshow(images[sample_index, 0], cmap="gray", vmin=-1, vmax=1, interpolation="nearest")
+        ax.set_title(f"A{idx:03}", fontsize=9)
+    fig.tight_layout(pad=0.8, h_pad=1.5, w_pad=0.5)
+    fig.savefig(path, dpi=120)
+    plt.close(fig)
+    return selected
+
+
+def matching_reference_step(config):
+    path = RESULTS_DIR / "speciation" / "mnist_train.json"
+    if not path.is_file():
+        return None
+    reference = json.loads(path.read_text(encoding="utf-8"))
+    schedule = {key: getattr(config, key) for key in ("timesteps", "beta_start", "beta_end")}
+    if reference["schedule"] == schedule:
+        return reference["pooled"]["ddpm_t"]
+    return None
+
+
+def save_auc_plot(path, per_step, reference_t):
+    from matplotlib import pyplot as plt
+
+    early = [row for row in per_step if row["is_early"]]
+    steps = [row["t"] for row in early]
+    series = {
+        key: [row["signals"][key]["auc_within"] for row in early]
+        for key in RISK_DIRECTIONS
+    }
+    available = {key: scores for key, scores in series.items() if any(value is not None for value in scores)}
+    if not available:
+        return None
+    coverage = [
+        row["signals"][key]["auc_classes"] for row in early for key in available
+        if row["signals"][key]["auc_within"] is not None
+    ]
+    low, high = min(coverage), max(coverage)
+    digit_count = str(low) if low == high else f"{low}–{high}"
+
+    fig, ax = plt.subplots(figsize=(8.4, 4.8), layout="constrained")
+    for key, scores in available.items():
+        ax.plot(steps, np.asarray(scores, dtype=float), marker=".", linewidth=1.5, label=SIGNAL_LABELS[key])
+    ax.axhline(0.5, color="0.6", linestyle=":", label="Chance")
+    if reference_t is not None:
+        ax.axvline(reference_t, color="0.3", linestyle="--", label=f"Covariance reference (t={reference_t})")
+    ax.set(xlabel="DDPM step t (decreasing during generation)", ylabel="Mean within-digit ROC AUC", ylim=(0, 1))
+    ax.set_title(f"Early signals on generated validation samples\n"
+                 f"Contributing digits per plotted point: {digit_count} of {NUM_CLASSES}", fontsize=11)
+    ax.invert_xaxis()
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), fontsize=8)
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return path.name
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ddpm", type=Path, required=True, help="Path to the saved DDPM EMA checkpoint.")
+    parser.add_argument("--judge", type=Path, required=True, help="Path to the saved classifier state dict.")
+    parser.add_argument("--judge-name", choices=CLASSIFIERS, default="lenet5")
+    parser.add_argument("--seeds-per-class", type=int, default=8)
+    parser.add_argument("--tau", type=float, help="Optional validation-only cutoff for low confidence.")
+    parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+    parser.add_argument("--output-dir", type=Path, help="New directory under results/mnist_validation.")
+    args = parser.parse_args()
+
+    if args.seeds_per_class < 2:
+        parser.error("--seeds-per-class must be at least 2.")
+    if args.tau is not None and not 0 <= args.tau <= 1:
+        parser.error("--tau must be between 0 and 1.")
+    started = datetime.now().astimezone()
+    output_root = RESULTS_DIR / "mnist_validation"
+    output = (args.output_dir or output_root / started.strftime("run_%Y%m%d_%H%M%S_%f")).resolve()
+    if not output.is_relative_to(output_root) or output == output_root or output.exists():
+        parser.error("--output-dir must be a new directory under results/mnist_validation.")
+    ddpm_path, judge_path = args.ddpm.resolve(), args.judge.resolve()
+    for path in (ddpm_path, judge_path):
+        if not path.is_relative_to(ROOT) or not path.is_file():
+            parser.error(f"Checkpoint must be an existing file under the project root: {path}")
+
+    checkpoint, ddpm_hash = read_checkpoint(ddpm_path)
+    judge_weights, judge_hash = read_checkpoint(judge_path)
+    config = DiffusionConfig(**checkpoint["config"])
+    signals = SignalConfig()
+    model = ConditionalUNet(base=config.base_channels).eval()
+    model.load_state_dict(checkpoint["state_dict"])
+    judge = CLASSIFIERS[args.judge_name]().eval()
+    judge.load_state_dict(judge_weights)
+    dev = device() if args.device == "auto" else torch.device(args.device)
+    if args.device == "cuda" and not torch.cuda.is_available():
+        parser.error("CUDA is unavailable. Select --device cpu or use a CUDA-enabled environment.")
+
+    lock = gpu_lock("mnist_validation") if dev.type == "cuda" else nullcontext()
+    with lock, Timer() as timer:
+        if dev.type == "cuda":
+            os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+            torch.backends.cudnn.benchmark = False
+            torch.use_deterministic_algorithms(True)
+        diffusion = Diffusion(config, dev)
+        steps, samples, seeds = collect_samples(model.to(dev), judge.to(dev), diffusion, signals, args.seeds_per_class)
+        alpha_bar = diffusion.abar.cpu().numpy()
+        model.cpu()
+        judge.cpu()
+        del diffusion
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
+
+    counts, per_step = summarize_scores(steps, samples, alpha_bar, args.tau)
+    reference_t = matching_reference_step(config)
+    relative_ddpm, relative_judge = ddpm_path.relative_to(ROOT).as_posix(), judge_path.relative_to(ROOT).as_posix()
+    command = [
+        "python", "-m", "scripts.mnist_validation", "--ddpm", relative_ddpm, "--judge", relative_judge,
+        "--judge-name", args.judge_name, "--device", dev.type, "--seeds-per-class", str(args.seeds_per_class),
+        "--output-dir", output.relative_to(ROOT).as_posix(),
+    ]
+    if args.tau is not None:
+        command.extend(("--tau", str(args.tau)))
+    summary = {
+        "command": subprocess.list2cmdline(command),
+        "started": started.isoformat(timespec="seconds"),
+        "device": str(dev),
+        "torch": str(torch.__version__),
+        "deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
+        "coverage": "generated_validation",
+        "validation_seed": VALIDATION_SEED,
+        "batch_seeds": seeds,
+        "seeds_per_class": args.seeds_per_class,
+        "ddpm_checkpoint": {"path": relative_ddpm, "sha256": ddpm_hash},
+        "judge_checkpoint": {"name": args.judge_name, "path": relative_judge, "sha256": judge_hash},
+        "diffusion": asdict(config),
+        "signals": asdict(signals),
+        "guidance": 0.0,
+        "tau": args.tau,
+        "risk_directions": RISK_DIRECTIONS,
+        "covariance_reference_t": reference_t,
+        "sampling_seconds": timer.seconds,
+        "per_digit": counts,
+        "per_step": per_step,
+    }
+    output.mkdir(parents=True, exist_ok=False)
+    audit_seed = VALIDATION_SEED + 2 * NUM_CLASSES
+    audit_indices = save_blind_audit(output / "blind_audit.png", samples["images"], audit_seed)
+    np.savez_compressed(output / "samples.npz", steps=steps, audit_indices=audit_indices, **samples)
+    summary["blind_audit"] = {"seed": audit_seed, "n_images": len(audit_indices), "file": "blind_audit.png"}
+    summary["auc_plot"] = save_auc_plot(output / "within_class_auc.png", per_step, reference_t)
+    pending = output / "summary.partial.json"
+    write_json(pending, summary)
+    pending.replace(output / "summary.json")
+    print(f"Scored {len(samples['digit'])} generated validation samples at {len(steps)} checkpoints.")
+    print(f"Wrote {output.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -40,6 +40,33 @@ Writes `results/smoke/summary.json` and `results/smoke/samples.png`. The smoke t
 deliberately undertrained models; its numbers only show that the pipeline runs and how long
 each part takes.
 
+## First MNIST validation run
+
+After training the judge and the DDPM, pass the actual checkpoint paths. For example:
+
+```powershell
+. .\env.ps1
+python -m scripts.mnist_validation --judge checkpoints/lenet5_seed0.pt --ddpm checkpoints/ddpm_base64_steps30000_seed0.pt
+```
+
+The pilot uses a fixed validation seed and one batch of eight samples per digit. It starts with
+wrong-digit labels. Add `--tau` only to try a confidence cutoff on generated validation samples.
+Reuse the same DDPM, device and batch size when comparing judge classifiers. Use
+`--judge-name resnet18` with a ResNet-18 checkpoint. CUDA runs use deterministic
+arithmetic with the fixed pilot seeds on the same software and hardware.
+
+Each run creates a separate local directory in `results/mnist_validation/`:
+
+- `summary.json` records the inputs, seeds, class counts and per-step within-class metrics. A
+  missing AUC appears as `null` when no digit has both good and bad scored samples.
+- `within_class_auc.png` shows early checkpoints with usable within-class AUC. It marks the
+  covariance reference when the checkpoint uses the matching DDPM schedule and shows how many
+  digits contribute to the plotted points.
+- `blind_audit.png` presents up to 40 images with IDs only. Label the visible digit or mark the
+  image illegible before looking at the judge labels.
+- `samples.npz` stores images, final judge scores, per-step scores and bottleneck features.
+  ID `A001` corresponds to the first entry of `audit_indices`, a row index into the sample arrays.
+
 ## Conventions
 
 - Time uses the DDPM index: larger `t` means more noise.
