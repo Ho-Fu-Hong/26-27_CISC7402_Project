@@ -261,7 +261,8 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">尚未開始。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST speciation 參考步數</div><div class="d">用 train split 的 pixel covariance 計算。合併數字類別的基準是 DDPM <code>t=385</code>，到這一步前已去噪 114 次。逐類別診斷在 <code>t=381–417</code>。<a href="../results/speciation/mnist_train.json">計算紀錄</a></div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST 首輪驗證程式</div><div class="d">可用一條指令生成盲審圖、同類別 AUC 和供 probe 使用的特徵。已用未訓練的 checkpoint 做 CPU 與 GPU 功能測試。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">訊號、probe 與 cloning ceiling</div><div class="d">等正式生成軌跡後，才可把同類別 AUC 曲線與 covariance 參考步數對照。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">單一去噪步的 cloning 程式</div><div class="d">從同一個狀態用新雜訊續跑，在相同原始樣本上和各訊號比較同類別 AUC。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">正式比較訊號、probe 與 cloning</div><div class="d">等正式生成軌跡後，再把同類別 AUC 與 covariance 參考步數對照。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">期末報告（12/15）</div><div class="d">尚未開始。</div></div></div>
     </div>
   </section>
@@ -283,6 +284,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-20T15:11+08:00">2026-11-20 15:11</time>
+      <ul>
+        <li>新增可選的 cloning 試跑，從指定去噪步保留原精度的狀態</li>
+        <li>每次續跑用新雜訊，clone 壞圖比例用來預測原始續跑的結果</li>
+        <li>CPU 和 GPU 已做功能驗證，AUC 比較沿用同一批有可用分數的原始樣本</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-20T14:49+08:00">2026-11-20 14:49</time>
       <ul>
@@ -483,7 +492,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
         <tbody>
           <tr><td>x̂₀</td><td>模型在第 t 步預測的最終乾淨圖（Tweedie 估計）</td></tr>
           <tr><td>condition strength</td><td>有條件和無條件預測的差距，需要訓練時做 condition dropout</td></tr>
-          <tr><td>cloning ceiling</td><td>從同一個 x<sub>t</sub> 複製多份、用新雜訊跑完，壞圖比例估出 P(bad | x<sub>t</sub>)，是任何預測方法的上限</td></tr>
+          <tr><td>cloning ceiling</td><td>從同一個 x<sub>t</sub> 複製多份、用新雜訊跑完。壞圖比例估計 P(bad | x<sub>t</sub>, t, c)，可用來參照最佳預測表現。續跑次數少時，這個估計容易波動。</td></tr>
           <tr><td>speciation time</td><td>反向過程中軌跡選定類別的時間（Biroli et al., 2024）</td></tr>
           <tr><td>mode interpolation</td><td>在相鄰 mode 之間插值，生成分布外的樣本（Aithal et al., 2024）</td></tr>
           <tr><td>within-condition AUC</td><td>只在同一類別的 seed 之間比較，避免類別本身的難易撐高分數</td></tr>
@@ -511,6 +520,7 @@ python -m scripts.train_classifier --name lenet5 --epochs 5 --validation-only</p
     <div class="copy"><span class="label">PowerShell：讀取 checkpoint 並生成驗證樣本</span><pre id="copy-mnist-validation">. .\env.ps1
 python -m scripts.mnist_validation --judge checkpoints/lenet5_seed0.pt --ddpm checkpoints/ddpm_base64_steps30000_seed0.pt</pre><button class="btn" type="button" data-copy="copy-mnist-validation">複製</button></div>
     <p>結果在 <code>results/mnist_validation/</code>。先看 <code>blind_audit.png</code>，按 ID 寫下你辨認的數字或「看不清」，之後再對照分類器。<code>summary.json</code> 會列出每類的好圖與壞圖數量。若有類別同時具備兩種結果，程式會繪製同類別 AUC 曲線，並標出可用的類別數。</p>
+    <p>要在一個步數加做 cloning，可在指令後加 <code>--clone-step 380 --clones 8</code>。每類最多取 4 個原始狀態。<code>summary.json</code> 的 <code>cloning</code> 會將 clone 壞圖比例和各訊號分別在相同樣本上比較。</p>
   </section>
 </article>
 

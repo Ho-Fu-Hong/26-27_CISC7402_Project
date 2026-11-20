@@ -50,19 +50,25 @@ class Diffusion:
     @torch.no_grad()
     def sample(self, model, y, generator, guidance: float = 0.0, sig: SignalConfig | None = None,
                x_start=None, t_start: int | None = None, judge=None, keep_xt: bool = False,
-               perturb_generator=None):
+               perturb_generator=None, *, capture_step: int | None = None):
         """Ancestral DDPM sampling (stochastic). With `sig`, record signals every `sig.checkpoint_every` steps.
 
         Records are indexed by DDPM step t (larger t = noisier). `judge`, if given, is a classifier
         whose probability of the requested class is recorded on x0-hat at each checkpoint.
+        `capture_step` returns one state at its original precision, before that step's update.
         """
         b = y.shape[0]
         t_start = self.T - 1 if t_start is None else t_start
+        if capture_step is not None and not 0 <= capture_step <= t_start:
+            raise ValueError("The capture step must be part of the reverse trajectory.")
         x = x_start if x_start is not None else torch.randn((b, 1, 28, 28), generator=generator, device=self.device)
         rec = {"step": [], "hal": [], "cond": [], "pert": [], "feat": [], "judge_x0": [], "x_t": []}
         window = deque(maxlen=sig.hal_window if sig else 1)
+        captured_xt = None
 
         for t in range(t_start, -1, -1):
+            if t == capture_step:
+                captured_xt = x.clone()
             eps, eps_c, eps_u, feat = self._eps(model, x, t, y, guidance)
             x0 = self.x0_from_eps(x, t, eps)
             if sig is not None:
@@ -87,6 +93,8 @@ class Diffusion:
                 x = mean
 
         out = {"x0": x.clamp(-1, 1)}
+        if captured_xt is not None:
+            out["captured_xt"] = captured_xt
         if sig is not None:
             out["step"] = np.asarray(rec["step"])
             for k in ("hal", "cond", "pert", "feat", "judge_x0", "x_t"):

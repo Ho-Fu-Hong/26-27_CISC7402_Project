@@ -23,6 +23,7 @@ Last updated: 2026-11-20
 - Computed the MNIST training-split covariance reference on CPU with `python -m scripts.mnist_speciation`. Under the project's 500-step schedule, the pooled reference falls at DDPM `t=385` (114 updates completed before that step). Per-digit covariance diagnostics range from `t=381` to `417`. The run inputs and outputs are in `results/speciation/mnist_train.json`.
 - Added `scripts/mnist_validation.py` to sample all ten digits from saved checkpoints, compute within-digit AUC, and save a blind audit sheet and per-step arrays. The AUC chart marks the covariance reference when the schedule matches.
 - Verified the validation runner on CPU and CUDA with untrained checkpoints. Verified CUDA lock cleanup and identical denoising trajectories when switching judges under the same CUDA settings. Commands and smoke checks are recorded in `results/smoke/mnist_validation.md`.
+- Added optional single-checkpoint stochastic cloning. The runner keeps the parent state at full precision, estimates failure risk with fresh suffix noise, and compares within-digit AUC on the same eligible originals. CPU and CUDA checks are recorded in `results/smoke/mnist_validation.md`.
 
 ## In progress
 - PR #2 (`max-branch` into `master`) waits for the project owner's review and merge.
@@ -34,8 +35,9 @@ Last updated: 2026-11-20
 - Review the label audit, validation-only choices, and within-class baseline comparisons in the scoring memo before formal evaluation.
 - In Learning Unit 2, the project owner runs judge training (LeNet-5, ResNet-18) with `--validation-only` and reads validation accuracy. Train the full DDPM afterward with the project owner's go-ahead.
 - Run `scripts/mnist_validation.py` with the trained checkpoints. Start with wrong-digit labels, review the blind sheet, and use only generated validation samples to assess any confidence cutoff. Compare within-class AUC with the fixed training-covariance reference.
+- Use the optional cloning check near the covariance reference on generated validation trajectories. Revisit the number of continuations if the estimated ranking is unstable.
 - Reproduce the post-hoc MNIST Hal setting of Aithal et al. as a sanity check.
-- Per-step probes, cloning ceiling, and the Gaussian mixture theory part.
+- Per-step probes and the Gaussian mixture theory part.
 
 ## Notes
 - Trained-model evaluation is pending. The covariance reference describes the data and schedule. Smoke-test outputs verify that the pipeline runs.

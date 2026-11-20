@@ -63,3 +63,29 @@ python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_default.pt" -
 The CUDA rerun used deterministic algorithms after an earlier comparison showed small
 floating-point differences. Compare judges on the same hardware and software with the same
 DDPM checkpoint and sample count. [PyTorch 2.5.1 reproducibility notes](https://github.com/pytorch/pytorch/blob/v2.5.1/docs/source/notes/randomness.rst)
+
+## Single-checkpoint cloning
+
+The smoke used the same untrained fixtures. Clone streams used seeds 1021–1030, separate
+from the original trajectories, perturbations and blind-audit order.
+
+| Run | DDPM step | Parent states | Continuations | Check |
+| --- | ---: | ---: | ---: | --- |
+| `smoke_clone_cpu` | 10 | 40 | 120 | The 50 original sample rows matched the CPU run without cloning exactly. Only four states per digit were cloned. |
+| `smoke_clone_cpu_null` | 20 | 20 | 40 | The synthetic confidence cutoff flagged all originals and continuations. Within-digit AUC was null and the incomplete Hal window was excluded from both sides of its paired comparison. |
+| `smoke_clone_cuda_reference` | 380 | 40 | 80 | The 80 original samples and their scores matched the CUDA run without cloning exactly. The GPU lock was released. |
+
+The three CPU unit tests cover an exact replay from the full-precision pre-update state,
+fresh suffix draws with the same failure rule, and matched AUC support. CLI checks
+reject terminal, unrecorded and out-of-range steps, and reject fewer than two repeats.
+
+```powershell
+. .\env.ps1
+python -m unittest discover -s tests -p test_mnist_cloning.py -v
+$fixture = '.cache/mnist_validation_smoke'
+$output = 'results/mnist_validation'
+python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_short.pt" --judge "$fixture/untrained_judge.pt" --device cpu --seeds-per-class 5 --output-dir "$output/smoke_clone_cpu_baseline"
+python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_short.pt" --judge "$fixture/untrained_judge.pt" --device cpu --seeds-per-class 5 --clone-step 10 --clones 3 --output-dir "$output/smoke_clone_cpu"
+python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_short.pt" --judge "$fixture/untrained_judge.pt" --device cpu --seeds-per-class 2 --clone-step 20 --clones 2 --tau 1 --output-dir "$output/smoke_clone_cpu_null"
+python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_default.pt" --judge "$fixture/untrained_judge.pt" --device cuda --clone-step 380 --clones 2 --output-dir "$output/smoke_clone_cuda_reference"
+```

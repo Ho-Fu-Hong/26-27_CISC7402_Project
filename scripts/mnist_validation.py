@@ -14,7 +14,9 @@ import subprocess
 import numpy as np
 import torch
 
-from src.config import NUM_CLASSES, RESULTS_DIR, ROOT, VALIDATION_SEED, DiffusionConfig, SignalConfig
+from src.config import (
+    NUM_CLASSES, RESULTS_DIR, ROOT, VALIDATION_CLONE_SEED, VALIDATION_SEED, DiffusionConfig, SignalConfig,
+)
 from src.diffusion import Diffusion
 from src.metrics import auc_pooled, auc_within, spearman_within
 from src.models import CLASSIFIERS, ConditionalUNet
@@ -23,6 +25,8 @@ from src.utils import Timer, device, gpu_lock, write_json
 
 RISK_DIRECTIONS = {"hal": 1, "cond": -1, "pert": 1, "judge_x0": -1}
 AUDIT_SAMPLE_LIMIT = 40
+CLONE_PARENTS_PER_DIGIT = 4
+DEFAULT_CLONES = 8
 SIGNAL_LABELS = {"hal": "Hal", "cond": "Condition strength", "pert": "Perturbation", "judge_x0": "Early judge"}
 
 
@@ -32,8 +36,32 @@ def read_checkpoint(path):
     return weights, hashlib.sha256(contents).hexdigest()
 
 
+def judge_final(judge, images, digits):
+    probabilities = judge(images).softmax(dim=1)
+    if not torch.isfinite(probabilities).all():
+        raise ValueError("The judge returned a nonfinite final probability.")
+    return probabilities.argmax(dim=1), probabilities.gather(1, digits[:, None]).squeeze(1)
+
+
+def bad_outcomes(predicted, requested, probability, tau):
+    wrong = predicted != requested
+    return wrong if tau is None else wrong | (probability < tau)
+
+
 @torch.no_grad()
-def collect_samples(model, judge, diffusion, signals, seeds_per_class):
+def count_bad_continuations(model, judge, diffusion, x_t, digits, step, num_clones, rng, tau):
+    """Count failed completions from one saved state per parent with fresh suffix noise."""
+    bad_counts = torch.zeros_like(digits)
+    for _ in range(num_clones):
+        continuation = diffusion.sample(model, digits, rng, x_start=x_t, t_start=step)
+        predicted, probability = judge_final(judge, continuation["x0"], digits)
+        bad_counts += bad_outcomes(predicted, digits, probability, tau)
+    return bad_counts
+
+
+@torch.no_grad()
+def collect_samples(model, judge, diffusion, signals, seeds_per_class, *, clone_step=None,
+                    num_clones=DEFAULT_CLONES, tau=None):
     batches = []
     seed_log = {}
     dev = diffusion.device
@@ -46,19 +74,29 @@ def collect_samples(model, judge, diffusion, signals, seeds_per_class):
         perturbation_rng = torch.Generator(device=dev).manual_seed(perturbation_seed)
         sampled = diffusion.sample(
             model, labels, trajectory_rng, sig=signals, judge=judge, perturb_generator=perturbation_rng,
+            capture_step=clone_step,
         )
-        probability = judge(sampled["x0"]).softmax(dim=1)
-        if not torch.isfinite(probability).all():
-            raise ValueError(f"Judge returned a nonfinite final probability for digit {digit}.")
+        predicted, probability = judge_final(judge, sampled["x0"], labels)
         batch = {
             "digit": labels,
             "within_digit_index": torch.arange(seeds_per_class),
-            "predicted_digit": probability.argmax(dim=1),
-            "p_requested": probability[:, digit],
+            "predicted_digit": predicted,
+            "p_requested": probability,
             "images": sampled["x0"],
             "features": sampled["feat"].transpose(0, 1),
         }
         batch.update({key: sampled[key].transpose(0, 1) for key in RISK_DIRECTIONS})
+        if clone_step is not None:
+            num_parents = min(CLONE_PARENTS_PER_DIGIT, seeds_per_class)
+            cloning_seed = VALIDATION_CLONE_SEED + digit
+            seed_log[str(digit)]["cloning"] = cloning_seed
+            cloning_rng = torch.Generator(device=dev).manual_seed(cloning_seed)
+            clone_bad = torch.full_like(labels, -1)
+            clone_bad[:num_parents] = count_bad_continuations(
+                model, judge, diffusion, sampled["captured_xt"][:num_parents], labels[:num_parents],
+                clone_step, num_clones, cloning_rng, tau,
+            )
+            batch["clone_bad_count"] = clone_bad
         batches.append({key: values.cpu().numpy() for key, values in batch.items()})
 
     samples = {key: np.concatenate([batch[key] for batch in batches]) for key in batches[0]}
@@ -72,12 +110,28 @@ def finite_value(value):
     return float(value) if np.isfinite(value) else None
 
 
+def ranking_metrics(risk, bad, digits, probability):
+    valid = np.isfinite(risk)
+    score, outcome, groups = risk[valid], bad[valid], digits[valid]
+    auc, auc_classes = auc_within(score, outcome, groups)
+    rho, spearman_classes = spearman_within(score, -probability[valid], groups)
+    return {
+        "valid_samples": int(valid.sum()),
+        "auc_within": finite_value(auc),
+        "auc_classes": auc_classes,
+        "auc_pooled": finite_value(auc_pooled(score, outcome)),
+        "spearman_within": finite_value(rho),
+        "spearman_classes": spearman_classes,
+    }
+
+
 def summarize_scores(steps, samples, alpha_bar, tau):
     digits = samples["digit"]
     probability = samples["p_requested"]
     wrong = samples["predicted_digit"] != digits
-    low = ~wrong & (probability < tau) if tau is not None else np.zeros_like(wrong)
-    samples.update(wrong_class=wrong, low_confidence=low, bad=wrong | low)
+    bad = bad_outcomes(samples["predicted_digit"], digits, probability, tau)
+    low = bad & ~wrong
+    samples.update(wrong_class=wrong, low_confidence=low, bad=bad)
     counts = {}
     for digit in range(NUM_CLASSES):
         mask = digits == digit
@@ -85,28 +139,48 @@ def summarize_scores(steps, samples, alpha_bar, tau):
             "total": int(mask.sum()),
             "wrong_class": int(wrong[mask].sum()),
             "low_confidence": int(low[mask].sum()),
-            "bad": int(samples["bad"][mask].sum()),
+            "bad": int(bad[mask].sum()),
         }
 
     per_step = []
     for i, t in enumerate(steps):
         checkpoint = {"t": int(t), "alpha_bar": float(alpha_bar[t]), "is_early": bool(t > 0), "signals": {}}
         for key, direction in RISK_DIRECTIONS.items():
-            risk = direction * samples[key][:, i]
-            valid = np.isfinite(risk)
-            score, bad, groups = risk[valid], samples["bad"][valid], digits[valid]
-            auc, auc_classes = auc_within(score, bad, groups)
-            rho, spearman_classes = spearman_within(score, -probability[valid], groups)
-            checkpoint["signals"][key] = {
-                "valid_samples": int(valid.sum()),
-                "auc_within": finite_value(auc),
-                "auc_classes": auc_classes,
-                "auc_pooled": finite_value(auc_pooled(score, bad)),
-                "spearman_within": finite_value(rho),
-                "spearman_classes": spearman_classes,
-            }
+            checkpoint["signals"][key] = ranking_metrics(direction * samples[key][:, i], bad, digits, probability)
         per_step.append(checkpoint)
     return counts, per_step
+
+
+def summarize_cloning(steps, samples, step, num_clones):
+    parent = samples["clone_bad_count"] >= 0
+    risk = samples["clone_bad_count"][parent] / num_clones
+    digits = samples["digit"][parent]
+    original_bad = samples["bad"][parent]
+    original_probability = samples["p_requested"][parent]
+    step_index = np.flatnonzero(steps == step).item()
+
+    paired = {}
+    for key, direction in RISK_DIRECTIONS.items():
+        signal = direction * samples[key][parent, step_index]
+        common = np.isfinite(signal)
+        target = original_bad[common], digits[common], original_probability[common]
+        paired[key] = {
+            "signal": ranking_metrics(signal[common], *target),
+            "cloning": ranking_metrics(risk[common], *target),
+        }
+    per_digit = {}
+    for digit in range(NUM_CLASSES):
+        mask = digits == digit
+        per_digit[str(digit)] = {"parents": int(mask.sum()), "original_bad": int(original_bad[mask].sum())}
+    return {
+        "t": step,
+        "clones_per_parent": num_clones,
+        "parents": len(risk),
+        "continuations": len(risk) * num_clones,
+        "per_digit": per_digit,
+        "metrics": ranking_metrics(risk, original_bad, digits, original_probability),
+        "paired_comparisons": paired,
+    }
 
 
 def save_blind_audit(path, images, seed):
@@ -183,6 +257,8 @@ def main():
     parser.add_argument("--judge-name", choices=CLASSIFIERS, default="lenet5")
     parser.add_argument("--seeds-per-class", type=int, default=8)
     parser.add_argument("--tau", type=float, help="Optional validation-only cutoff for low confidence.")
+    parser.add_argument("--clone-step", type=int, help="Optional recorded DDPM step above zero for stochastic cloning.")
+    parser.add_argument("--clones", type=int, help=f"Independent continuations per parent (default {DEFAULT_CLONES}).")
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     parser.add_argument("--output-dir", type=Path, help="New directory under results/mnist_validation.")
     args = parser.parse_args()
@@ -191,6 +267,9 @@ def main():
         parser.error("--seeds-per-class must be at least 2.")
     if args.tau is not None and not 0 <= args.tau <= 1:
         parser.error("--tau must be between 0 and 1.")
+    if args.clones is not None and (args.clone_step is None or args.clones < 2):
+        parser.error("--clones requires --clone-step and must be at least 2.")
+    num_clones = args.clones if args.clones is not None else DEFAULT_CLONES
     started = datetime.now().astimezone()
     output_root = RESULTS_DIR / "mnist_validation"
     output = (args.output_dir or output_root / started.strftime("run_%Y%m%d_%H%M%S_%f")).resolve()
@@ -205,6 +284,11 @@ def main():
     judge_weights, judge_hash = read_checkpoint(judge_path)
     config = DiffusionConfig(**checkpoint["config"])
     signals = SignalConfig()
+    if args.clone_step is not None and (
+        not 0 < args.clone_step < config.timesteps or args.clone_step % signals.checkpoint_every
+    ):
+        parser.error(f"--clone-step must be above zero, below {config.timesteps}, "
+                     f"and a multiple of {signals.checkpoint_every}.")
     model = ConditionalUNet(base=config.base_channels).eval()
     model.load_state_dict(checkpoint["state_dict"])
     judge = CLASSIFIERS[args.judge_name]().eval()
@@ -220,7 +304,10 @@ def main():
             torch.backends.cudnn.benchmark = False
             torch.use_deterministic_algorithms(True)
         diffusion = Diffusion(config, dev)
-        steps, samples, seeds = collect_samples(model.to(dev), judge.to(dev), diffusion, signals, args.seeds_per_class)
+        steps, samples, seeds = collect_samples(
+            model.to(dev), judge.to(dev), diffusion, signals, args.seeds_per_class,
+            clone_step=args.clone_step, num_clones=num_clones, tau=args.tau,
+        )
         alpha_bar = diffusion.abar.cpu().numpy()
         model.cpu()
         judge.cpu()
@@ -238,6 +325,8 @@ def main():
     ]
     if args.tau is not None:
         command.extend(("--tau", str(args.tau)))
+    if args.clone_step is not None:
+        command.extend(("--clone-step", str(args.clone_step), "--clones", str(num_clones)))
     summary = {
         "command": subprocess.list2cmdline(command),
         "started": started.isoformat(timespec="seconds"),
@@ -260,6 +349,8 @@ def main():
         "per_digit": counts,
         "per_step": per_step,
     }
+    if args.clone_step is not None:
+        summary["cloning"] = summarize_cloning(steps, samples, args.clone_step, num_clones)
     output.mkdir(parents=True, exist_ok=False)
     audit_seed = VALIDATION_SEED + 2 * NUM_CLASSES
     audit_indices = save_blind_audit(output / "blind_audit.png", samples["images"], audit_seed)
@@ -270,6 +361,9 @@ def main():
     write_json(pending, summary)
     pending.replace(output / "summary.json")
     print(f"Scored {len(samples['digit'])} generated validation samples at {len(steps)} checkpoints.")
+    if args.clone_step is not None:
+        cloning = summary["cloning"]
+        print(f"Cloning at t={cloning['t']}: {cloning['parents']} parents, {cloning['continuations']} continuations.")
     print(f"Wrote {output.relative_to(ROOT)}")
 
 

@@ -67,6 +67,13 @@ Each run creates a separate local directory in `results/mnist_validation/`:
 - `samples.npz` stores images, final judge scores, per-step scores and bottleneck features.
   ID `A001` corresponds to the first entry of `audit_indices`, a row index into the sample arrays.
 
+For a cloning check, add `--clone-step 380 --clones 8` to the validation command.
+Pick a recorded positive DDPM step. The pilot repeats up to four original states per digit
+with fresh noise and reports the fraction that fail. The original completion supplies the label.
+Find the clone counts in `samples.npz` and the paired AUC comparisons in `summary.json` under
+`cloning`. Each pair uses the same eligible originals. A finite number of repeats gives a
+sampled reference whose precision depends on the number of repeats.
+
 ## Conventions
 
 - Time uses the DDPM index: larger `t` means more noise.
