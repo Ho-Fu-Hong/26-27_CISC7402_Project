@@ -1,0 +1,22 @@
+{
+  "command": "D:\\codeP\\cisc7402project\\scripts\\train_classifier.py --name lenet5 --epochs 5",
+  "started": "2026-11-22T16:06:11",
+  "python": "3.12.13",
+  "torch": "2.5.1",
+  "cuda": "12.1",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "args": {
+    "name": "lenet5",
+    "epochs": 5,
+    "batch_size": 128,
+    "lr": 0.001,
+    "seed": 0
+  },
+  "metrics": {
+    "name": "lenet5",
+    "steps": 2145,
+    "train_seconds": 44.61705260000008,
+    "val_acc": 0.9862,
+    "test_acc": 0.9887
+  }
+}
