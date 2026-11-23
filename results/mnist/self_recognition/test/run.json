@@ -1,0 +1,26 @@
+{
+  "command": "D:\\codeP\\cisc7402project\\scripts\\self_recognition.py",
+  "started": "2026-11-22T20:51:50",
+  "python": "3.12.13",
+  "torch": "2.5.1",
+  "cuda": "12.1",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "samples": "D:\\codeP\\cisc7402project\\results\\mnist\\samples.npz",
+  "ddpm": "checkpoints\\ddpm_base32_steps5000_seed0.pt",
+  "seed": 7402,
+  "noise_steps": [
+    100,
+    250
+  ],
+  "repeats": 2,
+  "split": "test",
+  "bootstrap": 500,
+  "clean_digits": {
+    "correct": 171,
+    "total": 200,
+    "accuracy": 0.855
+  },
+  "trajectories": 500,
+  "failures": 35,
+  "eligible_digits": 10
+}

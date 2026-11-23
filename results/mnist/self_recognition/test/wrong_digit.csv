@@ -1,0 +1,5 @@
+progress_pct,failures,best_rival_hits,unrestricted_guess_hits,baseline_covered_failures,baseline_hits,best_rival_hits_on_baseline_coverage
+20,35,2,2,35,8,2
+40,35,11,4,35,8,11
+60,35,20,12,35,8,20
+80,35,18,9,35,8,18
