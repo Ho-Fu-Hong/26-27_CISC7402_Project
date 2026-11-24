@@ -15,8 +15,8 @@ Last updated: 2026-11-24
 - Local work pushed to the team repository on `feature/mnist-pipeline`; PR #1 opened into `main` (closed, superseded by PR #2).
 - Branches `master` (team integration branch) and `max-branch` (project owner's personal branch) created from `main`.
 - Branch workflow set in `AGENTS.md`: agent work for the project owner is committed on `max-branch`; each finished stage goes to `master` through a PR; `main` stays the GitHub default branch and is left untouched.
-- Work from `feature/mnist-pipeline` moved to `max-branch` (fast-forward, same commits); PR #2 opened from `max-branch` into `master`.
-- Fetched `origin` and confirmed that `max-branch` contains the current `origin/master`.
+- PR #2 merged the initial MNIST pipeline, proposal and project documentation, and smoke-test evidence into `master` at `07ec4d8` on 2026-11-24. The remote `main` remains at `5a12ebd`.
+- Rebased ten unpublished `max-branch` commits onto `origin/master` and verified that the resulting tracked files matched the pre-rebase tree.
 - Read `origin/branche_astral` at `b214c38` and documented the notebook's conditional DDPM, CFG sweep, and FID/IS input and accumulation issues.
 - Reviewed the original scoring methods and alternatives against primary sources. The standalone memo in `docs/mnist_scoring_review.html` recommends retaining the MNIST judge, causal Hal, and a supervised probe baseline with a held-out validation protocol.
 - Verified the fixed train and validation split is disjoint and covers the full MNIST training set. Added `--validation-only` to classifier training and verified on CPU with synthetic data that the flag skips test data and test accuracy logging. The default still reports both metrics.
@@ -27,19 +27,20 @@ Last updated: 2026-11-24
 - Added `scripts/mnist_probe.py` for per-step logistic regression on denoiser features. The runner uses a separately seeded fitting archive, checks checkpoint compatibility, and evaluates probe, signals and cloning on matched validation rows.
 - Verified the probe on CPU with untrained checkpoint archives, including 50 fitted models on full-schedule fixtures and a degenerate run that correctly omitted every probe score.
 - Added flushed per-epoch LeNet-5 console progress and a read-only training-curve notebook at `notebooks/lenet5_training.ipynb`. Verified the CLI and both notebook charts on synthetic CPU data.
-- Checked teammate branch `branch_chen` at `f8e801d`. The committed LeNet-5 and DDPM logs use the identical fixed MNIST split. The proposal judge log reports validation accuracy of 0.983. Checkpoint files are absent from the branch.
+- Checked teammate branch `branch_chen` at `f8e801d`. The proposal run used the same fixed MNIST split and includes training logs, three outcome definitions, within-digit AUC curves, a per-step probe, stochastic cloning, and warning-onset estimates in `results/proposal/`. The LeNet-5 log reports validation accuracy of 0.983. For the wrong-digit outcome, the generated held-out set reports a sustained Hal onset at reverse step 201 and a covariance reference at reverse step 115. The reference is the same schedule position as local DDPM `t=385`.
 
 ## In progress
-- PR #2 (`max-branch` into `master`) is open and mergeable at `91aadaa`. It contains the initial MNIST pipeline, proposal and project documentation, and smoke-test evidence. The later validation, probe, cloning, and LeNet-5 visualization commits are still local.
+- The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch` after the rebase.
+- The teammate's branch has result files but no tracked model checkpoints. GitHub Releases and Actions artifacts list no checkpoint downloads. Local evaluation with trained checkpoints is pending.
 - Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Full training on `max-branch` has yet to start.
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
-- Merge the initial pipeline through PR #2 after the project owner approves. Fetch and sync with `master` after the merge, then prepare the later local commits for a separate PR.
-- Start with Q1 on the final-image judge, then give feedback on the remaining answers before the project owner works through the Hal equation and implementation.
-- Ask the teammate for the LeNet-5 and DDPM checkpoints used in the proposal run and the matching configuration. Record the source and verify the fixed split, model settings, diffusion schedule, and checkpoint format before reuse.
+- Obtain the teammate's `judge.pt` and `ddpm.pt` from the seed-33 proposal run. Verify the fixed split, model settings, and diffusion schedule. The teammate's runner saves weights under `weights`; the local validation runner expects a plain judge state dictionary and a DDPM state dictionary with its configuration. Verify strict loading after adapting the packaging and record the source.
+- Prepare the later local commits for a separate validation PR. Get approval before pushing or opening it.
 - If a checkpoint is unavailable or incompatible, train only the missing model after the project owner confirms. For a LeNet-5 reproduction, align seed `33` and select the epoch with the highest validation accuracy. Verify checkpoint selection with a smoke test, use `--validation-only`, watch the epoch metrics in PowerShell, and plot them in the notebook.
-- Run a small generated-validation pilot with the verified checkpoints. Start with wrong-digit labels, review the blind audit sheet, and check within-digit AUC for the training-free signals. Use only validation samples to assess any confidence cutoff. Compare the curves with the fixed training-covariance reference when the noise schedule matches.
+- Run a small pilot with fresh generated validation seeds and the verified checkpoints. Start with wrong-digit labels, review the blind audit sheet, and check failure counts and within-digit AUC for the training-free signals. Use only validation samples to assess any confidence cutoff. Compare the curves with the fixed training-covariance reference when the noise schedule matches.
+- Start with Q1 on the final-image judge, then give feedback on the remaining answers before the project owner works through the Hal equation and implementation.
 - Use the optional cloning check near the covariance reference on generated validation trajectories. Revisit the number of continuations if the estimated ranking is unstable.
 - Generate a separate `--split probe-train` archive and run the logistic probe against the validation archive using the frozen validation label rule.
 - Reproduce the post-hoc MNIST Hal setting of Aithal et al. as a sanity check.
