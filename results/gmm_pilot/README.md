@@ -6,7 +6,9 @@ The target has two equally likely Gaussian components at `(-2, 0)` and `(2, 0)`,
 standard deviation `0.5` along both axes. A sample counts as a gap outcome if `abs(x) < 0.5`
 and `abs(y) < 1.0`. The analytic score and MLP use the same initial draws from the exact noisy
 mixture, 100-step schedule, and stochastic reverse noise. The MLP predicts the forward noise.
-Training, validation initialization, and reverse-noise seeds are `0`, `1000`, and `1001`.
+Training, validation initialization, and reverse-noise seeds were `(0, 1000, 1001)` in the
+first run and `(1, 1002, 1003)` in the repeat. The model, schedule, gap rule, sample count,
+and Hal window were identical across runs.
 
 The direct mixture is a reference for the target distribution. Its gap probability is small
 and positive. The analytic score is evaluated with the same finite-step sampler as the MLP.
@@ -15,20 +17,22 @@ in generation have no full-window score. The experiment uses one unconditional m
 
 ## Output
 
-| Method | Gap outcomes | Gap rate | Hal AUC at `t=75` | `t=50` | `t=25` |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Direct mixture | 6 / 5,000 | 0.12% | | | |
-| Analytic score | 8 / 5,000 | 0.16% | 0.570 | 0.528 | 0.847 |
-| MLP | 69 / 5,000 | 1.38% | 0.496 | 0.638 | 0.853 |
+| Training seed | Method | Gap outcomes | Gap rate | Hal AUC at `t=75` | `t=50` | `t=25` |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | Direct mixture | 6 / 5,000 | 0.12% | | | |
+| 0 | Analytic score | 8 / 5,000 | 0.16% | 0.570 | 0.528 | 0.847 |
+| 0 | MLP | 69 / 5,000 | 1.38% | 0.496 | 0.638 | 0.853 |
+| 1 | Direct mixture | 7 / 5,000 | 0.14% | | | |
+| 1 | Analytic score | 10 / 5,000 | 0.20% | 0.439 | 0.702 | 0.656 |
+| 1 | MLP | 59 / 5,000 | 1.18% | 0.529 | 0.555 | 0.828 |
 
-The MLP produced more gap outcomes under these settings. On the MLP validation trajectories,
-Hal was near chance early and ranked the gap outcomes more clearly later. The analytic-score
-AUC comes from just eight gap outcomes. This single pilot does not establish the first reliable
-warning step or variability across trained models.
+Both runs produced more gap outcomes with the MLP. On its validation trajectories, Hal was near
+chance at `t=75` and ranked gap outcomes more clearly at `t=25`. Midpoint AUC fell from 0.638
+to 0.555 in the repeat, so the earliest reliable warning step remains unresolved. The
+analytic-score AUC is based on eight and ten gap outcomes, respectively.
 
-- [Sample comparison](validation_seed1000/sample_comparison.png)
-- [Hal AUC by DDPM step](validation_seed1000/hal_auc.png)
-- [Run settings, training loss, timing, and metrics](validation_seed1000/summary.json)
+- First run: [sample comparison](validation_seed1000/sample_comparison.png), [Hal AUC](validation_seed1000/hal_auc.png), [settings and metrics](validation_seed1000/summary.json)
+- Repeat: [sample comparison](validation_seed1002/sample_comparison.png), [Hal AUC](validation_seed1002/hal_auc.png), [settings and metrics](validation_seed1002/summary.json)
 
 ## Reproduce
 
@@ -37,10 +41,15 @@ warning step or variability across trained models.
 python -m unittest discover -s tests -v
 python -m scripts.gmm_pilot --smoke --output-dir results/gmm_pilot/smoke_seed1000_rerun
 python -m scripts.gmm_pilot --output-dir results/gmm_pilot/validation_seed1000_rerun
+python -m scripts.gmm_pilot --seed 1 --smoke --output-dir results/gmm_pilot/smoke_seed1002_rerun
+python -m scripts.gmm_pilot --seed 1 --output-dir results/gmm_pilot/validation_seed1002_rerun
 ```
 
 All nine unit tests passed. The smoke used 64 samples per method, 16 reverse steps, and 30 MLP
 updates. The analytic arm had no gap outcomes and the MLP arm had 12. These smoke counts verify
 the pipeline. The full run used 2,000 MLP updates. Measured CPU time was 4.86 seconds for
 training and 0.69 seconds for sampling both arms, excluding startup and figure rendering.
-The runner also saves the raw arrays and MLP weights locally in the selected run directory.
+The repeat smoke passed with the same short schedule. The analytic arm had zero gap outcomes
+and the MLP had nine. The full repeat used 4.49 seconds for CPU training and 0.60 seconds for
+sampling. Gap labels and per-step AUC values from both runs were verified against the raw arrays.
+The runner saves the raw arrays and MLP weights locally in the selected run directory.

@@ -160,10 +160,16 @@ def save_figures(output, datasets, metrics, config):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    defaults = PilotConfig()
+    parser.add_argument("--seed", type=int, default=defaults.training_seed,
+                        help="MLP training seed. Each increment shifts both sampling seeds by two.")
     parser.add_argument("--smoke", action="store_true", help="Run a short CPU check with fewer steps and points.")
     parser.add_argument("--output-dir", type=Path, help="New run folder under results/gmm_pilot.")
     args = parser.parse_args()
-    config = PilotConfig()
+    validation_seed = defaults.validation_seed + 2 * (args.seed - defaults.training_seed)
+    if args.seed < 0 or not 0 <= validation_seed < 2**64 - 1:
+        parser.error("--seed must give nonnegative training and sampling seeds within the CPU generator's range.")
+    config = replace(defaults, training_seed=args.seed, validation_seed=validation_seed)
     if args.smoke:
         config = replace(config, samples=64, timesteps=16, training_steps=30)
     root = RESULTS_DIR / "gmm_pilot"
@@ -195,7 +201,8 @@ def main():
     metrics = {"Analytic score": summarize(analytic, analytic_hal, config),
                "MLP": summarize(learned, learned_hal, config)}
     clean_count = int(gap_labels(clean, config).sum())
-    command = ["python", "-m", "scripts.gmm_pilot", "--output-dir", output.relative_to(ROOT).as_posix()]
+    command = ["python", "-m", "scripts.gmm_pilot", "--seed", str(config.training_seed),
+               "--output-dir", output.relative_to(ROOT).as_posix()]
     if args.smoke:
         command.append("--smoke")
     summary = {
