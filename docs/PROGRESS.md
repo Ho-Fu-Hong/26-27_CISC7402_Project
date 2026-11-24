@@ -31,8 +31,10 @@ Last updated: 2026-11-24
 - Added proposal checkpoint support to `scripts.mnist_validation` with a matching `--proposal-protocol` for the wrapped DDPM. CPU smoke tests verified identical sample arrays for native, proposal, and mixed packaging with the same untrained weights and seeds. The six unit tests passed.
 - Implemented and ran the two-dimensional Gaussian mixture pilot on CPU. With a shared 100-step sampler and 5,000 validation samples per method, the analytic-score sampler had 8 gap outcomes (0.16%) and the MLP had 69 (1.38%). MLP Hal AUC was 0.496 at DDPM `t=75`, 0.638 at `t=50`, and 0.853 at `t=25`. The smoke run and all nine unit tests passed. See `results/gmm_pilot/README.md` for figures and recorded settings.
 - Repeated the two-dimensional Gaussian mixture protocol with training, validation, and reverse-noise seeds `1`, `1002`, and `1003`. The analytic-score sampler had 10 gap outcomes (0.20%) and the MLP had 59 (1.18%). MLP Hal AUC was 0.529, 0.555, and 0.828 at the same three checkpoints. The gap-rate difference and stronger late Hal ranking recurred. Midpoint AUC varied across runs. Verified both runs against their raw arrays.
+- Fixed the sustained Hal warning protocol before running twelve new seeds. A qualifying pair requires the same eleven or more seeds to score above 0.60 AUC at both adjacent ten-step checkpoints. See `results/gmm_pilot/warning_protocol.md`.
 
 ## In progress
+- The twelve-seed Gaussian validation experiment is pending execution under the fixed protocol.
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
 - GitHub and local checkpoint directories still have no trained weights available for the pilot. The project owner is considering a separately seeded replication. No checkpoint request has been posted.
 - Reviewed complementary directions for MNIST. ResNet-18 can serve as a second judge on matched samples. A small MLP probe can test whether nonlinear predictions improve on the existing logistic probe.

@@ -37,6 +37,14 @@ class PilotConfig:
     hal_window: int = 10
     cpu_threads: int = 2
 
+    @classmethod
+    def for_seed(cls, seed):
+        defaults = cls()
+        validation_seed = defaults.validation_seed + 2 * (seed - defaults.training_seed)
+        if seed < 0 or not 0 <= validation_seed < 2**64 - 1:
+            raise ValueError("--seed must give nonnegative training and sampling seeds within the CPU generator's range.")
+        return replace(defaults, training_seed=seed, validation_seed=validation_seed)
+
 
 def draw_mixture(count, config, rng):
     """Draw an equally weighted mixture at (-offset, 0) and (+offset, 0)."""
@@ -160,16 +168,15 @@ def save_figures(output, datasets, metrics, config):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    defaults = PilotConfig()
-    parser.add_argument("--seed", type=int, default=defaults.training_seed,
+    parser.add_argument("--seed", type=int, default=PilotConfig.training_seed,
                         help="MLP training seed. Each increment shifts both sampling seeds by two.")
     parser.add_argument("--smoke", action="store_true", help="Run a short CPU check with fewer steps and points.")
     parser.add_argument("--output-dir", type=Path, help="New run folder under results/gmm_pilot.")
     args = parser.parse_args()
-    validation_seed = defaults.validation_seed + 2 * (args.seed - defaults.training_seed)
-    if args.seed < 0 or not 0 <= validation_seed < 2**64 - 1:
-        parser.error("--seed must give nonnegative training and sampling seeds within the CPU generator's range.")
-    config = replace(defaults, training_seed=args.seed, validation_seed=validation_seed)
+    try:
+        config = PilotConfig.for_seed(args.seed)
+    except ValueError as exc:
+        parser.error(str(exc))
     if args.smoke:
         config = replace(config, samples=64, timesteps=16, training_steps=30)
     root = RESULTS_DIR / "gmm_pilot"

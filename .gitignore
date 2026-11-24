@@ -11,6 +11,7 @@ results/**/*.pt
 results/**/*.npz
 results/mnist_validation/
 results/gmm_pilot/smoke_seed*/
+results/gmm_pilot/warning_runs/
 results/GPU.lock
 
 # Third-party papers and course material are kept locally only
