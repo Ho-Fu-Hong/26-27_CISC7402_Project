@@ -28,17 +28,18 @@ Last updated: 2026-11-24
 - Verified the probe on CPU with untrained checkpoint archives, including 50 fitted models on full-schedule fixtures and a degenerate run that correctly omitted every probe score.
 - Added flushed per-epoch LeNet-5 console progress and a read-only training-curve notebook at `notebooks/lenet5_training.ipynb`. Verified the CLI and both notebook charts on synthetic CPU data.
 - Checked teammate branch `branch_chen` at `f8e801d`. The proposal run used the same fixed MNIST split and includes training logs, three outcome definitions, within-digit AUC curves, a per-step probe, stochastic cloning, and warning-onset estimates in `results/proposal/`. The LeNet-5 log reports validation accuracy of 0.983. For the wrong-digit outcome, the generated held-out set reports a sustained Hal onset at reverse step 201 and a covariance reference at reverse step 115. The reference is the same schedule position as local DDPM `t=385`.
+- Added proposal checkpoint support to `scripts.mnist_validation` with a matching `--proposal-protocol` for the wrapped DDPM. CPU smoke tests verified identical sample arrays for native, proposal, and mixed packaging with the same untrained weights and seeds. The six unit tests passed.
 
 ## In progress
-- The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch` after the rebase.
-- The teammate's branch has result files but no tracked model checkpoints. GitHub Releases and Actions artifacts list no checkpoint downloads. Local evaluation with trained checkpoints is pending.
+- The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
+- GitHub and local checkpoint directories still have no trained weights available for the pilot. The project owner is considering a separately seeded replication. No checkpoint request has been posted.
 - Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Full training on `max-branch` has yet to start.
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
-- Obtain the teammate's `judge.pt` and `ddpm.pt` from the seed-33 proposal run. Verify the fixed split, model settings, and diffusion schedule. The teammate's runner saves weights under `weights`; the local validation runner expects a plain judge state dictionary and a DDPM state dictionary with its configuration. Verify strict loading after adapting the packaging and record the source.
+- Choose the pilot's model source. For reuse, obtain `judge.pt`, `ddpm.pt`, and the matching `protocol.json` from the seed-33 proposal run. Verify the model settings, fixed split, schedule, and strict loading. For a separately seeded replication, fix a fresh training seed before starting and use the same models, split, schedule, training budget, and validation checkpoint selection.
 - Prepare the later local commits for a separate validation PR. Get approval before pushing or opening it.
-- If a checkpoint is unavailable or incompatible, train only the missing model after the project owner confirms. For a LeNet-5 reproduction, align seed `33` and select the epoch with the highest validation accuracy. Verify checkpoint selection with a smoke test, use `--validation-only`, watch the epoch metrics in PowerShell, and plot them in the notebook.
+- Before any confirmed LeNet-5 training, verify best-validation checkpoint selection on a smoke run. Train with `--validation-only`, monitor epoch metrics in PowerShell, and plot them in the notebook.
 - Run a small pilot with fresh generated validation seeds and the verified checkpoints. Start with wrong-digit labels, review the blind audit sheet, and check failure counts and within-digit AUC for the training-free signals. Use only validation samples to assess any confidence cutoff. Compare the curves with the fixed training-covariance reference when the noise schedule matches.
 - Start with Q1 on the final-image judge, then give feedback on the remaining answers before the project owner works through the Hal equation and implementation.
 - Use the optional cloning check near the covariance reference on generated validation trajectories. Revisit the number of continuations if the estimated ranking is unstable.

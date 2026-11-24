@@ -235,8 +235,8 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">先取得隊友的 checkpoint</div><div class="d">索取 <code>seed=33</code> 實驗的 <code>judge.pt</code> 和 <code>ddpm.pt</code>，核對資料切分、模型和雜訊排程，再轉成本地程式可讀的格式。若仍缺模型，等你確認後才補跑。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認下一個驗證 PR</div><div class="d">本地已同步合併後的 <code>master</code>。後續驗證、probe、cloning 和 LeNet-5 可視化可整理成一個 PR，等你確認後才推送及開 PR。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">選擇正式 validation 的模型來源</div><div class="d">可以沿用隊友的 <code>judge.pt</code>、<code>ddpm.pt</code> 和配套 <code>protocol.json</code>。也可以用同一資料切分、架構和訓練預算，換 seed 獨立訓練，檢查預警結果能否重現。等你選定再開始正式訓練。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認下一個驗證 PR</div><div class="d">PR 草稿已整理好，包含驗證、probe、cloning 和 LeNet-5 可視化，等你確認後推送及開 PR。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">用確認過的 checkpoint 跑首輪驗證</div><div class="d">換一批 seed 生成 validation 樣本，由「判錯數字」開始，看盲審圖、各類失敗數和同類別 AUC。確認有足夠的失敗樣本後，再加入 probe 和 cloning。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：先回答 Q1</div><div class="d">到<a href="#papers">「論文」分頁</a>上方看評分機制，先用自己的話解釋 MNIST 的最終評分。逐題確認後，再對照 Hal 公式和程式。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認簡報日期和講稿需求</div><div class="d">簡報場次以 TA 公告為準。要準備講稿的話，告訴我，我會寫進「報告」分頁並附複製按鈕。</div></div></div>
@@ -262,6 +262,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">尚未開始。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST speciation 參考步數</div><div class="d">用 train split 的 pixel covariance 計算。合併數字類別的基準是 DDPM <code>t=385</code>，到這一步前已去噪 114 次。逐類別診斷在 <code>t=381–417</code>。<a href="../results/speciation/mnist_train.json">計算紀錄</a></div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST 首輪驗證程式</div><div class="d">可用一條指令生成盲審圖、同類別 AUC 和供 probe 使用的特徵。已用未訓練的 checkpoint 做 CPU 與 GPU 功能測試。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">可載入隊友的 checkpoint 格式</div><div class="d">加上 <code>--proposal-protocol</code> 即可讀取隊友 DDPM 的封裝格式。CPU smoke test 使用相同未訓練權重和 seed，各種封裝產生相同輸出。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">單一去噪步的 cloning 程式</div><div class="d">從同一個狀態用新雜訊續跑，在相同原始樣本上和各訊號比較同類別 AUC。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">Per-step logistic probe 程式</div><div class="d">各步用一批生成樣本擬合，另一批評估，並在相同樣本上比較訊號與 cloning。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">正式比較訊號、probe 與 cloning</div><div class="d">等正式生成軌跡後，再把同類別 AUC 與 covariance 參考步數對照。</div></div></div>
@@ -286,6 +287,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-24T13:07+08:00">2026-11-24 13:07</time>
+      <ul>
+        <li>驗證程式已支援隊友的 checkpoint 格式，並記錄配套設定檔的 SHA-256</li>
+        <li>CPU smoke test 與現有六項單元測試通過，驗證 PR 草稿已準備好</li>
+        <li>可沿用隊友權重，也可用另一組 seed 獨立重做，目前等你選定</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-24T12:52+08:00">2026-11-24 12:52</time>
       <ul>

@@ -61,6 +61,15 @@ After training the judge and the DDPM, pass the actual checkpoint paths. For exa
 python -m scripts.mnist_validation --judge checkpoints/lenet5_seed0.pt --ddpm checkpoints/ddpm_base64_steps30000_seed0.pt
 ```
 
+To use the proposal run's shared weights, place its `judge.pt`, `ddpm.pt`, and matching
+`protocol.json` in `checkpoints/proposal/`. The runner uses the proposal's fixed linear
+beta schedule and reads the number of timesteps and model width from the protocol.
+
+```powershell
+. .\env.ps1
+python -m scripts.mnist_validation --judge checkpoints/proposal/judge.pt --ddpm checkpoints/proposal/ddpm.pt --proposal-protocol checkpoints/proposal/protocol.json
+```
+
 The pilot uses a fixed validation seed and one batch of eight samples per digit. It starts with
 wrong-digit labels. Add `--tau` only to try a confidence cutoff on generated validation samples.
 Reuse the same DDPM, device and batch size when comparing judge classifiers. Use

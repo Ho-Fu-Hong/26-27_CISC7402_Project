@@ -37,6 +37,18 @@ def read_checkpoint(path):
     return weights, hashlib.sha256(contents).hexdigest()
 
 
+def proposal_diffusion_config(contents):
+    protocol = json.loads(contents)
+    timesteps, base_channels = protocol["timesteps"], protocol["base"]
+    if type(timesteps) is not int or timesteps < 2:
+        raise ValueError("Proposal timesteps must be an integer of at least 2.")
+    if type(base_channels) is not int or base_channels < 8 or base_channels % 8:
+        raise ValueError("Proposal base channels must be a positive multiple of 8.")
+    # The proposal runner specifies T and width and uses this fixed schedule and dropout.
+    return DiffusionConfig(timesteps=timesteps, base_channels=base_channels,
+                           beta_start=1e-4, beta_end=0.02, p_uncond=0.1)
+
+
 def judge_final(judge, images, digits):
     probabilities = judge(images).softmax(dim=1)
     if not torch.isfinite(probabilities).all():
@@ -261,7 +273,9 @@ def save_auc_plot(path, per_step, reference_t):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ddpm", type=Path, required=True, help="Path to the saved DDPM EMA checkpoint.")
-    parser.add_argument("--judge", type=Path, required=True, help="Path to the saved classifier state dict.")
+    parser.add_argument("--judge", type=Path, required=True, help="Path to the saved classifier checkpoint.")
+    parser.add_argument("--proposal-protocol", type=Path,
+                        help="Matching protocol.json when --ddpm uses the teammate's proposal checkpoint format.")
     parser.add_argument("--judge-name", choices=CLASSIFIERS, default="lenet5")
     parser.add_argument("--seeds-per-class", type=int, default=8)
     parser.add_argument("--split", choices=("validation", "probe-train"), default="validation",
@@ -296,7 +310,28 @@ def main():
 
     checkpoint, ddpm_hash = read_checkpoint(ddpm_path)
     judge_weights, judge_hash = read_checkpoint(judge_path)
-    config = DiffusionConfig(**checkpoint["config"])
+    proposal_source = None
+    if args.proposal_protocol is not None:
+        protocol_path = args.proposal_protocol.resolve()
+        if not protocol_path.is_relative_to(ROOT) or not protocol_path.is_file():
+            parser.error(f"Proposal protocol must be an existing file under the project root: {protocol_path}")
+        if "weights" not in checkpoint:
+            parser.error("--proposal-protocol requires a DDPM checkpoint saved by the proposal runner.")
+        contents = protocol_path.read_bytes()
+        try:
+            config = proposal_diffusion_config(contents)
+        except (KeyError, TypeError, ValueError) as exc:
+            parser.error(f"Invalid proposal protocol: {exc}")
+        ddpm_weights = checkpoint["weights"]
+        proposal_source = {
+            "path": protocol_path.relative_to(ROOT).as_posix(),
+            "sha256": hashlib.sha256(contents).hexdigest(),
+        }
+    else:
+        if "weights" in checkpoint:
+            parser.error("DDPM checkpoint from the proposal runner requires the matching --proposal-protocol.")
+        config = DiffusionConfig(**checkpoint["config"])
+        ddpm_weights = checkpoint["state_dict"]
     signals = SignalConfig()
     if args.clone_step is not None and (
         not 0 < args.clone_step < config.timesteps or args.clone_step % signals.checkpoint_every
@@ -304,9 +339,9 @@ def main():
         parser.error(f"--clone-step must be above zero, below {config.timesteps}, "
                      f"and a multiple of {signals.checkpoint_every}.")
     model = ConditionalUNet(base=config.base_channels).eval()
-    model.load_state_dict(checkpoint["state_dict"])
+    model.load_state_dict(ddpm_weights)
     judge = CLASSIFIERS[args.judge_name]().eval()
-    judge.load_state_dict(judge_weights)
+    judge.load_state_dict(judge_weights.get("weights", judge_weights))
     dev = device() if args.device == "auto" else torch.device(args.device)
     if args.device == "cuda" and not torch.cuda.is_available():
         parser.error("CUDA is unavailable. Select --device cpu or use a CUDA-enabled environment.")
@@ -341,6 +376,8 @@ def main():
         "--judge-name", args.judge_name, "--device", dev.type, "--seeds-per-class", str(args.seeds_per_class),
         "--output-dir", output.relative_to(ROOT).as_posix(),
     ]
+    if proposal_source is not None:
+        command.extend(("--proposal-protocol", proposal_source["path"]))
     if args.tau is not None:
         command.extend(("--tau", str(args.tau)))
     if args.clone_step is not None:
@@ -369,6 +406,8 @@ def main():
         "per_step": per_step,
     }
     summary["validation_seed" if validation else "probe_train_seed"] = generation_seed
+    if proposal_source is not None:
+        summary["proposal_protocol"] = proposal_source
     if args.clone_step is not None:
         summary["cloning"] = summarize_cloning(steps, samples, args.clone_step, num_clones)
     output.mkdir(parents=True, exist_ok=False)

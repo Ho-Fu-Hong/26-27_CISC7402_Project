@@ -118,3 +118,49 @@ python -m scripts.mnist_probe --train "$output/smoke_probe_cpu_train" --validati
 python -m scripts.mnist_validation --ddpm "$fixture/untrained_ddpm_default.pt" --judge "$fixture/untrained_judge.pt" --device cuda --split probe-train --output-dir "$output/smoke_probe_cuda_train"
 python -m scripts.mnist_probe --train "$output/smoke_probe_cuda_train" --validation "$output/smoke_clone_cuda_reference" --output-dir "$output/smoke_probe_cuda_pair"
 ```
+
+## Proposal checkpoint format
+
+The CPU smoke saved the same untrained LeNet-5 and DDPM weights in both formats. The native,
+proposal and mixed-format runs each scored 20 images at 3 checkpoints. All sample arrays
+matched exactly. The proposal run recorded the protocol path and SHA-256 in `summary.json`.
+The wrapped DDPM without a protocol and the protocol with `base=7` both exited with status 2
+before sampling. All six existing unit tests passed.
+
+```powershell
+. .\env.ps1
+$env:OMP_NUM_THREADS = '2'
+$env:MKL_NUM_THREADS = '2'
+@'
+import json
+from dataclasses import asdict
+from pathlib import Path
+
+import torch
+
+from src.config import DiffusionConfig
+from src.models import ConditionalUNet, LeNet5
+
+root = Path('.cache/mnist_proposal_import_smoke')
+root.mkdir(parents=True, exist_ok=True)
+torch.manual_seed(42)
+ddpm = ConditionalUNet(base=8).state_dict()
+judge = LeNet5().state_dict()
+config = DiffusionConfig(timesteps=21, base_channels=8)
+torch.save({'config': asdict(config), 'state_dict': ddpm}, root / 'native_ddpm.pt')
+torch.save(judge, root / 'native_judge.pt')
+torch.save({'weights': ddpm, 'metrics': {}}, root / 'ddpm.pt')
+torch.save({'weights': judge, 'metrics': {}}, root / 'judge.pt')
+for name, base in [('protocol', 8), ('invalid_protocol', 7)]:
+    (root / f'{name}.json').write_text(json.dumps({'seed': 42, 'timesteps': 21, 'base': base}))
+'@ | python -
+$fixture = '.cache/mnist_proposal_import_smoke'
+$output = 'results/mnist_validation'
+$sampling = @('--device', 'cpu', '--seeds-per-class', '2')
+python -m scripts.mnist_validation @sampling --ddpm "$fixture/native_ddpm.pt" --judge "$fixture/native_judge.pt" --output-dir "$output/smoke_import_native"
+python -m scripts.mnist_validation @sampling --ddpm "$fixture/ddpm.pt" --judge "$fixture/judge.pt" --proposal-protocol "$fixture/protocol.json" --output-dir "$output/smoke_import_proposal"
+python -m scripts.mnist_validation @sampling --ddpm "$fixture/native_ddpm.pt" --judge "$fixture/judge.pt" --output-dir "$output/smoke_import_mixed"
+python -m scripts.mnist_validation @sampling --ddpm "$fixture/ddpm.pt" --judge "$fixture/judge.pt" --output-dir "$output/smoke_import_missing_protocol"
+python -m scripts.mnist_validation @sampling --ddpm "$fixture/ddpm.pt" --judge "$fixture/judge.pt" --proposal-protocol "$fixture/invalid_protocol.json" --output-dir "$output/smoke_import_invalid_protocol"
+python -m unittest discover -s tests -v
+```
