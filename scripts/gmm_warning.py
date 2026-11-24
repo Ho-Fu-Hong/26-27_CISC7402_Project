@@ -52,7 +52,7 @@ def evidence_by_pair(runs):
             scores = run["mlp_auc"][index:index + 2]
             if all(score is not None and score > AUC_FLOOR for score in scores):
                 passing.append(run["training_seed"])
-        pvalue = binomtest(len(passing), len(runs), p=0.5, alternative="greater").pvalue
+        pvalue = float(binomtest(len(passing), len(runs), p=0.5, alternative="greater").pvalue)
         corrected = min(1.0, pvalue * (len(CHECKPOINTS) - 1))
         evidence.append({"first_t": first, "confirming_t": second, "seeds_above_floor": passing,
                          "bonferroni_p": corrected, "qualifies": corrected <= FAMILY_ALPHA})
@@ -79,7 +79,7 @@ def save_figure(path, runs, medians, pairs, onset):
     count_ax.bar_label(bars, padding=2, fontsize=9)
     count_ax.axhline(MINIMUM_SUPPORT, color="#915a26", linestyle="--", label="11 seeds required")
     count_ax.set(xticks=CHECKPOINTS, xlabel="DDPM step t (decreasing during generation)",
-                 ylabel="Seeds above 0.60\nat both checkpoints", yticks=[0, 4, 8, 11], ylim=(0, 13.5))
+                 ylabel="Seeds above 0.60\nat t and t - 10", yticks=[0, 4, 8, 11], ylim=(0, 13.5))
     count_ax.legend(loc="upper left", frameon=False)
     count_ax.invert_xaxis()
     if onset is not None:

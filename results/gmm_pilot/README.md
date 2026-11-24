@@ -34,6 +34,32 @@ analytic-score AUC is based on eight and ten gap outcomes, respectively.
 - First run: [sample comparison](validation_seed1000/sample_comparison.png), [Hal AUC](validation_seed1000/hal_auc.png), [settings and metrics](validation_seed1000/summary.json)
 - Repeat: [sample comparison](validation_seed1002/sample_comparison.png), [Hal AUC](validation_seed1002/hal_auc.png), [settings and metrics](validation_seed1002/summary.json)
 
+## Sustained Hal warning across twelve new seeds
+
+The [warning protocol](warning_protocol.md) was committed at `6e08e5e` before running
+training seeds 2 through 13. It requires at least eleven of twelve runs to exceed AUC 0.60
+at both checkpoints of a pair. The two pilot runs were excluded.
+
+| DDPM checkpoint pair | Runs above 0.60 at both | Result |
+| --- | ---: | --- |
+| `60 → 50` | 2 / 12 | Below required support |
+| `50 → 40` | 8 / 12 | Below required support |
+| `40 → 30` | 12 / 12 | First qualifying pair |
+
+The first qualifying pair had a Bonferroni-adjusted p-value of 0.002197. Median AUC rose from
+0.622 at `t=50` to 0.684 at `t=40` and 0.805 at `t=30`. The first qualifying checkpoint
+was the 60th denoising prediction, confirmed at the 70th. The pair identifies the first
+sustained warning on the chosen grid for this Gaussian setup. At the last pair, `10 → 0`,
+only seven runs met the floor at both steps.
+
+The MLP gap rate ranged from 0.94% to 2.08%, versus 0.02% to 0.24% for the analytic sampler.
+The MLP had more gap outcomes in all twelve runs. All ten unit tests passed. The seed-2
+smoke used 64 samples per method and had one analytic and nine MLP gap outcomes. Independently
+recomputed all validation gap counts, checkpoint AUC values, and adjusted tests from the raw
+arrays and confirmed agreement with the aggregate output.
+
+[Across-seed Hal chart](hal_warning/hal_reliability.png) · [Per-seed metrics and commands](hal_warning/summary.json)
+
 ## Reproduce
 
 ```powershell

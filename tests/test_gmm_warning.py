@@ -13,9 +13,9 @@ class HalWarningTests(unittest.TestCase):
         first, second, *_ = evidence_by_pair(runs)
 
         self.assertEqual(len(first["seeds_above_floor"]), 10)
-        self.assertFalse(first["qualifies"])
+        self.assertIs(first["qualifies"], False)
         self.assertEqual(len(second["seeds_above_floor"]), 11)
-        self.assertTrue(second["qualifies"])
+        self.assertIs(second["qualifies"], True)
         self.assertAlmostEqual(second["bonferroni_p"], 9 * 13 / 4096)
 
 

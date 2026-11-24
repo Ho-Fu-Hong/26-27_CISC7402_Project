@@ -236,7 +236,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <h2>下一步</h2>
     <div class="steps">
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">選擇正式 validation 的模型來源</div><div class="d">可以沿用隊友的 <code>judge.pt</code>、<code>ddpm.pt</code> 和配套 <code>protocol.json</code>。也可以用同一資料切分、架構和訓練預算，換 seed 獨立訓練，檢查預警結果能否重現。等你選定再開始正式訓練。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">看二維高斯的兩輪對照</div><div class="d">在<a href="../results/gmm_pilot/README.md">對照表</a>比較兩輪的紅點比例和 Hal AUC。留意後段兩輪表現接近，中段差距較大。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">看 Hal 的第一個穩定預警區間</div><div class="d">在<a href="../results/gmm_pilot/hal_warning/hal_reliability.png">跨 seed 圖</a>比較 <code>t=50 → 40</code> 和 <code>t=40 → 30</code>。之後可把達標區間和理論 speciation time 對照。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認下一個驗證 PR</div><div class="d">PR 草稿已整理好，包含驗證、probe、cloning 和 LeNet-5 可視化，等你確認後推送及開 PR。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">用確認過的 checkpoint 跑首輪驗證</div><div class="d">換一批 seed 生成 validation 樣本，由「判錯數字」開始，看盲審圖、各類失敗數和同類別 AUC。確認有足夠的失敗樣本後，再加入 probe 和 cloning。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：先回答 Q1</div><div class="d">到<a href="#papers">「論文」分頁</a>上方看評分機制，先用自己的話解釋 MNIST 的最終評分。逐題確認後，再對照 Hal 公式和程式。</div></div></div>
@@ -262,7 +262,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM checkpoint</div><div class="d">隊友已完成訓練。分支、GitHub Releases 和 Actions artifacts 都沒有權重檔，需取得當次權重才能沿用。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 首輪</div><div class="d">兩種去噪方式各生成 5,000 點。公式去噪有 8 點在中間，小型 MLP 有 69 點。MLP 的 Hal AUC 在 DDPM <code>t=50</code> 為 0.638，<code>t=25</code> 為 0.853。<a href="../results/gmm_pilot/README.md">設定與重跑說明</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 換 seed 重跑</div><div class="d">公式去噪有 10 個紅點，小型 MLP 有 59 個。MLP 的 Hal AUC 在 <code>t=50</code> 為 0.555，<code>t=25</code> 為 0.828。<a href="../results/gmm_pilot/validation_seed1002/sample_comparison.png">散點圖</a> · <a href="../results/gmm_pilot/validation_seed1002/hal_auc.png">Hal 曲線</a>。</div></div></div>
-      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">找 Hal 最早的穩定預警</div><div class="d">預先定好規則：12 組新 seed 中，同樣至少 11 組的 Hal AUC 要在相鄰兩個檢查點都高於 0.60。<a href="../results/gmm_pilot/warning_protocol.md">判定規則</a>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">找 Hal 最早的穩定預警</div><div class="d">預先要求同樣至少 11 組 seed 在相鄰兩點的 Hal AUC 都高於 0.60。第一對達標點是 <code>t=40 → 30</code>，12 組全數達標。<a href="../results/gmm_pilot/README.md">結果與判定方法</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST speciation 參考步數</div><div class="d">用 train split 的 pixel covariance 計算。合併數字類別的基準是 DDPM <code>t=385</code>，到這一步前已去噪 114 次。逐類別診斷在 <code>t=381–417</code>。<a href="../results/speciation/mnist_train.json">計算紀錄</a></div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST 首輪驗證程式</div><div class="d">可用一條指令生成盲審圖、同類別 AUC 和供 probe 使用的特徵。已用未訓練的 checkpoint 做 CPU 與 GPU 功能測試。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">可載入隊友的 checkpoint 格式</div><div class="d">加上 <code>--proposal-protocol</code> 即可讀取隊友 DDPM 的封裝格式。CPU smoke test 使用相同未訓練權重和 seed，各種封裝產生相同輸出。</div></div></div>
@@ -290,6 +290,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-24T15:16+08:00">2026-11-24 15:16</time>
+      <ul>
+        <li>用 12 組新 seed 檢查可靠預警，逐組核對紅點和 AUC</li>
+        <li><code>t=50 → 40</code> 只有 8 組達標，<code>t=40 → 30</code> 是最早達標的一對，12 組全部通過</li>
+        <li>12 組都重現 MLP 比公式去噪有更多紅點，結果已存入 repo</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-24T15:12+08:00">2026-11-24 15:12</time>
       <ul>

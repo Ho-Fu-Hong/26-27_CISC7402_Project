@@ -32,9 +32,9 @@ Last updated: 2026-11-24
 - Implemented and ran the two-dimensional Gaussian mixture pilot on CPU. With a shared 100-step sampler and 5,000 validation samples per method, the analytic-score sampler had 8 gap outcomes (0.16%) and the MLP had 69 (1.38%). MLP Hal AUC was 0.496 at DDPM `t=75`, 0.638 at `t=50`, and 0.853 at `t=25`. The smoke run and all nine unit tests passed. See `results/gmm_pilot/README.md` for figures and recorded settings.
 - Repeated the two-dimensional Gaussian mixture protocol with training, validation, and reverse-noise seeds `1`, `1002`, and `1003`. The analytic-score sampler had 10 gap outcomes (0.20%) and the MLP had 59 (1.18%). MLP Hal AUC was 0.529, 0.555, and 0.828 at the same three checkpoints. The gap-rate difference and stronger late Hal ranking recurred. Midpoint AUC varied across runs. Verified both runs against their raw arrays.
 - Fixed the sustained Hal warning protocol before running twelve new seeds. A qualifying pair requires the same eleven or more seeds to score above 0.60 AUC at both adjacent ten-step checkpoints. See `results/gmm_pilot/warning_protocol.md`.
+- Ran the twelve new Gaussian validation seeds. The first qualifying pair was DDPM `t=40 → 30` with 12/12 seeds and a Bonferroni-adjusted p-value of 0.002197. The preceding pair `t=50 → 40` had 8/12. The MLP had more gap outcomes than the analytic sampler in all twelve runs. Verified the aggregate from the raw arrays and passed all ten unit tests. Results are in `results/gmm_pilot/hal_warning/`.
 
 ## In progress
-- The twelve-seed Gaussian validation experiment is pending execution under the fixed protocol.
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
 - GitHub and local checkpoint directories still have no trained weights available for the pilot. The project owner is considering a separately seeded replication. No checkpoint request has been posted.
 - Reviewed complementary directions for MNIST. ResNet-18 can serve as a second judge on matched samples. A small MLP probe can test whether nonlinear predictions improve on the existing logistic probe.
@@ -50,7 +50,7 @@ Last updated: 2026-11-24
 - Use the optional cloning check near the covariance reference on generated validation trajectories. Revisit the number of continuations if the estimated ranking is unstable.
 - Generate a separate `--split probe-train` archive and run the logistic probe against the validation archive using the frozen validation label rule.
 - Reproduce the post-hoc MNIST Hal setting of Aithal et al. as a sanity check.
-- Review the paired Gaussian results with the project owner. Use additional independent training seeds to estimate variation before identifying a reliable Hal warning step. Compare commitment and speciation times in a later theory step.
+- Review the first sustained Hal checkpoint pair with the project owner, then compare it with commitment and speciation times in the Gaussian theory experiment.
 - Consider the small MLP probe comparison once trained MNIST trajectories are available.
 
 ## Notes
