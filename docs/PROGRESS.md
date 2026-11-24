@@ -19,7 +19,7 @@ Last updated: 2026-11-24
 - Fetched `origin` and confirmed that `max-branch` contains the current `origin/master`.
 - Read `origin/branche_astral` at `b214c38` and documented the notebook's conditional DDPM, CFG sweep, and FID/IS input and accumulation issues.
 - Reviewed the original scoring methods and alternatives against primary sources. The standalone memo in `docs/mnist_scoring_review.html` recommends retaining the MNIST judge, causal Hal, and a supervised probe baseline with a held-out validation protocol.
-- Verified the fixed train and validation split is disjoint and covers the full MNIST training set. Added `--validation-only` to classifier training and verified on CPU with synthetic data that the flag skips test data and test accuracy logging. The default still reports both metrics. No trained checkpoints are available yet.
+- Verified the fixed train and validation split is disjoint and covers the full MNIST training set. Added `--validation-only` to classifier training and verified on CPU with synthetic data that the flag skips test data and test accuracy logging. The default still reports both metrics.
 - Computed the MNIST training-split covariance reference on CPU with `python -m scripts.mnist_speciation`. Under the project's 500-step schedule, the pooled reference falls at DDPM `t=385` (114 updates completed before that step). Per-digit covariance diagnostics range from `t=381` to `417`. The run inputs and outputs are in `results/speciation/mnist_train.json`.
 - Added `scripts/mnist_validation.py` to sample all ten digits from saved checkpoints, compute within-digit AUC, and save a blind audit sheet and per-step arrays. The AUC chart marks the covariance reference when the schedule matches.
 - Verified the validation runner on CPU and CUDA with untrained checkpoints. Verified CUDA lock cleanup and identical denoising trajectories when switching judges under the same CUDA settings. Commands and smoke checks are recorded in `results/smoke/mnist_validation.md`.
@@ -30,15 +30,16 @@ Last updated: 2026-11-24
 - Checked teammate branch `branch_chen` at `f8e801d`. The committed LeNet-5 and DDPM logs use the identical fixed MNIST split. The proposal judge log reports validation accuracy of 0.983. Checkpoint files are absent from the branch.
 
 ## In progress
-- PR #2 (`max-branch` into `master`) waits for the project owner's review and merge.
+- PR #2 (`max-branch` into `master`) is open and mergeable at `91aadaa`. It contains the initial MNIST pipeline, proposal and project documentation, and smoke-test evidence. The later validation, probe, cloning, and LeNet-5 visualization commits are still local.
 - Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Full training on `max-branch` has yet to start.
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
+- Merge the initial pipeline through PR #2 after the project owner approves. Fetch and sync with `master` after the merge, then prepare the later local commits for a separate PR.
 - Start with Q1 on the final-image judge, then give feedback on the remaining answers before the project owner works through the Hal equation and implementation.
-- Review the label audit, validation-only choices, and within-class baseline comparisons in the scoring memo before formal evaluation.
-- After confirmation, run LeNet-5 with `--validation-only`. Watch the epoch metrics in PowerShell and plot the completed run with the notebook. Train the full DDPM afterward with the project owner's go-ahead.
-- Run `scripts/mnist_validation.py` with the trained checkpoints. Start with wrong-digit labels, review the blind sheet, and use only generated validation samples to assess any confidence cutoff. Compare within-class AUC with the fixed training-covariance reference.
+- Ask the teammate for the LeNet-5 and DDPM checkpoints used in the proposal run and the matching configuration. Record the source and verify the fixed split, model settings, diffusion schedule, and checkpoint format before reuse.
+- If a checkpoint is unavailable or incompatible, train only the missing model after the project owner confirms. For a LeNet-5 reproduction, align seed `33` and select the epoch with the highest validation accuracy. Verify checkpoint selection with a smoke test, use `--validation-only`, watch the epoch metrics in PowerShell, and plot them in the notebook.
+- Run a small generated-validation pilot with the verified checkpoints. Start with wrong-digit labels, review the blind audit sheet, and check within-digit AUC for the training-free signals. Use only validation samples to assess any confidence cutoff. Compare the curves with the fixed training-covariance reference when the noise schedule matches.
 - Use the optional cloning check near the covariance reference on generated validation trajectories. Revisit the number of continuations if the estimated ranking is unstable.
 - Generate a separate `--split probe-train` archive and run the logistic probe against the validation archive using the frozen validation label rule.
 - Reproduce the post-hoc MNIST Hal setting of Aithal et al. as a sanity check.

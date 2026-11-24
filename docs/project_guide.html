@@ -235,12 +235,12 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">檢視並合併 PR #2</div><div class="d"><a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a> 把初版 MNIST pipeline、計劃書與專案文件、smoke test 紀錄合入 <code>master</code>。合併後同步 <code>max-branch</code>，再整理後續的驗證、probe、cloning 和訓練可視化，另開 PR。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認能否沿用隊友的 checkpoint</div><div class="d">先取得隊友實驗使用的 LeNet-5、DDPM 權重與設定，核對資料切分、模型設定和雜訊排程。只補跑缺少的模型。若要重現 LeNet-5，先對齊 <code>seed=33</code> 與最佳 validation epoch，等你確認才開跑。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">用確認過的 checkpoint 跑首輪驗證</div><div class="d">先用小批生成的 validation 樣本查看盲審圖和同類別 AUC，由判錯數字的標籤開始，之後再加上 probe 和 cloning 比較。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：先回答 Q1</div><div class="d">到<a href="#papers">「論文」分頁</a>上方看評分機制，先用自己的話解釋 MNIST 的最終評分。逐題確認後，再對照 Hal 公式和程式。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認簡報日期和講稿需求</div><div class="d">簡報場次以 TA 公告為準。要準備講稿的話，告訴我，我會寫進「報告」分頁並附複製按鈕。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認計劃書是否已在 10/25 提交，交的是哪一版</div><div class="d">指南目前顯示的是 <code>proposal_2page.tex</code>；交出的版本若不同，請給我最終 PDF 或 .tex。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">檢視並合併 PR #2</div><div class="d"><a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>：從 <code>max-branch</code> 合入 <code>master</code>，內容是環境、程式、文件和 smoke test 紀錄。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">正式訓練（單元 2 起由你執行）</div><div class="d">單元 1 完成後，從<a href="#quickstart">「快速上手」</a>複製 LeNet-5 指令，用 <code>--validation-only</code> 先看 validation accuracy，再準備 DDPM。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">用訓練完成的 checkpoint 跑首輪驗證</div><div class="d">拿到分類器和 DDPM checkpoint 後，先從<a href="#quickstart">「快速上手」</a>跑小批樣本，看盲審圖和同類別 AUC，再決定低信心門檻。</div></div></div>
     </div>
   </section>
 
@@ -253,11 +253,11 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">專案規則與專題指南</div><div class="d">改寫 <code>AGENTS.md</code>；建立本指南並發佈為 Claude Artifact。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">簡報（11/18、11/25）</div><div class="d">還沒有投影片或講稿。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">實驗環境與 code repo</div><div class="d"><code>.venv</code>、<code>requirements.txt</code>；團隊 repo <code>Ho-Fu-Hong/26-27_CISC7402_Project</code>；<code>max-branch</code>（你的個人 branch，我在這裡 commit）每完成一個階段，就用 PR 合入 <code>master</code>（全隊主工作區）；<code>main</code> 保持不動。</div></div></div>
-      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">PR #2 合入 master</div><div class="d">已開 <a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>，等你檢視和合併。PR #1 已關閉。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">PR #2 合入 master</div><div class="d">已核對 <a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a> 仍開啟且可合併，等你檢視。PR #1 已關閉。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分標準套用方式與 smoke test</div><div class="d">評分設計記在 <code>DECISIONS.md</code>，smoke test 紀錄見 <code>results/smoke/README.md</code>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分文獻與隊友 notebook 核對</div><div class="d">建議用獨立 MNIST 分類器判定成品，測試 causal Hal，並以 <span lang="en">per-step probe</span> 作監督式基準。驗證流程與 CFG notebook 的限制見<a href="mnist_scoring_review.html">研究備忘錄</a>。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：評分機制</div><div class="d">講解在「論文」分頁，目前等你回答第一題。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM 正式訓練</div><div class="d">程式已寫好，等你同意後開始。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM checkpoint</div><div class="d">隊友已記錄正式訓練結果。GitHub branch 有訓練紀錄，仍需取得當次權重才能核對和沿用。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">尚未開始。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST speciation 參考步數</div><div class="d">用 train split 的 pixel covariance 計算。合併數字類別的基準是 DDPM <code>t=385</code>，到這一步前已去噪 114 次。逐類別診斷在 <code>t=381–417</code>。<a href="../results/speciation/mnist_train.json">計算紀錄</a></div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST 首輪驗證程式</div><div class="d">可用一條指令生成盲審圖、同類別 AUC 和供 probe 使用的特徵。已用未訓練的 checkpoint 做 CPU 與 GPU 功能測試。</div></div></div>
@@ -271,7 +271,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>注意事項</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">還沒有正式實驗結果</div><div class="d">目前只有 smoke test 紀錄（<code>results/smoke/</code>）。它只用 8 張圖和沒訓練完的模型，數字不能當結果引用。</div></div></div>
+      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">本地正式驗證尚未執行</div><div class="d"><code>results/smoke/</code> 的數字只用於檢查流程。隊友的實驗結果另見其 branch 的 <code>results/proposal/</code>。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">簡報日期在課程指引中前後不一致</div><div class="d">第 1 節寫 11/18、11/25，第 5 節寫 12/4，以 TA 公告為準。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">舊手冊停止更新</div><div class="d"><code>project_hub.html</code> 和它的 Artifact 保留備查，之後只更新本指南。</div></div></div>
     </div>
@@ -285,6 +285,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-24T12:44+08:00">2026-11-24 12:44</time>
+      <ul>
+        <li>核對 PR #2 的合併範圍，初版 MNIST pipeline 已可合併</li>
+        <li>後續驗證與 LeNet-5 可視化仍在本地，預計另開 PR</li>
+        <li>首輪正式驗證優先確認能否沿用隊友的 LeNet-5 和 DDPM 權重</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-24T12:10+08:00">2026-11-24 12:10</time>
       <ul>
