@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-20
+Last updated: 2026-11-24
 
 ## Done
 - Topic chosen: course direction 3.1.2, "Can a diffusion model recognize its own bad generations?"
@@ -26,16 +26,18 @@ Last updated: 2026-11-20
 - Added optional single-checkpoint stochastic cloning. The runner keeps the parent state at full precision, estimates failure risk with fresh suffix noise, and compares within-digit AUC on the same eligible originals. CPU and CUDA checks are recorded in `results/smoke/mnist_validation.md`.
 - Added `scripts/mnist_probe.py` for per-step logistic regression on denoiser features. The runner uses a separately seeded fitting archive, checks checkpoint compatibility, and evaluates probe, signals and cloning on matched validation rows.
 - Verified the probe on CPU with untrained checkpoint archives, including 50 fitted models on full-schedule fixtures and a degenerate run that correctly omitted every probe score.
+- Added flushed per-epoch LeNet-5 console progress and a read-only training-curve notebook at `notebooks/lenet5_training.ipynb`. Verified the CLI and both notebook charts on synthetic CPU data.
+- Checked teammate branch `branch_chen` at `f8e801d`. The committed LeNet-5 and DDPM logs use the identical fixed MNIST split. The proposal judge log reports validation accuracy of 0.983. Checkpoint files are absent from the branch.
 
 ## In progress
 - PR #2 (`max-branch` into `master`) waits for the project owner's review and merge.
-- Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Full training has yet to start.
+- Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Full training on `max-branch` has yet to start.
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
 - Start with Q1 on the final-image judge, then give feedback on the remaining answers before the project owner works through the Hal equation and implementation.
 - Review the label audit, validation-only choices, and within-class baseline comparisons in the scoring memo before formal evaluation.
-- In Learning Unit 2, the project owner runs judge training (LeNet-5, ResNet-18) with `--validation-only` and reads validation accuracy. Train the full DDPM afterward with the project owner's go-ahead.
+- After confirmation, run LeNet-5 with `--validation-only`. Watch the epoch metrics in PowerShell and plot the completed run with the notebook. Train the full DDPM afterward with the project owner's go-ahead.
 - Run `scripts/mnist_validation.py` with the trained checkpoints. Start with wrong-digit labels, review the blind sheet, and use only generated validation samples to assess any confidence cutoff. Compare within-class AUC with the fixed training-covariance reference.
 - Use the optional cloning check near the covariance reference on generated validation trajectories. Revisit the number of continuations if the estimated ranking is unstable.
 - Generate a separate `--split probe-train` archive and run the logistic probe against the validation archive using the frozen validation label rule.
@@ -43,5 +45,5 @@ Last updated: 2026-11-20
 - The small MLP comparison and the Gaussian mixture theory part.
 
 ## Notes
-- Trained-model evaluation is pending. The covariance reference describes the data and schedule. Smoke-test outputs verify that the pipeline runs.
+- Trained-model evaluation on `max-branch` is pending. The covariance reference describes the data and schedule. Smoke-test outputs verify that the pipeline runs.
 - `project_hub.html` is the old handbook and is no longer updated.

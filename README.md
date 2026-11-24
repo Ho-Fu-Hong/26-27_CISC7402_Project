@@ -40,6 +40,18 @@ Writes `results/smoke/summary.json` and `results/smoke/samples.png`. The smoke t
 deliberately undertrained models; its numbers only show that the pipeline runs and how long
 each part takes.
 
+## LeNet-5 training progress
+
+```powershell
+. .\env.ps1
+python -m scripts.train_classifier --name lenet5 --epochs 5 --validation-only
+```
+
+PowerShell shows mean training loss and validation accuracy after every epoch. After the run,
+open [the LeNet-5 notebook](notebooks/lenet5_training.ipynb) with a Python notebook kernel
+that has Matplotlib. The notebook plots the epoch history from
+`results/classifiers/lenet5_seed0.json`. This command evaluates the validation split.
+
 ## First MNIST validation run
 
 After training the judge and the DDPM, pass the actual checkpoint paths. For example:

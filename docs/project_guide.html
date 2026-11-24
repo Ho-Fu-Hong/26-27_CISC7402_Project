@@ -286,6 +286,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   </section>
   <section class="log" id="log">
     <div class="entry">
+      <time datetime="2026-11-24T12:10+08:00">2026-11-24 12:10</time>
+      <ul>
+        <li>LeNet-5 會在 PowerShell 即時顯示每個 epoch 的平均 loss 和 validation accuracy</li>
+        <li>新增 LeNet-5 Notebook，從訓練紀錄畫出兩條曲線</li>
+        <li>用 CPU 合成資料驗證兩項可視化，正式訓練等你確認</li>
+      </ul>
+    </div>
+    <div class="entry">
       <time datetime="2026-11-20T15:19+08:00">2026-11-20 15:19</time>
       <ul>
         <li>新增 per-step logistic probe，用不同 seed 生成擬合與 validation 樣本</li>
@@ -523,7 +531,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
 python -m scripts.smoke_test</pre><button class="btn" type="button" data-copy="copy-smoke">複製</button></div>
     <div class="copy"><span class="label">單元 2：先訓練 LeNet-5，只讀 validation accuracy</span><pre id="copy-judge-validation">. .\env.ps1
 python -m scripts.train_classifier --name lenet5 --epochs 5 --validation-only</pre><button class="btn" type="button" data-copy="copy-judge-validation">複製</button></div>
-    <p class="small muted">完成後讀終端的 <code>val_acc</code>。同一個 seed 的執行紀錄會寫到 <code>results/classifiers/lenet5_seed0.json</code>，模型會存到 <code>checkpoints/lenet5_seed0.pt</code>。</p>
+    <p class="small muted">每個 epoch 結束時，PowerShell 會即時顯示平均 loss 和 <code>val_acc</code>。跑完後可用支援 Python Notebook 的編輯器打開<a href="../notebooks/lenet5_training.ipynb"> LeNet-5 Notebook</a>，讀取 <code>results/classifiers/lenet5_seed0.json</code> 並畫圖。模型會存到 <code>checkpoints/lenet5_seed0.pt</code>。</p>
     <h3>分類器與 DDPM 訓練後的首輪驗證</h3>
     <p>以下是檔名範例，請換成實際的 checkpoint。預設每個數字生成 8 張，先看認錯數字的情況。</p>
     <div class="copy"><span class="label">PowerShell：讀取 checkpoint 並生成驗證樣本</span><pre id="copy-mnist-validation">. .\env.ps1

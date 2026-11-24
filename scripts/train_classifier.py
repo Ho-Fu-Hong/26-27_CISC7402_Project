@@ -25,9 +25,16 @@ def main():
     seed_everything(args.seed)
     dev = device()
     info = run_info({"args": vars(args)})
+
+    def print_epoch(record):
+        print(f"Epoch {record['epoch']}/{args.epochs} | "
+              f"train_loss={record['train_loss']:.4f} | val_acc={record['val_acc']:.4f}", flush=True)
+
     with gpu_lock(f"train_classifier:{args.name}"):
+        print(f"Training {args.name} for {args.epochs} epochs on {dev}.", flush=True)
         model, metrics = train_classifier(args.name, dev, epochs=args.epochs, batch_size=args.batch_size,
-                                          lr=args.lr, seed=args.seed, evaluate_test=not args.validation_only)
+                                          lr=args.lr, seed=args.seed, evaluate_test=not args.validation_only,
+                                          on_epoch=print_epoch)
     CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
     torch.save(model.state_dict(), CHECKPOINT_DIR / f"{args.name}_seed{args.seed}.pt")
     info["metrics"] = metrics
