@@ -29,13 +29,13 @@ Last updated: 2026-11-24
 - Added flushed per-epoch LeNet-5 console progress and a read-only training-curve notebook at `notebooks/lenet5_training.ipynb`. Verified the CLI and both notebook charts on synthetic CPU data.
 - Checked teammate branch `branch_chen` at `f8e801d`. The proposal run used the same fixed MNIST split and includes training logs, three outcome definitions, within-digit AUC curves, a per-step probe, stochastic cloning, and warning-onset estimates in `results/proposal/`. The LeNet-5 log reports validation accuracy of 0.983. For the wrong-digit outcome, the generated held-out set reports a sustained Hal onset at reverse step 201 and a covariance reference at reverse step 115. The reference is the same schedule position as local DDPM `t=385`.
 - Added proposal checkpoint support to `scripts.mnist_validation` with a matching `--proposal-protocol` for the wrapped DDPM. CPU smoke tests verified identical sample arrays for native, proposal, and mixed packaging with the same untrained weights and seeds. The six unit tests passed.
+- Implemented and ran the two-dimensional Gaussian mixture pilot on CPU. With a shared 100-step sampler and 5,000 validation samples per method, the analytic-score sampler had 8 gap outcomes (0.16%) and the MLP had 69 (1.38%). MLP Hal AUC was 0.496 at DDPM `t=75`, 0.638 at `t=50`, and 0.853 at `t=25`. The smoke run and all nine unit tests passed. See `results/gmm_pilot/README.md` for figures and recorded settings.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
 - GitHub and local checkpoint directories still have no trained weights available for the pilot. The project owner is considering a separately seeded replication. No checkpoint request has been posted.
-- Reviewed complementary directions. ResNet-18 can serve as a second judge on matched MNIST samples. A small MLP probe can test whether nonlinear predictions improve on the existing logistic probe. The proposal's 2D Gaussian mixture experiment can compare a learned denoiser with the analytic score without relying on MNIST checkpoints. Project scope and training choices are pending.
-- Scoped the first 2D Gaussian experiment to two clusters, an analytic score baseline, and a two-hidden-layer MLP. Plan to use the same stochastic sampler and random draws for both methods, report the frequency of points in a fixed region between the clusters, and then check whether causal Hal predicts that outcome on generated validation samples. The implementation is pending. A CPU resource microbenchmark is recorded in `results/smoke/gmm_budget.md`.
-- Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Full training on `max-branch` has yet to start.
+- Reviewed complementary directions for MNIST. ResNet-18 can serve as a second judge on matched samples. A small MLP probe can test whether nonlinear predictions improve on the existing logistic probe.
+- Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Formal MNIST training on `max-branch` has yet to start.
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
@@ -47,8 +47,9 @@ Last updated: 2026-11-24
 - Use the optional cloning check near the covariance reference on generated validation trajectories. Revisit the number of continuations if the estimated ranking is unstable.
 - Generate a separate `--split probe-train` archive and run the logistic probe against the validation archive using the frozen validation label rule.
 - Reproduce the post-hoc MNIST Hal setting of Aithal et al. as a sanity check.
-- The small MLP comparison and the Gaussian mixture theory part.
+- Review the Gaussian pilot figures with the project owner. Repeat the fixed protocol with independently seeded training and validation before estimating when Hal gives a reliable warning. The analytic-score pilot has eight gap outcomes. Compare commitment and speciation times in a later theory step.
+- Consider the small MLP probe comparison once trained MNIST trajectories are available.
 
 ## Notes
-- Trained-model evaluation on `max-branch` is pending. The covariance reference describes the data and schedule. Smoke-test outputs verify that the pipeline runs.
+- Trained MNIST evaluation on `max-branch` is pending. The MNIST covariance reference describes the data and schedule. MNIST smoke-test outputs verify that the pipeline runs.
 - `project_hub.html` is the old handbook and is no longer updated.

@@ -10,6 +10,7 @@ checkpoints/
 results/**/*.pt
 results/**/*.npz
 results/mnist_validation/
+results/gmm_pilot/smoke_seed*/
 results/GPU.lock
 
 # Third-party papers and course material are kept locally only
