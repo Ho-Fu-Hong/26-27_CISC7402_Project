@@ -236,6 +236,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <h2>下一步</h2>
     <div class="steps">
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">選擇正式 validation 的模型來源</div><div class="d">可以沿用隊友的 <code>judge.pt</code>、<code>ddpm.pt</code> 和配套 <code>protocol.json</code>。也可以用同一資料切分、架構和訓練預算，換 seed 獨立訓練，檢查預警結果能否重現。等你選定再開始正式訓練。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">選擇與隊友互補的實驗</div><div class="d">可先做計劃書已有的 2D Gaussian mixture，用公式算出的 score 對照小型 MLP。若選 MNIST，可用 ResNet-18 評同一批生成圖，或比較 MLP probe 和隊友已有的 logistic probe。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認下一個驗證 PR</div><div class="d">PR 草稿已整理好，包含驗證、probe、cloning 和 LeNet-5 可視化，等你確認後推送及開 PR。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">用確認過的 checkpoint 跑首輪驗證</div><div class="d">換一批 seed 生成 validation 樣本，由「判錯數字」開始，看盲審圖、各類失敗數和同類別 AUC。確認有足夠的失敗樣本後，再加入 probe 和 cloning。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：先回答 Q1</div><div class="d">到<a href="#papers">「論文」分頁</a>上方看評分機制，先用自己的話解釋 MNIST 的最終評分。逐題確認後，再對照 Hal 公式和程式。</div></div></div>
@@ -287,6 +288,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-24T13:11+08:00">2026-11-24 13:11</time>
+      <ul>
+        <li>從論文與現有程式核對三個方向：第二裁判、MLP probe、二維高斯對照</li>
+        <li>二維高斯實驗可先做，沿用計劃書的解析 score 對照，也無需等待 MNIST 權重</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-24T13:07+08:00">2026-11-24 13:07</time>
       <ul>

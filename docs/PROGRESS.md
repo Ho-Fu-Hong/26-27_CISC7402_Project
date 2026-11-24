@@ -33,6 +33,7 @@ Last updated: 2026-11-24
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
 - GitHub and local checkpoint directories still have no trained weights available for the pilot. The project owner is considering a separately seeded replication. No checkpoint request has been posted.
+- Reviewed complementary directions. ResNet-18 can serve as a second judge on matched MNIST samples. A small MLP probe can test whether nonlinear predictions improve on the existing logistic probe. The proposal's 2D Gaussian mixture experiment can compare a learned denoiser with the analytic score without relying on MNIST checkpoints. Project scope and training choices are pending.
 - Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Full training on `max-branch` has yet to start.
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
