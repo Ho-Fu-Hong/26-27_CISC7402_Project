@@ -260,7 +260,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：評分機制</div><div class="d">講解在「論文」分頁，目前等你回答第一題。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">隊友的 MNIST 實驗與 CFG notebook</div><div class="d"><code>branch_chen</code> 有訓練紀錄、三種壞圖標籤、同類別 AUC、probe 和 cloning 的結果。LeNet-5 的 validation accuracy 為 98.3%。<code>branche_astral</code> 的 notebook 可用來比較 CFG 的生成圖。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM checkpoint</div><div class="d">隊友已完成訓練。分支、GitHub Releases 和 Actions artifacts 都沒有權重檔，需取得當次權重才能沿用。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">尚未開始。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">首輪先用 CPU 比較公式去噪和小型 MLP，輸出散點圖和落在兩團之間的比例，再用 Hal 檢查能否提早預警。規劃預留約 30–55 分鐘和 100 MB 磁碟空間，等你確認後實作。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST speciation 參考步數</div><div class="d">用 train split 的 pixel covariance 計算。合併數字類別的基準是 DDPM <code>t=385</code>，到這一步前已去噪 114 次。逐類別診斷在 <code>t=381–417</code>。<a href="../results/speciation/mnist_train.json">計算紀錄</a></div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST 首輪驗證程式</div><div class="d">可用一條指令生成盲審圖、同類別 AUC 和供 probe 使用的特徵。已用未訓練的 checkpoint 做 CPU 與 GPU 功能測試。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">可載入隊友的 checkpoint 格式</div><div class="d">加上 <code>--proposal-protocol</code> 即可讀取隊友 DDPM 的封裝格式。CPU smoke test 使用相同未訓練權重和 seed，各種封裝產生相同輸出。</div></div></div>
@@ -288,6 +288,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-24T13:43+08:00">2026-11-24 13:43</time>
+      <ul>
+        <li>列出二維高斯首輪的對照方式、輸出和資源預算</li>
+        <li>已用現有環境測量小型 MLP 的 CPU 運算與同等輸出大小，正式實作等你確認</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-24T13:11+08:00">2026-11-24 13:11</time>
       <ul>

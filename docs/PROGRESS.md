@@ -34,6 +34,7 @@ Last updated: 2026-11-24
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
 - GitHub and local checkpoint directories still have no trained weights available for the pilot. The project owner is considering a separately seeded replication. No checkpoint request has been posted.
 - Reviewed complementary directions. ResNet-18 can serve as a second judge on matched MNIST samples. A small MLP probe can test whether nonlinear predictions improve on the existing logistic probe. The proposal's 2D Gaussian mixture experiment can compare a learned denoiser with the analytic score without relying on MNIST checkpoints. Project scope and training choices are pending.
+- Scoped the first 2D Gaussian experiment to two clusters, an analytic score baseline, and a two-hidden-layer MLP. Plan to use the same stochastic sampler and random draws for both methods, report the frequency of points in a fixed region between the clusters, and then check whether causal Hal predicts that outcome on generated validation samples. The implementation is pending. A CPU resource microbenchmark is recorded in `results/smoke/gmm_budget.md`.
 - Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Full training on `max-branch` has yet to start.
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
