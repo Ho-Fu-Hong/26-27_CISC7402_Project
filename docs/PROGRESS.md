@@ -33,6 +33,7 @@ Last updated: 2026-11-24
 - Repeated the two-dimensional Gaussian mixture protocol with training, validation, and reverse-noise seeds `1`, `1002`, and `1003`. The analytic-score sampler had 10 gap outcomes (0.20%) and the MLP had 59 (1.18%). MLP Hal AUC was 0.529, 0.555, and 0.828 at the same three checkpoints. The gap-rate difference and stronger late Hal ranking recurred. Midpoint AUC varied across runs. Verified both runs against their raw arrays.
 - Fixed the sustained Hal warning protocol before running twelve new seeds. A qualifying pair requires the same eleven or more seeds to score above 0.60 AUC at both adjacent ten-step checkpoints. See `results/gmm_pilot/warning_protocol.md`.
 - Ran the twelve new Gaussian validation seeds. The first qualifying pair was DDPM `t=40 → 30` with 12/12 seeds and a Bonferroni-adjusted p-value of 0.002197. The preceding pair `t=50 → 40` had 8/12. The MLP had more gap outcomes than the analytic sampler in all twelve runs. Verified the aggregate from the raw arrays and passed all ten unit tests. Results are in `results/gmm_pilot/hal_warning/`.
+- Created the seven-slide internal progress briefing in the project owner's ChatGPT Spaces library. It covers team contributions, the two-dimensional Gaussian results, the teammate's MNIST findings, the checkpoint handoff, and the report roadmap.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
