@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-24
+Last updated: 2026-11-25
 
 ## Done
 - Topic chosen: course direction 3.1.2, "Can a diffusion model recognize its own bad generations?"
@@ -35,6 +35,7 @@ Last updated: 2026-11-24
 - Ran the twelve new Gaussian validation seeds. The first qualifying pair was DDPM `t=40 → 30` with 12/12 seeds and a Bonferroni-adjusted p-value of 0.002197. The preceding pair `t=50 → 40` had 8/12. The MLP had more gap outcomes than the analytic sampler in all twelve runs. Verified the aggregate from the raw arrays and passed all ten unit tests. Results are in `results/gmm_pilot/hal_warning/`.
 - Created the seven-slide internal progress briefing in the project owner's ChatGPT Spaces library. It covers team contributions, the two-dimensional Gaussian results, the teammate's MNIST findings, the checkpoint handoff, and the report roadmap.
 - Aligned the Gaussian covariance speciation reference with the fixed Hal analysis. The reference was DDPM `t=52` (denoising step 48) and the first qualifying Hal checkpoint was `t=40` (step 60), twelve steps later. The exact noisy mixture had a component posterior above 0.90 for 53.94%, 82.28%, and 95.12% of states at `t=52`, `40`, and `30`. A separate integration verified those fractions. See `results/gmm_pilot/speciation/`.
+- Prepared the English midterm presentation draft in ChatGPT Spaces. It has twelve content slides plus a cover, outline, and closing slide. Speaker notes divide the content among three presenters for 4:30 each, leaving 1:30 for transitions within the fifteen-minute limit. The draft includes the teammate's MNIST examples and AUC chart, the Gaussian timing comparison, and the final-report roadmap.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
@@ -44,6 +45,7 @@ Last updated: 2026-11-24
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
+- Rehearse the midterm talk with all three presenters and check the PowerPoint import after exporting the draft for Canva.
 - Choose the pilot's model source. For reuse, obtain `judge.pt`, `ddpm.pt`, and the matching `protocol.json` from the seed-33 proposal run. Verify the model settings, fixed split, schedule, and strict loading. For a separately seeded replication, fix a fresh training seed before starting and use the same models, split, schedule, training budget, and validation checkpoint selection.
 - Prepare the later local commits for a separate validation PR. Get approval before pushing or opening it.
 - Before any confirmed LeNet-5 training, verify best-validation checkpoint selection on a smoke run. Train with `--validation-only`, monitor epoch metrics in PowerShell, and plot them in the notebook.
