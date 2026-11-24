@@ -1,0 +1,2145 @@
+<meta charset="utf-8">
+<title>擴散自評專案手冊</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a fixed reading sidebar (index) beside one tabbed reading column; Claude-style ivory and clay. */
+:root {
+  --bg: #FAF9F5;
+  --panel: #F3F1EA;
+  --raised: #FFFFFF;
+  --line: #E3DFD4;
+  --fg: #1F1E1B;
+  --muted: #6E6B62;
+  --accent: #B5532F;
+  --accent-soft: #F5E5DC;
+  --on-accent: #FFFFFF;
+  --code-bg: #EFECE3;
+  --ok: #3B7448;
+  --ok-soft: #E2EEE2;
+  --warn: #8F5B0E;
+  --warn-soft: #F5EAD3;
+  --info: #3A5F8A;
+  --info-soft: #E2E9F2;
+  --s1: #B5532F;
+  --s2: #2B6CB8;
+  --scrim: rgba(31, 30, 27, 0.35);
+
+  --font-display: "Newsreader", "Noto Serif TC", Georgia, "Times New Roman", serif;
+  --font-body: "Noto Sans TC", -apple-system, "Segoe UI", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.2rem;
+  --fs-xl: 1.55rem;
+  --fs-2xl: 2.1rem;
+  --radius: 10px;
+  --sidebar-w: 268px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #262624; --panel: #1F1F1D; --raised: #30302D; --line: #42403A;
+    --fg: #F2F0E8; --muted: #A9A59A; --accent: #E0805F; --accent-soft: #48302A; --on-accent: #1F1E1B;
+    --code-bg: #33322E; --ok: #86C495; --ok-soft: #26362A; --warn: #E3B562; --warn-soft: #3D3221;
+    --info: #92B3DA; --info-soft: #263243; --s1: #D9714C; --s2: #4E8FDB; --scrim: rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #262624; --panel: #1F1F1D; --raised: #30302D; --line: #42403A;
+  --fg: #F2F0E8; --muted: #A9A59A; --accent: #E0805F; --accent-soft: #48302A; --on-accent: #1F1E1B;
+  --code-bg: #33322E; --ok: #86C495; --ok-soft: #26362A; --warn: #E3B562; --warn-soft: #3D3221;
+  --info: #92B3DA; --info-soft: #263243; --s1: #D9714C; --s2: #4E8FDB; --scrim: rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.75;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 30; background: var(--bg);
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+code, kbd { font-family: var(--font-mono); font-size: 0.88em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+math { font-size: 1.05em; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.3; margin: 0; font-weight: 600; }
+h1 { font-size: var(--fs-2xl); letter-spacing: -0.01em; }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+p { margin: 0; }
+ul, ol { margin: 0; padding-left: 1.3em; display: grid; gap: 0.35em; }
+
+/* ---------- Shell ---------- */
+.shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky; top: env(safe-area-inset-top, 0px);
+  height: calc(100vh - env(safe-area-inset-top, 0px));
+  overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line);
+  padding-block: 22px 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 16px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+.brand { display: grid; gap: 2px; padding-inline: 8px; }
+.brand-mark { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 1.12rem; font-weight: 600; }
+.brand-mark svg { flex: none; color: var(--accent); }
+.brand small { color: var(--muted); font-size: var(--fs-xs); letter-spacing: 0.02em; }
+.nav { display: grid; gap: 18px; }
+.nav-group { display: grid; gap: 2px; }
+.nav-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 0 8px 4px; font-weight: 500; }
+.nav a {
+  display: flex; align-items: center; gap: 8px; justify-content: space-between;
+  padding: 6px 10px; border-radius: 8px; color: var(--fg); text-decoration: none; font-size: var(--fs-sm); line-height: 1.45;
+}
+.nav a:hover { background: var(--accent-soft); }
+.nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.nav .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; border: 1.5px solid var(--muted); }
+.nav .dot[data-s="doing"] { border-color: var(--warn); background: var(--warn); }
+.nav .dot[data-s="done"] { border-color: var(--ok); background: var(--ok); }
+.sidebar-foot { margin-top: auto; padding-inline: 8px; color: var(--muted); font-size: var(--fs-xs); line-height: 1.6; }
+
+.main { min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding-block: 10px;
+  padding-left: clamp(16px, 4vw, 56px); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; gap: 12px;
+}
+.crumb { min-width: 0; display: flex; gap: 8px; align-items: baseline; font-size: var(--fs-sm); color: var(--muted); }
+.crumb strong { color: var(--fg); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar .spacer { flex: 1; }
+.btn {
+  font: inherit; font-size: var(--fs-sm); color: var(--fg); background: var(--raised);
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; line-height: 1.3;
+}
+.btn:hover { border-color: var(--accent); }
+.btn svg { flex: none; }
+.menu-btn { display: none; }
+
+.content {
+  width: 100%; max-width: 860px;
+  padding-block: 40px 72px;
+  padding-left: clamp(16px, 4vw, 56px); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.tab { display: grid; gap: 36px; }
+.tab > section { display: grid; gap: 14px; }
+.tab-head { display: grid; gap: 12px; }
+.eyebrow { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.lede { font-size: 1.08rem; color: var(--fg); max-width: 65ch; }
+.prose { display: grid; gap: 12px; max-width: 68ch; }
+.muted { color: var(--muted); }
+.small { font-size: var(--fs-sm); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); line-height: 1.4;
+  padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--raised); color: var(--fg); text-decoration: none;
+}
+a.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip svg { flex: none; }
+
+.role { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: var(--fs-sm); padding: 14px 16px; background: var(--panel); border-radius: var(--radius); }
+.role dt { color: var(--muted); }
+.role dd { margin: 0; }
+
+.callout { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 6px; background: var(--raised); }
+.callout .tag { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.04em; }
+.callout.warn { background: var(--warn-soft); border-color: transparent; }
+.callout.warn .tag { color: var(--warn); }
+.callout.info { background: var(--info-soft); border-color: transparent; }
+.callout.info .tag { color: var(--info); }
+.callout.ok { background: var(--ok-soft); border-color: transparent; }
+.callout.ok .tag { color: var(--ok); }
+.callouts { display: grid; gap: 10px; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--raised); }
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); line-height: 1.55; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: var(--fs-xs); letter-spacing: 0.04em; background: var(--panel); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.formula { background: var(--code-bg); border-radius: var(--radius); padding: 14px 16px; overflow-x: auto; display: grid; gap: 6px; }
+.formula .cap { font-size: var(--fs-xs); color: var(--muted); }
+
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; counter-reset: step; }
+.step { background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 6px; align-content: start; position: relative; }
+.step b { font-family: var(--font-display); font-size: 1.02rem; }
+.step .n { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--accent); }
+.step ul { font-size: var(--fs-sm); }
+
+.regimes { display: grid; gap: 8px; }
+.reg-bar { display: grid; grid-template-columns: 1.1fr 1.4fr 0.9fr; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.reg { padding: 12px 14px; display: grid; gap: 2px; font-size: var(--fs-sm); }
+.reg b { font-family: var(--font-display); font-size: 1rem; }
+.reg.r1 { background: var(--panel); }
+.reg.r2 { background: var(--accent-soft); border-left: 2px dashed var(--accent); }
+.reg.r3 { background: var(--code-bg); border-left: 2px dashed var(--muted); }
+.reg-axis { display: grid; grid-template-columns: 1.1fr 1.4fr 0.9fr; font-size: var(--fs-xs); color: var(--muted); }
+.reg-axis span:nth-child(2), .reg-axis span:nth-child(3) { padding-left: 6px; }
+
+.qa { display: grid; gap: 8px; }
+details { border: 1px solid var(--line); border-radius: var(--radius); background: var(--raised); }
+details > summary { cursor: pointer; padding: 11px 14px; font-weight: 500; list-style: none; display: flex; gap: 10px; align-items: baseline; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "+"; font-family: var(--font-mono); color: var(--accent); flex: none; }
+details[open] > summary::before { content: "−"; }
+details > div { padding: 0 14px 14px 34px; display: grid; gap: 8px; font-size: var(--fs-sm); }
+
+.copy-block { position: relative; background: var(--code-bg); border-radius: var(--radius); padding: 14px 16px; padding-right: 92px; }
+.copy-block pre { margin: 0; white-space: pre-wrap; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.65; }
+.copy-block .btn { position: absolute; top: 10px; right: 10px; }
+
+.dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 1100px) { .dates { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.date { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; background: var(--raised); display: grid; gap: 2px; }
+.date .d { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.date .left { font-size: var(--fs-xs); color: var(--muted); }
+.date.next { border-color: var(--accent); }
+.date.next .left { color: var(--accent); font-weight: 600; }
+
+.progress { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--ok); border-radius: 999px; width: 0; transition: width 0.3s ease; }
+.phase-sum { display: grid; gap: 10px; }
+.phase-sum-row { display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr) 4.2em; gap: 12px; align-items: center; font-size: var(--fs-sm); }
+.phase-sum-row .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+[hidden] { display: none !important; }
+
+/* ---------- Proposal sub-tabs ---------- */
+.subtabs { display: flex; gap: 2px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: thin; margin-top: -12px; }
+.subtabs button {
+  font: inherit; font-size: var(--fs-sm); background: none; border: 0; border-bottom: 2px solid transparent;
+  padding: 9px 12px; margin-bottom: -1px; color: var(--muted); cursor: pointer; white-space: nowrap; border-radius: 6px 6px 0 0;
+}
+.subtabs button:hover { color: var(--fg); background: var(--panel); }
+.subtabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.subpanel { display: grid; gap: 18px; }
+.subpanel h2 { margin-top: 6px; }
+.manuscript {
+  background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 26px clamp(16px, 4vw, 40px); display: grid; gap: 12px;
+  font-family: "Newsreader", Georgia, "Times New Roman", serif; font-size: 1.07rem; line-height: 1.62;
+}
+.manuscript h3 { font-family: inherit; font-variant: small-caps; letter-spacing: 0.02em; font-size: 1.25rem; font-weight: 500; }
+.manuscript h3 .no { margin-right: 0.7em; }
+.manuscript h4 { font-family: inherit; font-variant: small-caps; letter-spacing: 0.02em; font-size: 1.08rem; font-weight: 500; line-height: 1.4; margin: 8px 0 0; text-wrap: balance; }
+.manuscript h4 .no { margin-right: 0.7em; }
+.manuscript h4 .cite { font-variant: normal; }
+.ms-placeholder { font-family: var(--font-body); font-size: var(--fs-sm); color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; }
+.manuscript p { text-align: justify; hyphens: auto; }
+.manuscript ul { padding-left: 1.4em; }
+.manuscript ol.ms-list { padding-left: 2.2em; gap: 0.2em; }
+.manuscript .para-head { font-weight: 600; }
+.manuscript .cite { color: var(--info); }
+.manuscript.refs p { text-align: left; padding-left: 1.4em; text-indent: -1.4em; font-size: 0.98rem; }
+details.latex > summary { font-size: var(--fs-sm); }
+details.latex > .copy-block { margin: 0 12px 12px; padding: 14px 16px; padding-right: 92px; }
+details.latex pre { max-height: 420px; overflow: auto; }
+
+/* ---------- Plan ---------- */
+.sync { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--radius); background: var(--panel); font-size: var(--fs-sm); }
+.sync .led { width: 9px; height: 9px; border-radius: 50%; margin-top: 7px; flex: none; background: var(--muted); }
+.sync[data-state="on"] .led { background: var(--ok); }
+.sync[data-state="readonly"] .led { background: var(--info); }
+.sync[data-state="error"] .led, .sync[data-state="off"] .led { background: var(--warn); }
+.phase { display: grid; gap: 10px; }
+.phase-head { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.phase-head h3 { font-size: 1.12rem; }
+.phase-head .when { color: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.phase-head .count { margin-left: auto; font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.tasks { display: grid; border: 1px solid var(--line); border-radius: var(--radius); background: var(--raised); overflow: hidden; }
+.task { display: grid; grid-template-columns: 7.2em minmax(0, 1fr) 9em; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); align-items: start; }
+.task:last-child { border-bottom: 0; }
+.task-title { font-weight: 500; line-height: 1.5; }
+.task-detail { font-size: var(--fs-sm); color: var(--muted); line-height: 1.6; margin-top: 2px; }
+.task-meta { font-size: var(--fs-xs); color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.task[data-s="done"] .task-title { text-decoration: line-through; text-decoration-color: var(--muted); color: var(--muted); }
+select.status, input.owner {
+  font: inherit; font-size: var(--fs-sm); width: 100%; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); padding: 5px 8px;
+}
+select.status { font-weight: 500; }
+select.status[data-s="doing"] { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+select.status[data-s="done"] { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+select:disabled, input:disabled { opacity: 0.75; cursor: not-allowed; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); padding: 2px 10px; border-radius: 999px; background: var(--panel); color: var(--muted); font-weight: 500; }
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; }
+.pill[data-s="doing"] { background: var(--warn-soft); color: var(--warn); }
+.pill[data-s="doing"]::before { background: currentColor; }
+.pill[data-s="done"] { background: var(--ok-soft); color: var(--ok); }
+.pill[data-s="done"]::before { background: currentColor; }
+
+/* ---------- Chart ---------- */
+.figure { display: grid; gap: 10px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: var(--fs-sm); align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 18px; height: 2px; border-radius: 2px; display: inline-block; }
+.chart-box { position: relative; background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 6px 4px; }
+.chart-box svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart-box svg text { fill: var(--muted); font-family: var(--font-body); font-size: 12px; }
+.chart-box svg text.lab { fill: var(--fg); font-size: 12.5px; font-weight: 500; }
+.chart-box .grid line { stroke: var(--line); stroke-width: 1; }
+.chart-box .axis line { stroke: var(--muted); stroke-width: 1; }
+.chart-box .series path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chart-box .series circle { stroke: var(--raised); stroke-width: 2; }
+.chart-box .s1 path { stroke: var(--s1); } .chart-box .s1 circle { fill: var(--s1); }
+.chart-box .s2 path { stroke: var(--s2); } .chart-box .s2 circle { fill: var(--s2); }
+.chart-box .cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart-box .hit { fill: transparent; cursor: crosshair; }
+.tip {
+  position: absolute; pointer-events: none; background: var(--fg); color: var(--bg); font-size: var(--fs-xs); line-height: 1.55;
+  padding: 7px 10px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, -100%); top: 0; left: 0;
+}
+.tip b { font-weight: 600; }
+.tip .sw { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.figure figcaption { font-size: var(--fs-xs); color: var(--muted); }
+
+.pager { display: flex; justify-content: space-between; gap: 12px; padding-top: 28px; border-top: 1px solid var(--line); margin-top: 8px; }
+.pager a { display: grid; gap: 2px; text-decoration: none; color: var(--fg); padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--raised); min-width: 0; max-width: 48%; }
+.pager a:hover { border-color: var(--accent); }
+.pager a small { color: var(--muted); font-size: var(--fs-xs); }
+.pager a.next { margin-left: auto; text-align: right; }
+
+.scrim { display: none; }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar {
+    position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(86vw, 300px); height: auto;
+    padding-top: calc(22px + env(safe-area-inset-top, 0px)); padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-102%); transition: transform 0.22s ease; box-shadow: 0 0 40px rgba(0,0,0,0.18);
+  }
+  .shell.open .sidebar { transform: none; }
+  .shell.open .scrim { display: block; position: fixed; inset: 0; z-index: 35; background: var(--scrim); }
+  .menu-btn { display: inline-flex; }
+  .topbar, .content { padding-left: max(16px, env(safe-area-inset-left, 0px)); }
+  .steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .task { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .task .controls { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; order: 2; }
+  .reg-bar, .reg-axis { grid-template-columns: 1fr; }
+  .reg.r2, .reg.r3 { border-left: 0; border-top: 2px dashed var(--accent); }
+  .reg.r3 { border-top-color: var(--muted); }
+  .reg-axis { display: none; }
+  .phase-sum-row { grid-template-columns: minmax(0, 1fr) 4.2em; }
+  .phase-sum-row .progress { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 520px) {
+  h1 { font-size: 1.7rem; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .copy-block { padding-right: 16px; padding-top: 48px; }
+  .crumb span { display: none; }
+}
+@media (min-width: 901px) {
+  .task .controls { display: contents; }
+  .task .controls select { grid-column: 1; grid-row: 1; }
+  .task .controls input { grid-column: 3; grid-row: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+
+<div class="shell" id="shell">
+  <aside class="sidebar" id="sidebar" aria-label="索引">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3 5.3 18.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        擴散自評專案手冊
+      </div>
+      <small>CISC 7402 · 方向 3.1.2</small>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar-foot">由 Claude 隨專案進度更新。<br>最後更新：<span id="last-updated"></span></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn menu-btn" id="menu-btn" type="button" aria-label="開啟索引" aria-controls="sidebar">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="crumb"><span id="crumb-group"></span><strong id="crumb-title"></strong></div>
+      <div class="spacer"></div>
+      <button class="btn" id="theme-btn" type="button" aria-label="切換主題"></button>
+    </header>
+
+    <main class="content" id="content">
+
+<!-- ===================== OVERVIEW ===================== -->
+<article class="tab" id="tab-overview" data-tab="overview">
+  <div class="tab-head">
+    <div class="eyebrow">CISC 7402 · 課程專案 · 方向 3.1.2</div>
+    <h1>Can a diffusion model recognize its own bad generations?</h1>
+    <p class="lede">固定條件（類別或 prompt），只換隨機 seed，在反向去噪的早期，從模型<strong>自己的</strong>內部訊號判斷最後會不會生成壞圖。我們比較三種免訓練的內部訊號、一個監督式 probe，以及用 cloning 估出的預測上限，再用 speciation 理論解釋「最早什麼時候能預測」。</p>
+  </div>
+
+  <section>
+    <h2>重要日期</h2>
+    <div class="dates" id="dates"></div>
+    <p class="small muted">指引第 1 節寫簡報在 11/18 和 11/25，第 5 節卻寫 12/4，請向 TA 確認。</p>
+  </section>
+
+  <section>
+    <h2>團隊進度</h2>
+    <div class="sync" id="sync-overview" data-state="pending"><span class="led"></span><span class="msg">正在連線團隊進度…</span></div>
+    <div class="phase-sum" id="phase-sum"></div>
+    <p class="small muted">勾選與指派在「<a href="#plan">工作計畫</a>」分頁進行，所有能編輯此頁的隊員看到同一份進度。</p>
+  </section>
+
+  <section>
+    <h2>研究方向一覽</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1 · 設定</span><b>三層實驗</b><ul><li>高斯混合（理論）</li><li>MNIST 條件式 DDPM（核心）</li><li>SD1.5（延伸）</li></ul></div>
+      <div class="step"><span class="n">2 · 記錄</span><b>每一步的內部狀態</b><ul><li>x̂₀、ε(x<sub>t</sub>, c)、ε(x<sub>t</sub>, ∅)</li><li>U-Net 中間特徵</li></ul></div>
+      <div class="step"><span class="n">3 · 預測</span><b>三種預測者</b><ul><li>免訓練訊號 ×3</li><li>監督式 probe</li><li>cloning 上限</li></ul></div>
+      <div class="step"><span class="n">4 · 結論</span><b>何時、靠什麼</b><ul><li>可預測度曲線</li><li>選 seed 的省算量</li><li>與 speciation 比對</li></ul></div>
+    </div>
+    <p class="small"><a href="#direction">看完整研究方向 →</a></p>
+  </section>
+
+  <section>
+    <h2>核心論文</h2>
+    <p class="prose muted small">提案只引用精讀過的 5 篇，加上 DDPM、CFG、Tweedie's formula、ImageReward 四篇標準背景。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>論文</th><th>在專案中的角色</th><th>誰讀過</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#probe-select">Guo et al. 2026（Probe-Select）</a></td><td>直接對手、監督式上限、時間轉折的參照</td><td>Claude 精讀，待隊友核對</td></tr>
+          <tr><td><a href="#aithal">Aithal et al. 2024（Mode Interpolation）</a></td><td>「模型自己知道」的證據，x̂₀ 穩定度訊號</td><td>Claude 精讀，待隊友核對</td></tr>
+          <tr><td><a href="#biroli">Biroli et al. 2024（Dynamical Regimes）</a></td><td>理論骨幹：speciation time 與 cloning</td><td>Claude 精讀，待隊友核對</td></tr>
+          <tr><td><a href="#team-read">Huang et al. 2026（Diffusion Probe）</a></td><td>監督式 probe 的另一種做法（cross-attention）</td><td>隊友已讀</td></tr>
+          <tr><td><a href="#team-read">Hong et al. 2023（SAG）</a></td><td>內部 attention 可以變成品質訊號</td><td>隊友已讀</td></tr>
+          <tr><td><a href="#team-read">De Vita &amp; Belagiannis 2025</a></td><td>擾動下的不確定性，是第三個訊號的依據</td><td>隊友已讀</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>最近更新</h2>
+    <div id="latest-change" class="prose small"></div>
+  </section>
+</article>
+
+<!-- ===================== DECISIONS ===================== -->
+<article class="tab" id="tab-decisions" data-tab="decisions" hidden>
+  <div class="tab-head">
+    <div class="eyebrow">開始</div>
+    <h1>決策紀錄</h1>
+    <p class="lede">兩輪 grill 與後續討論中定下的決定。之後若要推翻某一項，請在這裡補上新的一列並寫明原因。</p>
+  </div>
+  <section>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>問題</th><th>決定</th><th>理由</th><th>日期</th></tr></thead>
+        <tbody>
+          <tr><td>Q1</td><td>「壞圖」怎麼定義</td><td>具體、可自動判斷的失敗類型為主，reward 分數為輔</td><td>能分失敗類型，才能回答「什麼資訊讓預測可靠」，也避免只是在蒸餾 ImageReward</td><td class="num">10/24</td></tr>
+          <tr><td>Q2</td><td>「自己的」要多嚴格</td><td>免訓練內部訊號為主角，監督式 probe 當上限</td><td>「內部訊號能追到上限的幾成」本身就是清楚結論</td><td class="num">10/24</td></tr>
+          <tr><td>Q3</td><td>專案類型</td><td>實證分析加上 toy 理論</td><td>符合數學課、可在 12/15 前完成、結果正負都有結論</td><td class="num">10/24</td></tr>
+          <tr><td>Q4</td><td>算力與模型</td><td>一張消費級 GPU，SD1.5 當真實模型</td><td>現成 baseline 與工具最多</td><td class="num">10/24</td></tr>
+          <tr><td>Q5</td><td>提案</td><td>已有草稿，今晚完成</td><td>10/25 截止</td><td class="num">10/24</td></tr>
+          <tr><td>Q6</td><td>實驗設定</td><td>高斯混合 → MNIST（核心）→ SD1.5（延伸）</td><td>保留草稿的 MNIST；SD1.5 做不完也不影響結論</td><td class="num">10/24</td></tr>
+          <tr><td>Q7</td><td>免訓練訊號</td><td>x̂₀ 穩定度、條件強度、擾動敏感度</td><td>三個設定都算得出來，各對應一種失敗解釋</td><td class="num">10/24</td></tr>
+          <tr><td>Q8</td><td>監督式 probe</td><td>每步一個 logistic regression 或小 MLP</td><td>輸入與免訓練訊號相同，比較公平</td><td class="num">10/24</td></tr>
+          <tr><td>Q9</td><td>評估</td><td>可預測度曲線，加上 top-1-of-N 選 seed 對比計算量</td><td>前者回答 RQ2，後者對應「省計算」的動機</td><td class="num">10/24</td></tr>
+          <tr><td>Q10</td><td>理論深度</td><td>高斯混合推導 commitment time，對照 speciation time</td><td>有封閉解，會給出可被推翻的預測</td><td class="num">10/24</td></tr>
+          <tr><td>引用</td><td>引用多少論文</td><td>只引精讀過的 5 篇，加上 4 篇背景</td><td>符合真實閱讀量，簡報時答得出來</td><td class="num">10/24</td></tr>
+          <tr><td>精讀</td><td>精讀後新增的設計</td><td>同條件內評估、oracle best-of-N、cloning 上限、隨機 sampler、ᾱ<sub>t</sub> = 1/Λ</td><td>來自三篇的批判性閱讀，見各論文分頁</td><td class="num">10/24</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>
+
+<!-- ===================== CHANGELOG ===================== -->
+<article class="tab" id="tab-changelog" data-tab="changelog" hidden>
+  <div class="tab-head">
+    <div class="eyebrow">開始</div>
+    <h1>更新紀錄</h1>
+    <p class="lede">內容改動由 Claude 重新發布；工作計畫的狀態和負責人則由隊員直接在頁面上修改，不會出現在這裡。</p>
+  </div>
+  <section id="changelog-list" class="prose"></section>
+</article>
+
+<!-- ===================== NOTATION ===================== -->
+<article class="tab" id="tab-notation" data-tab="notation" hidden>
+  <div class="tab-head">
+    <div class="eyebrow">論文精讀</div>
+    <h1>符號與時間方向</h1>
+    <p class="lede">三篇論文的 t 方向都不一樣。讀之前先看這一頁，寫程式時也只用我們自己的慣例。</p>
+  </div>
+
+  <section>
+    <h2>時間方向對照</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>來源</th><th>t 的方向</th><th>例子怎麼讀</th></tr></thead>
+        <tbody>
+          <tr><td>Probe-Select</td><td><strong>t = 0 是純雜訊，t = 1 是乾淨圖</strong>（與一般相反）</td><td>「t = 0.2」＝反向過程走了 20%</td></tr>
+          <tr><td>Aithal et al.</td><td>DDPM 標準：t = T 是雜訊，t = 0 是乾淨圖</td><td>「steps 850→700 of 1000」＝反向過程走了 15–30%</td></tr>
+          <tr><td>Biroli et al.</td><td>OU 過程，從 forward 起點計時，t 大＝雜訊</td><td>和 DDPM 的換算見下方</td></tr>
+          <tr><td><strong>我們</strong></td><td>DDPM 標準，t 大＝雜訊；圖表橫軸用「反向過程已走的比例」</td><td>speciation step 就是 ᾱ<sub>t</sub> = 1/Λ 的那一步</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>我們用的式子</h2>
+    <div class="formula">
+      <span class="cap">Forward 過程（DDPM）</span>
+      <math display="block"><msub><mi>x</mi><mi>t</mi></msub><mo>=</mo><msqrt><msub><mover><mi>α</mi><mo>‾</mo></mover><mi>t</mi></msub></msqrt><mspace width="0.2em"></mspace><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><msqrt><mn>1</mn><mo>−</mo><msub><mover><mi>α</mi><mo>‾</mo></mover><mi>t</mi></msub></msqrt><mspace width="0.2em"></mspace><mi>ε</mi><mo>,</mo><mspace width="1em"></mspace><mi>ε</mi><mo>∼</mo><mi mathvariant="script">N</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>I</mi><mo>)</mo></math>
+    </div>
+    <div class="formula">
+      <span class="cap">預測的乾淨圖 x̂₀（Tweedie 估計）</span>
+      <math display="block"><msub><mover><mi>x</mi><mo>^</mo></mover><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>−</mo><msqrt><mn>1</mn><mo>−</mo><msub><mover><mi>α</mi><mo>‾</mo></mover><mi>t</mi></msub></msqrt><mspace width="0.2em"></mspace><msub><mi>ε</mi><mi>θ</mi></msub><mo>(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mi>c</mi><mo>,</mo><mi>t</mi><mo>)</mo></mrow><msqrt><msub><mover><mi>α</mi><mo>‾</mo></mover><mi>t</mi></msub></msqrt></mfrac></math>
+    </div>
+    <div class="formula">
+      <span class="cap">Biroli 的 OU 時間與 DDPM 的換算（附錄 D.2, Eq. 59），以及 speciation 條件（Eq. 4）</span>
+      <math display="block"><msub><mi>t</mi><mtext>OU</mtext></msub><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>log</mi><msub><mover><mi>α</mi><mo>‾</mo></mover><mi>t</mi></msub><mspace width="2em"></mspace><mi>Λ</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><msub><mi>t</mi><mi>S</mi></msub></mrow></msup><mo>=</mo><mn>1</mn><mspace width="0.6em"></mspace><mo>⟺</mo><mspace width="0.6em"></mspace><msub><mover><mi>α</mi><mo>‾</mo></mover><mi>t</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>Λ</mi></mfrac></math>
+    </div>
+  </section>
+
+  <section>
+    <h2>符號表</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>符號</th><th>意思</th></tr></thead>
+        <tbody>
+          <tr><td>x<sub>t</sub></td><td>第 t 步的雜訊樣本</td></tr>
+          <tr><td>x̂₀</td><td>模型在第 t 步預測的最終乾淨圖</td></tr>
+          <tr><td>ε<sub>θ</sub>(x<sub>t</sub>, c)、ε<sub>θ</sub>(x<sub>t</sub>, ∅)</td><td>有條件、無條件的雜訊預測（需要 condition dropout 訓練）</td></tr>
+          <tr><td>Λ</td><td>資料共變異矩陣最大的特徵值</td></tr>
+          <tr><td>t<sub>S</sub></td><td>speciation time：軌跡開始選定類別的時間</td></tr>
+          <tr><td>φ(t)</td><td>cloning 機率：從同一個 x<sub>t</sub> 複製兩份，最後落在同一類的機率</td></tr>
+          <tr><td>Hal(x)</td><td>Aithal 的指標：x̂₀ 在一段步數內的變異數</td></tr>
+          <tr><td>P(bad | x<sub>t</sub>)</td><td>看到 x<sub>t</sub> 後最終變成壞圖的機率，用 cloning 估計，是預測上限</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>
+
+<!-- ===================== PROBE-SELECT ===================== -->
+<article class="tab" id="tab-probe-select" data-tab="probe-select" hidden>
+  <div class="tab-head">
+    <div class="eyebrow">論文精讀 · 1 / 3</div>
+    <h1>Toward Early Quality Assessment of Text-to-Image Diffusion Models</h1>
+    <p class="muted small">Huanlei Guo, Hongxin Wei, Bingyi Jing · CVPR 2026 · 課程指引 [4] · 方法名稱 Probe-Select</p>
+    <div class="chips">
+      <a class="chip" href="https://arxiv.org/abs/2603.02829" target="_blank" rel="noopener">arXiv 2603.02829</a>
+      <a class="chip" href="https://arxiv.org/html/2603.02829v2" target="_blank" rel="noopener">全文 HTML</a>
+      <a class="chip" href="https://openaccess.thecvf.com/content/CVPR2026/html/Guo_Toward_Early_Quality_Assessment_of_Text-to-Image_Diffusion_Models_CVPR_2026_paper.html" target="_blank" rel="noopener">CVPR Open Access</a>
+      <a class="chip" href="https://github.com/Guhuary/ProbeSelect" target="_blank" rel="noopener">程式碼</a>
+      <span class="pill" data-task-ref="t02">核對：未開始</span>
+    </div>
+  </div>
+
+  <section>
+    <dl class="role">
+      <dt>一句話</dt><dd>去噪走到 20% 時，從 denoiser 中間層特徵訓練 probe 預測最終評分器分數，用它提早淘汰不好的 seed。</dd>
+      <dt>對我們</dt><dd>直接對手；監督式 probe 的上限參照；「可預測度隨 t 變化」的實證。</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>方法（§3、附錄 §7）</h2>
+    <ul class="prose">
+      <li><strong>取特徵：</strong>從一個 block 取 h<sub>t</sub>。SD2 用 Up-3，SD3.5-M 用 block 20，SD3.5-L 用 block 28。</li>
+      <li><strong>壓縮：</strong>resize 到 48×48，沿 channel 做 PCA，保留 48 維。</li>
+      <li><strong>Probe：</strong>有時間條件的小型 ResNet 加 attention，最後一個 MLP 輸出 [0, 1] 的分數。</li>
+      <li><strong>Loss：</strong>listwise ranking loss（Eq. 5）加上 λ = 10 的 InfoNCE 文字對齊 loss（Eq. 6）。</li>
+      <li><strong>標籤：</strong>每種評分器各訓練一個 probe，共 8 種：CLIPScore、PickScore、AeS、BLIP-ITC、BLIP-ITM、ImageReward、HPSv2.0、HPSv2.1。</li>
+      <li><strong>資料：</strong>每個模型 10 萬條 MS-COCO caption × 5 個 seed，共 50 萬條軌跡，用 4 張 A100 訓練。</li>
+    </ul>
+    <div class="formula">
+      <span class="cap">選 seed 的成本比（Eq. 8）：跑到比例 η 時打分，N 個 seed 只續跑 K 個</span>
+      <math display="block"><mtext>Cost Ratio</mtext><mo>≈</mo><mi>η</mi><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>η</mi><mo>)</mo><mfrac><mi>K</mi><mi>N</mi></mfrac><mo>=</mo><mn>0.2</mn><mo>+</mo><mn>0.8</mn><mo>×</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>=</mo><mn>0.36</mn></math>
+    </div>
+  </section>
+
+  <section>
+    <h2>可預測度在 5% 到 20% 之間跳升</h2>
+    <figure class="figure" id="ps-figure" style="margin:0">
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--s1)"></i>ImageReward</span>
+        <span><i style="background:var(--s2)"></i>CLIPScore</span>
+        <button class="btn" type="button" id="ps-table-btn" style="margin-left:auto">以表格檢視</button>
+      </div>
+      <div class="chart-box" id="ps-chart" tabindex="0" role="img" aria-label="SD3.5-Large 上 probe 預測值與最終分數的 Spearman 相關，隨反向過程比例變化。ImageReward 從 5% 的 0.29 升到 20% 的 0.99；CLIPScore 從 0.24 升到 0.79。"></div>
+      <div class="table-wrap" id="ps-table" hidden>
+        <table>
+          <thead><tr><th>反向過程比例</th><th class="num">ImageReward</th><th class="num">CLIPScore</th></tr></thead>
+          <tbody id="ps-tbody"></tbody>
+        </table>
+      </div>
+      <figcaption>Spearman 相關，SD3.5-Large。資料：Guo et al. 2026 Table 4（≤ 20%）與 Table 1（30%）。用方向鍵可逐點查看。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>關鍵數字</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>出處</th><th>結果</th></tr></thead>
+        <tbody>
+          <tr><td>Table 1（t = 0.2）</td><td>ImageReward、BLIP-ITM：Spearman 0.98–0.99；CLIPScore、HPS：0.64–0.82</td></tr>
+          <tr><td>Table 2（5 選 1）</td><td>SD2 的 ImageReward：5 個 seed 平均 0.49，用 probe 挑出的那一個 1.59；HPSv2.1 從 26.95 到 29.03</td></tr>
+          <tr><td>§5.4</td><td>成本降到約 0.36，即省約 64%（由 Eq. 8 算出，不是實測時間）</td></tr>
+          <tr><td>§8.5</td><td>把 t = 0.2 的 x̂₀ 解碼後直接用 BLIP-ITM 打分：Spearman 只有 0.52</td></tr>
+          <tr><td>Table 5</td><td>probe 跨模型遷移，Spearman 0.86–0.98</td></tr>
+          <tr><td>Table 7</td><td>拿掉文字對齊 loss（λ = 0）：0.99 掉到 0.66</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>我們要小心的地方</h2>
+    <div class="callouts">
+      <div class="callout warn"><span class="tag">批判 1 · 影響我們的評估設計</span><p>論文沒說 Spearman 是在同一個 prompt 的 5 個 seed 之間算，還是把所有 prompt 混在一起算。如果混在一起，「prompt 本身好不好畫」會撐高相關係數；λ = 0 時掉到 0.66，也顯示 probe 很依賴文字。所以我們在<strong>同一條件內</strong>算 AUC。</p></div>
+      <div class="callout warn"><span class="tag">批判 2</span><p>Table 1 裡 t = 0.2 和 t = 0.3 的數字每一格都相同。論文說這代表「很穩定」，但也可能是表格複製錯誤，不要直接當成證據。</p></div>
+      <div class="callout info"><span class="tag">批判 3</span><p>沒有報告 oracle best-of-5（全部生成後用評分器挑最好的），看不出 1.59 離上限多遠。我們的評估加上 oracle。</p></div>
+      <div class="callout info"><span class="tag">批判 4</span><p>「省 64%」來自公式估算。probe 本身也要花時間，論文沒有量。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>與我們專案的關係</h2>
+    <ul class="prose">
+      <li>提案第 2 節：0.49 → 1.59 與 36% 成本，用來說明 seed 的影響與省計算的動機。</li>
+      <li>提案第 3 節：取特徵方式、0.98–0.99 對 0.64–0.82、5% 時只有 0.29、0.99 → 0.66、是否混算 prompt。</li>
+      <li>提案第 4 節：我們的監督式 probe 是它的簡化版；評估改在同條件內並加 oracle。</li>
+      <li>提案第 5 節：預期 MNIST 也會出現類似的轉折。</li>
+    </ul>
+  </section>
+
+  <section class="qa">
+    <h2>簡報可能被問</h2>
+    <details><summary>你們的 probe 跟它有什麼不同？</summary><div><p>我們不追求最強的 probe。我們的 probe 只是上限參照，重點是免訓練訊號能追到它的幾成、以及兩者跟 cloning 上限的差距，而且全部在同一條件內評估。</p></div></details>
+    <details><summary>它的 0.99 那麼高，你們還能做什麼？</summary><div><p>0.99 可能包含了 prompt 之間的差異。選 seed 時需要的是同一個 prompt 內的排序，這個數字論文沒有單獨報告。</p></div></details>
+  </section>
+</article>
+
+<!-- ===================== AITHAL ===================== -->
+<article class="tab" id="tab-aithal" data-tab="aithal" hidden>
+  <div class="tab-head">
+    <div class="eyebrow">論文精讀 · 2 / 3</div>
+    <h1>Understanding Hallucinations in Diffusion Models through Mode Interpolation</h1>
+    <p class="muted small">Sumukh K Aithal, Pratyush Maini, Zachary C. Lipton, J. Zico Kolter · NeurIPS 2024</p>
+    <div class="chips">
+      <a class="chip" href="https://arxiv.org/abs/2406.09358" target="_blank" rel="noopener">arXiv 2406.09358</a>
+      <a class="chip" href="https://arxiv.org/html/2406.09358v2" target="_blank" rel="noopener">全文 HTML</a>
+      <a class="chip" href="https://neurips.cc/virtual/2024/poster/94558" target="_blank" rel="noopener">NeurIPS 頁面</a>
+      <a class="chip" href="https://github.com/locuslab/diffusion-model-hallucination" target="_blank" rel="noopener">程式碼</a>
+      <span class="pill" data-task-ref="t03">核對：未開始</span>
+    </div>
+  </div>
+
+  <section>
+    <dl class="role">
+      <dt>一句話</dt><dd>diffusion 會在相鄰的 mode 之間插值，生成資料分布外的樣本；這些樣本的 x̂₀ 在反向過程中會晃動，用變異度就能抓出來。</dd>
+      <dt>對我們</dt><dd>「模型自己知道」的證據；x̂₀ 穩定度訊號；高斯混合與 MNIST 設定幾乎就是我們的設定 (i)(ii)。</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>為什麼會發生（§4.3）</h2>
+    <div class="prose">
+      <p>真正的 score 在兩個 mode 之間像階梯函數一樣急跳。神經網路學到的是平滑版本，所以 x̂₀ 也變成平滑的階梯，兩個 mode 之間出現一塊不確定區，樣本就可能停在那裡。</p>
+      <p><strong>改用真實 score 取樣時，完全沒有 mode interpolation。</strong>壞圖來自模型自己學出來的誤差，正好對應題目的 “its own bad generations”。</p>
+      <p>插值只發生在<strong>最近的</strong> mode 之間：把 2D 方格轉成菱形後，水平方向就不再插值（Fig. 3）。訓練資料越多、mode 距離越遠、取樣步數越多，插值越少。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>偵測指標（§5.2, Eq. 4）</h2>
+    <div class="formula">
+      <span class="cap">x̂₀ 在步數 T₁ 到 T₂ 之間的變異數（多維時逐維計算再平均）</span>
+      <math display="block"><mtext>Hal</mtext><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mo>|</mo><msub><mi>T</mi><mn>2</mn></msub><mo>−</mo><msub><mi>T</mi><mn>1</mn></msub><mo>|</mo></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><msub><mi>T</mi><mn>1</mn></msub></mrow><msub><mi>T</mi><mn>2</mn></msub></munderover><msup><mrow><mo>(</mo><msubsup><mover><mi>x</mi><mo>^</mo></mover><mn>0</mn><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></msubsup><mo>−</mo><mover><msub><mover><mi>x</mi><mo>^</mo></mover><mn>0</mn></msub><mo>‾</mo></mover><mo>)</mo></mrow><mn>2</mn></msup></math>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>資料集</th><th>壞圖定義</th><th>窗口（手動挑選）</th><th class="num">擋掉壞圖</th><th class="num">保留好圖</th></tr></thead>
+        <tbody>
+          <tr><td>1D 高斯（μ = 1, 2, 3）</td><td>離最近 mode 超過 6σ</td><td>最後 15 步</td><td class="num">95%</td><td class="num">98%</td></tr>
+          <tr><td>2D 高斯（25 個 mode）</td><td>落在 mode 之間</td><td>最後 20 步（附錄寫 t = 0–8，不一致）</td><td class="num">96%</td><td class="num">95%</td></tr>
+          <tr><td>Simple Shapes</td><td>同一種形狀出現兩次</td><td>850 → 700（共 1000 步）</td><td class="num">95%</td><td class="num">95%</td></tr>
+          <tr><td>Hands（128 張人工標註）</td><td>手指多或少</td><td>未明寫；圖中 900 → 600 不穩</td><td class="num">80%</td><td class="num">81%</td></tr>
+          <tr><td>MNIST（§6）</td><td>無逐張標記，只看 FID</td><td>150 → 100（共 500 步），事後重新加雜訊計算</td><td class="num">–</td><td class="num">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">MNIST 設定：class-conditional DDPM + CFG，T = 500，U-Net 256。與我們的設定 (ii) 幾乎相同。</p>
+  </section>
+
+  <section>
+    <h2>我們要小心的地方</h2>
+    <div class="callouts">
+      <div class="callout warn"><span class="tag">批判 1 · 修正先前的說法</span><p>訊號出現的時間不固定：低維高斯在最後幾步，Simple Shapes 在反向過程的前 15–30%，MNIST 用的是後段。之前說「只出現在最後幾步」是錯的，提案已改正。</p></div>
+      <div class="callout info"><span class="tag">批判 2 · 我們的切入點</span><p>附錄 B 作者自己寫 “the selection of the right timesteps is key”。我們把所有 t 都掃一遍畫成可預測度曲線，直接處理這個限制。為了能在第 t 步使用，我們的窗口必須在 t 結束，不能用到之後的步數。</p></div>
+      <div class="callout info"><span class="tag">批判 3</span><p>MNIST 實驗沒有逐張標記壞圖；「分類器判錯或信心低」是我們自己的定義。Hands 只有 128 張，樣本小。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>與我們專案的關係</h2>
+    <ul class="prose">
+      <li>提案第 3 節：mode interpolation 的原因、真實 score 沒有插值、偵測率、各資料集的窗口。</li>
+      <li>提案第 4 節：訊號 (1) x̂₀ 穩定度；設定 (i) 用真實 score 和小網路對照；設定 (ii) 沿用他們的 MNIST 設定。</li>
+      <li>提案第 5 節：預期 x̂₀ 穩定度在最後幾步之前就有資訊（如他們的 Shapes 實驗）。</li>
+    </ul>
+  </section>
+
+  <section class="qa">
+    <h2>簡報可能被問</h2>
+    <details><summary>x̂₀ 晃動為什麼代表壞圖？</summary><div><p>晃動代表軌跡卡在兩個 mode 之間的不確定區，最後會落在分布外。在高斯混合上可以拿真實 score 對照：真實 score 下沒有這種軌跡。</p></div></details>
+    <details><summary>他們已經做了偵測，你們多了什麼？</summary><div><p>他們每個資料集手動挑一個窗口。我們問的是「最早」在哪一步能偵測、跟監督式 probe 和 cloning 上限比差多少、以及這個時間點能不能用理論預測。</p></div></details>
+  </section>
+</article>
+
+<!-- ===================== BIROLI ===================== -->
+<article class="tab" id="tab-biroli" data-tab="biroli" hidden>
+  <div class="tab-head">
+    <div class="eyebrow">論文精讀 · 3 / 3</div>
+    <h1>Dynamical Regimes of Diffusion Models</h1>
+    <p class="muted small">Giulio Biroli, Tony Bonnaire, Valentin de Bortoli, Marc Mézard · Nature Communications 15, 9957 (2024)</p>
+    <div class="chips">
+      <a class="chip" href="https://arxiv.org/abs/2402.18491" target="_blank" rel="noopener">arXiv 2402.18491</a>
+      <a class="chip" href="https://arxiv.org/html/2402.18491v1" target="_blank" rel="noopener">全文 HTML</a>
+      <a class="chip" href="https://doi.org/10.1038/s41467-024-54281-3" target="_blank" rel="noopener">Nature Communications</a>
+      <span class="pill" data-task-ref="t04">核對：未開始</span>
+    </div>
+  </div>
+
+  <section>
+    <dl class="role">
+      <dt>一句話</dt><dd>高維、大資料、精確經驗 score 的假設下，反向過程分三段：雜訊 → 選定類別（speciation）→ 塌到某個訓練樣本（collapse）。兩個轉換時間都能從資料算出。</dd>
+      <dt>對我們</dt><dd>理論骨幹。speciation time 預測「類別層級的失敗最早何時可預測」；cloning 給出預測上限。</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>三個階段</h2>
+    <div class="regimes">
+      <div class="reg-axis" aria-hidden="true"><span>反向過程開始（t 大，純雜訊）</span><span>t<sub>S</sub>：speciation</span><span>t<sub>C</sub>：collapse → t = 0</span></div>
+      <div class="reg-bar">
+        <div class="reg r1"><b>I · 布朗運動</b><span>還沒選定類別，兩類機率差不多</span></div>
+        <div class="reg r2"><b>II · 生成類別特徵</b><span>類別已定，仍在泛化，不綁定任何訓練樣本</span></div>
+        <div class="reg r3"><b>III · Collapse</b><span>被吸到某個訓練樣本（記憶化）</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Speciation（Eq. 4、Eq. 11）</h2>
+    <div class="prose">
+      <p>雜訊後資料的共變異是 C(t) = C₀e<sup>−2t</sup> + Δ<sub>t</sub>I，其中 Δ<sub>t</sub> = 1 − e<sup>−2t</sup>。沿主成分方向，類別差異是 Λe<sup>−2t</sup>，雜訊是 Δ<sub>t</sub>；兩者一樣大時，就分不出軌跡屬於哪一類。</p>
+    </div>
+    <div class="formula">
+      <span class="cap">speciation 條件；DDPM 寫法見「符號與時間方向」</span>
+      <math display="block"><mi>Λ</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><msub><mi>t</mi><mi>S</mi></msub></mrow></msup><mo>=</mo><mn>1</mn><mspace width="0.6em"></mspace><mo>⟹</mo><mspace width="0.6em"></mspace><msub><mi>t</mi><mi>S</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>log</mi><mi>Λ</mi></math>
+    </div>
+    <div class="formula">
+      <span class="cap">一維直觀（Eq. 7–8）：投影 q 的位能。t &gt; t<sub>S</sub> 時是單井，t &lt; t<sub>S</sub> 時變雙井，軌跡被迫選邊（對稱性破缺）</span>
+      <math display="block"><mi>V</mi><mo>(</mo><mi>q</mi><mo>,</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>q</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><msup><mover><mi>μ</mi><mo>~</mo></mover><mn>2</mn></msup><mi>log</mi><mi>cosh</mi><mo>(</mo><mi>q</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup><msqrt><mi>d</mi></msqrt><mo>)</mo></math>
+    </div>
+    <div class="prose">
+      <p><strong>Cloning（Eq. 6、Fig. 2、Fig. 4）：</strong>從同一個 y(t) 複製兩條軌跡，各自用獨立雜訊跑到底。φ(t) 是兩條最後同類的機率，從 1/2（t 大）升到 1（t 小）。數值上把 φ = 0.775 的時間點定為 t<sub>S</sub>。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>實驗（Table 1、附錄 D.2）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>資料集</th><th>兩個類別</th><th class="num">n</th><th class="num">d</th><th class="num">Λ</th><th class="num">t<sub>S</sub></th></tr></thead>
+        <tbody>
+          <tr><td>MNIST</td><td>0、7（補零到 32×32）</td><td class="num">10,000</td><td class="num">1,024</td><td class="num">7.66</td><td class="num">1.02</td></tr>
+          <tr><td>CIFAR-10</td><td>馬、車</td><td class="num">3,000</td><td class="num">3,072</td><td class="num">16.72</td><td class="num">1.41</td></tr>
+          <tr><td>ImageNet16</td><td>小熊貓、海岸</td><td class="num">2,000</td><td class="num">768</td><td class="num">3.05</td><td class="num">0.56</td></tr>
+          <tr><td>ImageNet32</td><td>小熊貓、海岸</td><td class="num">2,000</td><td class="num">3,072</td><td class="num">12.11</td><td class="num">1.25</td></tr>
+          <tr><td>LSUN</td><td>教堂、會議室</td><td class="num">40,000</td><td class="num">12,288</td><td class="num">60.52</td><td class="num">2.05</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">DDPM：1000 步，β 從 10⁻⁴ 線性到 0.02；U-Net 25.7M 參數；用 ResNet-18 判斷生成圖類別。時間軸以 t<sub>S</sub> 縮放後，各資料集的 φ(t) 曲線形狀相近。Collapse（Eq. 5、Eq. 10）和我們的題目關係不大，可略讀。</p>
+  </section>
+
+  <section>
+    <h2>我們要小心的地方</h2>
+    <div class="callouts">
+      <div class="callout warn"><span class="tag">批判 1 · 理論與壞圖的落差</span><p>理論假設精確的經驗 score；實際網路是平滑過的，而平滑正是 Aithal 說的壞圖來源。speciation 不一定能直接預測壞圖出現的時間，這正是我們要測的。</p></div>
+      <div class="callout warn"><span class="tag">批判 2 · 必須用隨機 sampler</span><p>用確定性 sampler（DDIM）時，x<sub>t</sub> 已經完全決定結果，cloning 沒有意義，「可預測」也只剩計算捷徑。我們用隨機 sampler。</p></div>
+      <div class="callout info"><span class="tag">批判 3 · 兩類假設</span><p>主要分析只處理兩類。MNIST 有 10 類，會有多個大特徵值，可能出現分層的 speciation。建議先用 0/7 重現論文，再擴到 10 類。</p></div>
+      <div class="callout info"><span class="tag">批判 4 · 細節</span><p>Λ 取決於資料縮放（[0, 1] 或 [−1, 1]），計算時要和模型訓練的前處理一致；論文只用第一個 channel 算 Λ。Fig. 6 寫 “one and eight”，附錄寫 “zero and seven”，兩處不一致。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>與我們專案的關係</h2>
+    <ul class="prose">
+      <li>提案第 1 節 RQ2、第 2 節 “dynamical regimes”。</li>
+      <li>提案第 3 節：t<sub>S</sub> = ½ log Λ 與 cloning。</li>
+      <li>提案第 4 節：cloning 上限 P(bad | x<sub>t</sub>)、speciation step ᾱ<sub>t</sub> = 1/Λ。</li>
+      <li>提案第 5 節第 (1) 點：MNIST 的轉折出現在 speciation step 附近。</li>
+    </ul>
+  </section>
+
+  <section class="qa">
+    <h2>簡報可能被問</h2>
+    <details><summary>speciation 跟品質有什麼關係？</summary><div><p>類別在 t<sub>S</sub> 附近才決定，所以「生成成錯誤類別」這種失敗不可能在 t<sub>S</sub> 之前被預測。cloning 可以直接量出每個時間點最多能預測到什麼程度。</p></div></details>
+    <details><summary>理論假設精確 score，你們的模型不是，怎麼辦？</summary><div><p>這就是要測的。如果轉折仍落在 ᾱ<sub>t</sub> = 1/Λ 附近，代表理論在近似 score 下也適用；如果不在，就量出偏差有多大。</p></div></details>
+  </section>
+</article>
+
+<!-- ===================== TEAM READ ===================== -->
+<article class="tab" id="tab-team-read" data-tab="team-read" hidden>
+  <div class="tab-head">
+    <div class="eyebrow">論文精讀</div>
+    <h1>隊友已讀的論文</h1>
+    <p class="lede">放進提案 3.1–3.3 的三篇。兩頁版對它們的描述由 Claude 依摘要和全文摘要寫成，請讀過的隊友確認是否準確。</p>
+  </div>
+
+  <section>
+    <h2>Diffusion Probe: Generated Image Result Prediction Using CNN Probes</h2>
+    <p class="muted small">Bukun Huang, Benlei Cui, et al. · CVPR 2026 · 課程指引 [3]。CVPR 版第一作者是 Bukun Huang；arXiv 版是 Benlei Cui 在前。不是「Bo Cui」。</p>
+    <div class="chips">
+      <a class="chip" href="https://arxiv.org/abs/2602.23783" target="_blank" rel="noopener">arXiv 2602.23783</a>
+      <a class="chip" href="https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Diffusion_Probe_Generated_Image_Result_Prediction_Using_CNN_Probes_CVPR_2026_paper.html" target="_blank" rel="noopener">CVPR Open Access</a>
+      <span class="pill" data-task-ref="t05">確認：未開始</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>提案中的描述</th><th>請確認</th></tr></thead>
+        <tbody>
+          <tr><td>小型 CNN 吃第 5 步（共 25 步）的 cross-attention maps，預測 ImageReward</td><td>步數與輸入正確嗎？</td></tr>
+          <tr><td>Pearson &gt; 0.7、AUC-ROC &gt; 0.9</td><td>數字正確嗎？</td></tr>
+          <tr><td>cross-attention 比 self-attention 好；用於 seed selection 與 prompt rewriting</td><td>描述準確嗎？</td></tr>
+          <tr><td>（未寫入）相關係數是否混合所有 prompt 計算</td><td><strong>若是，第 3 節的批評可同時套用到兩篇</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Improving Sample Quality of Diffusion Models Using Self-Attention Guidance</h2>
+    <p class="muted small">Susung Hong, Gyuseong Lee, Wooseok Jang, Seungryong Kim · ICCV 2023, pp. 7462–7471。第四作者是 Seungryong Kim，不是 Gunhee Kim。</p>
+    <div class="chips">
+      <a class="chip" href="https://openaccess.thecvf.com/content/ICCV2023/html/Hong_Improving_Sample_Quality_of_Diffusion_Models_Using_Self-Attention_Guidance_ICCV_2023_paper.html" target="_blank" rel="noopener">ICCV Open Access</a>
+    </div>
+    <div class="callout info"><span class="tag">提案中的描述</span><p>把模型自己 self-attention 選出的區域模糊化，用兩者的差來引導取樣，不需要訓練；說明內部 attention 可以在取樣時變成品質訊號。</p></div>
+  </section>
+
+  <section>
+    <h2>Diffusion Model Guided Sampling with Pixel-Wise Aleatoric Uncertainty Estimation</h2>
+    <p class="muted small">Michele De Vita, Vasileios Belagiannis · WACV 2025, pp. 3844–3854 · 隊友新增為提案 3.3。Claude 只對照過摘要。</p>
+    <div class="chips">
+      <a class="chip" href="https://arxiv.org/abs/2412.00205" target="_blank" rel="noopener">arXiv 2412.00205</a>
+      <a class="chip" href="https://openaccess.thecvf.com/content/WACV2025/html/De_Vita_Diffusion_Model_Guided_Sampling_with_Pixel-Wise_Aleatoric_Uncertainty_Estimation_WACV_2025_paper.html" target="_blank" rel="noopener">WACV Open Access</a>
+    </div>
+    <div class="callout info"><span class="tag">摘要層級確認過的內容</span><p>在取樣過程中，以去噪 score 在擾動下的變異數估計逐像素的 aleatoric 不確定性，並證明它和雜訊分布的二階導數有關；用它篩掉低品質樣本，以及引導取樣改善 FID，實驗在 CIFAR-10 和 ImageNet。</p></div>
+    <div class="callout ok"><span class="tag">對我們的意義</span><p>它正好是我們第三個免訓練訊號「擾動敏感度」的依據，兩頁版 §4 已引用。「二階導數」這一點也是報告裡可以發揮的數學連結。</p></div>
+  </section>
+</article>
+
+<!-- ===================== DIRECTION ===================== -->
+<article class="tab" id="tab-direction" data-tab="direction" hidden>
+  <div class="tab-head">
+    <div class="eyebrow">專案計畫</div>
+    <h1>研究方向</h1>
+    <p class="lede">問模型自己能不能在早期認出壞圖、靠什麼認出、最早在哪一步，以及這個時間點能不能用理論預測。</p>
+  </div>
+
+  <section>
+    <h2>研究問題</h2>
+    <dl class="role">
+      <dt>RQ1</dt><dd><strong>靠什麼？</strong>免訓練的內部訊號（x̂₀ 穩定度、條件強度、擾動敏感度）能多準確地預測失敗？和用同一批內部狀態訓練的監督式 probe 比差多少？</dd>
+      <dt>RQ2</dt><dd><strong>什麼時候？</strong>每種失敗最早在哪一步變得可預測？這個時間點是否落在 speciation time 附近？</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>壞圖的定義</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>設定</th><th>壞圖</th><th>怎麼判斷</th></tr></thead>
+        <tbody>
+          <tr><td>(i) 高斯混合</td><td>落在 mode 之間（分布外）</td><td>密度低於門檻，可直接算</td></tr>
+          <tr><td>(ii) MNIST（核心）</td><td>類別錯誤、無法辨識</td><td>預訓練分類器 argmax ≠ c，或最高機率 &lt; τ</td></tr>
+          <tr><td>(iii) SD1.5（延伸）</td><td>漏畫物體、數量錯</td><td>開放詞彙偵測器；ImageReward 當次要標籤</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>流程</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><b>取樣</b><ul><li>每個條件很多 seed</li><li>隨機 sampler</li></ul></div>
+      <div class="step"><span class="n">2</span><b>記錄</b><ul><li>每個 checkpoint 存 x̂₀、ε(c)、ε(∅)、中間特徵</li></ul></div>
+      <div class="step"><span class="n">3</span><b>預測</b><ul><li>三個免訓練訊號</li><li>每步一個 probe</li><li>cloning 上限</li></ul></div>
+      <div class="step"><span class="n">4</span><b>評估</b><ul><li>同條件內 AUC 對 t</li><li>top-1-of-N 對 NFE</li><li>轉折點對 speciation</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>三個免訓練訊號</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>訊號</th><th>怎麼算</th><th>對應的失敗解釋</th><th>可用設定</th></tr></thead>
+        <tbody>
+          <tr><td>x̂₀ 穩定度</td><td>x̂₀ 在「到第 t 步為止」的窗口內的變異數（Aithal 的 Hal，改成因果窗口）</td><td>軌跡卡在 mode 之間</td><td>全部</td></tr>
+          <tr><td>條件強度</td><td>‖ε<sub>θ</sub>(x<sub>t</sub>, c) − ε<sub>θ</sub>(x<sub>t</sub>, ∅)‖；SD1.5 另加物體 token 的 cross-attention</td><td>模型「不確定這是 c」</td><td>(ii)(iii)</td></tr>
+          <tr><td>擾動敏感度</td><td>對 x<sub>t</sub> 加小雜訊後 x̂₀ 的變異</td><td>處在決策邊界附近</td><td>全部</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>上限與基準</h2>
+    <div class="callouts">
+      <div class="callout ok"><span class="tag">監督式 probe（上限之一）</span><p>同一批特徵，每步訓練 logistic regression 和小 MLP。它和免訓練訊號的差距，就是「模型不靠監督就能暴露多少資訊」。</p></div>
+      <div class="callout ok"><span class="tag">Cloning 上限（Bayes-optimal）</span><p>對部分軌跡，從同一個 x<sub>t</sub> 複製 k 份、用新雜訊跑完，壞圖比例估出 P(bad | x<sub>t</sub>)。反向過程是 Markov 的，所以任何只看到第 t 步以前的訊號，AUC 都不會超過它（扣除估計誤差）。</p></div>
+      <div class="callout ok"><span class="tag">Oracle best-of-N</span><p>全部生成完再用分類器挑，是選 seed 的天花板。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>理論部分</h2>
+    <div class="formula">
+      <span class="cap">高斯混合 p₀ = Σ π<sub>k</sub> N(μ<sub>k</sub>, Σ<sub>k</sub>)，x<sub>t</sub> = α<sub>t</sub>x₀ + σ<sub>t</sub>ε（α<sub>t</sub> = √ᾱ<sub>t</sub>）。後驗平均分解為各 mode 的加權：</span>
+      <math display="block"><msub><mover><mi>x</mi><mo>^</mo></mover><mn>0</mn></msub><mo>(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><mi>P</mi><mo>(</mo><mi>k</mi><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>)</mo><mspace width="0.2em"></mspace><mi>𝔼</mi><mo>[</mo><msub><mi>x</mi><mn>0</mn></msub><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mi>k</mi><mo>]</mo></math>
+      <math display="block"><mi>P</mi><mo>(</mo><mi>k</mi><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>)</mo><mo>∝</mo><msub><mi>π</mi><mi>k</mi></msub><mspace width="0.2em"></mspace><mi mathvariant="script">N</mi><mo>(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>;</mo><msub><mi>α</mi><mi>t</mi></msub><msub><mi>μ</mi><mi>k</mi></msub><mo>,</mo><msubsup><mi>α</mi><mi>t</mi><mn>2</mn></msubsup><msub><mi>Σ</mi><mi>k</mi></msub><mo>+</mo><msubsup><mi>σ</mi><mi>t</mi><mn>2</mn></msubsup><mi>I</mi><mo>)</mo></math>
+      <math display="block"><mi>𝔼</mi><mo>[</mo><msub><mi>x</mi><mn>0</mn></msub><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mi>k</mi><mo>]</mo><mo>=</mo><msub><mi>μ</mi><mi>k</mi></msub><mo>+</mo><msub><mi>α</mi><mi>t</mi></msub><msub><mi>Σ</mi><mi>k</mi></msub><msup><mrow><mo>(</mo><msubsup><mi>α</mi><mi>t</mi><mn>2</mn></msubsup><msub><mi>Σ</mi><mi>k</mi></msub><mo>+</mo><msubsup><mi>σ</mi><mi>t</mi><mn>2</mn></msubsup><mi>I</mi><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>−</mo><msub><mi>α</mi><mi>t</mi></msub><msub><mi>μ</mi><mi>k</mi></msub><mo>)</mo></math>
+    </div>
+    <ol class="prose">
+      <li>定義 <strong>commitment time</strong>：反向過程中 max<sub>k</sub> P(k | x<sub>t</sub>) 第一次超過 1 − δ 的那一步。</li>
+      <li>比較它的分布與 Biroli 的 speciation step（ᾱ<sub>t</sub> = 1/Λ）。</li>
+      <li>在 MNIST 上用訓練資料（與模型相同縮放）算 Λ，檢查可預測度曲線的轉折是否落在預測的那一步附近。</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>預期結果</h2>
+    <ol class="prose">
+      <li>類別錯誤和無法辨識的 MNIST 樣本在 speciation step 附近變得可預測，cloning 上限在那裡急升，類似 Probe-Select 在 5% 到 20% 之間的跳升。</li>
+      <li>x̂₀ 穩定度最能預測類別之間的樣本，而且在最後幾步之前就有資訊；條件強度最能預測類別錯誤。</li>
+      <li>對這些語意類失敗，免訓練訊號能追到 probe 和上限的一大部分；細節類失敗只在後段可預測。</li>
+      <li>同條件內的相關係數明顯低於混合計算的。</li>
+      <li>如果免訓練訊號幾乎沒有資訊，這也是清楚的答案：早期辨識能力來自外部評分器，不是模型本身。</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>和前人相比，新在哪裡</h2>
+    <ul class="prose">
+      <li>把「模型自己的訊號」和「外部評分器的判斷」分開量。</li>
+      <li>用 cloning 給出每一步的預測上限，而不只報告某個方法的分數。</li>
+      <li>逐種失敗類型畫出可預測度曲線，並與 speciation 理論對時間。</li>
+      <li>在同一條件內評估，避免條件之間的差異撐高分數。</li>
+    </ul>
+  </section>
+</article>
+
+<!-- ===================== DEFAULTS ===================== -->
+<article class="tab" id="tab-defaults" data-tab="defaults" hidden>
+  <div class="tab-head">
+    <div class="eyebrow">專案計畫</div>
+    <h1>實驗設定建議</h1>
+    <p class="lede">起始值，依算力和初步結果調整。標註「沿用」的來自論文原設定，方便對照。</p>
+  </div>
+
+  <section>
+    <h2>模型與資料</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>建議起始值</th><th>依據</th></tr></thead>
+        <tbody>
+          <tr><td>2D 高斯混合</td><td>25 個 mode 排成 5×5 方格，10 萬筆訓練資料，T = 1000，β 從 0.001 線性到 0.2</td><td>沿用 Aithal §4.2、附錄 A.1</td></tr>
+          <tr><td>MNIST 模型</td><td>class-conditional U-Net，T = 500，condition dropout p = 0.1</td><td>沿用 Aithal 附錄 A.3（T = 500）；dropout 為 CFG 常見值</td></tr>
+          <tr><td>Sampler</td><td>DDPM ancestral（隨機）；guidance scale w 當作變數（例如 0、1、3）</td><td>cloning 需要隨機 sampler；w 會改變失敗率</td></tr>
+          <tr><td>壞圖判定</td><td>小型 CNN 分類器（測試準確率 ≥ 99%）；argmax ≠ c 或最高機率 &lt; τ，τ 從 0.9 起調</td><td>我們的定義；報告 τ 的敏感度</td></tr>
+          <tr><td>Biroli 重現</td><td>只取 0 和 7，補零到 32×32，用與模型相同的縮放計算 Λ</td><td>沿用 Biroli 附錄 D.2；論文值 Λ = 7.66</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>記錄與評估</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>建議起始值</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td>每類 seed 數</td><td>200（10 類共 2,000 條軌跡）</td><td>失敗率太低時再加</td></tr>
+          <tr><td>Checkpoint</td><td>每 10 步一個（T = 500 時共 50 個）</td><td>特徵只在 checkpoint 存，省空間</td></tr>
+          <tr><td>x̂₀ 穩定度窗口</td><td>到第 t 步為止的最近 10 步</td><td>必須是因果窗口</td></tr>
+          <tr><td>Cloning</td><td>每類 20 條軌跡 × 10 個 checkpoint × k = 8</td><td>先在 MNIST 上做，太慢就減少 checkpoint</td></tr>
+          <tr><td>主要指標</td><td>同條件內 AUC-ROC（每類算完再平均）、Spearman（訊號對分類器信心）</td><td>另報混合計算的值作對照</td></tr>
+          <tr><td>選 seed</td><td>N = 5、10，報告失敗率對 NFE，加 oracle</td><td>對照 Probe-Select 的 5 選 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>
+
+<!-- ===================== PLAN ===================== -->
+<article class="tab" id="tab-plan" data-tab="plan" hidden>
+  <div class="tab-head">
+    <div class="eyebrow">專案計畫</div>
+    <h1>工作計畫</h1>
+    <p class="lede">從今晚的提案到 12/15 的報告。每一項都可以直接改狀態、填負責人，能編輯此頁的隊員看到同一份。</p>
+  </div>
+  <div class="sync" id="sync-plan" data-state="pending"><span class="led"></span><span class="msg">正在連線團隊進度…</span></div>
+  <div id="plan-phases" style="display:grid;gap:30px"></div>
+</article>
+
+<!-- ===================== RISKS ===================== -->
+<article class="tab" id="tab-risks" data-tab="risks" hidden>
+  <div class="tab-head">
+    <div class="eyebrow">專案計畫</div>
+    <h1>風險與備案</h1>
+    <p class="lede">先想好每個風險出現時的徵兆和備案，報告寫得出結論比計畫完美重要。</p>
+  </div>
+  <section>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>風險</th><th>徵兆</th><th>備案</th></tr></thead>
+        <tbody>
+          <tr><td>MNIST 模型太好，壞圖太少</td><td>失敗率低於 2%，AUC 很不穩</td><td>減少訓練 epoch 或模型大小、用 w = 0、改用信心最低 10% 當壞圖，或用無條件取樣產生更多類間樣本</td></tr>
+          <tr><td>分類器標籤有雜訊</td><td>人工抽查時常見判錯</td><td>兩個分類器一致才算壞圖，並報告 τ 的敏感度</td></tr>
+          <tr><td>Cloning 太花時間</td><td>一個 checkpoint 要跑數小時</td><td>只用子集、粗的 t 網格、k = 8；高斯混合可以直接算</td></tr>
+          <tr><td>時間方向寫錯</td><td>曲線方向和預期相反</td><td>程式內只用 DDPM 索引；為換算寫單元測試（例如 ᾱ 單調、t = T 時 x̂₀ 接近資料平均）</td></tr>
+          <tr><td>10 類不符合兩類理論</td><td>沒有單一轉折</td><td>先做 0/7；10 類時檢查前幾個特徵值是否對應分層轉折</td></tr>
+          <tr><td>SD1.5 延伸做不完</td><td>11/25 時仍未開始</td><td>已標為延伸；只有高斯混合和 MNIST 的結果也是完整報告</td></tr>
+          <tr><td>免訓練訊號幾乎無效</td><td>AUC 接近 0.5</td><td>仍是結論；把重點放在 probe 與上限的差距和時間</td></tr>
+          <tr><td>結果只在 MNIST，外推性被質疑</td><td>簡報時被問</td><td>在討論段落誠實說明；有時間就做小規模 SD1.5</td></tr>
+          <tr><td>簡報日期不確定</td><td>指引寫 11/18、11/25，又寫 12/4</td><td>向 TA 確認，以較早的日期準備</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>
+
+<!-- ===================== PROPOSAL ===================== -->
+<article class="tab" id="tab-proposal" data-tab="proposal" hidden>
+  <div class="tab-head">
+    <div class="eyebrow">提案與簡報</div>
+    <h1>提案建議</h1>
+    <p class="lede">「兩頁版」是符合頁數限制、建議交出的版本（<code>proposal_2page.tex</code>）。§1–§5 分頁是較長的完整版（<code>proposal_sec1-3.tex</code>、<code>proposal_sec4-5.tex</code>），留作寫報告時的參考。每頁都有英文全文（排版近似 PDF）、中文重點和可複製的 LaTeX。</p>
+  </div>
+
+  <div class="subtabs" role="tablist" aria-label="提案章節" id="proposal-subtabs">
+    <button type="button" role="tab" id="pt-final" data-sub="final" aria-controls="pp-final" aria-selected="true">兩頁版（建議交這版）</button>
+    <button type="button" role="tab" id="pt-check" data-sub="check" aria-controls="pp-check" aria-selected="false" tabindex="-1">對照與檢查</button>
+    <button type="button" role="tab" id="pt-s1" data-sub="s1" aria-controls="pp-s1" aria-selected="false" tabindex="-1">§1 研究問題</button>
+    <button type="button" role="tab" id="pt-s2" data-sub="s2" aria-controls="pp-s2" aria-selected="false" tabindex="-1">§2 動機</button>
+    <button type="button" role="tab" id="pt-s3" data-sub="s3" aria-controls="pp-s3" aria-selected="false" tabindex="-1">§3 相關研究</button>
+    <button type="button" role="tab" id="pt-s4" data-sub="s4" aria-controls="pp-s4" aria-selected="false" tabindex="-1">§4 方法</button>
+    <button type="button" role="tab" id="pt-s5" data-sub="s5" aria-controls="pp-s5" aria-selected="false" tabindex="-1">§5 預期結果</button>
+    <button type="button" role="tab" id="pt-refs" data-sub="refs" aria-controls="pp-refs" aria-selected="false" tabindex="-1">參考文獻</button>
+    <button type="button" role="tab" id="pt-ai" data-sub="ai" aria-controls="pp-ai" aria-selected="false" tabindex="-1">AI 使用聲明</button>
+  </div>
+
+  <!-- ---------- Check ---------- -->
+  <section class="subpanel" role="tabpanel" id="pp-check" data-sub="check" aria-labelledby="pt-check">
+    <h2>對照指引第 4 節</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>指引要求</th><th>章節</th><th class="num">英文字數</th><th>要寫到的重點</th></tr></thead>
+        <tbody>
+          <tr><td>(a) 研究問題</td><td><a href="#proposal-s1">§1</a></td><td class="num" data-wc="s1"></td><td>主問題加 RQ1（靠什麼）、RQ2（什麼時候）；壞圖用具體失敗類型定義</td></tr>
+          <tr><td>(b) 為什麼重要</td><td><a href="#proposal-s2">§2</a></td><td class="num" data-wc="s2"></td><td>seed 影響大（0.49 → 1.59）、省計算（36%）；分清模型與評分器</td></tr>
+          <tr><td>(c) 相關研究</td><td><a href="#proposal-s3">§3</a></td><td class="num" data-wc="s3"></td><td>保留草稿現有小節；三篇精讀各一節（3.4–3.6），每節最後一句點出不足；3.7 研究缺口</td></tr>
+          <tr><td>(d) 方法</td><td><a href="#proposal-s4">§4</a></td><td class="num" data-wc="s4"></td><td>三層設定、三個訊號、probe、cloning 上限、同條件內評估、理論、里程碑</td></tr>
+          <tr><td>(e) 預期結果</td><td><a href="#proposal-s5">§5</a></td><td class="num" data-wc="s5"></td><td>四點可被推翻的預期，以及假設不成立時的結論</td></tr>
+          <tr><td colspan="2"><strong>完整版合計</strong></td><td class="num" data-wc="all"></td><td class="muted">太長，實際編譯會超過兩頁</td></tr>
+          <tr><td colspan="2"><strong><a href="#proposal-final">兩頁版</a></strong></td><td class="num" data-wc="final"></td><td class="muted">比目前已在兩頁內的草稿再短一點，建議交這版</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>交出前檢查</h2>
+    <ul class="prose">
+      <li>正文 ≤ 2 頁（不含參考文獻），使用 ICLR 2027 模板。</li>
+      <li>引用名稱：Diffusion Probe 寫 Huang et al.（不是 Bo Cui）；SAG 第四作者是 Seungryong Kim，頁碼 7462–7471。</li>
+      <li>刪掉草稿中的佔位文字（第 5 節和 AI Use Statement 的 “asdfasdf”、“asdsad”）。</li>
+      <li>放入 AI 使用聲明（見「AI 使用聲明」分頁），依實際情況修改。</li>
+      <li>每篇核心論文都有隊友回原文核對過（見<a href="#plan">工作計畫</a> P0）。</li>
+      <li>在 Google Sheet 登記隊伍。</li>
+    </ul>
+
+    <h2>超過兩頁時的刪減順序</h2>
+    <ol class="prose">
+      <li>§5 第 (4) 點。</li>
+      <li>§4 的 Milestones 段落。</li>
+      <li>3.4 中 SD3.5-Large 在 5% 時的數字（從 “on SD3.5-Large” 起的半句）。</li>
+      <li>3.5 中各資料集窗口的細節，只留 “The window is chosen by hand for each dataset”。</li>
+    </ol>
+  </section>
+
+  <!-- ---------- Two-page version ---------- -->
+  <section class="subpanel" role="tabpanel" id="pp-final" data-sub="final" aria-labelledby="pt-final" hidden>
+    <div class="chips"><span class="chip">建議交這一版</span><span class="chip" data-wc-chip="final"></span><span class="chip">proposal_2page.tex</span></div>
+    <div class="callout ok"><span class="tag">這一版做了什麼</span><p>保留你們的章節標題和 3.1–3.5 的結構（含你們新增的 3.3 De Vita &amp; Belagiannis），整體比目前已經塞進兩頁的草稿再短一點。省下的篇幅用來補上 RQ、可以執行的方法，以及和方法一致的預期結果。其他分頁的 §1–§5 是完整版，留作報告時的參考。</p></div>
+
+    <h2>目前 PDF 需要修的地方</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>位置</th><th>問題</th><th>兩頁版怎麼處理</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>§4</td><td>還是舊草稿：「combine previous methods」與研究問題不符，還留著一個空的第 4 點</td><td>保留原本的四點編號清單和長度，每點一行：MNIST 與壞圖定義、三個訊號、probe 與上限、對照 speciation</td></tr>
+          <tr><td>2</td><td>§5</td><td>第二句提到 speciation step 和 cloning ceiling，但全文沒有介紹（Biroli 已刪、§4 沒寫）</td><td>§4 第 3、4 點帶出 cloning 上限和 Biroli 的 speciation；§5 重寫成三句</td></tr>
+          <tr><td>3</td><td>§1</td><td>只有一句題目，沒有子問題或實驗設計</td><td>加一句設計和 RQ1、RQ2</td></tr>
+          <tr><td>4</td><td>§2</td><td>第一句斷掉（“models release Due to”）；“restrict the model's generation” 偏離題目</td><td>改寫成 seed 影響、省計算、評分器與模型的差別</td></tr>
+          <tr><td>5</td><td>3.2</td><td>只用 cross-attention（不是 hidden states）、第 5 步（不是 20–30%）、用途是選 seed 和改寫 prompt；作者寫成 Cui et al.，CVPR 版與課程指引是 Huang et al.</td><td>修正描述，引用改成 Huang et al.</td></tr>
+          <tr><td>6</td><td>3.4、3.5、AI 聲明</td><td>文法：“This paper tap … and train”、“This paper show”、“LLMs was used to to”</td><td>全部改正</td></tr>
+          <tr><td>7</td><td>3.3</td><td>已對照 WACV 2025 摘要，描述正確</td><td>精簡成兩句，並在 §4 的第三個訊號引用它</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="manuscript" data-ms="final">
+      <h3><span class="no">1</span>Research Question Planned to Work with</h3>
+      <p>Our research question will be: <strong>Can a diffusion model recognize its own bad generations?</strong> We fix the condition (a class label or a prompt), vary only the random seed, and ask whether signals computed inside the model early in the reverse process predict whether the final sample will fail. We study two sub-questions. <strong>RQ1:</strong> how well do training-free internal signals predict failure, compared with a supervised probe on the same internal states? <strong>RQ2:</strong> at which step does each failure type become predictable, and does this match the step at which theory says a trajectory commits to a class?</p>
+
+      <h3><span class="no">2</span>The Importance of the Question and the Motivation</h3>
+      <p>Sample quality varies strongly across random seeds: on Stable Diffusion 2, the average ImageReward of five seeds of a prompt is 0.49, while the best of the five, chosen early, reaches 1.59 <span class="cite">(Guo et al., 2026)</span>. Users therefore generate many candidates and discard most of them, and recognizing failures early would save most of this computation. Existing early predictors, however, learn from external evaluators, so they show that an evaluator’s judgment can be read off early, not that the model itself signals its failures.</p>
+
+      <h3><span class="no">3</span>A Thorough Investigation of Relevant Prior Work</h3>
+      <h4><span class="no">3.1</span>Improving Sample Quality of Diffusion Models Using Self-Attention Guidance <span class="cite">(Hong et al., 2023)</span></h4>
+      <p>This paper blurs the regions selected by the model’s own self-attention maps and guides sampling with the difference, improving sample quality without training. It shows that internal attention can serve as a quality signal during sampling.</p>
+      <h4><span class="no">3.2</span>Diffusion Probe: Generated Image Result Prediction Using CNN Probes <span class="cite">(Huang et al., 2026)</span></h4>
+      <p>This paper trains a small CNN on cross-attention maps from step 5 of 25 to predict the final ImageReward, reaching a Pearson correlation above 0.7 and AUC-ROC above 0.9, and uses it for seed selection and prompt rewriting. The probe has to be trained on scores from an external evaluator.</p>
+      <h4><span class="no">3.3</span>Diffusion Model Guided Sampling with Pixel-Wise Aleatoric Uncertainty Estimation <span class="cite">(De Vita &amp; Belagiannis, 2025)</span></h4>
+      <p>This paper estimates pixel-wise uncertainty during sampling as the variance of the denoising scores under perturbations designed for diffusion models, relates it to the second-order derivative of the noise distribution, and uses it to filter low-quality samples and to guide sampling on CIFAR-10 and ImageNet. It needs no extra quality predictor.</p>
+      <h4><span class="no">3.4</span>Toward Early Quality Assessment of Text-to-Image Diffusion Models <span class="cite">(Guo et al., 2026)</span></h4>
+      <p>This paper trains one probe per evaluator on denoiser features taken at 20% of the trajectory. ImageReward and BLIP-ITM are predicted with a Spearman correlation of 0.98–0.99 and CLIPScore and HPS with 0.64–0.82, while on SD3.5-Large the correlation for ImageReward is only 0.29 at 5% of the trajectory. Without its text-alignment loss the correlation drops to 0.66, and the paper does not state whether it is computed within a prompt or pooled across prompts.</p>
+      <h4><span class="no">3.5</span>Understanding Hallucinations in Diffusion Models through Mode Interpolation <span class="cite">(Aithal et al., 2024)</span></h4>
+      <p>This paper shows that diffusion models hallucinate by <em>mode interpolation</em>: the learned score smooths the sharp jumps of the true score between modes, so some samples land between modes, which never happens with the true score. Such samples are detected by the variance of <math><msub><mover><mi>x</mi><mo>^</mo></mover><mn>0</mn></msub></math> over a window of steps (over 95% removed on synthetic data, 80% on images of hands), but the window is chosen by hand for each dataset and the signal is not compared with supervised probes.</p>
+
+      <h3><span class="no">4</span>Planned Approach</h3>
+      <ol class="ms-list">
+        <li>Train a class-conditional DDPM on MNIST; a sample is bad if a classifier rejects it.</li>
+        <li>At each step, compute <math><msub><mover><mi>x</mi><mo>^</mo></mover><mn>0</mn></msub></math> variance, condition strength and perturbation sensitivity.</li>
+        <li>Compare them with a per-step probe and a cloning ceiling using within-class AUC.</li>
+        <li>Match when failures become predictable to the speciation time <span class="cite">(Biroli et al., 2024)</span>.</li>
+      </ol>
+
+      <h3><span class="no">5</span>Expectations</h3>
+      <p>We expect wrong-class MNIST samples to become predictable near the speciation step, where the ceiling rises sharply, and fine-detail failures only late. We expect the training-free signals to reach a large part of the probe’s accuracy for these early failures. If they carry little information, that is also an answer: early recognition would then come from external evaluators, not from the model itself.</p>
+
+      <h3>AI Use Statement</h3>
+      <p>LLMs were used to search for related work, verify citation metadata, summarise papers, and draft parts of this proposal. All text and claims were reviewed by the authors against the original papers.</p>
+    </div>
+
+    <div class="callout warn"><span class="tag">貼上前注意</span>
+      <ul>
+        <li>引用 key 用的是 <code>references.bib</code> 的命名（例如 <code>huang2026diffusionprobe</code>、<code>devita2025uncertainty</code>）。你們的 .bib 若用不同的 key，請替換，或直接改用 <code>references.bib</code>。</li>
+        <li>§5 和 §4 現在引用 Biroli et al.，參考文獻要包含它；參考文獻不算頁數。</li>
+        <li>貼上後編譯一次，確認正文仍在兩頁內。</li>
+      </ul>
+    </div>
+
+    <details class="latex"><summary>LaTeX 原始碼（proposal_2page.tex 全文）</summary>
+      <div class="copy-block"><pre id="tex-final">\section{Research Question Planned to Work with}
+
+Our research question will be: \textbf{Can a diffusion model recognize its own bad generations?}
+We fix the condition (a class label or a prompt), vary only the random seed, and ask whether signals computed inside the model early in the reverse process predict whether the final sample will fail.
+We study two sub-questions.
+\textbf{RQ1:} how well do training-free internal signals predict failure, compared with a supervised probe on the same internal states?
+\textbf{RQ2:} at which step does each failure type become predictable, and does this match the step at which theory says a trajectory commits to a class?
+
+\section{The Importance of the Question and the Motivation}
+
+Sample quality varies strongly across random seeds: on Stable Diffusion 2, the average ImageReward of five seeds of a prompt is 0.49, while the best of the five, chosen early, reaches 1.59 \citep{guo2026early}.
+Users therefore generate many candidates and discard most of them, and recognizing failures early would save most of this computation.
+Existing early predictors, however, learn from external evaluators, so they show that an evaluator's judgment can be read off early, not that the model itself signals its failures.
+
+\section{A Thorough Investigation of Relevant Prior Work}
+
+\subsection{Improving Sample Quality of Diffusion Models Using Self-Attention Guidance \citep{hong2023sag}}
+This paper blurs the regions selected by the model's own self-attention maps and guides sampling with the difference, improving sample quality without training.
+It shows that internal attention can serve as a quality signal during sampling.
+
+\subsection{Diffusion Probe: Generated Image Result Prediction Using CNN Probes \citep{huang2026diffusionprobe}}
+This paper trains a small CNN on cross-attention maps from step 5 of 25 to predict the final ImageReward, reaching a Pearson correlation above 0.7 and AUC-ROC above 0.9, and uses it for seed selection and prompt rewriting.
+The probe has to be trained on scores from an external evaluator.
+
+\subsection{Diffusion Model Guided Sampling with Pixel-Wise Aleatoric Uncertainty Estimation \citep{devita2025uncertainty}}
+This paper estimates pixel-wise uncertainty during sampling as the variance of the denoising scores under perturbations designed for diffusion models, relates it to the second-order derivative of the noise distribution, and uses it to filter low-quality samples and to guide sampling on CIFAR-10 and ImageNet.
+It needs no extra quality predictor.
+
+\subsection{Toward Early Quality Assessment of Text-to-Image Diffusion Models \citep{guo2026early}}
+This paper trains one probe per evaluator on denoiser features taken at 20\% of the trajectory.
+ImageReward and BLIP-ITM are predicted with a Spearman correlation of 0.98--0.99 and CLIPScore and HPS with 0.64--0.82, while on SD3.5-Large the correlation for ImageReward is only 0.29 at 5\% of the trajectory.
+Without its text-alignment loss the correlation drops to 0.66, and the paper does not state whether it is computed within a prompt or pooled across prompts.
+
+\subsection{Understanding Hallucinations in Diffusion Models through Mode Interpolation \citep{aithal2024hallucination}}
+This paper shows that diffusion models hallucinate by \emph{mode interpolation}: the learned score smooths the sharp jumps of the true score between modes, so some samples land between modes, which never happens with the true score.
+Such samples are detected by the variance of $\hat{x}_0$ over a window of steps (over 95\% removed on synthetic data, 80\% on images of hands), but the window is chosen by hand for each dataset and the signal is not compared with supervised probes.
+
+\section{Planned Approach}
+
+\begin{enumerate}
+    \item Train a class-conditional DDPM on MNIST; a sample is bad if a classifier rejects it.
+    \item At each step, compute $\hat{x}_0$ variance, condition strength and perturbation sensitivity.
+    \item Compare them with a per-step probe and a cloning ceiling using within-class AUC.
+    \item Match when failures become predictable to the speciation time \citep{biroli2024dynamical}.
+\end{enumerate}
+
+\section{Expectations}
+
+We expect wrong-class MNIST samples to become predictable near the speciation step, where the ceiling rises sharply, and fine-detail failures only late.
+We expect the training-free signals to reach a large part of the probe's accuracy for these early failures.
+If they carry little information, that is also an answer: early recognition would then come from external evaluators, not from the model itself.
+
+\section*{AI Use Statement}
+
+LLMs were used to search for related work, verify citation metadata, summarise papers, and draft parts of this proposal.
+All text and claims were reviewed by the authors against the original papers.</pre><button class="btn" type="button" data-copy="tex-final">複製</button></div>
+    </details>
+  </section>
+
+  <!-- ---------- §1 ---------- -->
+  <section class="subpanel" role="tabpanel" id="pp-s1" data-sub="s1" aria-labelledby="pt-s1" hidden>
+    <div class="chips"><span class="chip">對應指引 (a)</span><span class="chip" data-wc-chip="s1"></span><span class="chip">proposal_sec1-3.tex</span></div>
+    <div class="manuscript" data-ms="s1">
+      <h3><span class="no">1</span>Research Question</h3>
+      <p>Our research question is: <strong>Can a diffusion model recognize its own bad generations?</strong> We fix the condition (a class label or a text prompt), vary only the random seed, and ask whether signals computed <em>inside</em> the model during the early part of the reverse process predict whether the final sample will fail. We define “bad” by concrete failure types that can be checked automatically (e.g., the wrong class, an unrecognizable sample, or a missing object), rather than only by a learned reward score, so the answer can differ by failure type. We study two sub-questions:</p>
+      <ul>
+        <li><strong>RQ1 (Which signals?)</strong> How well do training-free internal signals, such as the stability of the predicted clean image <math><msub><mover><mi>x</mi><mo>^</mo></mover><mn>0</mn></msub></math> across steps and the strength of the conditioning, predict failure, compared with a supervised probe trained on the same internal states?</li>
+        <li><strong>RQ2 (When?)</strong> At which step does each failure type become predictable, and does this match the speciation time at which diffusion theory says a trajectory commits to a class <span class="cite">(Biroli et al., 2024)</span>?</li>
+      </ul>
+    </div>
+    <div class="callout info"><span class="tag">中文重點</span>
+      <ul>
+        <li>主問題照課程原題寫，再說清楚實驗設計：固定條件、只換 seed、看反向過程早期的<strong>模型內部</strong>訊號。</li>
+        <li>「壞圖」用可以自動判斷的具體失敗類型定義（Q1 的決定），所以不同失敗可以有不同答案。</li>
+        <li>RQ1 問「靠什麼」：免訓練訊號和監督式 probe 比差多少。RQ2 問「什麼時候」：是否對得上 speciation time。</li>
+      </ul>
+    </div>
+    <details class="latex"><summary>LaTeX 原始碼</summary>
+      <div class="copy-block"><pre id="tex-s1">\section{Research Question}
+
+Our research question is: \textbf{Can a diffusion model recognize its own bad generations?}
+We fix the condition (a class label or a text prompt), vary only the random seed, and ask whether signals computed \emph{inside} the model during the early part of the reverse process predict whether the final sample will fail.
+We define ``bad'' by concrete failure types that can be checked automatically (e.g., the wrong class, an unrecognizable sample, or a missing object), rather than only by a learned reward score, so the answer can differ by failure type.
+We study two sub-questions:
+\begin{itemize}
+    \item \textbf{RQ1 (Which signals?)} How well do training-free internal signals, such as the stability of the predicted clean image $\hat{x}_0$ across steps and the strength of the conditioning, predict failure, compared with a supervised probe trained on the same internal states?
+    \item \textbf{RQ2 (When?)} At which step does each failure type become predictable, and does this match the speciation time at which diffusion theory says a trajectory commits to a class \citep{biroli2024dynamical}?
+\end{itemize}</pre><button class="btn" type="button" data-copy="tex-s1">複製</button></div>
+    </details>
+  </section>
+
+  <!-- ---------- §2 ---------- -->
+  <section class="subpanel" role="tabpanel" id="pp-s2" data-sub="s2" aria-labelledby="pt-s2" hidden>
+    <div class="chips"><span class="chip">對應指引 (b)</span><span class="chip" data-wc-chip="s2"></span><span class="chip">proposal_sec1-3.tex</span></div>
+    <div class="manuscript" data-ms="s2">
+      <h3><span class="no">2</span>Importance and Motivation</h3>
+      <p>The quality of a sample depends strongly on the random seed: on Stable Diffusion 2, the average ImageReward over five seeds of a prompt is 0.49, while the best of the five, chosen early, reaches 1.59 <span class="cite">(Guo et al., 2026)</span>. In practice users generate many candidates and keep the best, so most of the sampling cost is spent on samples that are thrown away; predicting failure at 20% of the trajectory and continuing only one of five seeds cuts the expected cost to about 36% <span class="cite">(Guo et al., 2026)</span>.</p>
+      <p>The question is also scientific: probes trained on external evaluators such as ImageReward <span class="cite">(Xu et al., 2023)</span> show that the evaluator’s judgment can be read off early, not that the model itself signals its failure. Whether it does, and whether the timing follows the dynamical regimes of <span class="cite">Biroli et al. (2024)</span>, links the empirical behaviour of diffusion models to the mathematics of denoising.</p>
+    </div>
+    <div class="callout info"><span class="tag">中文重點</span>
+      <ul>
+        <li>實務面：seed 影響很大（SD2 上 5 個 seed 平均 0.49，提早挑出的最好那個 1.59）；在 20% 時打分、5 選 1，成本降到約 36%。數字都來自 Probe-Select 的 Table 2 和 Eq. 8。</li>
+        <li>科學面：現有 probe 學的是外部評分器，證明的是「評分器的判斷可以提早讀出」，不是「模型自己知道」。</li>
+        <li>最後一句把題目接到 Biroli 的理論，凸顯這門數學課的角度。</li>
+      </ul>
+    </div>
+    <details class="latex"><summary>LaTeX 原始碼</summary>
+      <div class="copy-block"><pre id="tex-s2">\section{Importance and Motivation}
+
+The quality of a sample depends strongly on the random seed: on Stable Diffusion 2, the average ImageReward over five seeds of a prompt is 0.49, while the best of the five, chosen early, reaches 1.59 \citep{guo2026early}.
+In practice users generate many candidates and keep the best, so most of the sampling cost is spent on samples that are thrown away; predicting failure at 20\% of the trajectory and continuing only one of five seeds cuts the expected cost to about 36\% \citep{guo2026early}.
+
+The question is also scientific: probes trained on external evaluators such as ImageReward \citep{xu2023imagereward} show that the evaluator's judgment can be read off early, not that the model itself signals its failure.
+Whether it does, and whether the timing follows the dynamical regimes of \citet{biroli2024dynamical}, links the empirical behaviour of diffusion models to the mathematics of denoising.</pre><button class="btn" type="button" data-copy="tex-s2">複製</button></div>
+    </details>
+  </section>
+
+  <!-- ---------- §3 ---------- -->
+  <section class="subpanel" role="tabpanel" id="pp-s3" data-sub="s3" aria-labelledby="pt-s3" hidden>
+    <div class="chips"><span class="chip">對應指引 (c)</span><span class="chip" data-wc-chip="s3"></span><span class="chip">proposal_sec1-3.tex</span></div>
+    <div class="callout info"><span class="tag">放在哪裡</span><p>三篇精讀各成一個小節，接在你們草稿現有的小節之後，最後加一節研究缺口。LaTeX 會自動編號：前面若有 3.1–3.3，這三篇就是 3.4–3.6，研究缺口是 3.7。不想讓缺口有編號，可改用 <code>\subsection*{Research Gap}</code>。</p></div>
+    <div class="manuscript" data-ms="s3">
+      <h3><span class="no">3</span>Prior Work</h3>
+      <div class="ms-placeholder">3.1–3.3　你們草稿中現有的小節（Hong et al.、Huang et al. …），保留不動</div>
+      <h4><span class="no">3.4</span>Toward Early Quality Assessment of Text-to-Image Diffusion Models <span class="cite">(Guo et al., 2026)</span></h4>
+      <p><span class="cite">Guo et al. (2026)</span> tap one denoiser block at 20% of the trajectory and train one probe per evaluator, with a ranking loss and a text-alignment loss, on 500k trajectories per model. Layout- and semantics-driven evaluators (ImageReward, BLIP-ITM) reach a Spearman correlation of 0.98–0.99 and texture-sensitive ones (CLIPScore, HPS) 0.64–0.82; on SD3.5-Large the correlation is weak at 5% of the trajectory (0.29 for ImageReward) and rises sharply by 20%. Without the text-alignment loss the correlation drops from 0.99 to 0.66, and the paper does not say whether it is computed across seeds of one prompt or pooled across prompts; if pooled, part of it reflects differences between prompts, not seeds. Like Diffusion Probe, the probe learns from external evaluator scores, so it shows what an evaluator can read early rather than what the model itself signals.</p>
+      <h4><span class="no">3.5</span>Understanding Hallucinations in Diffusion Models through Mode Interpolation <span class="cite">(Aithal et al., 2024)</span></h4>
+      <p><span class="cite">Aithal et al. (2024)</span> show that diffusion models hallucinate by <em>mode interpolation</em>: the learned score is a smooth approximation of the true score, which jumps sharply between modes, so some samples land between modes; sampling with the true score of a Gaussian mixture produces no such samples. Hallucinations can be detected by the variance of <math><msub><mover><mi>x</mi><mo>^</mo></mover><mn>0</mn></msub></math> over a window of steps, removing 95–96% of them while keeping 95–98% of in-support samples on synthetic data, and 80% (keeping 81%) on generated images of hands. The window is chosen by hand for each dataset: the last 15–20 steps for low-dimensional Gaussians, steps 850–700 of 1000 for synthetic shapes, and steps 150–100 of 500 for MNIST; the authors note that choosing it is key to detection. This is direct evidence that a diffusion model carries a training-free signal of its own failures, but the signal has not been compared with supervised probes or traced over the whole reverse process.</p>
+      <h4><span class="no">3.6</span>Dynamical Regimes of Diffusion Models <span class="cite">(Biroli et al., 2024)</span></h4>
+      <p><span class="cite">Biroli et al. (2024)</span> show, for an Ornstein–Uhlenbeck diffusion with the exact empirical score in high dimension, that backward trajectories first behave like noise, commit to a class at the <em>speciation time</em> <math><msub><mi>t</mi><mi>S</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>log</mi><mi>Λ</mi></math>, where <math><mi>Λ</mi></math> is the largest eigenvalue of the data covariance, and finally collapse onto training points. They detect speciation by <em>cloning</em>: two copies continued from the same <math><msub><mi>x</mi><mi>t</mi></msub></math> with independent noise end in the same class with a probability that rises from 1/2 to 1 around <math><msub><mi>t</mi><mi>S</mi></msub></math>, as confirmed on two-class subsets of MNIST, CIFAR-10, ImageNet and LSUN. Under its assumptions, the theory predicts when class-level outcomes are decided, which gives a testable prediction for when such failures can first be recognized.</p>
+      <h4><span class="no">3.7</span>Research Gap</h4>
+      <p>No work we found separates what the model itself signals from what an external evaluator can read early, or measures, per failure type, how predictability grows over the reverse process and relates its onset to the speciation time. Our project addresses both.</p>
+    </div>
+    <div class="callout info"><span class="tag">中文重點</span>
+      <ul>
+        <li><strong>3.4 Probe-Select：</strong>做法與數字；兩個批判：0.99 可能混算了 prompt、和 Diffusion Probe 一樣學外部評分器。最後一句點出它量的是評分器，不是模型本身。詳見<a href="#probe-select">Probe-Select 分頁</a>。</li>
+        <li><strong>3.5 Mode Interpolation：</strong>壞圖的成因、x̂₀ 變異度偵測、窗口每個資料集手動挑。最後一句點出它沒跟 probe 比、也沒掃過整個反向過程。詳見<a href="#aithal">Mode Interpolation 分頁</a>。</li>
+        <li><strong>3.6 Dynamical Regimes：</strong>三階段、t<sub>S</sub> = ½ log Λ、cloning。最後一句說明理論給出可檢驗的預測。詳見<a href="#biroli">Dynamical Regimes 分頁</a>。</li>
+        <li><strong>3.7 研究缺口：</strong>每篇的不足已寫在各小節最後一句，這裡只用兩句收尾。</li>
+      </ul>
+    </div>
+    <details class="latex"><summary>LaTeX 原始碼（3.4–3.7，接在現有小節之後）</summary>
+      <div class="copy-block"><pre id="tex-s3">% ---- The three papers read in depth. LaTeX numbers them after the existing subsections (3.4-3.6 when three come before). ----
+\subsection{Toward Early Quality Assessment of Text-to-Image Diffusion Models \citep{guo2026early}}
+\citet{guo2026early} tap one denoiser block at 20\% of the trajectory and train one probe per evaluator, with a ranking loss and a text-alignment loss, on 500k trajectories per model.
+Layout- and semantics-driven evaluators (ImageReward, BLIP-ITM) reach a Spearman correlation of 0.98--0.99 and texture-sensitive ones (CLIPScore, HPS) 0.64--0.82; on SD3.5-Large the correlation is weak at 5\% of the trajectory (0.29 for ImageReward) and rises sharply by 20\%.
+Without the text-alignment loss the correlation drops from 0.99 to 0.66, and the paper does not say whether it is computed across seeds of one prompt or pooled across prompts; if pooled, part of it reflects differences between prompts, not seeds.
+Like Diffusion Probe, the probe learns from external evaluator scores, so it shows what an evaluator can read early rather than what the model itself signals.
+
+\subsection{Understanding Hallucinations in Diffusion Models through Mode Interpolation \citep{aithal2024hallucination}}
+\citet{aithal2024hallucination} show that diffusion models hallucinate by \emph{mode interpolation}: the learned score is a smooth approximation of the true score, which jumps sharply between modes, so some samples land between modes; sampling with the true score of a Gaussian mixture produces no such samples.
+Hallucinations can be detected by the variance of $\hat{x}_0$ over a window of steps, removing 95--96\% of them while keeping 95--98\% of in-support samples on synthetic data, and 80\% (keeping 81\%) on generated images of hands.
+The window is chosen by hand for each dataset: the last 15--20 steps for low-dimensional Gaussians, steps 850--700 of 1000 for synthetic shapes, and steps 150--100 of 500 for MNIST; the authors note that choosing it is key to detection.
+This is direct evidence that a diffusion model carries a training-free signal of its own failures, but the signal has not been compared with supervised probes or traced over the whole reverse process.
+
+\subsection{Dynamical Regimes of Diffusion Models \citep{biroli2024dynamical}}
+\citet{biroli2024dynamical} show, for an Ornstein--Uhlenbeck diffusion with the exact empirical score in high dimension, that backward trajectories first behave like noise, commit to a class at the \emph{speciation time} $t_S = \tfrac{1}{2}\log\Lambda$, where $\Lambda$ is the largest eigenvalue of the data covariance, and finally collapse onto training points.
+They detect speciation by \emph{cloning}: two copies continued from the same $x_t$ with independent noise end in the same class with a probability that rises from 1/2 to 1 around $t_S$, as confirmed on two-class subsets of MNIST, CIFAR-10, ImageNet and LSUN.
+Under its assumptions, the theory predicts when class-level outcomes are decided, which gives a testable prediction for when such failures can first be recognized.
+
+\subsection{Research Gap}
+No work we found separates what the model itself signals from what an external evaluator can read early, or measures, per failure type, how predictability grows over the reverse process and relates its onset to the speciation time.
+Our project addresses both.</pre><button class="btn" type="button" data-copy="tex-s3">複製</button></div>
+    </details>
+    <details class="latex"><summary>選用：3.1、3.2 的建議修正版</summary>
+      <div class="manuscript" style="margin: 0 12px 12px">
+        <h4><span class="no">3.1</span>Improving Sample Quality of Diffusion Models Using Self-Attention Guidance <span class="cite">(Hong et al., 2023)</span></h4>
+        <p>Self-Attention Guidance blurs the regions selected by the model’s own self-attention maps and guides sampling with the difference, improving sample quality without training. It shows that the model’s internal attention can be turned into a quality signal during sampling.</p>
+        <h4><span class="no">3.2</span>Diffusion Probe: Generated Image Result Prediction Using CNN Probes <span class="cite">(Huang et al., 2026)</span></h4>
+        <p><span class="cite">Huang et al. (2026)</span> train a small CNN on cross-attention maps from step 5 of 25 to predict ImageReward, reaching a Pearson correlation above 0.7 and AUC-ROC above 0.9. Cross-attention is more predictive than self-attention, and the probe is used for seed selection and prompt rewriting. The probe is trained on external evaluator scores.</p>
+      </div>
+      <div class="callout warn" style="margin: 0 12px 12px"><span class="tag">修正了草稿的哪些地方</span>
+        <ul>
+          <li>3.2 的引用改成 Huang et al.（CVPR 版第一作者），不是 Cui et al.。</li>
+          <li>Diffusion Probe 只用 cross-attention maps；「hidden states」是 Probe-Select 用的。</li>
+          <li>時間點是第 5 步（共 25 步），不是「20% 到 30%」；用途是挑 seed 和改寫 prompt。</li>
+        </ul>
+      </div>
+      <div class="copy-block"><pre id="tex-s3-opt">\subsection{Improving Sample Quality of Diffusion Models Using Self-Attention Guidance \citep{hong2023sag}}
+Self-Attention Guidance blurs the regions selected by the model's own self-attention maps and guides sampling with the difference, improving sample quality without training.
+It shows that the model's internal attention can be turned into a quality signal during sampling.
+
+\subsection{Diffusion Probe: Generated Image Result Prediction Using CNN Probes \citep{huang2026diffusionprobe}}
+\citet{huang2026diffusionprobe} train a small CNN on cross-attention maps from step 5 of 25 to predict ImageReward, reaching a Pearson correlation above 0.7 and AUC-ROC above 0.9.
+Cross-attention is more predictive than self-attention, and the probe is used for seed selection and prompt rewriting.
+The probe is trained on external evaluator scores.</pre><button class="btn" type="button" data-copy="tex-s3-opt">複製</button></div>
+    </details>
+  </section>
+
+  <!-- ---------- §4 ---------- -->
+  <section class="subpanel" role="tabpanel" id="pp-s4" data-sub="s4" aria-labelledby="pt-s4" hidden>
+    <div class="chips"><span class="chip">對應指引 (d)</span><span class="chip" data-wc-chip="s4"></span><span class="chip">proposal_sec4-5.tex</span></div>
+    <div class="manuscript" data-ms="s4">
+      <h3><span class="no">4</span>Planned Approach</h3>
+      <p><span class="para-head">Settings.</span> (i) A Gaussian mixture, where the true score and the posterior over modes are known in closed form; we compare sampling with the true score against a small trained network, whose samples between modes count as bad <span class="cite">(Aithal et al., 2024)</span>. (ii) Our core setting: a class-conditional DDPM <span class="cite">(Ho et al., 2020)</span> trained on MNIST with condition dropout <span class="cite">(Ho &amp; Salimans, 2022)</span>, as in <span class="cite">Aithal et al. (2024)</span>; a sample is bad if a pretrained MNIST classifier assigns it the wrong class or low confidence. (iii) An extension, if time allows: Stable Diffusion 1.5 on multi-object prompts, where a sample is bad if an object is missing or miscounted according to an open-vocabulary detector, with ImageReward as a secondary label. We use a stochastic sampler and record the internal states of every step for many seeds per condition.</p>
+      <p><span class="para-head">Signals and ceiling.</span> At each step <math><mi>t</mi></math> we compute three training-free signals: (1) <em><math><msub><mover><mi>x</mi><mo>^</mo></mover><mn>0</mn></msub></math> stability</em>, the variance of <math><msub><mover><mi>x</mi><mo>^</mo></mover><mn>0</mn></msub></math> of <span class="cite">Aithal et al. (2024)</span> over a window that ends at <math><mi>t</mi></math>, so that it is available at <math><mi>t</mi></math>; (2) <em>condition strength</em>, <math><mo>‖</mo><msub><mi>ε</mi><mi>θ</mi></msub><mo>(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mi>c</mi><mo>)</mo><mo>−</mo><msub><mi>ε</mi><mi>θ</mi></msub><mo>(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mi>∅</mi><mo>)</mo><mo>‖</mo></math>, plus cross-attention to the object tokens for Stable Diffusion, the input used by <span class="cite">Huang et al. (2026)</span>; (3) <em>perturbation sensitivity</em>, the variance of <math><msub><mover><mi>x</mi><mo>^</mo></mover><mn>0</mn></msub></math> when <math><msub><mi>x</mi><mi>t</mi></msub></math> is perturbed by small noise. As a supervised upper bound we train a logistic-regression and a small MLP probe per step on the same features, a simplified version of <span class="cite">Guo et al. (2026)</span>. As a ceiling for any predictor, we adapt the cloning protocol of <span class="cite">Biroli et al. (2024)</span>: for a subset of trajectories we continue <math><mi>k</mi></math> copies from the same <math><msub><mi>x</mi><mi>t</mi></msub></math> with fresh noise, and the fraction of bad outcomes estimates <math><mi>P</mi><mo>(</mo><mtext>bad</mtext><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>)</mo></math>, the Bayes-optimal score.</p>
+      <p><span class="para-head">Evaluation.</span> For every signal and failure type we plot AUC-ROC and Spearman correlation against <math><mi>t</mi></math>, the <em>predictability curve</em>. We compute them <em>within</em> each condition, across seeds, so that differences between conditions cannot inflate them, and report pooled values for comparison with prior work. For the practical use we report the failure rate of top-1-of-<math><mi>N</mi></math> seed selection against the number of network evaluations, next to the oracle best-of-<math><mi>N</mi></math>.</p>
+      <p><span class="para-head">Theory.</span> For a Gaussian mixture <math><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><msub><mo>∑</mo><mi>k</mi></msub><msub><mi>π</mi><mi>k</mi></msub><mi mathvariant="script">N</mi><mo>(</mo><msub><mi>μ</mi><mi>k</mi></msub><mo>,</mo><msub><mi>Σ</mi><mi>k</mi></msub><mo>)</mo></math> with <math><msub><mi>x</mi><mi>t</mi></msub><mo>=</mo><msub><mi>α</mi><mi>t</mi></msub><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><msub><mi>σ</mi><mi>t</mi></msub><mi>ε</mi></math>, the posterior mean given by Tweedie’s formula <span class="cite">(Efron, 2011)</span> decomposes as <math><msub><mover><mi>x</mi><mo>^</mo></mover><mn>0</mn></msub><mo>(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>)</mo><mo>=</mo><msub><mo>∑</mo><mi>k</mi></msub><mi>P</mi><mo>(</mo><mi>k</mi><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>)</mo><mspace width="0.15em"></mspace><mi>𝔼</mi><mo>[</mo><msub><mi>x</mi><mn>0</mn></msub><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><mi>k</mi><mo>]</mo></math>, with both terms in closed form. We derive the <em>commitment time</em> at which <math><msub><mo>max</mo><mi>k</mi></msub><mi>P</mi><mo>(</mo><mi>k</mi><mo>∣</mo><msub><mi>x</mi><mi>t</mi></msub><mo>)</mo></math> exceeds a threshold and compare it with the speciation time of <span class="cite">Biroli et al. (2024)</span>, which in DDPM notation is the step where <math><msub><mover><mi>α</mi><mo>‾</mo></mover><mi>t</mi></msub><mo>=</mo><mn>1</mn><mo>/</mo><mi>Λ</mi></math>. We then compute <math><mi>Λ</mi></math> from the MNIST covariance and test whether the knee of the MNIST predictability curve falls near the predicted step.</p>
+      <p><span class="para-head">Milestones.</span> Settings (i)–(ii), the three signals and the ceiling by the presentation (Nov 18/25); probes, theory and, if time allows, setting (iii) by the report (Dec 15).</p>
+    </div>
+    <div class="callout info"><span class="tag">中文重點</span>
+      <ul>
+        <li><strong>設定：</strong>高斯混合（可用真實 score 對照）、MNIST（核心，沿用 Aithal 的設定）、SD1.5（延伸）；一定用隨機 sampler。</li>
+        <li><strong>訊號與上限：</strong>三個免訓練訊號；每步一個 probe 當監督式上限；cloning 估 P(bad | x<sub>t</sub>) 當 Bayes 最佳上限。</li>
+        <li><strong>評估：</strong>同條件內的 AUC 與 Spearman 對 t（可預測度曲線）；選 seed 的失敗率對計算量，加 oracle。</li>
+        <li><strong>理論：</strong>高斯混合的後驗分解、commitment time，對照 ᾱ<sub>t</sub> = 1/Λ。完整推導見<a href="#direction">研究方向</a>。</li>
+      </ul>
+    </div>
+    <details class="latex"><summary>LaTeX 原始碼</summary>
+      <div class="copy-block"><pre id="tex-s4">\section{Planned Approach}
+
+\paragraph{Settings.}
+(i) A Gaussian mixture, where the true score and the posterior over modes are known in closed form; we compare sampling with the true score against a small trained network, whose samples between modes count as bad \citep{aithal2024hallucination}.
+(ii) Our core setting: a class-conditional DDPM \citep{ho2020ddpm} trained on MNIST with condition dropout \citep{ho2022cfg}, as in \citet{aithal2024hallucination}; a sample is bad if a pretrained MNIST classifier assigns it the wrong class or low confidence.
+(iii) An extension, if time allows: Stable Diffusion 1.5 on multi-object prompts, where a sample is bad if an object is missing or miscounted according to an open-vocabulary detector, with ImageReward as a secondary label.
+We use a stochastic sampler and record the internal states of every step for many seeds per condition.
+
+\paragraph{Signals and ceiling.}
+At each step $t$ we compute three training-free signals:
+(1) \emph{$\hat{x}_0$ stability}, the variance of $\hat{x}_0$ of \citet{aithal2024hallucination} over a window that ends at $t$, so that it is available at $t$;
+(2) \emph{condition strength}, $\lVert \epsilon_\theta(x_t, c) - \epsilon_\theta(x_t, \varnothing) \rVert$, plus cross-attention to the object tokens for Stable Diffusion, the input used by \citet{huang2026diffusionprobe};
+(3) \emph{perturbation sensitivity}, the variance of $\hat{x}_0$ when $x_t$ is perturbed by small noise.
+As a supervised upper bound we train a logistic-regression and a small MLP probe per step on the same features, a simplified version of \citet{guo2026early}.
+As a ceiling for any predictor, we adapt the cloning protocol of \citet{biroli2024dynamical}: for a subset of trajectories we continue $k$ copies from the same $x_t$ with fresh noise, and the fraction of bad outcomes estimates $P(\text{bad} \mid x_t)$, the Bayes-optimal score.
+
+\paragraph{Evaluation.}
+For every signal and failure type we plot AUC-ROC and Spearman correlation against $t$, the \emph{predictability curve}.
+We compute them \emph{within} each condition, across seeds, so that differences between conditions cannot inflate them, and report pooled values for comparison with prior work.
+For the practical use we report the failure rate of top-1-of-$N$ seed selection against the number of network evaluations, next to the oracle best-of-$N$.
+
+\paragraph{Theory.}
+For a Gaussian mixture $p_0 = \sum_k \pi_k \mathcal{N}(\mu_k, \Sigma_k)$ with $x_t = \alpha_t x_0 + \sigma_t \varepsilon$, the posterior mean given by Tweedie's formula \citep{efron2011tweedie} decomposes as $\hat{x}_0(x_t) = \sum_k P(k \mid x_t)\, \mathbb{E}[x_0 \mid x_t, k]$, with both terms in closed form.
+We derive the \emph{commitment time} at which $\max_k P(k \mid x_t)$ exceeds a threshold and compare it with the speciation time of \citet{biroli2024dynamical}, which in DDPM notation is the step where $\bar{\alpha}_t = 1/\Lambda$.
+We then compute $\Lambda$ from the MNIST covariance and test whether the knee of the MNIST predictability curve falls near the predicted step.
+
+\paragraph{Milestones.}
+Settings (i)--(ii), the three signals and the ceiling by the presentation (Nov 18/25); probes, theory and, if time allows, setting (iii) by the report (Dec 15).</pre><button class="btn" type="button" data-copy="tex-s4">複製</button></div>
+    </details>
+  </section>
+
+  <!-- ---------- §5 ---------- -->
+  <section class="subpanel" role="tabpanel" id="pp-s5" data-sub="s5" aria-labelledby="pt-s5" hidden>
+    <div class="chips"><span class="chip">對應指引 (e)</span><span class="chip" data-wc-chip="s5"></span><span class="chip">proposal_sec4-5.tex</span></div>
+    <div class="manuscript" data-ms="s5">
+      <h3><span class="no">5</span>Expected Findings</h3>
+      <p>(1) Wrong-class and unrecognizable MNIST samples become predictable near the speciation step, where the cloning ceiling rises sharply, as the correlations of <span class="cite">Guo et al. (2026)</span> jump between 5% and 20% of the trajectory. (2) <math><msub><mover><mi>x</mi><mo>^</mo></mover><mn>0</mn></msub></math> stability is the best training-free signal for between-class samples and, as in the synthetic-shapes experiment of <span class="cite">Aithal et al. (2024)</span>, is informative well before the last steps; condition strength is best for wrong-class samples. (3) For these failures the training-free signals reach a large fraction of the probe and of the ceiling, while fine-detail failures are predictable only late. (4) Within-condition correlations are clearly lower than pooled ones. If the training-free signals carry little information, that is also a clear answer: early recognition would then come from the external evaluator, not from the model.</p>
+    </div>
+    <div class="callout info"><span class="tag">中文重點</span>
+      <ul>
+        <li>四點預期都可以被實驗推翻：轉折點在 speciation 附近、哪個訊號對哪種失敗最好、免訓練訊號能追到上限多少、同條件內 vs 混算。</li>
+        <li>最後一句說明假設不成立時的結論，呼應指引「假設不成立也能是成功的專案」。</li>
+      </ul>
+    </div>
+    <details class="latex"><summary>LaTeX 原始碼</summary>
+      <div class="copy-block"><pre id="tex-s5">\section{Expected Findings}
+
+(1) Wrong-class and unrecognizable MNIST samples become predictable near the speciation step, where the cloning ceiling rises sharply, as the correlations of \citet{guo2026early} jump between 5\% and 20\% of the trajectory.
+(2) $\hat{x}_0$ stability is the best training-free signal for between-class samples and, as in the synthetic-shapes experiment of \citet{aithal2024hallucination}, is informative well before the last steps; condition strength is best for wrong-class samples.
+(3) For these failures the training-free signals reach a large fraction of the probe and of the ceiling, while fine-detail failures are predictable only late.
+(4) Within-condition correlations are clearly lower than pooled ones.
+If the training-free signals carry little information, that is also a clear answer: early recognition would then come from the external evaluator, not from the model.</pre><button class="btn" type="button" data-copy="tex-s5">複製</button></div>
+    </details>
+  </section>
+
+  <!-- ---------- References ---------- -->
+  <section class="subpanel" role="tabpanel" id="pp-refs" data-sub="refs" aria-labelledby="pt-refs" hidden>
+    <div class="chips"><span class="chip">10 篇：6 篇核心 + 4 篇背景</span><span class="chip">references.bib</span></div>
+    <div class="manuscript refs">
+      <h3>References</h3>
+      <p>Sumukh K Aithal, Pratyush Maini, Zachary C. Lipton, and J. Zico Kolter. Understanding hallucinations in diffusion models through mode interpolation. In <em>Advances in Neural Information Processing Systems</em>, volume 37, 2024.</p>
+      <p>Giulio Biroli, Tony Bonnaire, Valentin de Bortoli, and Marc Mézard. Dynamical regimes of diffusion models. <em>Nature Communications</em>, 15:9957, 2024.</p>
+      <p>Michele De Vita and Vasileios Belagiannis. Diffusion model guided sampling with pixel-wise aleatoric uncertainty estimation. In <em>Proceedings of the Winter Conference on Applications of Computer Vision (WACV)</em>, pp. 3844–3854, 2025.</p>
+      <p>Bradley Efron. Tweedie’s formula and selection bias. <em>Journal of the American Statistical Association</em>, 106(496):1602–1614, 2011.</p>
+      <p>Huanlei Guo, Hongxin Wei, and Bingyi Jing. Toward early quality assessment of text-to-image diffusion models. In <em>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>, pp. 38410–38419, 2026.</p>
+      <p>Jonathan Ho and Tim Salimans. Classifier-free diffusion guidance. <em>arXiv preprint arXiv:2207.12598</em>, 2022.</p>
+      <p>Jonathan Ho, Ajay Jain, and Pieter Abbeel. Denoising diffusion probabilistic models. In <em>Advances in Neural Information Processing Systems</em>, volume 33, pp. 6840–6851, 2020.</p>
+      <p>Susung Hong, Gyuseong Lee, Wooseok Jang, and Seungryong Kim. Improving sample quality of diffusion models using self-attention guidance. In <em>Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)</em>, pp. 7462–7471, 2023.</p>
+      <p>Bukun Huang, Benlei Cui, Zhizeng Ye, Xuemei Dong, Tuo Chen, Hui Xue, Dingkang Yang, Longtao Huang, Haiwen Hong, and Jingqun Tang. Diffusion probe: Generated image result prediction using CNN probes. In <em>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>, pp. 35926–35935, 2026.</p>
+      <p>Jiazheng Xu, Xiao Liu, Yuchen Wu, Yuxuan Tong, Qinkai Li, Ming Ding, Jie Tang, and Yuxiao Dong. ImageReward: Learning and evaluating human preferences for text-to-image generation. In <em>Advances in Neural Information Processing Systems</em>, volume 36, 2023.</p>
+    </div>
+    <p class="small muted">實際格式由 ICLR 的 .bst 產生，以上僅供預覽。作者、頁碼都已對照 CVF 官方 BibTeX 或 arXiv。</p>
+    <details class="latex"><summary>BibTeX（references.bib 全文）</summary>
+      <div class="copy-block"><pre id="tex-bib">% ---- Core papers (read in depth) ----
+@inproceedings{hong2023sag,
+  author    = {Hong, Susung and Lee, Gyuseong and Jang, Wooseok and Kim, Seungryong},
+  title     = {Improving Sample Quality of Diffusion Models Using Self-Attention Guidance},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages     = {7462--7471},
+  year      = {2023}
+}
+
+@inproceedings{huang2026diffusionprobe,
+  author    = {Huang, Bukun and Cui, Benlei and Ye, Zhizeng and Dong, Xuemei and Chen, Tuo and Xue, Hui and Yang, Dingkang and Huang, Longtao and Hong, Haiwen and Tang, Jingqun},
+  title     = {Diffusion Probe: Generated Image Result Prediction Using {CNN} Probes},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {35926--35935},
+  year      = {2026}
+}
+
+@inproceedings{guo2026early,
+  author    = {Guo, Huanlei and Wei, Hongxin and Jing, Bingyi},
+  title     = {Toward Early Quality Assessment of Text-to-Image Diffusion Models},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {38410--38419},
+  year      = {2026}
+}
+
+@inproceedings{aithal2024hallucination,
+  author    = {Aithal, Sumukh K and Maini, Pratyush and Lipton, Zachary C. and Kolter, J. Zico},
+  title     = {Understanding Hallucinations in Diffusion Models through Mode Interpolation},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {37},
+  year      = {2024}
+}
+
+@article{biroli2024dynamical,
+  author    = {Biroli, Giulio and Bonnaire, Tony and de Bortoli, Valentin and M{\'e}zard, Marc},
+  title     = {Dynamical Regimes of Diffusion Models},
+  journal   = {Nature Communications},
+  volume    = {15},
+  pages     = {9957},
+  year      = {2024}
+}
+
+% Added by the team as 3.3 (verified against CVF Open Access BibTeX).
+@inproceedings{devita2025uncertainty,
+  author    = {De Vita, Michele and Belagiannis, Vasileios},
+  title     = {Diffusion Model Guided Sampling with Pixel-Wise Aleatoric Uncertainty Estimation},
+  booktitle = {Proceedings of the Winter Conference on Applications of Computer Vision (WACV)},
+  pages     = {3844--3854},
+  year      = {2025}
+}
+
+% ---- Standard background ----
+@inproceedings{ho2020ddpm,
+  author    = {Ho, Jonathan and Jain, Ajay and Abbeel, Pieter},
+  title     = {Denoising Diffusion Probabilistic Models},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {33},
+  pages     = {6840--6851},
+  year      = {2020}
+}
+
+@article{ho2022cfg,
+  author    = {Ho, Jonathan and Salimans, Tim},
+  title     = {Classifier-Free Diffusion Guidance},
+  journal   = {arXiv preprint arXiv:2207.12598},
+  year      = {2022}
+}
+
+@article{efron2011tweedie,
+  author    = {Efron, Bradley},
+  title     = {Tweedie's Formula and Selection Bias},
+  journal   = {Journal of the American Statistical Association},
+  volume    = {106},
+  number    = {496},
+  pages     = {1602--1614},
+  year      = {2011}
+}
+
+@inproceedings{xu2023imagereward,
+  author    = {Xu, Jiazheng and Liu, Xiao and Wu, Yuchen and Tong, Yuxuan and Li, Qinkai and Ding, Ming and Tang, Jie and Dong, Yuxiao},
+  title     = {{ImageReward}: Learning and Evaluating Human Preferences for Text-to-Image Generation},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {36},
+  year      = {2023}
+}</pre><button class="btn" type="button" data-copy="tex-bib">複製</button></div>
+    </details>
+  </section>
+
+  <!-- ---------- AI statement ---------- -->
+  <section class="subpanel" role="tabpanel" id="pp-ai" data-sub="ai" aria-labelledby="pt-ai" hidden>
+    <div class="chips"><span class="chip">指引第 7 節</span><span class="chip">取代草稿的 “asdsad”</span></div>
+    <div class="manuscript">
+      <h3>AI Use Statement</h3>
+      <p>We used Claude (Anthropic) to search for related work, verify citation metadata, summarise papers, and draft parts of this proposal. All text and claims were reviewed by the authors against the original papers.</p>
+    </div>
+    <div class="callout warn"><span class="tag">請依實際情況修改</span>
+      <ul>
+        <li>指引要求在最終報告說明「在哪裡、怎麼用」AI 工具；提案草稿已有這一節，建議現在就寫好。</li>
+        <li>這段只寫了到目前為止 Claude 實際做過的事：找論文、核對引用、整理論文重點、起草部分章節。若隊員還用了其他工具，請補上。</li>
+        <li>「reviewed by the authors against the original papers」要等隊友完成工作計畫 P0 的核對後才成立。</li>
+      </ul>
+    </div>
+    <details class="latex" open><summary>LaTeX 原始碼</summary>
+      <div class="copy-block"><pre id="tex-ai">\section*{AI Use Statement}
+We used Claude (Anthropic) to search for related work, verify citation metadata, summarise papers, and draft parts of this proposal. All text and claims were reviewed by the authors against the original papers.</pre><button class="btn" type="button" data-copy="tex-ai">複製</button></div>
+    </details>
+  </section>
+</article>
+
+<!-- ===================== Q&A ===================== -->
+<article class="tab" id="tab-qa" data-tab="qa" hidden>
+  <div class="tab-head">
+    <div class="eyebrow">提案與簡報</div>
+    <h1>簡報 Q&amp;A</h1>
+    <p class="lede">最可能被問的問題與建議答法。每位隊員都應該答得出來。</p>
+  </div>
+  <section class="qa">
+    <details><summary>這跟 Diffusion Probe 和 Probe-Select 有什麼不同？</summary><div><p>它們是監督式的，學外部評分器的分數。我們問的是模型自己的訊號，並量出它們與 probe、與 cloning 上限的差距；我們在同一條件內評估，並用理論解釋時間點。</p></div></details>
+    <details><summary>為什麼用 MNIST，不直接用 Stable Diffusion？</summary><div><p>MNIST 可控、壞圖可自動判斷、cloning 的計算量負擔得起，而且 Aithal 和 Biroli 都有 MNIST 結果可以對照。SD1.5 是延伸目標。</p></div></details>
+    <details><summary>「分類器判錯或信心低」當壞圖，會不會太簡單？</summary><div><p>它對應 mode interpolation 在類別之間的情形，而且可以自動、大量標註。我們分開不同失敗類型，正是為了看它們的可預測時間是否不同。</p></div></details>
+    <details><summary>用 DDIM 不就能 100% 預測？</summary><div><p>確定性 sampler 下 x<sub>t</sub> 決定一切，「可預測」只剩計算捷徑。我們用隨機 sampler，問題才有資訊上的意義，cloning 上限也才有定義。</p></div></details>
+    <details><summary>為什麼 cloning 估出來的是上限？</summary><div><p>P(bad | x<sub>t</sub>) 是看到 x<sub>t</sub> 後的最佳預測。反向過程是 Markov 的，第 t 步以前的歷史不會多帶資訊，所以任何訊號的 AUC 都不會超過它（扣除估計誤差）。</p></div></details>
+    <details><summary>Speciation 理論假設精確 score，你們的模型不是？</summary><div><p>這正是要測的。轉折落在 ᾱ<sub>t</sub> = 1/Λ 附近，代表理論在近似 score 下也適用；不在，就量出偏差。</p></div></details>
+    <details><summary>為什麼要在同一條件內算 AUC？</summary><div><p>混合計算會讓「這個條件本身難不難」撐高分數。選 seed 時需要的是同一個條件內的排序。</p></div></details>
+    <details><summary>如果免訓練訊號都沒用呢？</summary><div><p>那也是答案：早期辨識能力來自外部評分器，而不是模型本身。指引也說明假設不成立仍可以是成功的專案。</p></div></details>
+    <details><summary>這在實務上有什麼用？</summary><div><p>提早淘汰壞 seed 可省計算（Probe-Select 估算 5 選 1 時成本降到 36%）。免訓練訊號不需要為每個模型、每個評分器各訓練一個 probe。</p></div></details>
+  </section>
+</article>
+
+<!-- ===================== GLOSSARY ===================== -->
+<article class="tab" id="tab-glossary" data-tab="glossary" hidden>
+  <div class="tab-head">
+    <div class="eyebrow">提案與簡報</div>
+    <h1>名詞表</h1>
+    <p class="lede">標記「我們的用語」的是本專案自己定義的詞，寫報告時第一次出現要先定義。</p>
+  </div>
+  <section>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>名詞</th><th>意思</th></tr></thead>
+        <tbody>
+          <tr><td>x̂₀（Tweedie 估計）</td><td>模型在第 t 步對最終乾淨圖的預測，等於後驗平均 𝔼[x₀ | x<sub>t</sub>]</td></tr>
+          <tr><td>Score</td><td>對數密度的梯度 ∇ log p<sub>t</sub>(x)，與預測雜訊成正比</td></tr>
+          <tr><td>Condition dropout / CFG</td><td>訓練時隨機把條件換成空條件，讓同一個模型能做有條件與無條件預測</td></tr>
+          <tr><td>隨機 sampler / DDIM</td><td>DDPM ancestral 每步加新雜訊；DDIM 是確定性的</td></tr>
+          <tr><td>Mode interpolation</td><td>在相鄰 mode 之間插值，生成資料分布外的樣本（Aithal）</td></tr>
+          <tr><td>Hallucination</td><td>Aithal 的定義：落在資料支撐集外的生成</td></tr>
+          <tr><td>Speciation</td><td>反向過程中軌跡選定類別的轉換（Biroli）</td></tr>
+          <tr><td>Collapse</td><td>軌跡被吸到某個訓練樣本，即記憶化（Biroli）</td></tr>
+          <tr><td>Cloning</td><td>從同一個 x<sub>t</sub> 複製多條軌跡、用獨立雜訊跑完</td></tr>
+          <tr><td>AUC-ROC</td><td>隨機挑一好一壞，訊號把壞的排在前面的機率；0.5 等於亂猜</td></tr>
+          <tr><td>同條件內 / 混合計算</td><td>只在同一類別或 prompt 的 seed 之間比，或全部混在一起比</td></tr>
+          <tr><td>Oracle best-of-N</td><td>全部生成完再挑最好的，選 seed 的天花板</td></tr>
+          <tr><td>NFE</td><td>網路呼叫次數，用來衡量計算量</td></tr>
+          <tr><td>可預測度曲線（我們的用語）</td><td>某個訊號在每一步的 AUC 或 Spearman 畫成 t 的函數</td></tr>
+          <tr><td>Commitment time（我們的用語）</td><td>反向過程中 max<sub>k</sub> P(k | x<sub>t</sub>) 第一次超過 1 − δ 的那一步</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</article>
+
+      <nav class="pager" id="pager" aria-label="上一頁與下一頁"></nav>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Content data ---------- */
+  var TABS = [
+    { id: "overview", group: "開始", label: "總覽" },
+    { id: "decisions", group: "開始", label: "決策紀錄" },
+    { id: "changelog", group: "開始", label: "更新紀錄" },
+    { id: "notation", group: "論文精讀", label: "符號與時間方向" },
+    { id: "probe-select", group: "論文精讀", label: "Probe-Select", task: "t02" },
+    { id: "aithal", group: "論文精讀", label: "Mode Interpolation", task: "t03" },
+    { id: "biroli", group: "論文精讀", label: "Dynamical Regimes", task: "t04" },
+    { id: "team-read", group: "論文精讀", label: "隊友已讀", task: "t05" },
+    { id: "direction", group: "專案計畫", label: "研究方向" },
+    { id: "defaults", group: "專案計畫", label: "實驗設定建議" },
+    { id: "plan", group: "專案計畫", label: "工作計畫" },
+    { id: "risks", group: "專案計畫", label: "風險與備案" },
+    { id: "proposal", group: "提案與簡報", label: "提案建議" },
+    { id: "qa", group: "提案與簡報", label: "簡報 Q&A" },
+    { id: "glossary", group: "提案與簡報", label: "名詞表" }
+  ];
+
+  var CHANGELOG = [
+    { date: "2026-10-24", title: "v5：兩頁版 §4 改回四點清單", body: "兩頁版仍超出頁數，§4 改成和草稿相同的四點編號清單、每點一行（MNIST 與壞圖、三個訊號、probe 與上限、對照 speciation），正文由約 775 字降到約 620 字。完整的方法說明留在 §4 完整版分頁。" },
+    { date: "2026-10-24", title: "v4：兩頁版", body: "依目前已排進兩頁的草稿，新增「兩頁版」分頁和 proposal_2page.tex：保留 3.1–3.5 的結構（含隊友新增的 3.3 De Vita & Belagiannis），補上 RQ、可執行的方法和一致的預期結果，並修正 3.2 的事實錯誤與文法。De Vita 加入參考文獻和「隊友已讀」分頁。" },
+    { date: "2026-10-24", title: "v3：第 3 節改為逐篇小節", body: "提案第 3 節把三篇精讀拆成各自的小節（3.4 Probe-Select、3.5 Mode Interpolation、3.6 Dynamical Regimes），接在草稿現有小節之後，每節最後一句點出不足，另加 3.7 研究缺口；附上 3.1、3.2 的建議修正版（選用）。" },
+    { date: "2026-10-24", title: "v2：修正索引跳轉、提案改為分頁", body: "左側索引、上一頁／下一頁和頁內連結改由程式切換，在 claude.ai 裡也能跳轉。「提案建議」改成上方分頁：對照與檢查、§1–§5 英文全文（附中文重點和 LaTeX 原始碼）、參考文獻與 BibTeX、AI 使用聲明。" },
+    { date: "2026-10-24", title: "v1：建立手冊", body: "三篇精讀（Probe-Select、Mode Interpolation、Dynamical Regimes）、隊友已讀兩篇的核對表、研究方向、實驗設定建議、可同步的工作計畫、風險與備案、提案建議、簡報 Q&A、名詞表與決策紀錄。" }
+  ];
+
+  var DATES = [
+    { date: "2026-10-25", label: "提案截止與登記隊伍" },
+    { date: "2026-11-18", label: "簡報（第一場）" },
+    { date: "2026-11-25", label: "簡報（第二場）" },
+    { date: "2026-12-15", label: "報告截止" }
+  ];
+
+  var PHASES = [
+    { id: "P0", name: "提案", when: "10/24 – 10/25", tasks: [
+      { id: "t01", title: "把 sec1-3、sec4-5、references.bib 貼進 Overleaf 並編譯", detail: "控制在 2 頁內；超過時依「提案建議」的刪減順序處理。", due: "10/25", out: "編譯後的 PDF" },
+      { id: "t02", title: "核對 Probe-Select", detail: "§3、§5、Table 1/2/4/7 與附錄 §8.5；確認手冊「批判 1–3」。", due: "10/25", out: "核對完成" },
+      { id: "t03", title: "核對 Mode Interpolation（Aithal et al.）", detail: "§4.3、§5、附錄 A、B；確認各資料集的窗口與偵測率。", due: "10/25", out: "核對完成" },
+      { id: "t04", title: "核對 Dynamical Regimes（Biroli et al.）", detail: "Main Results、Gaussian mixture 的 speciation、Table 1、附錄 D.2。", due: "10/25", out: "核對完成" },
+      { id: "t05", title: "確認 Diffusion Probe 與 SAG 的描述", detail: "特別是 Diffusion Probe 的相關係數是否混合所有 prompt 計算。", due: "10/25", out: "回報結果" },
+      { id: "t06", title: "填 AI Use Statement、刪佔位文字、提交提案", detail: "對照「提案建議」的交出前檢查。", due: "10/25", out: "已提交" },
+      { id: "t07", title: "在 Google Sheet 登記隊伍", detail: "課程指引開頭的連結。", due: "10/25", out: "已登記" }
+    ]},
+    { id: "P1", name: "建置", when: "10/26 – 11/2", tasks: [
+      { id: "t10", title: "建立 code repo 與環境", detail: "PyTorch、單 GPU；約定程式內只用 DDPM 時間索引。", due: "10/28", out: "repo 與 README" },
+      { id: "t11", title: "高斯混合：真實 score 與小網路對照", detail: "重現 Aithal 的 2D 方格 mode interpolation。", due: "10/31", out: "散點圖" },
+      { id: "t12", title: "訓練 MNIST class-conditional DDPM", detail: "T = 500、condition dropout；實作隨機 sampler。", due: "11/1", out: "模型權重與樣本" },
+      { id: "t13", title: "訓練 MNIST 分類器並定義壞圖", detail: "argmax ≠ c 或最高機率 < τ；統計失敗率。", due: "11/1", out: "分類器與失敗率" },
+      { id: "t14", title: "軌跡記錄器", detail: "每個 checkpoint 存 x̂₀、ε(c)、ε(∅)、U-Net 中間特徵。", due: "11/2", out: "軌跡資料集" }
+    ]},
+    { id: "P2", name: "訊號與上限", when: "11/2 – 11/12", tasks: [
+      { id: "t20", title: "實作三個免訓練訊號", detail: "x̂₀ 穩定度（因果窗口）、條件強度、擾動敏感度。", due: "11/6", out: "訊號計算程式" },
+      { id: "t21", title: "Cloning 上限", detail: "子集上估 P(bad | x_t)，k = 8。", due: "11/9", out: "上限曲線" },
+      { id: "t22", title: "MNIST 可預測度曲線", detail: "同條件內 AUC 與 Spearman 對 t；另報混合計算。", due: "11/11", out: "第一張主圖" },
+      { id: "t23", title: "重現 Biroli 的 speciation", detail: "MNIST 0/7，計算 Λ，cloning φ(t)。", due: "11/12", out: "φ(t) 曲線與 Λ" }
+    ]},
+    { id: "P3", name: "期中簡報", when: "11/12 – 11/18", tasks: [
+      { id: "t30", title: "簡報投影片", detail: "問題、設定、初步曲線、下一步。", due: "11/16", out: "投影片" },
+      { id: "t31", title: "排練與 Q&A 準備", detail: "每人都答得出「簡報 Q&A」分頁的問題。", due: "11/17", out: "排練一次" }
+    ]},
+    { id: "P4", name: "Probe 與理論", when: "11/18 – 12/2", tasks: [
+      { id: "t40", title: "監督式 probe", detail: "每步 logistic regression 與小 MLP，同一批特徵。", due: "11/24", out: "probe 曲線" },
+      { id: "t41", title: "高斯混合推導", detail: "P(k | x_t) 與 commitment time 的分布。", due: "11/26", out: "推導與圖" },
+      { id: "t42", title: "轉折點與 speciation 比對", detail: "MNIST 曲線轉折對 ᾱ_t = 1/Λ。", due: "11/30", out: "比對圖" },
+      { id: "t43", title: "選 seed 實驗", detail: "top-1-of-N 失敗率對 NFE，加 oracle best-of-N。", due: "12/2", out: "成本曲線" }
+    ]},
+    { id: "P5", name: "延伸（選做）", when: "11/25 – 12/6", tasks: [
+      { id: "t50", title: "SD1.5 多物體 prompt", detail: "偵測器標籤加 ImageReward；跑同一套分析。", due: "12/6", out: "延伸結果" }
+    ]},
+    { id: "P6", name: "報告", when: "12/2 – 12/15", tasks: [
+      { id: "t60", title: "圖表定稿", detail: "統一時間軸方向與配色。", due: "12/8", out: "最終圖表" },
+      { id: "t61", title: "撰寫報告", detail: "≤ 9 頁 ICLR；每位成員的貢獻與 AI 使用說明。", due: "12/14", out: "報告 PDF" },
+      { id: "t62", title: "整理並公開 code repo", detail: "README 寫清楚如何重現主圖。", due: "12/15", out: "repo 連結" }
+    ]}
+  ];
+
+  var STATUS_LABEL = { todo: "未開始", doing: "進行中", done: "完成" };
+  var ALL_TASKS = [];
+  PHASES.forEach(function (p) { p.tasks.forEach(function (t) { ALL_TASKS.push(t); }); });
+
+  /* ---------- Storage helpers (per-viewer conveniences only) ---------- */
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---------- Theme ---------- */
+  var themeBtn = document.getElementById("theme-btn");
+  var THEME_ORDER = ["system", "light", "dark"];
+  var THEME_TEXT = { system: "跟隨系統", light: "淺色", dark: "深色" };
+  var THEME_ICON = {
+    system: '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>',
+    light: '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    dark: '<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+  };
+  function applyTheme(mode) {
+    if (mode === "light" || mode === "dark") document.documentElement.setAttribute("data-theme", mode);
+    else document.documentElement.removeAttribute("data-theme");
+    themeBtn.innerHTML = THEME_ICON[mode] + "<span>" + THEME_TEXT[mode] + "</span>";
+    themeBtn.setAttribute("aria-label", "主題：" + THEME_TEXT[mode] + "，按一下切換");
+  }
+  var theme = lsGet("hub-theme");
+  if (THEME_ORDER.indexOf(theme) < 0) theme = "system";
+  applyTheme(theme);
+  themeBtn.addEventListener("click", function () {
+    theme = THEME_ORDER[(THEME_ORDER.indexOf(theme) + 1) % THEME_ORDER.length];
+    applyTheme(theme);
+    lsSet("hub-theme", theme);
+  });
+
+  /* ---------- Navigation ---------- */
+  var nav = document.getElementById("nav");
+  var groups = [];
+  TABS.forEach(function (t) { if (groups.indexOf(t.group) < 0) groups.push(t.group); });
+  groups.forEach(function (g) {
+    var wrap = document.createElement("div");
+    wrap.className = "nav-group";
+    var lab = document.createElement("div");
+    lab.className = "nav-label";
+    lab.textContent = g;
+    wrap.appendChild(lab);
+    TABS.filter(function (t) { return t.group === g; }).forEach(function (t) {
+      var a = document.createElement("a");
+      a.href = "#" + t.id;
+      a.dataset.tab = t.id;
+      var s = document.createElement("span");
+      s.textContent = t.label;
+      a.appendChild(s);
+      if (t.task) {
+        var d = document.createElement("span");
+        d.className = "dot";
+        d.dataset.taskRef = t.task;
+        d.title = "核對狀態";
+        a.appendChild(d);
+      }
+      wrap.appendChild(a);
+    });
+    nav.appendChild(wrap);
+  });
+
+  var shell = document.getElementById("shell");
+  function closeMenu() { shell.classList.remove("open"); }
+  document.getElementById("menu-btn").addEventListener("click", function () { shell.classList.toggle("open"); });
+  document.getElementById("scrim").addEventListener("click", closeMenu);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+  /* In-page links switch tabs in script: the viewer frame does not navigate on #hash links. */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1);
+    if (!id) return;
+    e.preventDefault();
+    go(id);
+  });
+  function go(id) {
+    show(id, true);
+    try { history.replaceState(null, "", "#" + id); } catch (err) {}
+  }
+
+  var SUBS = ["final", "check", "s1", "s2", "s3", "s4", "s5", "refs", "ai"];
+  var pager = document.getElementById("pager");
+  function show(id, scroll) {
+    var sub = null;
+    var mm = /^proposal-([a-z0-9]+)$/.exec(id || "");
+    if (mm && SUBS.indexOf(mm[1]) >= 0) { sub = mm[1]; id = "proposal"; }
+    var tab = null;
+    for (var i = 0; i < TABS.length; i++) if (TABS[i].id === id) tab = TABS[i];
+    if (!tab) { tab = TABS[0]; id = tab.id; }
+    document.querySelectorAll("article.tab").forEach(function (el) { el.hidden = el.dataset.tab !== id; });
+    nav.querySelectorAll("a").forEach(function (a) {
+      if (a.dataset.tab === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    document.getElementById("crumb-group").textContent = tab.group + " /";
+    document.getElementById("crumb-title").textContent = tab.label;
+    var idx = TABS.indexOf(tab);
+    var html = "";
+    if (idx > 0) html += '<a class="prev" href="#' + TABS[idx - 1].id + '"><small>上一頁</small>' + esc(TABS[idx - 1].label) + "</a>";
+    if (idx < TABS.length - 1) html += '<a class="next" href="#' + TABS[idx + 1].id + '"><small>下一頁</small>' + esc(TABS[idx + 1].label) + "</a>";
+    pager.innerHTML = html;
+    lsSet("hub-tab", id);
+    closeMenu();
+    if (scroll) window.scrollTo(0, 0);
+    if (id === "probe-select") drawChart();
+    if (id === "proposal") selectSub(sub || lsGet("hub-sub") || "final", false);
+  }
+
+  /* ---------- Proposal sub-tabs ---------- */
+  var subBar = document.getElementById("proposal-subtabs");
+  function selectSub(sub, focus) {
+    if (SUBS.indexOf(sub) < 0) sub = "final";
+    subBar.querySelectorAll('[role="tab"]').forEach(function (b) {
+      var on = b.dataset.sub === sub;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+      if (on) {
+        if (focus) b.focus();
+        var target = b.offsetLeft - (subBar.clientWidth - b.offsetWidth) / 2;
+        subBar.scrollLeft = Math.max(0, target);
+      }
+    });
+    document.querySelectorAll("#tab-proposal .subpanel").forEach(function (p) { p.hidden = p.dataset.sub !== sub; });
+    lsSet("hub-sub", sub);
+  }
+  subBar.addEventListener("click", function (e) {
+    var b = e.target.closest('[role="tab"]');
+    if (!b) return;
+    selectSub(b.dataset.sub, false);
+    try { history.replaceState(null, "", "#proposal-" + b.dataset.sub); } catch (err) {}
+  });
+  subBar.addEventListener("keydown", function (e) {
+    var tabs = Array.prototype.slice.call(subBar.querySelectorAll('[role="tab"]'));
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var j = e.key === "ArrowRight" ? (i + 1) % tabs.length
+      : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length
+      : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
+    if (j < 0) return;
+    e.preventDefault();
+    selectSub(tabs[j].dataset.sub, true);
+  });
+  (function wordCounts() {
+    var total = 0;
+    ["final", "s1", "s2", "s3", "s4", "s5"].forEach(function (k) {
+      var el = document.querySelector('[data-ms="' + k + '"]');
+      if (el) { el = el.cloneNode(true); el.querySelectorAll(".ms-placeholder").forEach(function (x) { x.remove(); }); }
+      var n = el ? el.textContent.trim().split(/\s+/).filter(function (w) { return /[A-Za-z]/.test(w); }).length : 0;
+      if (k !== "final") total += n;
+      document.querySelectorAll('[data-wc="' + k + '"]').forEach(function (c) { c.textContent = n; });
+      document.querySelectorAll('[data-wc-chip="' + k + '"]').forEach(function (c) { c.textContent = "約 " + n + " 個英文字"; });
+    });
+    document.querySelectorAll('[data-wc="all"]').forEach(function (c) { c.textContent = total; });
+  })();
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1), true); });
+
+  /* ---------- Overview: dates and changelog ---------- */
+  function renderDates() {
+    var box = document.getElementById("dates");
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var nextMarked = false;
+    box.innerHTML = "";
+    DATES.forEach(function (d) {
+      var parts = d.date.split("-");
+      var dt = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+      var diff = Math.round((dt - today) / 86400000);
+      var el = document.createElement("div");
+      el.className = "date";
+      var left = diff > 1 ? "還有 " + diff + " 天" : diff === 1 ? "明天" : diff === 0 ? "今天" : "已過";
+      if (diff >= 0 && !nextMarked) { el.classList.add("next"); nextMarked = true; }
+      el.innerHTML = '<span class="d">' + (+parts[1]) + "/" + (+parts[2]) + '</span><span>' + esc(d.label) + '</span><span class="left">' + left + "</span>";
+      box.appendChild(el);
+    });
+  }
+  renderDates();
+
+  (function renderChangelog() {
+    var list = document.getElementById("changelog-list");
+    list.innerHTML = CHANGELOG.map(function (c) {
+      return '<div class="callout"><span class="tag" style="color:var(--accent)">' + esc(c.date) + " · " + esc(c.title) + "</span><p>" + esc(c.body) + "</p></div>";
+    }).join("");
+    var latest = CHANGELOG[0];
+    document.getElementById("latest-change").innerHTML = "<p><strong>" + esc(latest.date) + " · " + esc(latest.title) + "</strong></p><p class=\"muted\">" + esc(latest.body) + ' <a href="#changelog">全部紀錄</a></p>';
+    document.getElementById("last-updated").textContent = latest.date;
+  })();
+
+  /* ---------- Chart ---------- */
+  var CH = {
+    x: [0.05, 0.10, 0.15, 0.20, 0.30],
+    series: [
+      { name: "ImageReward", cls: "s1", color: "var(--s1)", v: [0.29, 0.78, 0.92, 0.99, 0.99] },
+      { name: "CLIPScore", cls: "s2", color: "var(--s2)", v: [0.24, 0.64, 0.75, 0.79, 0.79] }
+    ]
+  };
+  (function fillTable() {
+    var tb = document.getElementById("ps-tbody");
+    tb.innerHTML = CH.x.map(function (x, i) {
+      return "<tr><td>" + Math.round(x * 100) + "%</td><td class=\"num\">" + CH.series[0].v[i].toFixed(2) + "</td><td class=\"num\">" + CH.series[1].v[i].toFixed(2) + "</td></tr>";
+    }).join("");
+    document.getElementById("ps-table-btn").addEventListener("click", function () {
+      var t = document.getElementById("ps-table");
+      t.hidden = !t.hidden;
+      this.textContent = t.hidden ? "以表格檢視" : "隱藏表格";
+    });
+  })();
+  var chartDrawn = false;
+  function drawChart() {
+    if (chartDrawn) return;
+    chartDrawn = true;
+    var box = document.getElementById("ps-chart");
+    var W = 640, H = 270, m = { l: 44, r: 118, t: 14, b: 40 };
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    function xs(t) { return m.l + 10 + (t - 0.05) / 0.25 * (pw - 20); }
+    function ys(v) { return m.t + (1 - v) * ph; }
+    var NS = "http://www.w3.org/2000/svg";
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" xmlns="' + NS + '" aria-hidden="true">';
+    s += '<g class="grid">';
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (v) {
+      s += '<line x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + ys(v) + '" y2="' + ys(v) + '"/>';
+      s += '<text x="' + (m.l - 8) + '" y="' + (ys(v) + 4) + '" text-anchor="end">' + v.toFixed(2) + "</text>";
+    });
+    s += "</g>";
+    s += '<g class="axis"><line x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + ys(0) + '" y2="' + ys(0) + '"/></g>';
+    [0.05, 0.10, 0.15, 0.20, 0.25, 0.30].forEach(function (t) {
+      s += '<text x="' + xs(t) + '" y="' + (ys(0) + 18) + '" text-anchor="middle">' + Math.round(t * 100) + "%</text>";
+    });
+    s += '<text x="' + (m.l + pw / 2) + '" y="' + (H - 4) + '" text-anchor="middle">反向過程已走的比例</text>';
+    s += '<line class="cross" id="ps-cross" x1="0" x2="0" y1="' + m.t + '" y2="' + ys(0) + '" visibility="hidden"/>';
+    CH.series.forEach(function (se) {
+      var d = se.v.map(function (v, i) { return (i ? "L" : "M") + xs(CH.x[i]).toFixed(1) + " " + ys(v).toFixed(1); }).join(" ");
+      s += '<g class="series ' + se.cls + '"><path d="' + d + '"/>';
+      se.v.forEach(function (v, i) { s += '<circle cx="' + xs(CH.x[i]).toFixed(1) + '" cy="' + ys(v).toFixed(1) + '" r="4"/>'; });
+      s += "</g>";
+      var last = se.v.length - 1;
+      s += '<text class="lab" x="' + (xs(CH.x[last]) + 10) + '" y="' + (ys(se.v[last]) + 4) + '">' + se.name + " " + se.v[last].toFixed(2) + "</text>";
+    });
+    s += '<rect class="hit" id="ps-hit" x="' + m.l + '" y="' + m.t + '" width="' + pw + '" height="' + ph + '"/>';
+    s += "</svg>";
+    box.innerHTML = s + '<div class="tip" id="ps-tip" hidden></div>';
+
+    var svg = box.querySelector("svg"), cross = document.getElementById("ps-cross"), tip = document.getElementById("ps-tip");
+    var active = -1;
+    function point(i) {
+      if (i < 0) { cross.setAttribute("visibility", "hidden"); tip.hidden = true; active = -1; return; }
+      active = i;
+      var x = xs(CH.x[i]);
+      cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+      tip.innerHTML = "<b>" + Math.round(CH.x[i] * 100) + "% 時</b><br>" + CH.series.map(function (se) {
+        return '<span class="sw" style="background:' + se.color + '"></span>' + se.name + " " + se.v[i].toFixed(2);
+      }).join("<br>");
+      tip.hidden = false;
+      var r = svg.getBoundingClientRect(), br = box.getBoundingClientRect();
+      var px = (x / W) * r.width + (r.left - br.left);
+      var py = (ys(Math.max(CH.series[0].v[i], CH.series[1].v[i])) / H) * r.height + (r.top - br.top) - 10;
+      var half = tip.offsetWidth / 2;
+      px = Math.min(Math.max(px, half + 4), br.width - half - 4);
+      tip.style.left = px + "px";
+      tip.style.top = Math.max(py, tip.offsetHeight + 4) + "px";
+    }
+    function nearest(clientX) {
+      var r = svg.getBoundingClientRect();
+      var sx = (clientX - r.left) / r.width * W;
+      var best = 0, bd = Infinity;
+      CH.x.forEach(function (t, i) { var dd = Math.abs(xs(t) - sx); if (dd < bd) { bd = dd; best = i; } });
+      return best;
+    }
+    var hit = document.getElementById("ps-hit");
+    hit.addEventListener("pointermove", function (e) { point(nearest(e.clientX)); });
+    hit.addEventListener("pointerdown", function (e) { point(nearest(e.clientX)); });
+    hit.addEventListener("pointerleave", function () { point(-1); });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { point(Math.min(CH.x.length - 1, active + 1)); e.preventDefault(); }
+      else if (e.key === "ArrowLeft") { point(Math.max(0, active < 0 ? 0 : active - 1)); e.preventDefault(); }
+      else if (e.key === "Escape") point(-1);
+    });
+    box.addEventListener("blur", function () { point(-1); });
+  }
+
+  /* ---------- Copy buttons ---------- */
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var el = document.getElementById(b.dataset.copy);
+      var text = el.textContent;
+      function selectIt() {
+        var range = document.createRange(); range.selectNodeContents(el);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        b.textContent = "已選取，按 Ctrl+C";
+      }
+      try {
+        navigator.clipboard.writeText(text).then(function () { b.textContent = "已複製"; setTimeout(function () { b.textContent = "複製"; }, 1600); }, selectIt);
+      } catch (e) { selectIt(); }
+    });
+  });
+
+  /* ---------- Plan rendering ---------- */
+  var planBox = document.getElementById("plan-phases");
+  PHASES.forEach(function (p) {
+    var sec = document.createElement("section");
+    sec.className = "phase";
+    sec.innerHTML = '<div class="phase-head"><h3>' + esc(p.id + " · " + p.name) + '</h3><span class="when">' + esc(p.when) + '</span><span class="count" data-phase-count="' + p.id + '"></span></div>' +
+      '<div class="progress"><i data-phase-bar="' + p.id + '"></i></div>';
+    var list = document.createElement("div");
+    list.className = "tasks";
+    p.tasks.forEach(function (t) {
+      var row = document.createElement("div");
+      row.className = "task";
+      row.dataset.id = t.id;
+      row.dataset.s = "todo";
+      row.innerHTML =
+        '<div class="controls">' +
+          '<select class="status" id="status-' + t.id + '" aria-label="' + esc(t.title) + ' 的狀態" disabled>' +
+            '<option value="todo">未開始</option><option value="doing">進行中</option><option value="done">完成</option></select>' +
+          '<input class="owner" id="owner-' + t.id + '" type="text" maxlength="40" placeholder="負責人" aria-label="' + esc(t.title) + ' 的負責人" disabled>' +
+        "</div>" +
+        '<div class="task-main"><div class="task-title">' + esc(t.title) + '</div><div class="task-detail">' + esc(t.detail) + '</div><div class="task-meta">截止 ' + esc(t.due) + " · 產出：" + esc(t.out) + "</div></div>";
+      list.appendChild(row);
+    });
+    sec.appendChild(list);
+    planBox.appendChild(sec);
+  });
+
+  var phaseSum = document.getElementById("phase-sum");
+  phaseSum.innerHTML = PHASES.map(function (p) {
+    return '<div class="phase-sum-row"><span>' + esc(p.id + " · " + p.name) + ' <span class="muted">' + esc(p.when) + '</span></span><div class="progress"><i data-phase-bar="' + p.id + '"></i></div><span class="num" data-phase-count="' + p.id + '"></span></div>';
+  }).join("");
+
+  var state = {};
+  function taskState(id) { var s = state[id]; return { status: (s && STATUS_LABEL[s.status]) ? s.status : "todo", owner: (s && typeof s.owner === "string") ? s.owner : "" }; }
+
+  function renderStates() {
+    ALL_TASKS.forEach(function (t) {
+      var st = taskState(t.id);
+      var row = planBox.querySelector('.task[data-id="' + t.id + '"]');
+      if (!row) return;
+      row.dataset.s = st.status;
+      var sel = document.getElementById("status-" + t.id);
+      if (sel.value !== st.status) sel.value = st.status;
+      sel.dataset.s = st.status;
+      var inp = document.getElementById("owner-" + t.id);
+      if (document.activeElement !== inp && inp.value !== st.owner) inp.value = st.owner;
+    });
+    PHASES.forEach(function (p) {
+      var done = p.tasks.filter(function (t) { return taskState(t.id).status === "done"; }).length;
+      document.querySelectorAll('[data-phase-count="' + p.id + '"]').forEach(function (el) { el.textContent = done + " / " + p.tasks.length; });
+      document.querySelectorAll('[data-phase-bar="' + p.id + '"]').forEach(function (el) { el.style.width = (100 * done / p.tasks.length) + "%"; });
+    });
+    document.querySelectorAll("[data-task-ref]").forEach(function (el) {
+      var st = taskState(el.dataset.taskRef).status;
+      el.dataset.s = st;
+      if (el.classList.contains("pill")) {
+        var prefix = el.textContent.split("：")[0];
+        el.textContent = prefix + "：" + STATUS_LABEL[st];
+      } else {
+        el.title = "核對狀態：" + STATUS_LABEL[st];
+      }
+    });
+  }
+  renderStates();
+
+  /* ---------- Team sync (db capability) ---------- */
+  var db = null, readOnly = true;
+  var SYNC_MSG = {
+    pending: "正在連線團隊進度…",
+    on: "已同步：狀態與負責人會即時存給所有能編輯此頁的隊員。",
+    readonly: "唯讀：你可以看到團隊進度，但沒有修改權限。請擁有者把你設為 Contributor 或 Editor。",
+    off: "未連線：只有在 claude.ai 上開啟此頁時，進度才會在隊員之間同步。目前顯示預設狀態。",
+    error: "同步中斷：重新整理頁面後再試一次。"
+  };
+  function setSync(stateName) {
+    ["sync-plan", "sync-overview"].forEach(function (id) {
+      var el = document.getElementById(id);
+      el.dataset.state = stateName;
+      el.querySelector(".msg").textContent = SYNC_MSG[stateName];
+    });
+  }
+  function setControls(enabled) {
+    planBox.querySelectorAll("select.status, input.owner").forEach(function (el) { el.disabled = !enabled; });
+  }
+  function becomeReadOnly() { readOnly = true; setControls(false); setSync("readonly"); }
+
+  var queues = {};
+  function save(id, patch) {
+    if (!db || readOnly) return;
+    var cur = taskState(id);
+    var body = { status: cur.status, owner: cur.owner };
+    Object.keys(patch).forEach(function (k) { body[k] = patch[k]; });
+    var nextState = {};
+    Object.keys(state).forEach(function (k) { nextState[k] = state[k]; });
+    nextState[id] = body;
+    state = nextState;
+    renderStates();
+    var prev = queues[id] || Promise.resolve();
+    queues[id] = prev.then(function () {
+      var payload = { status: body.status, owner: body.owner, updatedAt: Date.now() };
+      return db.collection("tasks").doc(id).set(payload).catch(function (e) {
+        if (e && e.code === "invalid_argument") becomeReadOnly();
+        else if (e && (e.code === "revoked" || e.code === "not_granted")) { setControls(false); setSync("error"); }
+        else setSync("error");
+      });
+    });
+  }
+
+  planBox.addEventListener("change", function (e) {
+    var el = e.target;
+    var row = el.closest(".task");
+    if (!row) return;
+    var id = row.dataset.id;
+    if (el.classList.contains("status")) {
+      if (!STATUS_LABEL[el.value]) return;
+      if (el.value === taskState(id).status) return;
+      el.dataset.s = el.value;
+      row.dataset.s = el.value;
+      save(id, { status: el.value });
+    } else if (el.classList.contains("owner")) {
+      var v = el.value.trim().slice(0, 40);
+      if (v === taskState(id).owner) return;
+      save(id, { owner: v });
+    }
+  });
+  planBox.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.classList.contains("owner")) e.target.blur();
+  });
+
+  (async function connect() {
+    var c = window.claude;
+    if (!c || typeof c.use !== "function") { setSync("off"); return; }
+    try { db = await c.use("db"); } catch (e) { db = null; }
+    if (!db) { setSync("off"); return; }
+    var canWrite = null;
+    try {
+      var user = await c.use("user");
+      if (user) canWrite = await user.can("data.write");
+    } catch (e) { canWrite = null; }
+    if (canWrite === false) { becomeReadOnly(); }
+    else { readOnly = false; setControls(true); setSync("on"); }
+    try {
+      db.collection("tasks").onSnapshot(function (snap) {
+        var next = {};
+        snap.docs.forEach(function (d) { if (d.exists) next[d.id] = d.data(); });
+        state = next;
+        renderStates();
+      }, function () { setControls(false); setSync("error"); });
+    } catch (e) { setSync("error"); }
+  })();
+
+  /* ---------- Start ---------- */
+  var start = location.hash.slice(1) || lsGet("hub-tab") || "overview";
+  show(start, false);
+})();
+</script>

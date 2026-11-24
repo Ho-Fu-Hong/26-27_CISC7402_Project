@@ -1,0 +1,831 @@
+<meta charset="utf-8">
+<title>CISC7402 專題指南</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column under a sticky tab bar; warm neutrals, mid-tone dark mode, system fonts only. */
+:root {
+  --bg: #EEEBE3;
+  --surface: #F7F5EF;
+  --surface-2: #E6E2D8;
+  --line: #D8D3C7;
+  --fg: #2A2925;
+  --muted: #66635B;
+  --accent: #A04F32;
+  --code-bg: #E4E0D5;
+  --ok-bg: #DCEBD9; --ok-fg: #2F5E35;
+  --run-bg: #DCE6F2; --run-fg: #2C4F78;
+  --wait-bg: #F3E5C7; --wait-fg: #6E4B0C;
+  --warn-bg: #F4DAD5; --warn-fg: #8A2E22;
+  --paper-bg: #E9E3F1; --paper-fg: #4F3B73;
+
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #33322E; --surface: #3D3C37; --surface-2: #47463F; --line: #55534B;
+    --fg: #ECE9E1; --muted: #B3AFA4; --accent: #E39A7B; --code-bg: #2C2B28;
+    --ok-bg: #2F4532; --ok-fg: #A9D5AF;
+    --run-bg: #2E3E52; --run-fg: #A9C4E6;
+    --wait-bg: #4A3D22; --wait-fg: #E8C77F;
+    --warn-bg: #52302B; --warn-fg: #F0AFA3;
+    --paper-bg: #3E3550; --paper-fg: #CDBDEB;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #33322E; --surface: #3D3C37; --surface-2: #47463F; --line: #55534B;
+  --fg: #ECE9E1; --muted: #B3AFA4; --accent: #E39A7B; --code-bg: #2C2B28;
+  --ok-bg: #2F4532; --ok-fg: #A9D5AF;
+  --run-bg: #2E3E52; --run-fg: #A9C4E6;
+  --wait-bg: #4A3D22; --wait-fg: #E8C77F;
+  --warn-bg: #52302B; --warn-fg: #F0AFA3;
+  --paper-bg: #3E3550; --paper-fg: #CDBDEB;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.75; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { margin: 0; line-height: 1.35; text-wrap: balance; font-weight: 700; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.22rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; }
+ul, ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+
+.wrap { max-width: 820px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Header and tabs */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top .wrap { display: grid; gap: 6px; padding-block: 12px 0; }
+.title-row { display: flex; align-items: center; gap: 12px; }
+.title-row .name { font-weight: 700; font-size: 1.02rem; }
+.title-row .sub { color: var(--muted); font-size: 0.85rem; }
+.title-row .spacer { flex: 1; }
+.btn { font: inherit; font-size: 0.85rem; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 11px; cursor: pointer; line-height: 1.4; white-space: nowrap; }
+.btn:hover { border-color: var(--accent); }
+.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; margin-bottom: -1px; }
+.tabs button { font: inherit; font-size: 0.93rem; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+.tabs button:hover { color: var(--fg); }
+.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); font-weight: 700; }
+
+main .wrap { padding-block: 28px 64px; }
+.panel { display: grid; gap: 30px; }
+.panel > section { display: grid; gap: 12px; }
+.lede { color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 0.87rem; }
+
+/* Tags */
+.tag { display: inline-flex; align-items: center; font-size: 0.78rem; font-weight: 700; padding: 1px 9px; border-radius: 999px; white-space: nowrap; line-height: 1.7; }
+.tag.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.tag.run { background: var(--run-bg); color: var(--run-fg); }
+.tag.wait { background: var(--wait-bg); color: var(--wait-fg); }
+.tag.warn { background: var(--warn-bg); color: var(--warn-fg); }
+.tag.paper { background: var(--paper-bg); color: var(--paper-fg); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.85rem; color: var(--muted); align-items: center; }
+
+/* Cards and lists */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.card .k { font-size: 0.8rem; color: var(--muted); }
+.card .v { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card .left { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.steps { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.step { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); align-items: start; }
+.step:last-child { border-bottom: 0; }
+.step .t { font-weight: 700; }
+.step .d { font-size: 0.88rem; color: var(--muted); }
+.count { font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Summary log */
+.log { display: grid; gap: 12px; }
+.entry { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
+.entry time { display: block; font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+.entry ul { list-style: none; padding: 0; gap: 2px; }
+.entry li::before { content: "·"; color: var(--accent); font-weight: 700; margin-right: 0.5em; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; line-height: 1.6; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.8rem; color: var(--muted); background: var(--surface-2); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+
+/* Paper cards */
+.paper { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 8px; }
+.paper .meta { font-size: 0.85rem; color: var(--muted); }
+.paper .links { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 0.85rem; }
+.paper .row { display: flex; flex-wrap: wrap; gap: 6px; }
+.paper dl { margin: 0; display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 4px 12px; font-size: 0.92rem; }
+.paper dt { color: var(--muted); }
+.paper dd { margin: 0; }
+.data { background: var(--paper-bg); color: var(--paper-fg); border-radius: 8px; padding: 8px 12px; font-size: 0.88rem; }
+.data b { font-weight: 700; }
+
+/* Manuscript and copy blocks */
+.ms { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px clamp(16px, 4vw, 34px); font-family: var(--font-serif); line-height: 1.7; display: grid; gap: 10px; }
+.ms h3 { font-family: var(--font-serif); font-variant: small-caps; font-weight: 600; font-size: 1.08rem; margin-top: 6px; }
+.ms h4 { margin: 4px 0 0; font-family: var(--font-serif); font-variant: small-caps; font-weight: 600; font-size: 0.98rem; }
+.ms .cite { color: var(--run-fg); }
+.ms ol { padding-left: 1.6em; }
+.copy { position: relative; background: var(--code-bg); border-radius: var(--radius); padding: 44px 14px 14px; }
+.copy pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.6; max-height: 460px; overflow: auto; }
+.copy .btn { position: absolute; top: 8px; right: 8px; }
+.copy .label { position: absolute; top: 12px; left: 14px; font-size: 0.8rem; color: var(--muted); }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+details > summary { cursor: pointer; padding: 10px 14px; font-weight: 700; }
+details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
+
+@media (max-width: 560px) {
+  h1 { font-size: 1.35rem; }
+  .title-row .sub { display: none; }
+  .step { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .paper dl { grid-template-columns: minmax(0, 1fr); }
+  .paper dt { margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="title-row">
+      <span class="name">CISC7402 專題指南</span>
+      <span class="sub">Can a diffusion model recognize its own bad generations?</span>
+      <span class="spacer"></span>
+      <button class="btn" id="theme-btn" type="button"></button>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="分頁" id="tabs">
+      <button type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="p-overview" aria-selected="true">總覽</button>
+      <button type="button" role="tab" id="tab-summary" data-tab="summary" aria-controls="p-summary" aria-selected="false" tabindex="-1">摘要</button>
+      <button type="button" role="tab" id="tab-quickstart" data-tab="quickstart" aria-controls="p-quickstart" aria-selected="false" tabindex="-1">快速上手</button>
+      <button type="button" role="tab" id="tab-papers" data-tab="papers" aria-controls="p-papers" aria-selected="false" tabindex="-1">論文</button>
+      <button type="button" role="tab" id="tab-proposal" data-tab="proposal" aria-controls="p-proposal" aria-selected="false" tabindex="-1">計劃書</button>
+      <button type="button" role="tab" id="tab-report" data-tab="report" aria-controls="p-report" aria-selected="false" tabindex="-1">報告</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<!-- ===== Overview ===== -->
+<article class="panel" id="p-overview" role="tabpanel" aria-labelledby="tab-overview" data-panel="overview">
+  <section>
+    <h1>專題總覽</h1>
+    <p class="lede">CISC 7402 Mathematics for Artificial Intelligence · 課程方向 3.1.2。固定條件、只換 random seed，看 diffusion model 在反向去噪早期的內部訊號，能不能預測最後會生成壞圖。</p>
+    <div class="legend"><span class="tag ok">完成</span><span class="tag run">進行中</span><span class="tag wait">等你</span><span class="tag warn">注意</span><span class="tag paper">論文數據</span><span>「論文數據」是論文報告的數字，不是我們跑出來的。</span></div>
+  </section>
+
+  <section>
+    <h2>截止日</h2>
+    <div class="cards" id="deadlines"></div>
+    <p class="small muted">日期來自 <code>course_project_guidelines.pdf</code> 第 1 節。第 5 節另寫「December 4」報告成果，兩處不一致。</p>
+  </section>
+
+  <section>
+    <h2>下一步</h2>
+    <div class="steps">
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認簡報日期和講稿需求</div><div class="d">今天就是第一個簡報日。要準備講稿的話，告訴我，我會寫進「報告」分頁並附複製按鈕。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認計劃書是否已在 10/25 提交，交的是哪一版</div><div class="d">指南目前顯示的是 <code>proposal_2page.tex</code>；交出的版本若不同，請給我最終 PDF 或 .tex。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">檢視並合併 PR #2</div><div class="d"><a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>：從 <code>max-branch</code> 合入 <code>master</code>，內容是環境、程式、文件和 smoke test 紀錄。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">同意開始正式訓練</div><div class="d">兩個分類器和 DDPM 的正式訓練會長時間佔用 GPU。smoke test 實測：DDPM 每步 0.076 秒（batch 128）。</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>進度 <span class="count" id="progress-count"></span></h2>
+    <div class="steps" id="progress">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">選題與文獻精讀</div><div class="d">三篇精讀：Probe-Select、Mode Interpolation、Dynamical Regimes。筆記在 <code>reading_notes.md</code>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">計劃書兩頁版</div><div class="d"><code>proposal_2page.tex</code>，見「計劃書」分頁。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">計劃書提交</div><div class="d">沒有提交紀錄，等你確認。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">專案規則與專題指南</div><div class="d">改寫 <code>AGENTS.md</code>；建立本指南並發佈為 Claude Artifact。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">簡報（11/18、11/25）</div><div class="d">還沒有投影片或講稿。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">實驗環境與 code repo</div><div class="d"><code>.venv</code>、<code>requirements.txt</code>；團隊 repo <code>Ho-Fu-Hong/26-27_CISC7402_Project</code>；<code>max-branch</code>（你的個人 branch，我在這裡 commit）每完成一個階段，就用 PR 合入 <code>master</code>（全隊主工作區）；<code>main</code> 保持不動。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">PR #2 合入 master</div><div class="d">已開 <a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>，等你檢視和合併。PR #1 已關閉。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分標準套用方式與 smoke test</div><div class="d">Q1–Q4 都選 A；smoke test 全部流程跑通，見 <code>results/smoke/README.md</code>。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM 正式訓練</div><div class="d">程式已寫好，等你同意後開始。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">尚未開始。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">訊號、probe、cloning ceiling 與 speciation 對照</div><div class="d">尚未開始。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">期末報告（12/15）</div><div class="d">尚未開始。</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>注意事項</h2>
+    <div class="steps">
+      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">還沒有正式實驗結果</div><div class="d">目前只有 smoke test 紀錄（<code>results/smoke/</code>）。它只用 8 張圖和沒訓練完的模型，數字不能當結果引用。</div></div></div>
+      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">簡報日期在課程指引中前後不一致</div><div class="d">第 1 節寫 11/18、11/25，第 5 節寫 12/4，以 TA 公告為準。</div></div></div>
+      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">舊手冊停止更新</div><div class="d"><code>project_hub.html</code> 和它的 Artifact 保留備查，之後只更新本指南。</div></div></div>
+    </div>
+  </section>
+</article>
+
+<!-- ===== Summary ===== -->
+<article class="panel" id="p-summary" role="tabpanel" aria-labelledby="tab-summary" data-panel="summary" hidden>
+  <section>
+    <h1>摘要</h1>
+    <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
+  </section>
+  <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-18T19:46+08:00">2026-11-18 19:46</time>
+      <ul>
+        <li>Branch 流程三題：1C、2B、3A</li>
+        <li><code>main</code> 維持 GitHub 預設 branch，保持不動</li>
+        <li>PR #1 的 commit 原封不動移到 <code>max-branch</code>（fast-forward），PR #1 已關閉</li>
+        <li>開了 PR #2，從 <code>max-branch</code> 合入 <code>master</code></li>
+        <li>之後我直接在 <code>max-branch</code> 上 commit，每完成一個階段開一個 PR 合入 <code>master</code></li>
+        <li><code>AGENTS.md</code> 的 Git 規則已改成這個流程</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-18T19:40+08:00">2026-11-18 19:40</time>
+      <ul>
+        <li>在團隊 repo 開了 <code>master</code>，作為全隊的主工作區</li>
+        <li>開了 <code>max-branch</code>，作為你的個人 branch</li>
+        <li>兩個 branch 都從 <code>main</code> 的 Initial commit 開出，目前只有原本的 README</li>
+        <li>GitHub 預設 branch 仍是 <code>main</code>，PR #1 仍合入 <code>main</code>，等你決定</li>
+        <li><code>AGENTS.md</code> 的 Git 規則等你回答後再改</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-18T18:19+08:00">2026-11-18 18:19</time>
+      <ul>
+        <li>本地 repo 接上團隊 repo <code>Ho-Fu-Hong/26-27_CISC7402_Project</code>（私人）</li>
+        <li>從 <code>origin/main</code> 開 <code>feature/mnist-pipeline</code>，把本地 commit 接上去，README 以專案版本為準</li>
+        <li>開了 PR #1 合入 <code>main</code>，目前沒有 CI 檢查</li>
+        <li><code>AGENTS.md</code> 的 Git 規則改成 feature branch 加 PR 的流程</li>
+        <li>PR 何時合併由你決定</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-18T18:05+08:00">2026-11-18 18:05</time>
+      <ul>
+        <li>評分標準的四個問題都選 A，記在 <code>DECISIONS.md</code></li>
+        <li>建立 <code>.venv</code>，安裝 torch 2.5.1+cu121 等套件，CUDA 可用（RTX 3070 Laptop）</li>
+        <li>建立本地 git repo，沒有設定 remote</li>
+        <li>寫好資料切分、兩個分類器、條件式 DDPM、三個訊號和評估指標的程式</li>
+        <li>smoke test 第一次樣本全是雜訊，原因是 EMA 權重還停在初始值，已加上 EMA warmup</li>
+        <li>smoke test 第二次全部流程跑通，紀錄在 <code>results/smoke/README.md</code></li>
+        <li>smoke test 的數字只代表程式能跑，不是實驗結果</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-18T17:51+08:00">2026-11-18 17:51</time>
+      <ul>
+        <li><code>paper/3.4.pdf</code> 是 Guo et al.（CVPR 2026 版加補充材料），和計劃書 3.4 是同一篇</li>
+        <li><code>paper/3.5.pdf</code> 是 Aithal et al.（NeurIPS 2024），和計劃書 3.5 是同一篇</li>
+        <li>計劃書用到的兩篇數字，在這兩份 PDF 中逐一對過，都一致</li>
+        <li>整理兩篇的評分標準，以及套用到 MNIST 的方式，寫進「論文」分頁</li>
+        <li>Probe-Select 的評分器需要自然語言 prompt，不能直接用在 MNIST，但評估流程可以沿用</li>
+        <li>Aithal 的 Hal(x) 不需要外部評分器，可以直接用在 MNIST</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-18T17:42+08:00">2026-11-18 17:42</time>
+      <ul>
+        <li>確認保留 <code>AGENTS.md</code> 中新增的兩條規則</li>
+        <li>上一層 <code>CISC7402\</code> 的課程講義只可讀取</li>
+        <li>Claude 的 memory 與暫存資料夾不受工作範圍限制</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-18T01:53+08:00">2026-11-18 01:53</time>
+      <ul>
+        <li>把另一門課的 <code>AGENTS.md</code> 改寫成本課程版本</li>
+        <li>建立 <code>docs/project_guide.html</code>，預設顯示總覽</li>
+        <li>計劃書兩頁版的全文和 LaTeX 搬入「計劃書」分頁</li>
+        <li>六篇計劃書引用的論文整理到「論文」分頁，論文數字都標了出處</li>
+        <li>舊手冊 <code>project_hub.html</code> 停止更新</li>
+        <li>建立 <code>docs/PROGRESS.md</code>，記錄已完成、進行中與下一步</li>
+        <li>專案資料夾還沒有實驗程式或紀錄</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time>2026-10-24（補記，時間未記錄）</time>
+      <ul>
+        <li>確定題目為課程方向 3.1.2</li>
+        <li>精讀 Probe-Select、Mode Interpolation、Dynamical Regimes 三篇全文</li>
+        <li>兩輪 grill 定下方法：Gaussian mixture、MNIST、SD1.5 延伸</li>
+        <li>完成計劃書兩頁版 <code>proposal_2page.tex</code> 與核對過的 <code>references.bib</code></li>
+      </ul>
+    </div>
+  </section>
+</article>
+
+<!-- ===== Quick start ===== -->
+<article class="panel" id="p-quickstart" role="tabpanel" aria-labelledby="tab-quickstart" data-panel="quickstart" hidden>
+  <section>
+    <h1>快速上手</h1>
+    <p class="lede">五分鐘看懂這個專題在做什麼、檔案在哪、開始實驗前要準備什麼。</p>
+  </section>
+
+  <section>
+    <h2>研究問題</h2>
+    <p><strong>Can a diffusion model recognize its own bad generations?</strong> 固定條件（MNIST 的類別或 SD 的 prompt），只換 random seed，在反向去噪的早期，用模型自己的內部訊號預測最後會不會生成壞圖。</p>
+    <ul>
+      <li><strong>RQ1：</strong>training-free 的內部訊號，和同一批內部狀態上訓練的監督式 probe，預測能力差多少？</li>
+      <li><strong>RQ2：</strong>每種失敗最早在哪一步變得可預測？是否對得上理論中軌跡選定類別的時間（speciation time）？</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>方法四步（計劃書 §4）</h2>
+    <div class="steps">
+      <div class="step"><span class="muted small">第 1 步</span><div><div class="t">訓練 class-conditional DDPM（MNIST）</div><div class="d">分類器判斷壞圖：認錯類別、信心太低，或特徵上不像真實數字。</div></div></div>
+      <div class="step"><span class="muted small">第 2 步</span><div><div class="t">每一步計算三個 training-free 訊號</div><div class="d">x̂₀ 變異度、condition strength ‖ε<sub>θ</sub>(x<sub>t</sub>, c) − ε<sub>θ</sub>(x<sub>t</sub>, ∅)‖、perturbation sensitivity。</div></div></div>
+      <div class="step"><span class="muted small">第 3 步</span><div><div class="t">和 probe、cloning ceiling 比較</div><div class="d">在同一個類別內計算 AUC，畫成隨 t 變化的可預測度曲線。</div></div></div>
+      <div class="step"><span class="muted small">第 4 步</span><div><div class="t">對照 speciation time</div><div class="d">DDPM 寫法是 ᾱ<sub>t</sub> = 1/Λ，Λ 是資料共變異矩陣最大的特徵值。</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>檔案地圖</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>檔案</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td><code>AGENTS.md</code></td><td>專案規則，所有 agent 開始前必讀</td></tr>
+          <tr><td><code>course_project_guidelines.pdf</code></td><td>課程指引：時程、頁數、評分</td></tr>
+          <tr><td><code>proposal_2page.tex</code></td><td>計劃書兩頁版</td></tr>
+          <tr><td><code>proposal_sec1-3.tex</code>、<code>proposal_sec4-5.tex</code></td><td>計劃書完整版，寫期末報告時參考</td></tr>
+          <tr><td><code>references.bib</code></td><td>已核對的參考文獻</td></tr>
+          <tr><td><code>README.md</code>、<code>DECISIONS.md</code></td><td>程式說明與設計決定（英文）</td></tr>
+          <tr><td><code>src/</code></td><td>資料、模型、DDPM 取樣器、訊號、評估指標、訓練迴圈</td></tr>
+          <tr><td><code>scripts/</code></td><td><code>smoke_test.py</code>、<code>train_classifier.py</code>、<code>train_ddpm.py</code></td></tr>
+          <tr><td><code>results/</code></td><td>每次執行的紀錄（指令、seed、輸出）</td></tr>
+          <tr><td><code>env.ps1</code>、<code>requirements.txt</code></td><td>啟用 <code>.venv</code> 並把快取放在 <code>.cache/</code>；套件版本</td></tr>
+          <tr><td><code>paper/</code></td><td>論文 PDF：<code>3.3.pdf</code> De Vita、<code>3.4.pdf</code> Guo、<code>3.5.pdf</code> Aithal（檔名對應計劃書小節）</td></tr>
+          <tr><td><code>reading_notes.md</code></td><td>三篇精讀筆記</td></tr>
+          <tr><td><code>docs/project_guide.html</code></td><td>本指南</td></tr>
+          <tr><td><code>docs/PROGRESS.md</code></td><td>給 agent 交接用的進度紀錄（英文）</td></tr>
+          <tr><td><code>project_hub.html</code></td><td>舊手冊，已停止更新</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>關鍵名詞</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>名詞</th><th>意思</th></tr></thead>
+        <tbody>
+          <tr><td>x̂₀</td><td>模型在第 t 步預測的最終乾淨圖（Tweedie 估計）</td></tr>
+          <tr><td>condition strength</td><td>有條件和無條件預測的差距，需要訓練時做 condition dropout</td></tr>
+          <tr><td>cloning ceiling</td><td>從同一個 x<sub>t</sub> 複製多份、用新雜訊跑完，壞圖比例估出 P(bad | x<sub>t</sub>)，是任何預測方法的上限</td></tr>
+          <tr><td>speciation time</td><td>反向過程中軌跡選定類別的時間（Biroli et al., 2024）</td></tr>
+          <tr><td>mode interpolation</td><td>在相鄰 mode 之間插值，生成分布外的樣本（Aithal et al., 2024）</td></tr>
+          <tr><td>within-condition AUC</td><td>只在同一類別的 seed 之間比較，避免類別本身的難易撐高分數</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>開始實驗前</h2>
+    <ul>
+      <li>時間一律用 DDPM 索引：t 越大，雜訊越多。三篇核心論文的 t 方向各不相同，引用時要換算。</li>
+      <li>主要實驗用 stochastic sampler；用 DDIM 時 x<sub>t</sub> 已決定結果，cloning ceiling 沒有意義。</li>
+      <li>建立 <code>.venv</code>，不可全域安裝套件；新套件先問使用者，再寫進 <code>requirements.txt</code>。</li>
+      <li>長時間執行前先做 smoke test；門檻和超參數只用 validation set 決定。</li>
+      <li>使用 GPU 前建立 <code>results\GPU.lock</code>，結束後刪除（訓練腳本會自動處理）。</li>
+    </ul>
+    <div class="copy"><span class="label">PowerShell：在專案根目錄執行 smoke test</span><pre id="copy-smoke">. .\env.ps1
+python -m scripts.smoke_test</pre><button class="btn" type="button" data-copy="copy-smoke">複製</button></div>
+  </section>
+</article>
+
+<!-- ===== Papers ===== -->
+<article class="panel" id="p-papers" role="tabpanel" aria-labelledby="tab-papers" data-panel="papers" hidden>
+  <section>
+    <h1>論文</h1>
+    <p class="lede">計劃書引用的六篇論文。紫色區塊是論文報告的數字，附出處；我們自己的實驗數字不會放在這裡。</p>
+  </section>
+
+  <section class="paper">
+    <div class="row"><span class="tag ok">完成 · 精讀全文</span><span class="tag wait">等你 · 隊友核對</span></div>
+    <h3>Toward Early Quality Assessment of Text-to-Image Diffusion Models</h3>
+    <div class="meta">Guo, Wei, Jing · CVPR 2026 · 計劃書 3.4、§2</div>
+    <div class="links"><a href="https://arxiv.org/abs/2603.02829" target="_blank" rel="noopener">arXiv 2603.02829</a><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Guo_Toward_Early_Quality_Assessment_of_Text-to-Image_Diffusion_Models_CVPR_2026_paper.html" target="_blank" rel="noopener">CVPR Open Access</a><a href="https://github.com/Guhuary/ProbeSelect" target="_blank" rel="noopener">Code</a></div>
+    <dl>
+      <dt>一句話</dt><dd>在 20% 的反向過程時，從 denoiser 中間特徵訓練 probe，預測最終評分器的分數，提早淘汰壞 seed。</dd>
+      <dt>和我們的關係</dt><dd>直接對手。它學的是外部評分器；我們問模型自己的訊號，並在同一 condition 內評估。</dd>
+      <dt>要小心</dt><dd>論文沒說相關係數是否把不同 prompt 混在一起算；拿掉 text-alignment loss 後大幅下降。注意它的 t = 0 是純雜訊。</dd>
+      <dt>評分標準</dt><dd>每張完成的圖用 8 個外部評分器打分（CLIPScore、PickScore、AeS、BLIP-ITC、BLIP-ITM、ImageReward、HPSv2.0、HPSv2.1）；probe 用 listwise ranking loss 學這些分數的排序；用 Spearman 衡量預測和最終分數的一致性；選 seed 時比較「5 選 1」和「5 張平均」。</dd>
+      <dt>套用到 MNIST</dt><dd><span class="tag warn">注意</span> 評分器需要自然語言 prompt，不能直接用。沿用它的流程，把評分器換成我們的分類器 p(c | x)；另外它的 §8.5 基準（把早期 x̂₀ 直接交給評分器）在 MNIST 上很自然：直接拿分類器評早期的 x̂₀。</dd>
+    </dl>
+    <div class="data"><b>論文數據</b>　t = 0.2 時 ImageReward、BLIP-ITM 的 Spearman 為 0.98–0.99（Table 1）；SD3.5-Large 在 5% 時 ImageReward 只有 0.29（Table 4）；拿掉 text-alignment loss 由 0.99 降到 0.66（Table 7）；SD2 的 ImageReward 由 5 選 1 前的平均 0.49 升到 1.59（Table 2）。</div>
+  </section>
+
+  <section class="paper">
+    <div class="row"><span class="tag ok">完成 · 精讀全文</span><span class="tag wait">等你 · 隊友核對</span></div>
+    <h3>Understanding Hallucinations in Diffusion Models through Mode Interpolation</h3>
+    <div class="meta">Aithal, Maini, Lipton, Kolter · NeurIPS 2024 · 計劃書 3.5、§4</div>
+    <div class="links"><a href="https://arxiv.org/abs/2406.09358" target="_blank" rel="noopener">arXiv 2406.09358</a><a href="https://github.com/locuslab/diffusion-model-hallucination" target="_blank" rel="noopener">Code</a></div>
+    <dl>
+      <dt>一句話</dt><dd>學到的 score 把 mode 之間的急跳平滑化，樣本會落在兩個 mode 之間；這種樣本的 x̂₀ 會晃動，可以用變異度抓出來。</dd>
+      <dt>和我們的關係</dt><dd>第一個訊號（x̂₀ 變異度）的依據；它的 Gaussian mixture 和 MNIST 設定接近我們的設定。</dd>
+      <dt>要小心</dt><dd>偵測用的時間窗口每個資料集手動挑；MNIST 實驗沒有逐張標記壞圖。</dd>
+      <dt>評分標準</dt><dd>Hal(x)：x̂₀ 在一段步數內的變異數，多維時逐維計算再平均。設一個門檻，報告「擋掉多少壞圖、保留多少好圖」；MNIST 則用 LeNet 版 FID 看整體。</dd>
+      <dt>套用到 MNIST</dt><dd><span class="tag ok">可直接用</span> 不需要外部評分器。我們改成「到第 t 步為止」的窗口並掃過所有 t，壞圖標籤用分類器；另外重現它的 MNIST 原設定（事後重新加雜訊）當對照。</dd>
+    </dl>
+    <div class="data"><b>論文數據</b>　合成資料上擋掉 95–96% hallucination、保留 95–98% 正常樣本；手的圖片擋掉 80%、保留 81%（§5.2）；MNIST 窗口為 500 步中的 150 → 100（附錄 A.3）。</div>
+  </section>
+
+  <section class="paper">
+    <div class="row"><span class="tag ok">完成 · 精讀全文</span><span class="tag wait">等你 · 隊友核對</span></div>
+    <h3>Dynamical Regimes of Diffusion Models</h3>
+    <div class="meta">Biroli, Bonnaire, de Bortoli, Mézard · Nature Communications 2024 · 計劃書 §4 第 4 點</div>
+    <div class="links"><a href="https://arxiv.org/abs/2402.18491" target="_blank" rel="noopener">arXiv 2402.18491</a><a href="https://doi.org/10.1038/s41467-024-54281-3" target="_blank" rel="noopener">Nature Communications</a></div>
+    <dl>
+      <dt>一句話</dt><dd>反向過程分三段：雜訊 → speciation（選定類別）→ collapse（記住訓練樣本）；speciation time 可由資料共變異矩陣算出。</dd>
+      <dt>和我們的關係</dt><dd>理論部分。cloning 方法也成為我們的預測上限。</dd>
+      <dt>要小心</dt><dd>理論假設精確的 score 和兩個類別；它的 t 從 forward 起點計時，換成 DDPM 是 t = −½ log ᾱ。</dd>
+    </dl>
+    <div class="data"><b>論文數據</b>　t<sub>S</sub> = ½ log Λ（Eq. 4）；MNIST 0 和 7 兩類的 Λ = 7.66、t<sub>S</sub> = 1.02（Table 1）。</div>
+  </section>
+
+  <section class="paper">
+    <div class="row"><span class="tag ok">完成 · 隊友已讀</span><span class="tag wait">等你 · 確認描述</span></div>
+    <h3>Diffusion Probe: Generated Image Result Prediction Using CNN Probes</h3>
+    <div class="meta">Huang, Cui, et al. · CVPR 2026 · 計劃書 3.2</div>
+    <div class="links"><a href="https://arxiv.org/abs/2602.23783" target="_blank" rel="noopener">arXiv 2602.23783</a><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Diffusion_Probe_Generated_Image_Result_Prediction_Using_CNN_Probes_CVPR_2026_paper.html" target="_blank" rel="noopener">CVPR Open Access</a></div>
+    <dl>
+      <dt>一句話</dt><dd>在早期步數用小型 CNN 讀 cross-attention maps，預測最終的 ImageReward，用來挑 seed 和改寫 prompt。</dd>
+      <dt>要小心</dt><dd>CVPR 版第一作者是 Bukun Huang，arXiv 版是 Benlei Cui 在前；你們的 .bib 用的是 arXiv 順序。</dd>
+    </dl>
+    <div class="data"><b>論文數據</b>　Pearson &gt; 0.7、AUC-ROC &gt; 0.9（摘要）；預設在 25 步中的第 5 步取 cross-attention。</div>
+  </section>
+
+  <section class="paper">
+    <div class="row"><span class="tag ok">完成 · 隊友已讀</span><span class="tag warn">注意 · Claude 只讀過摘要</span></div>
+    <h3>Diffusion Model Guided Sampling with Pixel-Wise Aleatoric Uncertainty Estimation</h3>
+    <div class="meta">De Vita, Belagiannis · WACV 2025 · 計劃書 3.3、§4 第 2 點</div>
+    <div class="links"><a href="https://arxiv.org/abs/2412.00205" target="_blank" rel="noopener">arXiv 2412.00205</a><a href="https://openaccess.thecvf.com/content/WACV2025/html/De_Vita_Diffusion_Model_Guided_Sampling_with_Pixel-Wise_Aleatoric_Uncertainty_Estimation_WACV_2025_paper.html" target="_blank" rel="noopener">WACV Open Access</a></div>
+    <dl>
+      <dt>一句話</dt><dd>用擾動下 denoising score 的變異數估計逐像素不確定性，和 noise 分布的二階導數有關，用來篩圖和引導取樣。</dd>
+      <dt>和我們的關係</dt><dd>第三個訊號（perturbation sensitivity）的依據。</dd>
+    </dl>
+  </section>
+
+  <section class="paper">
+    <div class="row"><span class="tag ok">完成 · 隊友已讀</span></div>
+    <h3>Improving Sample Quality of Diffusion Models Using Self-Attention Guidance</h3>
+    <div class="meta">Hong, Lee, Jang, Kim · ICCV 2023 · 計劃書 3.1</div>
+    <div class="links"><a href="https://openaccess.thecvf.com/content/ICCV2023/html/Hong_Improving_Sample_Quality_of_Diffusion_Models_Using_Self-Attention_Guidance_ICCV_2023_paper.html" target="_blank" rel="noopener">ICCV Open Access</a></div>
+    <dl>
+      <dt>一句話</dt><dd>把模型自己 self-attention 選出的區域模糊化，用差異引導取樣，不需要訓練。</dd>
+      <dt>要小心</dt><dd>第四作者是 Seungryong Kim，頁碼 7462–7471。</dd>
+    </dl>
+  </section>
+</article>
+
+<!-- ===== Proposal ===== -->
+<article class="panel" id="p-proposal" role="tabpanel" aria-labelledby="tab-proposal" data-panel="proposal" hidden>
+  <section>
+    <h1>計劃書</h1>
+    <p class="lede">以下是 <code>proposal_2page.tex</code> 的內容。完整版在 <code>proposal_sec1-3.tex</code> 和 <code>proposal_sec4-5.tex</code>，寫期末報告時再用。</p>
+    <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">兩頁版撰寫</div><div class="d">§4 依你的草稿改成四點清單，以符合兩頁限制。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">交出的版本是否就是這一份</div><div class="d">你們可能在 Overleaf 上又改過；有最終版請給我，我會同步這裡。</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>全文</h2>
+    <div class="ms">
+      <h3>1　Research Question Planned to Work with</h3>
+      <p>Our research question will be: <strong>Can a diffusion model recognize its own bad generations?</strong> We fix the condition (a class label or a prompt), vary only the random seed, and ask whether signals computed inside the model early in the reverse process predict whether the final sample will fail. We study two sub-questions. <strong>RQ1:</strong> how well do training-free internal signals predict failure, compared with a supervised probe on the same internal states? <strong>RQ2:</strong> at which step does each failure type become predictable, and does this match the step at which theory says a trajectory commits to a class?</p>
+      <h3>2　The Importance of the Question and the Motivation</h3>
+      <p>Sample quality varies strongly across random seeds: on Stable Diffusion 2, the average ImageReward of five seeds of a prompt is 0.49, while the best of the five, chosen early, reaches 1.59 <span class="cite">(Guo et al., 2026)</span>. Users therefore generate many candidates and discard most of them, and recognizing failures early would save most of this computation. Existing early predictors, however, learn from external evaluators, so they show that an evaluator’s judgment can be read off early, not that the model itself signals its failures.</p>
+      <h3>3　A Thorough Investigation of Relevant Prior Work</h3>
+      <h4>3.1　Improving Sample Quality of Diffusion Models Using Self-Attention Guidance <span class="cite">(Hong et al., 2023)</span></h4>
+      <p>This paper blurs the regions selected by the model’s own self-attention maps and guides sampling with the difference, improving sample quality without training. It shows that internal attention can serve as a quality signal during sampling.</p>
+      <h4>3.2　Diffusion Probe: Generated Image Result Prediction Using CNN Probes <span class="cite">(Huang et al., 2026)</span></h4>
+      <p>This paper trains a small CNN on cross-attention maps from step 5 of 25 to predict the final ImageReward, reaching a Pearson correlation above 0.7 and AUC-ROC above 0.9, and uses it for seed selection and prompt rewriting. The probe has to be trained on scores from an external evaluator.</p>
+      <h4>3.3　Diffusion Model Guided Sampling with Pixel-Wise Aleatoric Uncertainty Estimation <span class="cite">(De Vita &amp; Belagiannis, 2025)</span></h4>
+      <p>This paper estimates pixel-wise uncertainty during sampling as the variance of the denoising scores under perturbations designed for diffusion models, relates it to the second-order derivative of the noise distribution, and uses it to filter low-quality samples and to guide sampling on CIFAR-10 and ImageNet. It needs no extra quality predictor.</p>
+      <h4>3.4　Toward Early Quality Assessment of Text-to-Image Diffusion Models <span class="cite">(Guo et al., 2026)</span></h4>
+      <p>This paper trains one probe per evaluator on denoiser features taken at 20% of the trajectory. ImageReward and BLIP-ITM are predicted with a Spearman correlation of 0.98–0.99 and CLIPScore and HPS with 0.64–0.82, while on SD3.5-Large the correlation for ImageReward is only 0.29 at 5% of the trajectory. Without its text-alignment loss the correlation drops to 0.66, and the paper does not state whether it is computed within a prompt or pooled across prompts.</p>
+      <h4>3.5　Understanding Hallucinations in Diffusion Models through Mode Interpolation <span class="cite">(Aithal et al., 2024)</span></h4>
+      <p>This paper shows that diffusion models hallucinate by <em>mode interpolation</em>: the learned score smooths the sharp jumps of the true score between modes, so some samples land between modes, which never happens with the true score. Such samples are detected by the variance of x̂₀ over a window of steps (over 95% removed on synthetic data, 80% on images of hands), but the window is chosen by hand for each dataset and the signal is not compared with supervised probes.</p>
+      <h3>4　Planned Approach</h3>
+      <ol>
+        <li>Train a class-conditional DDPM on MNIST; a sample is bad if a classifier rejects it.</li>
+        <li>At each step, compute x̂₀ variance, condition strength and perturbation sensitivity.</li>
+        <li>Compare them with a per-step probe and a cloning ceiling using within-class AUC.</li>
+        <li>Match when failures become predictable to the speciation time <span class="cite">(Biroli et al., 2024)</span>.</li>
+      </ol>
+      <h3>5　Expectations</h3>
+      <p>We expect wrong-class MNIST samples to become predictable near the speciation step, where the ceiling rises sharply, and fine-detail failures only late. We expect the training-free signals to reach a large part of the probe’s accuracy for these early failures. If they carry little information, that is also an answer: early recognition would then come from external evaluators, not from the model itself.</p>
+      <h3>AI Use Statement</h3>
+      <p>LLMs were used to search for related work, verify citation metadata, summarise papers, and draft parts of this proposal. All text and claims were reviewed by the authors against the original papers.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>LaTeX 與參考文獻</h2>
+    <div class="copy"><span class="label">proposal_2page.tex（正文）</span><pre id="copy-proposal">\section{Research Question Planned to Work with}
+
+Our research question will be: \textbf{Can a diffusion model recognize its own bad generations?}
+We fix the condition (a class label or a prompt), vary only the random seed, and ask whether signals computed inside the model early in the reverse process predict whether the final sample will fail.
+We study two sub-questions.
+\textbf{RQ1:} how well do training-free internal signals predict failure, compared with a supervised probe on the same internal states?
+\textbf{RQ2:} at which step does each failure type become predictable, and does this match the step at which theory says a trajectory commits to a class?
+
+\section{The Importance of the Question and the Motivation}
+
+Sample quality varies strongly across random seeds: on Stable Diffusion 2, the average ImageReward of five seeds of a prompt is 0.49, while the best of the five, chosen early, reaches 1.59 \citep{guo2026early}.
+Users therefore generate many candidates and discard most of them, and recognizing failures early would save most of this computation.
+Existing early predictors, however, learn from external evaluators, so they show that an evaluator's judgment can be read off early, not that the model itself signals its failures.
+
+\section{A Thorough Investigation of Relevant Prior Work}
+
+\subsection{Improving Sample Quality of Diffusion Models Using Self-Attention Guidance \citep{hong2023sag}}
+This paper blurs the regions selected by the model's own self-attention maps and guides sampling with the difference, improving sample quality without training.
+It shows that internal attention can serve as a quality signal during sampling.
+
+\subsection{Diffusion Probe: Generated Image Result Prediction Using CNN Probes \citep{huang2026diffusionprobe}}
+This paper trains a small CNN on cross-attention maps from step 5 of 25 to predict the final ImageReward, reaching a Pearson correlation above 0.7 and AUC-ROC above 0.9, and uses it for seed selection and prompt rewriting.
+The probe has to be trained on scores from an external evaluator.
+
+\subsection{Diffusion Model Guided Sampling with Pixel-Wise Aleatoric Uncertainty Estimation \citep{devita2025uncertainty}}
+This paper estimates pixel-wise uncertainty during sampling as the variance of the denoising scores under perturbations designed for diffusion models, relates it to the second-order derivative of the noise distribution, and uses it to filter low-quality samples and to guide sampling on CIFAR-10 and ImageNet.
+It needs no extra quality predictor.
+
+\subsection{Toward Early Quality Assessment of Text-to-Image Diffusion Models \citep{guo2026early}}
+This paper trains one probe per evaluator on denoiser features taken at 20\% of the trajectory.
+ImageReward and BLIP-ITM are predicted with a Spearman correlation of 0.98--0.99 and CLIPScore and HPS with 0.64--0.82, while on SD3.5-Large the correlation for ImageReward is only 0.29 at 5\% of the trajectory.
+Without its text-alignment loss the correlation drops to 0.66, and the paper does not state whether it is computed within a prompt or pooled across prompts.
+
+\subsection{Understanding Hallucinations in Diffusion Models through Mode Interpolation \citep{aithal2024hallucination}}
+This paper shows that diffusion models hallucinate by \emph{mode interpolation}: the learned score smooths the sharp jumps of the true score between modes, so some samples land between modes, which never happens with the true score.
+Such samples are detected by the variance of $\hat{x}_0$ over a window of steps (over 95\% removed on synthetic data, 80\% on images of hands), but the window is chosen by hand for each dataset and the signal is not compared with supervised probes.
+
+\section{Planned Approach}
+
+\begin{enumerate}
+    \item Train a class-conditional DDPM on MNIST; a sample is bad if a classifier rejects it.
+    \item At each step, compute $\hat{x}_0$ variance, condition strength and perturbation sensitivity.
+    \item Compare them with a per-step probe and a cloning ceiling using within-class AUC.
+    \item Match when failures become predictable to the speciation time \citep{biroli2024dynamical}.
+\end{enumerate}
+
+\section{Expectations}
+
+We expect wrong-class MNIST samples to become predictable near the speciation step, where the ceiling rises sharply, and fine-detail failures only late.
+We expect the training-free signals to reach a large part of the probe's accuracy for these early failures.
+If they carry little information, that is also an answer: early recognition would then come from external evaluators, not from the model itself.
+
+\section*{AI Use Statement}
+
+LLMs were used to search for related work, verify citation metadata, summarise papers, and draft parts of this proposal.
+All text and claims were reviewed by the authors against the original papers.</pre><button class="btn" type="button" data-copy="copy-proposal">複製</button></div>
+    <div class="copy"><span class="label">references.bib</span><pre id="copy-bib">% Verified against CVF Open Access BibTeX or the arXiv API on 2026-10-24.
+
+% ---- Core papers (read in depth) ----
+@inproceedings{hong2023sag,
+  author    = {Hong, Susung and Lee, Gyuseong and Jang, Wooseok and Kim, Seungryong},
+  title     = {Improving Sample Quality of Diffusion Models Using Self-Attention Guidance},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages     = {7462--7471},
+  year      = {2023}
+}
+
+@inproceedings{huang2026diffusionprobe,
+  author    = {Huang, Bukun and Cui, Benlei and Ye, Zhizeng and Dong, Xuemei and Chen, Tuo and Xue, Hui and Yang, Dingkang and Huang, Longtao and Hong, Haiwen and Tang, Jingqun},
+  title     = {Diffusion Probe: Generated Image Result Prediction Using {CNN} Probes},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {35926--35935},
+  year      = {2026}
+}
+
+@inproceedings{guo2026early,
+  author    = {Guo, Huanlei and Wei, Hongxin and Jing, Bingyi},
+  title     = {Toward Early Quality Assessment of Text-to-Image Diffusion Models},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {38410--38419},
+  year      = {2026}
+}
+
+@inproceedings{aithal2024hallucination,
+  author    = {Aithal, Sumukh K and Maini, Pratyush and Lipton, Zachary C. and Kolter, J. Zico},
+  title     = {Understanding Hallucinations in Diffusion Models through Mode Interpolation},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {37},
+  year      = {2024}
+}
+
+@article{biroli2024dynamical,
+  author    = {Biroli, Giulio and Bonnaire, Tony and de Bortoli, Valentin and M{\'e}zard, Marc},
+  title     = {Dynamical Regimes of Diffusion Models},
+  journal   = {Nature Communications},
+  volume    = {15},
+  pages     = {9957},
+  year      = {2024}
+}
+
+% Added by the team as 3.3 (verified against CVF Open Access BibTeX on 2026-10-24).
+@inproceedings{devita2025uncertainty,
+  author    = {De Vita, Michele and Belagiannis, Vasileios},
+  title     = {Diffusion Model Guided Sampling with Pixel-Wise Aleatoric Uncertainty Estimation},
+  booktitle = {Proceedings of the Winter Conference on Applications of Computer Vision (WACV)},
+  pages     = {3844--3854},
+  year      = {2025}
+}
+
+% ---- Standard background ----
+@inproceedings{ho2020ddpm,
+  author    = {Ho, Jonathan and Jain, Ajay and Abbeel, Pieter},
+  title     = {Denoising Diffusion Probabilistic Models},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {33},
+  pages     = {6840--6851},
+  year      = {2020}
+}
+
+@article{ho2022cfg,
+  author    = {Ho, Jonathan and Salimans, Tim},
+  title     = {Classifier-Free Diffusion Guidance},
+  journal   = {arXiv preprint arXiv:2207.12598},
+  year      = {2022}
+}
+
+@article{efron2011tweedie,
+  author    = {Efron, Bradley},
+  title     = {Tweedie's Formula and Selection Bias},
+  journal   = {Journal of the American Statistical Association},
+  volume    = {106},
+  number    = {496},
+  pages     = {1602--1614},
+  year      = {2011}
+}
+
+@inproceedings{xu2023imagereward,
+  author    = {Xu, Jiazheng and Liu, Xiao and Wu, Yuchen and Tong, Yuxuan and Li, Qinkai and Ding, Ming and Tang, Jie and Dong, Yuxiao},
+  title     = {{ImageReward}: Learning and Evaluating Human Preferences for Text-to-Image Generation},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {36},
+  year      = {2023}
+}</pre><button class="btn" type="button" data-copy="copy-bib">複製</button></div>
+  </section>
+</article>
+
+<!-- ===== Report ===== -->
+<article class="panel" id="p-report" role="tabpanel" aria-labelledby="tab-report" data-panel="report" hidden>
+  <section>
+    <h1>報告</h1>
+    <p class="lede">這個分頁只在你要求時更新。目前只列出課程要求，還沒有內容。</p>
+  </section>
+
+  <section>
+    <h2>口頭簡報</h2>
+    <div class="steps">
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">投影片與講稿</div><div class="d">要我準備時告訴我；講稿會附複製按鈕。</div></div></div>
+    </div>
+    <ul class="small">
+      <li>佔總成績 15%，日期為 11/18 與 11/25（指引另寫 12/4）。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>書面期末報告</h2>
+    <div class="steps">
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">報告內容</div><div class="d">實驗完成後，依你的要求撰寫。</div></div></div>
+    </div>
+    <ul class="small">
+      <li>佔總成績 15%，12/15 截止；ICLR 2027 模板，正文 ≤ 9 頁，參考文獻不算，附錄不限。</li>
+      <li>需寫明每位成員的貢獻，以及在哪裡、如何使用 AI 工具。</li>
+      <li>假設不成立也可以，只要研究得出清楚的結論。</li>
+    </ul>
+  </section>
+</article>
+
+</div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var DEADLINES = [
+    { date: "2026-10-25", label: "計劃書" },
+    { date: "2026-11-18", label: "簡報（第一場）" },
+    { date: "2026-11-25", label: "簡報（第二場）" },
+    { date: "2026-12-15", label: "期末報告" }
+  ];
+
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+  /* Theme */
+  var themeBtn = document.getElementById("theme-btn");
+  var ORDER = ["system", "light", "dark"];
+  var LABEL = { system: "主題：跟隨系統", light: "主題：淺色", dark: "主題：深色" };
+  function applyTheme(m) {
+    if (m === "light" || m === "dark") document.documentElement.setAttribute("data-theme", m);
+    else document.documentElement.removeAttribute("data-theme");
+    themeBtn.textContent = LABEL[m];
+  }
+  var theme = lsGet("guide-theme");
+  if (ORDER.indexOf(theme) < 0) theme = "system";
+  applyTheme(theme);
+  themeBtn.addEventListener("click", function () {
+    theme = ORDER[(ORDER.indexOf(theme) + 1) % ORDER.length];
+    applyTheme(theme);
+    lsSet("guide-theme", theme);
+  });
+
+  /* Tabs: switched in script because the viewer frame ignores #hash navigation */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var IDS = tabs.map(function (t) { return t.dataset.tab; });
+  function show(id, focus) {
+    if (IDS.indexOf(id) < 0) id = "overview";
+    tabs.forEach(function (t) {
+      var on = t.dataset.tab === id;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    document.querySelectorAll("[data-panel]").forEach(function (p) { p.hidden = p.dataset.panel !== id; });
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  document.getElementById("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest('[role="tab"]');
+    if (b) show(b.dataset.tab, false);
+  });
+  document.getElementById("tabs").addEventListener("keydown", function (e) {
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var j = e.key === "ArrowRight" ? (i + 1) % tabs.length
+      : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length
+      : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
+    if (j < 0) return;
+    e.preventDefault();
+    show(tabs[j].dataset.tab, true);
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    e.preventDefault();
+    show(a.getAttribute("href").slice(1), false);
+  });
+
+  /* Deadlines: days left are counted from today's date when the page is opened */
+  (function renderDeadlines() {
+    var box = document.getElementById("deadlines");
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    DEADLINES.forEach(function (d) {
+      var p = d.date.split("-");
+      var dt = new Date(+p[0], +p[1] - 1, +p[2]);
+      var diff = Math.round((dt - today) / 86400000);
+      var left = diff > 1 ? "還有 " + diff + " 天" : diff === 1 ? "明天" : diff === 0 ? "今天" : "已過";
+      var el = document.createElement("div");
+      el.className = "card";
+      el.innerHTML = '<span class="k"></span><span class="v"></span><span class="left"></span>';
+      el.querySelector(".k").textContent = d.label;
+      el.querySelector(".v").textContent = (+p[1]) + "/" + (+p[2]);
+      el.querySelector(".left").textContent = left;
+      box.appendChild(el);
+    });
+  })();
+
+  /* Progress count is the number of rows tagged 完成 */
+  (function countProgress() {
+    var rows = document.querySelectorAll("#progress .step");
+    var done = document.querySelectorAll("#progress .tag.ok").length;
+    document.getElementById("progress-count").textContent = "完成 " + done + "／共 " + rows.length + " 項";
+  })();
+
+  /* Copy buttons */
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var el = document.getElementById(b.dataset.copy);
+      function selectIt() {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        b.textContent = "已選取，按 Ctrl+C";
+      }
+      try {
+        navigator.clipboard.writeText(el.textContent).then(function () {
+          b.textContent = "已複製";
+          setTimeout(function () { b.textContent = "複製"; }, 1600);
+        }, selectIt);
+      } catch (e) { selectIt(); }
+    });
+  });
+
+  var start = (location.hash || "").slice(1);
+  show(IDS.indexOf(start) >= 0 ? start : "overview", false);
+})();
+</script>
