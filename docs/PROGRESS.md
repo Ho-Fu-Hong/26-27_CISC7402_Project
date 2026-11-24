@@ -34,10 +34,11 @@ Last updated: 2026-11-24
 - Fixed the sustained Hal warning protocol before running twelve new seeds. A qualifying pair requires the same eleven or more seeds to score above 0.60 AUC at both adjacent ten-step checkpoints. See `results/gmm_pilot/warning_protocol.md`.
 - Ran the twelve new Gaussian validation seeds. The first qualifying pair was DDPM `t=40 → 30` with 12/12 seeds and a Bonferroni-adjusted p-value of 0.002197. The preceding pair `t=50 → 40` had 8/12. The MLP had more gap outcomes than the analytic sampler in all twelve runs. Verified the aggregate from the raw arrays and passed all ten unit tests. Results are in `results/gmm_pilot/hal_warning/`.
 - Created the seven-slide internal progress briefing in the project owner's ChatGPT Spaces library. It covers team contributions, the two-dimensional Gaussian results, the teammate's MNIST findings, the checkpoint handoff, and the report roadmap.
+- Aligned the Gaussian covariance speciation reference with the fixed Hal analysis. The reference was DDPM `t=52` (denoising step 48) and the first qualifying Hal checkpoint was `t=40` (step 60), twelve steps later. The exact noisy mixture had a component posterior above 0.90 for 53.94%, 82.28%, and 95.12% of states at `t=52`, `40`, and `30`. A separate integration verified those fractions. See `results/gmm_pilot/speciation/`.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
-- GitHub and local checkpoint directories still have no trained weights available for the pilot. The project owner is considering a separately seeded replication. No checkpoint request has been posted.
+- Rechecked the teammate branch, Releases, Actions artifacts, and the local workspace. The two trained checkpoint files remain unavailable. Copied the published seed-33 protocol from `f8e801d` to local `checkpoints/proposal/protocol.json` and verified the loader's 500-step, base-32 schedule.
 - Reviewed complementary directions for MNIST. ResNet-18 can serve as a second judge on matched samples. A small MLP probe can test whether nonlinear predictions improve on the existing logistic probe.
 - Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Formal MNIST training on `max-branch` has yet to start.
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
@@ -51,7 +52,7 @@ Last updated: 2026-11-24
 - Use the optional cloning check near the covariance reference on generated validation trajectories. Revisit the number of continuations if the estimated ranking is unstable.
 - Generate a separate `--split probe-train` archive and run the logistic probe against the validation archive using the frozen validation label rule.
 - Reproduce the post-hoc MNIST Hal setting of Aithal et al. as a sanity check.
-- Review the first sustained Hal checkpoint pair with the project owner, then compare it with commitment and speciation times in the Gaussian theory experiment.
+- Review the Gaussian chart with the project owner. If needed for the theory section, measure per-trajectory commitment times separately from the analytic per-step posterior fraction.
 - Consider the small MLP probe comparison once trained MNIST trajectories are available.
 
 ## Notes

@@ -60,6 +60,27 @@ arrays and confirmed agreement with the aggregate output.
 
 [Across-seed Hal chart](hal_warning/hal_reliability.png) · [Per-seed metrics and commands](hal_warning/summary.json)
 
+## Covariance reference and Hal warning on the same schedule
+
+The exact clean mixture has covariance `diag(4.25, 0.25)`. Following the proposal, use the
+first reverse step where the largest eigenvalue times cumulative signal retention reaches one
+(`4.25 * alpha_bar[t] >= 1)). This applies the high-dimensional spectral convention as a
+reference for the two-dimensional pilot. [Biroli et al., Eq. 4 and Appendix B.1](https://arxiv.org/html/2402.18491)
+
+| Event | DDPM `t` | Denoising step | Exact noisy mixture with mode posterior above 0.90 |
+| --- | ---: | ---: | ---: |
+| Covariance reference | 52 | 48 | 53.94% |
+| First qualifying Hal checkpoint | 40 | 60 | 82.28% |
+| Confirming Hal checkpoint | 30 | 70 | 95.12% |
+
+The first qualifying Hal checkpoint was twelve denoising steps after the covariance reference.
+The posterior column comes from the known noisy mixture at each fixed step. Hal AUC comes from
+the trained MLP's validation trajectories and predicts the gap outcome. The chosen ten-step grid
+sets the resolution of the Hal result. An independent numerical integration verified the three
+posterior values and the time conversion.
+
+[Common-axis comparison chart](speciation/comparison.png) · [Reference and curve data](speciation/summary.json)
+
 ## Reproduce
 
 ```powershell
@@ -69,6 +90,7 @@ python -m scripts.gmm_pilot --smoke --output-dir results/gmm_pilot/smoke_seed100
 python -m scripts.gmm_pilot --output-dir results/gmm_pilot/validation_seed1000_rerun
 python -m scripts.gmm_pilot --seed 1 --smoke --output-dir results/gmm_pilot/smoke_seed1002_rerun
 python -m scripts.gmm_pilot --seed 1 --output-dir results/gmm_pilot/validation_seed1002_rerun
+python -m scripts.gmm_speciation
 ```
 
 All nine unit tests passed. The smoke used 64 samples per method, 16 reverse steps, and 30 MLP
