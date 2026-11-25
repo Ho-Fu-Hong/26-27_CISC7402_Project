@@ -36,6 +36,7 @@ Last updated: 2026-11-25
 - Created the seven-slide internal progress briefing in the project owner's ChatGPT Spaces library. It covers team contributions, the two-dimensional Gaussian results, the teammate's MNIST findings, the checkpoint handoff, and the report roadmap.
 - Aligned the Gaussian covariance speciation reference with the fixed Hal analysis. The reference was DDPM `t=52` (denoising step 48) and the first qualifying Hal checkpoint was `t=40` (step 60), twelve steps later. The exact noisy mixture had a component posterior above 0.90 for 53.94%, 82.28%, and 95.12% of states at `t=52`, `40`, and `30`. A separate integration verified those fractions. See `results/gmm_pilot/speciation/`.
 - Prepared the English midterm presentation draft in ChatGPT Spaces. It has twelve content slides plus a cover, outline, and closing slide. Speaker notes divide the content among three presenters for 4:30 each, leaving 1:30 for transitions within the fifteen-minute limit. The draft includes the teammate's MNIST examples and AUC chart, the Gaussian timing comparison, and the final-report roadmap.
+- Revised slide 14 and its speaker notes to present the MNIST replication as the immediate next step. Added open questions about warning times by failure type and Hal-based sample selection at the same compute budget.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
