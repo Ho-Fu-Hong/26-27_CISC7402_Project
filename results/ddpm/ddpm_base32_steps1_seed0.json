@@ -1,0 +1,33 @@
+{
+  "command": "D:\\project\\CISC7402_Project\\branch_astral\\scripts\\train_ddpm.py --steps 1 --base-channels 32 --batch-size 64",
+  "started": "2026-11-26T21:29:55",
+  "python": "3.12.16",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "args": {
+    "steps": 1,
+    "batch_size": 64,
+    "lr": 0.0002,
+    "base_channels": 32,
+    "seed": 0
+  },
+  "diffusion_config": {
+    "timesteps": 500,
+    "beta_start": 0.0001,
+    "beta_end": 0.02,
+    "p_uncond": 0.1,
+    "base_channels": 32
+  },
+  "metrics": {
+    "steps": 1,
+    "batch_size": 64,
+    "train_seconds": 1.01202399993781,
+    "loss_log": [
+      {
+        "step": 1,
+        "loss": 1.021941065788269
+      }
+    ]
+  }
+}

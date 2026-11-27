@@ -14,9 +14,9 @@ from .config import NUM_CLASSES
 class LeNet5(nn.Module):
     """LeNet-5 with ReLU; `features` returns the 84-d penultimate layer."""
 
-    def __init__(self, num_classes: int = NUM_CLASSES):
+    def __init__(self, num_classes: int = NUM_CLASSES, *, image_channels: int = 1, input_padding: int = 2):
         super().__init__()
-        self.conv1 = nn.Conv2d(1, 6, 5, padding=2)
+        self.conv1 = nn.Conv2d(image_channels, 6, 5, padding=input_padding)
         self.conv2 = nn.Conv2d(6, 16, 5)
         self.fc1 = nn.Linear(16 * 5 * 5, 120)
         self.fc2 = nn.Linear(120, 84)
@@ -82,16 +82,16 @@ class ResBlock(nn.Module):
 
 
 class ConditionalUNet(nn.Module):
-    """U-Net for 28x28 images (28 -> 14 -> 7). Class index NUM_CLASSES means 'no condition'."""
+    """U-Net for images with dimensions divisible by four."""
 
-    def __init__(self, base: int = 64, num_classes: int = NUM_CLASSES):
+    def __init__(self, base: int = 64, num_classes: int = NUM_CLASSES, image_channels: int = 1):
         super().__init__()
         c1, c2, c3 = base, base * 2, base * 2
         emb_dim = base * 4
         self.base = base
         self.time_mlp = nn.Sequential(nn.Linear(base, emb_dim), nn.SiLU(), nn.Linear(emb_dim, emb_dim))
         self.class_emb = nn.Embedding(num_classes + 1, emb_dim)
-        self.inp = nn.Conv2d(1, c1, 3, padding=1)
+        self.inp = nn.Conv2d(image_channels, c1, 3, padding=1)
         self.down1 = ResBlock(c1, c1, emb_dim)
         self.pool1 = nn.Conv2d(c1, c2, 3, stride=2, padding=1)    # 28 -> 14
         self.down2 = ResBlock(c2, c2, emb_dim)
@@ -102,7 +102,7 @@ class ConditionalUNet(nn.Module):
         self.dec2 = ResBlock(c2 * 2, c2, emb_dim)
         self.up1 = nn.ConvTranspose2d(c2, c1, 4, stride=2, padding=1)  # 14 -> 28
         self.dec1 = ResBlock(c1 * 2, c1, emb_dim)
-        self.out = nn.Sequential(nn.GroupNorm(8, c1), nn.SiLU(), nn.Conv2d(c1, 1, 3, padding=1))
+        self.out = nn.Sequential(nn.GroupNorm(8, c1), nn.SiLU(), nn.Conv2d(c1, image_channels, 3, padding=1))
 
     def forward(self, x, t, y, return_features: bool = False):
         emb = self.time_mlp(timestep_embedding(t, self.base)) + self.class_emb(y)

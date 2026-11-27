@@ -59,9 +59,12 @@ def train_classifier(name: str, dev, epochs: int = 5, batch_size: int = 128, lr:
 
 
 def train_ddpm(cfg: DiffusionConfig, dev, steps: int, batch_size: int = 128, lr: float = 2e-4,
-               ema_decay: float = 0.999, seed: int = 0, log_every: int = 100):
-    train_set, _, _ = get_subsets()
-    model = ConditionalUNet(base=cfg.base_channels).to(dev)
+               ema_decay: float = 0.999, seed: int = 0, log_every: int = 100, *, train_set=None):
+    if train_set is None:
+        train_set, _, _ = get_subsets()
+    if not 1 <= batch_size <= len(train_set):
+        raise ValueError(f"Batch size must be between 1 and {len(train_set)}.")
+    model = ConditionalUNet(base=cfg.base_channels, image_channels=cfg.image_channels).to(dev)
     ema = copy.deepcopy(model).eval()
     diffusion = Diffusion(cfg, dev)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
@@ -81,8 +84,9 @@ def train_ddpm(cfg: DiffusionConfig, dev, steps: int, batch_size: int = 128, lr:
                         pe.lerp_(p, 1.0 - decay)
                 step += 1
                 if step % log_every == 0 or step == steps:
-                    losses.append({"step": step, "loss": float(loss)})
-                    print(f"DDPM {step}/{steps}, loss={float(loss):.4f}", flush=True)
+                    loss_value = loss.detach().item()
+                    losses.append({"step": step, "loss": loss_value})
+                    print(f"DDPM {step}/{steps}, loss={loss_value:.4f}", flush=True)
                 if step >= steps:
                     break
             epoch += 1

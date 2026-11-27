@@ -1,0 +1,189 @@
+{
+  "baseline_checkpoint": "cifar10_ddpm_base64_steps20000_seed0_cond_finetune25000",
+  "baseline_class_embedding_setting": "baseline",
+  "checkpoint": "cifar10_ddpm_base64_steps20000_seed0_cond_finetune25000",
+  "judge": "cifar10_airbench96_seed0",
+  "sampling": "conditional branch only",
+  "class_embedding_setting": "centered_2",
+  "setting_values": [
+    2.0,
+    true,
+    0
+  ],
+  "tuning_hits": {
+    "baseline": 125,
+    "uniform_1.5": 137,
+    "centered_1.5": 142,
+    "centered_2": 152,
+    "early_1.75": 132,
+    "early_2.5": 125,
+    "early_centered_2.5": 129
+  },
+  "hits_by_seed": {
+    "2081": 38,
+    "2082": 40,
+    "2083": 43,
+    "2084": 41
+  },
+  "preview_seed": 2081,
+  "baseline_hits": 135,
+  "hits": 162,
+  "total": 200,
+  "accuracy": 0.81,
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "confusion_matrix": [
+    [
+      19,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      18,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      8,
+      2,
+      3,
+      3,
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      15,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      18,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      7,
+      0,
+      11,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      0,
+      16,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      17,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20
+    ]
+  ],
+  "hits_by_class": {
+    "airplane": 19,
+    "automobile": 18,
+    "bird": 8,
+    "cat": 15,
+    "deer": 18,
+    "dog": 11,
+    "frog": 20,
+    "horse": 16,
+    "ship": 17,
+    "truck": 20
+  },
+  "preview_size": [
+    1280,
+    720
+  ],
+  "native_sample_size": [
+    32,
+    32
+  ],
+  "export_checkpoint": "cifar10_ddpm_base64_steps20000_seed0_cond_finetune25000_centered2.pt",
+  "export_checkpoint_sampling": "Standard conditional sampling with original reverse noise. Class embedding scaling is baked into the checkpoint."
+}

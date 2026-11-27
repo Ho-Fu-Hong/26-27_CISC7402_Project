@@ -1,0 +1,56 @@
+{
+  "command": "-",
+  "started": "2026-11-27T00:51:24",
+  "python": "3.12.16",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "source": "cifar10_ddpm_base64_steps20000_seed0_cond_finetune25000",
+  "trainable": "classifier-free null label embedding only",
+  "fit_images": 47952,
+  "validation_images": 2048,
+  "test_images": 10000,
+  "steps": 2000,
+  "best_step": 1750,
+  "initial_lr": 0.01,
+  "final_lr": 0.001,
+  "batch_size": 64,
+  "validation_mse_before": 0.0443229004740715,
+  "validation_mse_after": 0.04407962039113045,
+  "test_mse_before": 0.04557251586914063,
+  "test_mse_after": 0.045296115112304684,
+  "history": [
+    {
+      "step": 250,
+      "validation_mse": 0.044094376266002655
+    },
+    {
+      "step": 500,
+      "validation_mse": 0.04409467801451683
+    },
+    {
+      "step": 750,
+      "validation_mse": 0.044101715087890625
+    },
+    {
+      "step": 1000,
+      "validation_mse": 0.04408314451575279
+    },
+    {
+      "step": 1250,
+      "validation_mse": 0.044082462787628174
+    },
+    {
+      "step": 1500,
+      "validation_mse": 0.04408023878931999
+    },
+    {
+      "step": 1750,
+      "validation_mse": 0.04407962039113045
+    },
+    {
+      "step": 2000,
+      "validation_mse": 0.04407991096377373
+    }
+  ]
+}

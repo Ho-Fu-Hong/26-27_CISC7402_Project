@@ -1,0 +1,181 @@
+{
+  "baseline_checkpoint": "cifar10_ddpm_base64_steps20000_seed0_cond_finetune25000",
+  "baseline_class_embedding_multiplier": 1.0,
+  "checkpoint": "cifar10_ddpm_base64_steps20000_seed0_cond_finetune25000",
+  "judge": "cifar10_airbench96_seed0",
+  "sampling": "conditional branch only",
+  "class_embedding_multiplier": 1.5,
+  "tuning_hits": {
+    "1.0": 64,
+    "1.25": 71,
+    "1.5": 74,
+    "2.0": 56,
+    "2.5": 29,
+    "3.0": 10
+  },
+  "hits_by_seed": {
+    "2071": 30,
+    "2072": 33,
+    "2073": 39,
+    "2074": 35
+  },
+  "preview_seed": 2071,
+  "baseline_hits": 127,
+  "hits": 137,
+  "total": 200,
+  "accuracy": 0.685,
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "confusion_matrix": [
+    [
+      13,
+      1,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      14,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      5
+    ],
+    [
+      0,
+      0,
+      9,
+      7,
+      1,
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      16,
+      0,
+      3,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      1,
+      13,
+      1,
+      2,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      9,
+      0,
+      8,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      17,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      4,
+      6,
+      1,
+      1,
+      7,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20
+    ]
+  ],
+  "hits_by_class": {
+    "airplane": 13,
+    "automobile": 14,
+    "bird": 9,
+    "cat": 16,
+    "deer": 13,
+    "dog": 8,
+    "frog": 17,
+    "horse": 7,
+    "ship": 20,
+    "truck": 20
+  },
+  "preview_size": [
+    1280,
+    720
+  ],
+  "native_sample_size": [
+    32,
+    32
+  ]
+}

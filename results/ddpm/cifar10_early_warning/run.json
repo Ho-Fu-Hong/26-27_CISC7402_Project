@@ -1,0 +1,23 @@
+{
+  "command": "D:\\project\\CISC7402_Project\\branch_astral\\scripts\\cifar10_early_warning.py --ddpm checkpoints/cifar10_ddpm_base64_steps20000_seed0_cond_finetune25000.pt",
+  "started": "2026-11-27T00:28:02",
+  "python": "3.12.16",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "ddpm": "checkpoints\\cifar10_ddpm_base64_steps20000_seed0_cond_finetune25000.pt",
+  "judge": "D:\\project\\CISC7402_Project\\branch_astral\\checkpoints\\cifar10_airbench96_seed0.pt",
+  "seed": 748000,
+  "batch_size": 50,
+  "samples": 1000,
+  "per_class": 100,
+  "timesteps": 500,
+  "condition_dropout_in_checkpoint": 0.0,
+  "sampling": "conditional prediction only, no CFG",
+  "fit_size": 500,
+  "fit_failures": 190,
+  "test_size": 500,
+  "test_failures": 192,
+  "eligible_classes": 10,
+  "outcome": "Airbench96 final prediction differs from requested class"
+}

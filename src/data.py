@@ -18,6 +18,14 @@ def load_mnist(train: bool):
     return datasets.MNIST(RAW_DIR, train=train, download=True, transform=TO_TENSOR)
 
 
+def load_cifar10(root):
+    transform = transforms.Compose([
+        transforms.ToTensor(),
+        transforms.Normalize((0.5,) * 3, (0.5,) * 3),
+    ])
+    return datasets.CIFAR10(root, train=True, download=False, transform=transform)
+
+
 def make_split(force: bool = False) -> dict:
     """Create (once) a fixed permutation of the 60k training images into train and validation."""
     if SPLIT_FILE.exists() and not force:

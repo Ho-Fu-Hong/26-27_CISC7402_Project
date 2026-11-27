@@ -1,0 +1,294 @@
+{
+  "command": "-",
+  "started": "2026-11-26T22:45:20",
+  "python": "3.12.16",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti Laptop GPU",
+  "dataset": "cifar10",
+  "seed": 0,
+  "epochs": 30,
+  "batch_size": 128,
+  "lr": 0.001,
+  "train_size": 45000,
+  "val_size": 5000,
+  "normalization": "RGB [0,255] to [-1,1]",
+  "augmentation": "reflection pad 4, random crop and horizontal flip per batch",
+  "model_kwargs": {
+    "image_channels": 3,
+    "input_padding": 0
+  },
+  "best_epoch": 26,
+  "val_acc": 0.6436,
+  "test_acc": 0.6465,
+  "test_size": 10000,
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "per_class_test_acc": {
+    "airplane": 0.6819999814033508,
+    "automobile": 0.7839999794960022,
+    "bird": 0.492000013589859,
+    "cat": 0.39899998903274536,
+    "deer": 0.5289999842643738,
+    "dog": 0.5830000042915344,
+    "frog": 0.8109999895095825,
+    "horse": 0.6880000233650208,
+    "ship": 0.7760000228881836,
+    "truck": 0.7210000157356262
+  },
+  "test_confusion_matrix": [
+    [
+      682,
+      38,
+      61,
+      12,
+      18,
+      9,
+      22,
+      18,
+      84,
+      56
+    ],
+    [
+      25,
+      784,
+      10,
+      7,
+      3,
+      8,
+      14,
+      6,
+      33,
+      110
+    ],
+    [
+      78,
+      14,
+      492,
+      60,
+      83,
+      92,
+      96,
+      43,
+      23,
+      19
+    ],
+    [
+      27,
+      17,
+      77,
+      399,
+      45,
+      213,
+      116,
+      50,
+      20,
+      36
+    ],
+    [
+      30,
+      6,
+      84,
+      52,
+      529,
+      62,
+      121,
+      96,
+      13,
+      7
+    ],
+    [
+      15,
+      4,
+      66,
+      161,
+      49,
+      583,
+      35,
+      61,
+      11,
+      15
+    ],
+    [
+      2,
+      5,
+      52,
+      43,
+      39,
+      23,
+      811,
+      9,
+      6,
+      10
+    ],
+    [
+      21,
+      9,
+      31,
+      43,
+      57,
+      109,
+      15,
+      688,
+      5,
+      22
+    ],
+    [
+      74,
+      58,
+      12,
+      14,
+      6,
+      13,
+      11,
+      5,
+      776,
+      31
+    ],
+    [
+      43,
+      132,
+      10,
+      21,
+      4,
+      7,
+      14,
+      15,
+      33,
+      721
+    ]
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "val_acc": 0.3914
+    },
+    {
+      "epoch": 2,
+      "val_acc": 0.4426
+    },
+    {
+      "epoch": 3,
+      "val_acc": 0.4846
+    },
+    {
+      "epoch": 4,
+      "val_acc": 0.5222
+    },
+    {
+      "epoch": 5,
+      "val_acc": 0.5348
+    },
+    {
+      "epoch": 6,
+      "val_acc": 0.5288
+    },
+    {
+      "epoch": 7,
+      "val_acc": 0.566
+    },
+    {
+      "epoch": 8,
+      "val_acc": 0.5726
+    },
+    {
+      "epoch": 9,
+      "val_acc": 0.5682
+    },
+    {
+      "epoch": 10,
+      "val_acc": 0.5976
+    },
+    {
+      "epoch": 11,
+      "val_acc": 0.5972
+    },
+    {
+      "epoch": 12,
+      "val_acc": 0.5994
+    },
+    {
+      "epoch": 13,
+      "val_acc": 0.6044
+    },
+    {
+      "epoch": 14,
+      "val_acc": 0.6082
+    },
+    {
+      "epoch": 15,
+      "val_acc": 0.6116
+    },
+    {
+      "epoch": 16,
+      "val_acc": 0.6114
+    },
+    {
+      "epoch": 17,
+      "val_acc": 0.6222
+    },
+    {
+      "epoch": 18,
+      "val_acc": 0.6302
+    },
+    {
+      "epoch": 19,
+      "val_acc": 0.6346
+    },
+    {
+      "epoch": 20,
+      "val_acc": 0.631
+    },
+    {
+      "epoch": 21,
+      "val_acc": 0.639
+    },
+    {
+      "epoch": 22,
+      "val_acc": 0.6424
+    },
+    {
+      "epoch": 23,
+      "val_acc": 0.6372
+    },
+    {
+      "epoch": 24,
+      "val_acc": 0.6408
+    },
+    {
+      "epoch": 25,
+      "val_acc": 0.6394
+    },
+    {
+      "epoch": 26,
+      "val_acc": 0.6436
+    },
+    {
+      "epoch": 27,
+      "val_acc": 0.6424
+    },
+    {
+      "epoch": 28,
+      "val_acc": 0.6432
+    },
+    {
+      "epoch": 29,
+      "val_acc": 0.643
+    },
+    {
+      "epoch": 30,
+      "val_acc": 0.6432
+    }
+  ],
+  "seconds": 25.682622599997558
+}

@@ -24,3 +24,4 @@ class DiffusionConfig:
     beta_end: float = 0.02
     p_uncond: float = 0.1  # condition dropout for classifier-free guidance
     base_channels: int = 64
+    image_channels: int = 1
