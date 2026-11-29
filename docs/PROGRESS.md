@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-25
+Last updated: 2026-11-29
 
 ## Done
 - Topic chosen: course direction 3.1.2, "Can a diffusion model recognize its own bad generations?"
@@ -38,17 +38,20 @@ Last updated: 2026-11-25
 - Prepared the English midterm presentation draft in ChatGPT Spaces. It has twelve content slides plus a cover, outline, and closing slide. Speaker notes divide the content among three presenters for 4:30 each, leaving 1:30 for transitions within the fifteen-minute limit. The draft includes the teammate's MNIST examples and AUC chart, the Gaussian timing comparison, and the final-report roadmap.
 - Revised slide 14 and its speaker notes to present the MNIST replication as the immediate next step. Added open questions about warning times by failure type and Hal-based sample selection at the same compute budget.
 - Reviewed the 15-slide Canva PDF export. Flagged a mismatch between the cloning references on slides 5 and 12 and the four methods plotted on slide 12. Checked the Gaussian warning checkpoints and the MNIST wrong-digit counts and warning onset against the experiment records.
+- Completed the midterm presentation on November 25. The project owner reported that the instructor found the topic interesting and the team answered all questions raised.
+- Fetched GitHub on November 29. PR #2 remains the latest merge to `master`, and there are no open PRs. `branch_chen` remains at `f8e801d`. The November 27 additions to `branche_astral` include CIFAR-10 DDPM training, Airbench96 outcome labels, and AUC curves for three training-free signals and a per-step probe.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
-- Rechecked the teammate branch, Releases, Actions artifacts, and the local workspace. The two trained checkpoint files remain unavailable. Copied the published seed-33 protocol from `f8e801d` to local `checkpoints/proposal/protocol.json` and verified the loader's 500-step, base-32 schedule.
+- Rechecked branch trees, Releases, Actions artifacts, and the local workspace on November 29. The trained MNIST checkpoints remain unavailable through those sources. The local `checkpoints/proposal/protocol.json` records the seed-33 run from `f8e801d` and matches the loader's 500-step, base-32 schedule.
+- The CIFAR-10 runs are exploratory. The CFG-4 run has 25 wrong-class outcomes among 500 held-out samples, with five classes eligible for within-class AUC. The run without CFG used a different checkpoint and averaged AUC across ten eligible classes.
 - Reviewed complementary directions for MNIST. ResNet-18 can serve as a second judge on matched samples. A small MLP probe can test whether nonlinear predictions improve on the existing logistic probe.
 - Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Formal MNIST training on `max-branch` has yet to start.
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
-- Align the cloning wording with the MNIST figure, then rehearse the midterm talk with all three presenters using the final export.
-- Choose the pilot's model source. For reuse, obtain `judge.pt`, `ddpm.pt`, and the matching `protocol.json` from the seed-33 proposal run. Verify the model settings, fixed split, schedule, and strict loading. For a separately seeded replication, fix a fresh training seed before starting and use the same models, split, schedule, training budget, and validation checkpoint selection.
+- Arrange the seed-33 MNIST checkpoint handoff. Obtain `judge.pt`, `ddpm.pt`, and the matching `protocol.json`. Verify the model settings, fixed split, schedule, and strict loading. If the weights cannot be obtained in time, use a fresh training seed with the same models, split, schedule, training budget, and validation checkpoint selection for a separate replication.
+- Outline the final report due December 15 in parallel with MNIST validation. Use the 2D Gaussian experiment and MNIST wrong-digit prediction as the main results. State each setting's own warning rule and schedule, distinguish completed results from planned work, and record team contributions and AI use. Include CIFAR-10 as exploratory evidence if the comparison conditions and limits can be stated clearly.
 - Prepare the later local commits for a separate validation PR. Get approval before pushing or opening it.
 - Before any confirmed LeNet-5 training, verify best-validation checkpoint selection on a smoke run. Train with `--validation-only`, monitor epoch metrics in PowerShell, and plot them in the notebook.
 - Run a small pilot with fresh generated validation seeds and the verified checkpoints. Start with wrong-digit labels, review the blind audit sheet, and check failure counts and within-digit AUC for the training-free signals. Use only validation samples to assess any confidence cutoff. Compare the curves with the fixed training-covariance reference when the noise schedule matches.

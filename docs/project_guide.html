@@ -235,12 +235,12 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">選擇正式 validation 的模型來源</div><div class="d">可以沿用隊友的 <code>judge.pt</code>、<code>ddpm.pt</code> 和配套 <code>protocol.json</code>。也可以用同一資料切分、架構和訓練預算，換 seed 獨立訓練，檢查預警結果能否重現。等你選定再開始正式訓練。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">取得 MNIST 權重並核對配套設定</div><div class="d">先取得隊友的 <code>judge.pt</code>、<code>ddpm.pt</code> 和配套 <code>protocol.json</code>。若趕不上交接，再用相同資料切分、架構和訓練預算，換 seed 做獨立重訓。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">起草 12/15 期末報告</div><div class="d">以 2D Gaussian 和 MNIST 的 Hal 結果為主，列清楚各自的預警規則、團隊分工和 AI 使用。CIFAR-10 可作探索性補充，並交代兩次取樣使用了不同 checkpoint。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">看 speciation 和 Hal 的時間差</div><div class="d">在<a href="../results/gmm_pilot/speciation/comparison.png">同一張圖</a>找第 48、60 和 70 個去噪步，分別是理論參考、Hal 首次達標和確認點。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認下一個驗證 PR</div><div class="d">PR 草稿已整理好，包含驗證、probe、cloning 和 LeNet-5 可視化，等你確認後推送及開 PR。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">用確認過的 checkpoint 跑首輪驗證</div><div class="d">換一批 seed 生成 validation 樣本，由「判錯數字」開始，看盲審圖、各類失敗數和同類別 AUC。確認有足夠的失敗樣本後，再加入 probe 和 cloning。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：先回答 Q1</div><div class="d">到<a href="#papers">「論文」分頁</a>上方看評分機制，先用自己的話解釋 MNIST 的最終評分。逐題確認後，再對照 Hal 公式和程式。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認簡報日期和講稿需求</div><div class="d">簡報場次以 TA 公告為準。要準備講稿的話，告訴我，我會寫進「報告」分頁並附複製按鈕。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認計劃書是否已在 10/25 提交，交的是哪一版</div><div class="d">指南目前顯示的是 <code>proposal_2page.tex</code>；交出的版本若不同，請給我最終 PDF 或 .tex。</div></div></div>
     </div>
   </section>
@@ -252,14 +252,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">計劃書兩頁版</div><div class="d"><code>proposal_2page.tex</code>，見「計劃書」分頁。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">計劃書提交</div><div class="d">沒有提交紀錄，等你確認。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">專案規則與專題指南</div><div class="d">改寫 <code>AGENTS.md</code>；建立本指南並發佈為 Claude Artifact。</div></div></div>
-      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">課程中期簡報</div><div class="d">已逐頁檢查 Canva 匯出的 15 頁英文 PDF。第 14 頁列出 MNIST 重跑和兩個開放問題。先對齊第 5、12 頁的 cloning 說明，再用最終版本彩排。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">課程中期簡報（11/25）</div><div class="d">已完成簡報。據組員回報，教授覺得題目有趣，團隊也回答了現場所有問題。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">專題內部進度匯報</div><div class="d">七頁繁中簡報已存到 ChatGPT 個人空間，包含分工、二維高斯和 MNIST 結果，以及接下來四步。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">實驗環境與 code repo</div><div class="d"><code>.venv</code>、<code>requirements.txt</code>；團隊 repo <code>Ho-Fu-Hong/26-27_CISC7402_Project</code>；<code>max-branch</code>（你的個人 branch，我在這裡 commit）每完成一個階段，就用 PR 合入 <code>master</code>（全隊主工作區）；<code>main</code> 保持不動。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">PR #2 合入 master</div><div class="d"><a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a> 在 11 月 24 日合入 <code>master</code>（<code>07ec4d8</code>），包含初版 MNIST pipeline、計劃書、專案文件及 smoke test。<code>main</code> 仍在初始版本。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分標準套用方式與 smoke test</div><div class="d">評分設計記在 <code>DECISIONS.md</code>，smoke test 紀錄見 <code>results/smoke/README.md</code>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分文獻與隊友 notebook 核對</div><div class="d">建議用獨立 MNIST 分類器判定成品，測試 causal Hal，並以 <span lang="en">per-step probe</span> 作監督式基準。驗證流程與 CFG notebook 的限制見<a href="mnist_scoring_review.html">研究備忘錄</a>。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：評分機制</div><div class="d">講解在「論文」分頁，目前等你回答第一題。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">隊友的 MNIST 實驗與 CFG notebook</div><div class="d"><code>branch_chen</code> 有訓練紀錄、三種壞圖標籤、同類別 AUC、probe 和 cloning 的結果。LeNet-5 的 validation accuracy 為 98.3%。<code>branche_astral</code> 的 notebook 可用來比較 CFG 的生成圖。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">隊友的 MNIST 實驗</div><div class="d"><code>branch_chen</code> 有訓練紀錄、三種壞圖標籤、同類別 AUC、probe 和 cloning 的結果。LeNet-5 的 validation accuracy 為 98.3%，Hal 對錯數字的持續預警在第 201 步達標。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">隊友的 CIFAR-10 探索</div><div class="d"><code>branche_astral</code> 在 11/27 加入 DDPM 訓練、Airbench96 判定和預警 AUC。CFG 4 的留出組有 25/500 張被判為錯類，有五個類別可計算 AUC。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM checkpoint</div><div class="d">隊友已完成訓練。分支、GitHub Releases 和 Actions artifacts 都沒有權重檔，需取得當次權重才能沿用。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 首輪</div><div class="d">兩種去噪方式各生成 5,000 點。公式去噪有 8 點在中間，小型 MLP 有 69 點。MLP 的 Hal AUC 在 DDPM <code>t=50</code> 為 0.638，<code>t=25</code> 為 0.853。<a href="../results/gmm_pilot/README.md">設定與重跑說明</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 換 seed 重跑</div><div class="d">公式去噪有 10 個紅點，小型 MLP 有 59 個。MLP 的 Hal AUC 在 <code>t=50</code> 為 0.555，<code>t=25</code> 為 0.828。<a href="../results/gmm_pilot/validation_seed1002/sample_comparison.png">散點圖</a> · <a href="../results/gmm_pilot/validation_seed1002/hal_auc.png">Hal 曲線</a>。</div></div></div>
@@ -292,6 +293,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-11-29T12:57+08:00">2026-11-29 12:57</time>
+      <ul>
+        <li>11/25 中期簡報已完成，教授對題目有興趣，團隊回答了現場問題</li>
+        <li>核對 GitHub，PR #2 仍是 master 最新合併的 PR，目前沒有開啟的 PR</li>
+        <li>隊友在 branche_astral 新增 CIFAR-10 訓練和預警實驗，可作探索性補充</li>
+        <li>近期優先交接 MNIST 權重並跑新 seeds，同時起草期末報告</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-25T21:41+08:00">2026-11-25 21:41</time>
       <ul>
