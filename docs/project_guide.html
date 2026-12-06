@@ -236,7 +236,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <h2>下一步</h2>
     <div class="steps">
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">取得 MNIST 權重並核對配套設定</div><div class="d">先取得隊友的 <code>judge.pt</code>、<code>ddpm.pt</code> 和配套 <code>protocol.json</code>。若趕不上交接，再用相同資料切分、架構和訓練預算，換 seed 做獨立重訓。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">起草 12/15 期末報告</div><div class="d">以 2D Gaussian 和 MNIST 的 Hal 結果為主，列清楚各自的預警規則、團隊分工和 AI 使用。CIFAR-10 可作探索性補充，並交代兩次取樣使用了不同 checkpoint。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">起草 12/15 期末報告</div><div class="d">先用已完成的 2D Gaussian 和隊友的 MNIST 結果寫正文，並列明各自的預警規則、團隊分工和 AI 使用。CIFAR-10 若放入附錄，須交代各 CFG 設定的 AUC 涵蓋不同類別。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">看 speciation 和 Hal 的時間差</div><div class="d">在<a href="../results/gmm_pilot/speciation/comparison.png">同一張圖</a>找第 48、60 和 70 個去噪步，分別是理論參考、Hal 首次達標和確認點。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認下一個驗證 PR</div><div class="d">PR 草稿已整理好，包含驗證、probe、cloning 和 LeNet-5 可視化，等你確認後推送及開 PR。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">用確認過的 checkpoint 跑首輪驗證</div><div class="d">換一批 seed 生成 validation 樣本，由「判錯數字」開始，看盲審圖、各類失敗數和同類別 AUC。確認有足夠的失敗樣本後，再加入 probe 和 cloning。</div></div></div>
@@ -260,7 +260,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分文獻與隊友 notebook 核對</div><div class="d">建議用獨立 MNIST 分類器判定成品，測試 causal Hal，並以 <span lang="en">per-step probe</span> 作監督式基準。驗證流程與 CFG notebook 的限制見<a href="mnist_scoring_review.html">研究備忘錄</a>。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：評分機制</div><div class="d">講解在「論文」分頁，目前等你回答第一題。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">隊友的 MNIST 實驗</div><div class="d"><code>branch_chen</code> 有訓練紀錄、三種壞圖標籤、同類別 AUC、probe 和 cloning 的結果。LeNet-5 的 validation accuracy 為 98.3%，Hal 對錯數字的持續預警在第 201 步達標。</div></div></div>
-      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">隊友的 CIFAR-10 探索</div><div class="d"><code>branche_astral</code> 在 11/27 加入 DDPM 訓練、Airbench96 判定和預警 AUC。CFG 4 的留出組有 25/500 張被判為錯類，有五個類別可計算 AUC。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">隊友的 CIFAR-10 探索</div><div class="d"><code>branche_astral</code> 在 12/02 加入 CFG 2.5 和 5.5 的結果。CFG 2.5、4、5.5 在各 500 張留出圖中分別有 67、25、20 張被 Airbench96 判為錯類，可計算 AUC 的類別分別有 8、5、4 個。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM checkpoint</div><div class="d">隊友已完成訓練。分支、GitHub Releases 和 Actions artifacts 都沒有權重檔，需取得當次權重才能沿用。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 首輪</div><div class="d">兩種去噪方式各生成 5,000 點。公式去噪有 8 點在中間，小型 MLP 有 69 點。MLP 的 Hal AUC 在 DDPM <code>t=50</code> 為 0.638，<code>t=25</code> 為 0.853。<a href="../results/gmm_pilot/README.md">設定與重跑說明</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 換 seed 重跑</div><div class="d">公式去噪有 10 個紅點，小型 MLP 有 59 個。MLP 的 Hal AUC 在 <code>t=50</code> 為 0.555，<code>t=25</code> 為 0.828。<a href="../results/gmm_pilot/validation_seed1002/sample_comparison.png">散點圖</a> · <a href="../results/gmm_pilot/validation_seed1002/hal_auc.png">Hal 曲線</a>。</div></div></div>
@@ -272,7 +272,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">單一去噪步的 cloning 程式</div><div class="d">從同一個狀態用新雜訊續跑，在相同原始樣本上和各訊號比較同類別 AUC。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">Per-step logistic probe 程式</div><div class="d">各步用一批生成樣本擬合，另一批評估，並在相同樣本上比較訊號與 cloning。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">正式比較訊號、probe 與 cloning</div><div class="d">等正式生成軌跡後，再把同類別 AUC 與 covariance 參考步數對照。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">期末報告（12/15）</div><div class="d">尚未開始。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">期末報告（12/15）</div><div class="d">目前專案資料夾有計劃書 LaTeX 檔，未見期末報告初稿。可先整理已核對的 2D 和 MNIST 結果。</div></div></div>
     </div>
   </section>
 
@@ -293,6 +293,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-07T01:56+08:00">2026-12-07 01:56</time>
+      <ul>
+        <li>核對 GitHub，主分支和既有 MNIST 結果未變，branche_astral 新增 CIFAR-10 的 CFG 2.5 和 5.5 結果</li>
+        <li>三個 CFG 設定的錯類數下降，但可計算 AUC 的類別也減少，報告須分開解讀</li>
+        <li>先用已核對的 2D 和 MNIST 結果起草期末報告，同步安排 MNIST 權重交接</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-29T12:57+08:00">2026-11-29 12:57</time>
       <ul>
