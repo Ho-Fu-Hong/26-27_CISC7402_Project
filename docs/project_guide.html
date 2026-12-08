@@ -235,7 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">復現 MNIST 的 Hal 預警</div><div class="d">已用隊友的程式和 seed 33 重新訓練。生成完成後，以同一預警規則對照結果。<a href="../results/mnist_reproduction/seed33/training_progress.png">進度圖</a> · <a href="../results/mnist_reproduction/seed33/console.log">即時日誌</a>。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">復現 MNIST 的 Hal 預警</div><div class="d">本機和隊友的 Hal 都在第 201 步達標。兩輪當步的 AUC 都約 0.629，原流程的 cloning 比較仍在執行。<a href="../results/mnist_reproduction/seed33/hal_reproduction.png">Hal 對照圖</a> · <a href="../results/mnist_reproduction/seed33/training_progress.png">進度圖</a>。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">起草 12/15 期末報告</div><div class="d">先用已完成的 2D Gaussian 和隊友的 MNIST 結果寫正文，並列明各自的預警規則、團隊分工和 AI 使用。CIFAR-10 若放入附錄，須交代各 CFG 設定的 AUC 涵蓋不同類別。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">看 speciation 和 Hal 的時間差</div><div class="d">在<a href="../results/gmm_pilot/speciation/comparison.png">同一張圖</a>找第 48、60 和 70 個去噪步，分別是理論參考、Hal 首次達標和確認點。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認下一個驗證 PR</div><div class="d">PR 草稿已整理好，包含驗證、probe、cloning 和 LeNet-5 可視化，等你確認後推送及開 PR。</div></div></div>
@@ -293,6 +293,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-08T14:46+08:00">2026-12-08 14:46</time>
+      <ul>
+        <li>生成 2,000 條 MNIST 去噪軌跡，留出的 1,000 張圖有 93 張被判為錯數字</li>
+        <li>本機 Hal 第 201 步首次達標，與隊友相同，該步兩輪 AUC 都約 0.629</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-08T14:38+08:00">2026-12-08 14:38</time>
       <ul>

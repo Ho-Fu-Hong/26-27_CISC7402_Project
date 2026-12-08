@@ -60,3 +60,16 @@ The run uses Python 3.10.10 with PyTorch 2.5.1+cu121 and CUDA 12.1 on an RTX 307
 | Conditional DDPM | 5,000 updates | 124.89 s | Logged mini-batch loss 0.1298 at update 100 and 0.0346 at update 5,000 |
 
 The local checkpoint SHA-256 hashes are `0480cdda969db60822a408896fa4f974f7216160e7719d8d4dbb85f26d775d1c` for `judge.pt` and `157c9968dbebe044b7c5471f9d00e73a1890c06c6d559fd1eb09f02eef08de4f` for `ddpm.pt`. The training logs are `seed33/judge_training.json` and `seed33/ddpm_training.json`.
+
+## Wrong-digit Hal result
+
+| Quantity | Published run (`f8e801d`) | Local reproduction |
+| --- | ---: | ---: |
+| Held-out LeNet-5 wrong-digit labels | 96 / 1,000 | 93 / 1,000 |
+| Hal within-digit macro AUROC at step 201 | 0.62948 | 0.62916 |
+| First sustained warning checkpoint | 201 | 201 |
+| Covariance reference | 115 | 115 |
+
+The local AUC includes all ten digits. The first sustained warning was 86 denoising steps after the covariance reference. The two runs use the same training and generation seed protocol on separate environments. This comparison tests reproducibility under the fixed protocol.
+
+The [Hal comparison plot](seed33/hal_reproduction.png) and [numeric summary](seed33/hal_reproduction.json) use the held-out parent trajectories. The comparison reads the original curve from `f8e801d:results/proposal/curves.csv` and calls the pinned `point_auc`, `bootstrap_grid`, and `onset_row` functions. The local class labels were checked against the stored final predictions. The AUC at step 201 was also cross-checked with scikit-learn.

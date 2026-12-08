@@ -1,0 +1,13 @@
+{
+  "source_commit": "f8e801d",
+  "seed": 33,
+  "held_out": 1000,
+  "wrong_digits": 93,
+  "eligible_digits": 10,
+  "warning_onset": 201,
+  "warning_status": "detected",
+  "covariance_reference_step": 115,
+  "simultaneous_half_width": 0.09130399872252891,
+  "local_hal_auc_at_201": 0.6291590301742216,
+  "published_hal_auc_at_201": 0.6294804493752582
+}
