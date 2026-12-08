@@ -43,3 +43,47 @@ The model generated 40 previews, with two samples per requested class at CFG 1 a
 - [Run metrics and seeds](seed0/run.json)
 
 The local checkpoint is `seed0/ddpm.pt`. Its SHA-256 is `4ae1de0c3a91818b44ce1f14d0b98ed509d1305d66315614166a8ccf0dd97e73`. The training curve measures denoising loss. A wrong-class rate and Hal AUROC require independent final-image labels. See the [scoring review and blinded human-label pilot](../../docs/cifar10_scoring_review.md).
+
+## RGB Hal and blinded final-image review
+
+The validation protocol freezes the trained EMA checkpoint, CFG 4, and 100 fresh seeds `749000–749099`, with ten images per requested class. The original 500-step stochastic sampler records Hal at reverse steps 10 through 500, every ten steps. Each score averages the population variance over the last ten raw, guided clean estimates across all RGB pixels. DDPM index `t` equals `500 - reverse_step` at these checkpoints. The final checkpoint serves as an endpoint reference for the warning curve.
+
+On December 8, 2026, `python -u -m blind_hal prepare --smoke` produced ten images with seeds `750000–750009`. Repeating those trajectories with Hal recording disabled produced identical final RGB arrays. `python -u -m blind_hal prepare` generated 100 unique 32 × 32 RGB images and a 100 × 50 finite Hal array in 23.75 seconds. Both CUDA runs released the GPU lock. The packet was checked for class-key leakage, PNG validity and balance by requested class. An Edge smoke check exercised rating, editing and JSON export. Synthetic reviews verified outcome counts, exclusions and AUROC calculation.
+
+### Prepare and review
+
+After the pinned source snapshot has been extracted as described above, run from the project root. The preparation commands expect fresh output directories and protect completed packets from overwrite.
+
+```powershell
+. .\env.ps1
+$env:CISC7402_CIFAR_PILOT_ROOT = (Get-Location).Path
+Copy-Item -LiteralPath results/cifar10_pilot/run_pilot.py,results/cifar10_pilot/blind_hal.py -Destination .cache/cifar10-30f3988
+Push-Location -LiteralPath .cache/cifar10-30f3988
+try {
+    python -u -m blind_hal prepare --smoke
+    if ($LASTEXITCODE -ne 0) { throw 'RGB Hal smoke failed.' }
+    python -u -m blind_hal prepare
+    if ($LASTEXITCODE -ne 0) { throw 'RGB Hal sampling failed.' }
+} finally { Pop-Location }
+```
+
+Share only `blind_hal_seed749000/review.html`. It embeds images with random IDs and offers the ten CIFAR-10 classes and `Unrecognizable`. Two reviewers choose different roles, A and B, review independently, and export separate JSON files. Save the exports in `blind_hal_seed749000/`. The class key, Hal archive, and complete run record live alongside the form under that ignored directory. Keep those files with the experiment owner until ratings are complete.
+
+### Analyze
+
+Run from the project root in PowerShell after both exports arrive:
+
+```powershell
+. .\env.ps1
+$env:CISC7402_CIFAR_PILOT_ROOT = (Get-Location).Path
+$blindOut = Join-Path $env:CISC7402_CIFAR_PILOT_ROOT 'results\cifar10_pilot\blind_hal_seed749000'
+Push-Location -LiteralPath .cache/cifar10-30f3988
+try {
+    python -u -m blind_hal analyze --reviews "$blindOut\cifar10-review-A.json" "$blindOut\cifar10-review-B.json"
+    if ($LASTEXITCODE -ne 0) { throw 'Blind review analysis failed.' }
+} finally { Pop-Location }
+```
+
+The analysis reports exact reviewer agreement and agreement on a recognizable class. It counts agreed correct and agreed wrong-class labels separately from jointly unrecognizable and disagreement. AUROC uses only agreed correct and agreed wrong-class images within each requested class. Each eligible class contains at least one sample of each outcome. The macro average weights eligible classes equally. `class_counts.csv` records the support for each class, `hal_auc.csv` records per-step rankings, and `review_summary.json` records agreement and eligibility. Sparse counts make the AUROC descriptive. Use this validation pilot to judge labeling feasibility before allocating a separately labeled fitting set and held-out evaluation set for any probe.
+
+Human ratings are pending. The run establishes that RGB Hal can be recorded on this model and supplies the images for evaluating the labels.

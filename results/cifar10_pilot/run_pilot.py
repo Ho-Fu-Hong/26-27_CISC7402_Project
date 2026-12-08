@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+from collections import deque
 from dataclasses import asdict
 from pathlib import Path
 
@@ -20,7 +21,7 @@ from src.train import train_ddpm
 
 
 @torch.inference_mode()
-def sample(model, diffusion, sample_ids, scale):
+def sample(model, diffusion, sample_ids, scale, *, hal_records=None, hal_window=10):
     device = diffusion.device
     classes = torch.arange(len(sample_ids), device=device) % 10
     streams = [generator(device, seed) for seed in sample_ids]
@@ -29,12 +30,19 @@ def sample(model, diffusion, sample_ids, scale):
         return torch.stack([torch.randn((3, 32, 32), generator=rng, device=device) for rng in streams])
 
     x = noise()
+    window = deque(maxlen=hal_window) if hal_records is not None else None
     for t in reversed(range(diffusion.T)):
         times = torch.full_like(classes, t)
         estimate = model(x, times, classes)
         if scale != 1:
             unconditioned = model(x, times, torch.full_like(classes, NULL_CLASS))
             estimate = unconditioned + scale * (estimate - unconditioned)
+        if window is not None:
+            window.append(diffusion.x0_from_eps(x, t, estimate))
+            reverse_step = diffusion.T - t
+            if len(window) == hal_window and reverse_step in hal_records:
+                variance = torch.stack(tuple(window)).var(dim=0, unbiased=False)
+                hal_records[reverse_step] = variance.flatten(1).mean(1)
         x = advance(diffusion, x, t, estimate, noise() if t else None)
 
     if not torch.isfinite(x).all():
