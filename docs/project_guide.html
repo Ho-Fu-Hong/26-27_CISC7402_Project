@@ -235,7 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">用新 seeds 重驗 MNIST 的 Hal 預警</div><div class="d">先取得隊友的 <code>judge.pt</code> 和 <code>ddpm.pt</code> 並核對設定。若短期無法交接，可做 smoke test 後換訓練 seed，沿用 LeNet-5 的 5 個 epochs 和 DDPM 的 5,000 次訓練更新。生成用 500 步；比較預警時間前先對齊檢查點和判定規則。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">復現 MNIST 的 Hal 預警</div><div class="d">已用隊友的程式和 seed 33 重新訓練。生成完成後，以同一預警規則對照結果。<a href="../results/mnist_reproduction/seed33/training_progress.png">進度圖</a> · <a href="../results/mnist_reproduction/seed33/console.log">即時日誌</a>。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">起草 12/15 期末報告</div><div class="d">先用已完成的 2D Gaussian 和隊友的 MNIST 結果寫正文，並列明各自的預警規則、團隊分工和 AI 使用。CIFAR-10 若放入附錄，須交代各 CFG 設定的 AUC 涵蓋不同類別。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">看 speciation 和 Hal 的時間差</div><div class="d">在<a href="../results/gmm_pilot/speciation/comparison.png">同一張圖</a>找第 48、60 和 70 個去噪步，分別是理論參考、Hal 首次達標和確認點。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認下一個驗證 PR</div><div class="d">PR 草稿已整理好，包含驗證、probe、cloning 和 LeNet-5 可視化，等你確認後推送及開 PR。</div></div></div>
@@ -261,7 +261,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：評分機制</div><div class="d">講解在「論文」分頁，目前等你回答第一題。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">隊友的 MNIST 實驗</div><div class="d"><code>branch_chen</code> 有訓練紀錄、三種壞圖標籤、同類別 AUC、probe 和 cloning 的結果。LeNet-5 的 validation accuracy 為 98.3%，Hal 對錯數字的持續預警在第 201 步達標。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">隊友的 CIFAR-10 探索</div><div class="d">據隊友轉述，CIFAR-10 用來回應教授提出的彩色圖片方向。Airbench96 負責判定生成成品是否符合指定類別。<code>branche_astral</code> 的 CFG 2.5、4、5.5 在各 500 張留出圖中分別有 67、25、20 張被判為錯類，可計算 AUC 的類別分別有 8、5、4 個。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM checkpoint</div><div class="d">12/08 再次查核。GitHub 六個分支、可追溯的歷史、Releases 和 Actions artifacts 都未找到 <code>.pt</code> 檔。要沿用當次權重，需向隊友取得 <code>judge.pt</code> 和 <code>ddpm.pt</code>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">本機訓練 MNIST 分類器與 DDPM</div><div class="d">照隊友 seed 33 的設定從隨機權重訓練。LeNet-5 最高驗證準確率為 98.38%，DDPM 完成 5,000 次更新。兩份權重都在本機的 <code>results/mnist_reproduction/seed33/</code>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 首輪</div><div class="d">兩種去噪方式各生成 5,000 點。公式去噪有 8 點在中間，小型 MLP 有 69 點。MLP 的 Hal AUC 在 DDPM <code>t=50</code> 為 0.638，<code>t=25</code> 為 0.853。<a href="../results/gmm_pilot/README.md">設定與重跑說明</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 換 seed 重跑</div><div class="d">公式去噪有 10 個紅點，小型 MLP 有 59 個。MLP 的 Hal AUC 在 <code>t=50</code> 為 0.555，<code>t=25</code> 為 0.828。<a href="../results/gmm_pilot/validation_seed1002/sample_comparison.png">散點圖</a> · <a href="../results/gmm_pilot/validation_seed1002/hal_auc.png">Hal 曲線</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">找 Hal 最早的穩定預警</div><div class="d">預先要求同樣至少 11 組 seed 在相鄰兩點的 Hal AUC 都高於 0.60。第一對達標點是 <code>t=40 → 30</code>，12 組全數達標。<a href="../results/gmm_pilot/README.md">結果與判定方法</a>。</div></div></div>
@@ -293,6 +293,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-08T14:38+08:00">2026-12-08 14:38</time>
+      <ul>
+        <li>完成 GPU smoke test，再照隊友 seed 33 的設定從零訓練 MNIST 的 LeNet-5 和 DDPM</li>
+        <li>LeNet-5 最佳驗證準確率為 98.38%，DDPM 完成 5,000 次更新，接著執行取樣與預警評估</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-08T14:29+08:00">2026-12-08 14:29</time>
       <ul>

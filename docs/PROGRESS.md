@@ -44,15 +44,17 @@ Last updated: 2026-12-08
 - Checked the supplied teammate message about the instructor's suggestion to try a color-image dataset. CIFAR-10 provides ten classes of 32 x 32 color images. The CIFAR-10 experiment loads an Airbench96 checkpoint and labels generated images as wrong-class when the final prediction differs from the requested class. The teammate's classifier audit reports 96.04% accuracy on the real CIFAR-10 test split. The checkpoint's training or download provenance remains unverified.
 - Rechecked the remote refs and local checkpoint directory on December 8. The remote tips are unchanged, and the local checkpoint directory contains the seed-33 protocol JSON only. Reviewed the teammate's training budget and warning-onset implementation to plan the MNIST follow-up.
 - Scanned all six GitHub branch trees and their reachable history for `.pt` files on December 8. No matching files were found. GitHub returned no Releases and zero Actions artifacts. The experiment records reference checkpoint paths.
+- Completed a CUDA smoke reproduction of the teammate's MNIST implementation at `f8e801d`. Trained fresh seed-33 LeNet-5 and base-32 DDPM checkpoints with the fixed MNIST split using the same five epochs and 5,000 DDPM updates. The judge's best validation accuracy was 98.38%. See `results/mnist_reproduction/README.md` for commands, logs, and checkpoint hashes.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
+- The local seed-33 reproduction has entered the 500-step sampling and evaluation stage. Training curves and the console log are in `results/mnist_reproduction/seed33/`.
 - Rechecked branch trees, Releases, Actions artifacts, and the local workspace on November 29. The trained MNIST checkpoints remain unavailable through those sources. The local `checkpoints/proposal/protocol.json` records the seed-33 run from `f8e801d` and matches the loader's 500-step, base-32 schedule.
 - The December 7 check found no trained checkpoint files in the remote branch trees or the local `checkpoints/` directory. The workspace contains the proposal LaTeX sources. A final-report draft was not found.
 - The CIFAR-10 runs are exploratory. The CFG-4 run has 25 wrong-class outcomes among 500 held-out samples, with five classes eligible for within-class AUC. The run without CFG used a different checkpoint and averaged AUC across ten eligible classes.
 - The CFG 2.5, 4, and 5.5 runs record the same DDPM and Airbench96 checkpoints and sampling seed. The held-out wrong-class counts are 67, 25, and 20 out of 500, respectively. The AUC averages cover eight, five, and four eligible classes, respectively. Interpret the wrong-class counts and the AUC curves separately.
 - Reviewed complementary directions for MNIST. ResNet-18 can serve as a second judge on matched samples. A small MLP probe can test whether nonlinear predictions improve on the existing logistic probe.
-- Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending. Formal MNIST training on `max-branch` has yet to start.
+- Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending.
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
@@ -71,5 +73,5 @@ Last updated: 2026-12-08
 - Consider the small MLP probe comparison once trained MNIST trajectories are available.
 
 ## Notes
-- Trained MNIST evaluation on `max-branch` is pending. The MNIST covariance reference describes the data and schedule. MNIST smoke-test outputs verify that the pipeline runs.
+- The seed-33 reproduction checkpoints are local. The MNIST covariance reference describes the data and schedule. MNIST smoke-test outputs verify that the pipeline runs.
 - `project_hub.html` is the old handbook and is no longer updated.
