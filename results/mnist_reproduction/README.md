@@ -59,7 +59,7 @@ The run uses Python 3.10.10 with PyTorch 2.5.1+cu121 and CUDA 12.1 on an RTX 307
 | LeNet-5 | 5 epochs, 2,145 updates | 54.12 s | Best validation accuracy 98.38% at epoch 4 |
 | Conditional DDPM | 5,000 updates | 124.89 s | Logged mini-batch loss 0.1298 at update 100 and 0.0346 at update 5,000 |
 
-The local checkpoint SHA-256 hashes are `0480cdda969db60822a408896fa4f974f7216160e7719d8d4dbb85f26d775d1c` for `judge.pt` and `157c9968dbebe044b7c5471f9d00e73a1890c06c6d559fd1eb09f02eef08de4f` for `ddpm.pt`. The training logs are `seed33/judge_training.json` and `seed33/ddpm_training.json`.
+The reproduced checkpoints are available as [LeNet-5 (`judge.pt`)](seed33/judge.pt) and [DDPM (`ddpm.pt`)](seed33/ddpm.pt), with the matching [protocol](seed33/protocol.json). Their SHA-256 hashes are `0480cdda969db60822a408896fa4f974f7216160e7719d8d4dbb85f26d775d1c` and `157c9968dbebe044b7c5471f9d00e73a1890c06c6d559fd1eb09f02eef08de4f`, respectively. The training logs are `seed33/judge_training.json` and `seed33/ddpm_training.json`.
 
 ## Wrong-digit Hal result
 
