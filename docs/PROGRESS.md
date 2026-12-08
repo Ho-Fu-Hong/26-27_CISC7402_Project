@@ -50,6 +50,7 @@ Last updated: 2026-12-08
 - Published the seed-33 MNIST reproduction artifacts and both reproduced `.pt` checkpoints on `codex/mnist-reproduction-seed33` at `503b94c`. Opened PR #3 against `master`. Both checkpoints passed a strict CPU load and matched their recorded SHA-256 hashes.
 - PR #3 merged into `master` at `8ac0b7a`. Synchronized local `max-branch` and verified that both local MNIST checkpoint blobs match the merged files.
 - Completed the first local color-image DDPM pilot on CIFAR-10 using the 50,000-image official training split and the teammate's base-32 configuration at `30f3988`. Passed the CUDA smoke test, completed 5,000 updates in 133.83 seconds, and saved 40 RGB previews at CFG 1 and CFG 4. The checkpoints, commands, and figures are documented in `results/cifar10_pilot/README.md`.
+- Reviewed the color-image scoring methods in proposal sections 3.4 and 3.5. Guo et al.'s supervised probe can be adapted to locally defined outcome labels. Aithal et al.'s rolling Hal score can be computed directly from RGB clean-image predictions. The review and proposed evaluation are in `docs/cifar10_scoring_review.md`.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
@@ -57,13 +58,14 @@ Last updated: 2026-12-08
 - The December 7 check found no trained checkpoint files in the remote branch trees or the local `checkpoints/` directory. The workspace contains the proposal LaTeX sources. A final-report draft was not found.
 - The CIFAR-10 runs are exploratory. The CFG-4 run has 25 wrong-class outcomes among 500 held-out samples, with five classes eligible for within-class AUC. The run without CFG used a different checkpoint and averaged AUC across ten eligible classes.
 - The CFG 2.5, 4, and 5.5 runs record the same DDPM and Airbench96 checkpoints and sampling seed. The held-out wrong-class counts are 67, 25, and 20 out of 500, respectively. The AUC averages cover eight, five, and four eligible classes, respectively. Interpret the wrong-class counts and the AUC curves separately.
-- The local CIFAR-10 pilot provides a trained checkpoint and qualitative previews. Its quantitative wrong-class and warning results are pending a validated CIFAR-10 judge checkpoint.
+- The local CIFAR-10 pilot provides a trained checkpoint and qualitative previews. Quantitative warning evaluation needs newly recorded trajectories and independent final-image labels. The proposed first pilot uses blinded human labels.
 - Reviewed complementary directions for MNIST. ResNet-18 can serve as a second judge on matched samples. A small MLP probe can test whether nonlinear predictions improve on the existing logistic probe.
 - Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending.
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
 - Draft the main report now from the completed 2D Gaussian and teammate MNIST evidence. Keep the warning criteria and schedules specific to each setting. Add a CIFAR-10 appendix only if the different AUC class coverage is documented.
+- For the local RGB pilot, freeze the existing DDPM, predefine a new balanced seed list and CFG setting, and record the last-ten-prediction Hal signal. Label the randomized final images blind to the requested class and Hal. Report wrong-class and unrecognizable outcomes separately and include the class counts supporting each AUROC estimate.
 - Use the completed seed-33 reproduction in the final report. If time permits, reuse the local checkpoints and evaluate new generation seeds to check whether the Hal warning remains stable. Keep the original checkpoint grid and onset rule when comparing warning steps. Report per-digit wrong-digit counts, eligible classes, and within-digit Hal AUC with the new seed and model provenance.
 - Before the December 15 submission, record team contributions and AI use. Include any fresh MNIST results only once verified, and describe pending replication as a limitation if it remains incomplete.
 - Prepare the later local commits for a separate validation PR. Get approval before pushing or opening it.

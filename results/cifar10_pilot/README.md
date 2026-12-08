@@ -42,4 +42,4 @@ The model generated 40 previews, with two samples per requested class at CFG 1 a
 - [Generated color previews](seed0/generated_previews.png)
 - [Run metrics and seeds](seed0/run.json)
 
-The local checkpoint is `seed0/ddpm.pt`. Its SHA-256 is `4ae1de0c3a91818b44ce1f14d0b98ed509d1305d66315614166a8ccf0dd97e73`. The training curve measures denoising loss. A wrong-class rate and Hal AUROC for this checkpoint require an independently validated CIFAR-10 judge.
+The local checkpoint is `seed0/ddpm.pt`. Its SHA-256 is `4ae1de0c3a91818b44ce1f14d0b98ed509d1305d66315614166a8ccf0dd97e73`. The training curve measures denoising loss. A wrong-class rate and Hal AUROC require independent final-image labels. See the [scoring review and blinded human-label pilot](../../docs/cifar10_scoring_review.md).

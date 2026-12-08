@@ -263,6 +263,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">隊友的 CIFAR-10 探索</div><div class="d">據隊友轉述，CIFAR-10 用來回應教授提出的彩色圖片方向。Airbench96 負責判定生成成品是否符合指定類別。<code>branche_astral</code> 的 CFG 2.5、4、5.5 在各 500 張留出圖中分別有 67、25、20 張被判為錯類，可計算 AUC 的類別分別有 8、5、4 個。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">本機訓練 MNIST 分類器與 DDPM</div><div class="d">照隊友 seed 33 的設定從隨機權重訓練。LeNet-5 最高驗證準確率為 98.38%，DDPM 完成 5,000 次更新。兩份權重與結果已透過<a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/3" target="_blank" rel="noopener">PR #3</a>合入 master。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">本機首輪 CIFAR-10 彩色 DDPM</div><div class="d">用 50,000 張 RGB 訓練圖完成 5,000 次更新，再用 CFG 1 和 CFG 4 各生成 20 張預覽。<a href="../results/cifar10_pilot/seed0/training_loss.png">訓練曲線</a> · <a href="../results/cifar10_pilot/seed0/generated_previews.png">彩色預覽</a>。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">用人工盲審驗證彩圖 Hal</div><div class="d">沿用本機 CIFAR-10 權重，重新取樣並記錄 RGB Hal。評閱者只看成品，先選類別或「無法辨認」，之後才核對指定類別。Probe-Select 可在累積足夠標籤後作監督式比較。<a href="cifar10_scoring_review.md">評分研究備忘錄</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 首輪</div><div class="d">兩種去噪方式各生成 5,000 點。公式去噪有 8 點在中間，小型 MLP 有 69 點。MLP 的 Hal AUC 在 DDPM <code>t=50</code> 為 0.638，<code>t=25</code> 為 0.853。<a href="../results/gmm_pilot/README.md">設定與重跑說明</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 換 seed 重跑</div><div class="d">公式去噪有 10 個紅點，小型 MLP 有 59 個。MLP 的 Hal AUC 在 <code>t=50</code> 為 0.555，<code>t=25</code> 為 0.828。<a href="../results/gmm_pilot/validation_seed1002/sample_comparison.png">散點圖</a> · <a href="../results/gmm_pilot/validation_seed1002/hal_auc.png">Hal 曲線</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">找 Hal 最早的穩定預警</div><div class="d">預先要求同樣至少 11 組 seed 在相鄰兩點的 Hal AUC 都高於 0.60。第一對達標點是 <code>t=40 → 30</code>，12 組全數達標。<a href="../results/gmm_pilot/README.md">結果與判定方法</a>。</div></div></div>
@@ -294,6 +295,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-08T20:13+08:00">2026-12-08 20:13</time>
+      <ul>
+        <li>核對計劃書 3.4 和 3.5。Hal 可直接處理 RGB，Probe-Select 要有成品標籤才可訓練</li>
+        <li>建議以人工盲審為彩圖成品提供獨立標籤，分開記錄畫錯類別和無法辨認</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-08T18:53+08:00">2026-12-08 18:53</time>
       <ul>
