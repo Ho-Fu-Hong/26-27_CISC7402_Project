@@ -261,7 +261,8 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：評分機制</div><div class="d">講解在「論文」分頁，目前等你回答第一題。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">隊友的 MNIST 實驗</div><div class="d"><code>branch_chen</code> 有訓練紀錄、三種壞圖標籤、同類別 AUC、probe 和 cloning 的結果。LeNet-5 的 validation accuracy 為 98.3%，Hal 對錯數字的持續預警在第 201 步達標。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">隊友的 CIFAR-10 探索</div><div class="d">據隊友轉述，CIFAR-10 用來回應教授提出的彩色圖片方向。Airbench96 負責判定生成成品是否符合指定類別。<code>branche_astral</code> 的 CFG 2.5、4、5.5 在各 500 張留出圖中分別有 67、25、20 張被判為錯類，可計算 AUC 的類別分別有 8、5、4 個。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">本機訓練 MNIST 分類器與 DDPM</div><div class="d">照隊友 seed 33 的設定從隨機權重訓練。LeNet-5 最高驗證準確率為 98.38%，DDPM 完成 5,000 次更新。兩份權重和配套成果均已上傳，見<a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/3" target="_blank" rel="noopener">PR #3</a>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">本機訓練 MNIST 分類器與 DDPM</div><div class="d">照隊友 seed 33 的設定從隨機權重訓練。LeNet-5 最高驗證準確率為 98.38%，DDPM 完成 5,000 次更新。兩份權重與結果已透過<a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/3" target="_blank" rel="noopener">PR #3</a>合入 master。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">本機首輪 CIFAR-10 彩色 DDPM</div><div class="d">用 50,000 張 RGB 訓練圖完成 5,000 次更新，再用 CFG 1 和 CFG 4 各生成 20 張預覽。<a href="../results/cifar10_pilot/seed0/training_loss.png">訓練曲線</a> · <a href="../results/cifar10_pilot/seed0/generated_previews.png">彩色預覽</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 首輪</div><div class="d">兩種去噪方式各生成 5,000 點。公式去噪有 8 點在中間，小型 MLP 有 69 點。MLP 的 Hal AUC 在 DDPM <code>t=50</code> 為 0.638，<code>t=25</code> 為 0.853。<a href="../results/gmm_pilot/README.md">設定與重跑說明</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 換 seed 重跑</div><div class="d">公式去噪有 10 個紅點，小型 MLP 有 59 個。MLP 的 Hal AUC 在 <code>t=50</code> 為 0.555，<code>t=25</code> 為 0.828。<a href="../results/gmm_pilot/validation_seed1002/sample_comparison.png">散點圖</a> · <a href="../results/gmm_pilot/validation_seed1002/hal_auc.png">Hal 曲線</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">找 Hal 最早的穩定預警</div><div class="d">預先要求同樣至少 11 組 seed 在相鄰兩點的 Hal AUC 都高於 0.60。第一對達標點是 <code>t=40 → 30</code>，12 組全數達標。<a href="../results/gmm_pilot/README.md">結果與判定方法</a>。</div></div></div>
@@ -293,6 +294,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-08T18:53+08:00">2026-12-08 18:53</time>
+      <ul>
+        <li>同步已合併的 PR #3，核對本機 MNIST 權重和 master 一致</li>
+        <li>完成本機 CIFAR-10 smoke test、5,000 次正式更新和 40 張彩色預覽</li>
+        <li>已核對本機 RGB checkpoint，正式錯類率和 Hal AUC 仍待接上分類器</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-08T15:29+08:00">2026-12-08 15:29</time>
       <ul>

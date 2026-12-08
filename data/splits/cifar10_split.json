@@ -1,0 +1,13 @@
+{
+  "dataset": "CIFAR-10",
+  "release": "original Python archive",
+  "archive_md5": "c58f30108f718f92721af3b95e74349a",
+  "ddpm_train": {
+    "split": "official train",
+    "count": 50000
+  },
+  "official_test": {
+    "count": 10000,
+    "used_in_pilot": false
+  }
+}
