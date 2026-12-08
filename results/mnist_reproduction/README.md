@@ -73,3 +73,19 @@ The local checkpoint SHA-256 hashes are `0480cdda969db60822a408896fa4f974f721616
 The local AUC includes all ten digits. The first sustained warning was 86 denoising steps after the covariance reference. The two runs use the same training and generation seed protocol on separate environments. This comparison tests reproducibility under the fixed protocol.
 
 The [Hal comparison plot](seed33/hal_reproduction.png) and [numeric summary](seed33/hal_reproduction.json) use the held-out parent trajectories. The comparison reads the original curve from `f8e801d:results/proposal/curves.csv` and calls the pinned `point_auc`, `bootstrap_grid`, and `onset_row` functions. The local class labels were checked against the stored final predictions. The AUC at step 201 was also cross-checked with scikit-learn.
+
+## Complete evaluation
+
+The original runner completed all 2,000 parent trajectories, 35,200 cloned continuations, and all three failure-outcome reports. The full process took about 31 minutes from protocol write to report completion and released the shared GPU lock. The full report independently confirmed the Hal AUC and held-out failure count in the table above.
+
+| Wrong-digit method | Published onset | Local onset |
+| --- | ---: | ---: |
+| Hal | 201 | 201 |
+| Condition strength | No sustained warning | No sustained warning |
+| Perturbation sensitivity | 275 | 275 |
+| Per-step probe | 425 | 425 |
+| Cloning | 50 | 100 |
+
+Cloning was evaluated on the matched 400-parent subset and required additional diffusion continuations. The other onsets in the table use 1,000 held-out images. The onset comparison uses the same prespecified rule and treats each result as an estimate on its evaluation grid.
+
+The full outputs include [wrong-digit curves](seed33/wrong_digit.png), [onset estimates](seed33/onsets.csv), [per-digit counts](seed33/counts.csv), and [final-image examples](seed33/label_audit.png). The [training progress plot](seed33/training_progress.png) shows both training curves and the completed evaluation workload.

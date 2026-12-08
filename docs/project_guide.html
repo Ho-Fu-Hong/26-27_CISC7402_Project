@@ -235,7 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">復現 MNIST 的 Hal 預警</div><div class="d">本機和隊友的 Hal 都在第 201 步達標。兩輪當步的 AUC 都約 0.629，原流程的 cloning 比較仍在執行。<a href="../results/mnist_reproduction/seed33/hal_reproduction.png">Hal 對照圖</a> · <a href="../results/mnist_reproduction/seed33/training_progress.png">進度圖</a>。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">把 MNIST 復現結果寫入期末報告</div><div class="d">本機和隊友的 Hal 都在第 201 步達標，當步 AUC 都約 0.629。若時間允許，再用本機權重換生成 seeds，檢查預警表現是否穩定。<a href="../results/mnist_reproduction/seed33/hal_reproduction.png">Hal 對照圖</a>。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">起草 12/15 期末報告</div><div class="d">先用已完成的 2D Gaussian 和隊友的 MNIST 結果寫正文，並列明各自的預警規則、團隊分工和 AI 使用。CIFAR-10 若放入附錄，須交代各 CFG 設定的 AUC 涵蓋不同類別。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">看 speciation 和 Hal 的時間差</div><div class="d">在<a href="../results/gmm_pilot/speciation/comparison.png">同一張圖</a>找第 48、60 和 70 個去噪步，分別是理論參考、Hal 首次達標和確認點。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認下一個驗證 PR</div><div class="d">PR 草稿已整理好，包含驗證、probe、cloning 和 LeNet-5 可視化，等你確認後推送及開 PR。</div></div></div>
@@ -271,7 +271,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">可載入隊友的 checkpoint 格式</div><div class="d">加上 <code>--proposal-protocol</code> 即可讀取隊友 DDPM 的封裝格式。CPU smoke test 使用相同未訓練權重和 seed，各種封裝產生相同輸出。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">單一去噪步的 cloning 程式</div><div class="d">從同一個狀態用新雜訊續跑，在相同原始樣本上和各訊號比較同類別 AUC。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">Per-step logistic probe 程式</div><div class="d">各步用一批生成樣本擬合，另一批評估，並在相同樣本上比較訊號與 cloning。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">正式比較訊號、probe 與 cloning</div><div class="d">等正式生成軌跡後，再把同類別 AUC 與 covariance 參考步數對照。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">正式比較訊號、probe 與 cloning</div><div class="d">已完成 2,000 條生成軌跡與 35,200 次 cloning 續跑。錯數字的 Hal、perturbation sensitivity 和 probe 達標步數與隊友一致。Cloning 本機第 100 步達標，隊友為第 50 步。<a href="../results/mnist_reproduction/seed33/wrong_digit.png">完整 AUC 圖</a> · <a href="../results/mnist_reproduction/seed33/training_progress.png">訓練進度圖</a>。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">期末報告（12/15）</div><div class="d">目前專案資料夾有計劃書 LaTeX 檔，未見期末報告初稿。可先整理已核對的 2D 和 MNIST 結果。</div></div></div>
     </div>
   </section>
@@ -293,6 +293,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-08T15:05+08:00">2026-12-08 15:05</time>
+      <ul>
+        <li>完整完成本機 MNIST 復現與 35,200 次 cloning，核對結束後已釋放 GPU lock</li>
+        <li>錯數字的 Hal、perturbation sensitivity 和 probe 達標步數與隊友相同，cloning 達標時間有差異</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-08T14:46+08:00">2026-12-08 14:46</time>
       <ul>
