@@ -43,6 +43,7 @@ Last updated: 2026-12-08
 - Fetched GitHub on December 7. `master`, `main`, `max-branch`, and `branch_chen` have the same remote tips as on November 29. `branche_astral` advanced to `30f3988` on December 2, adding CIFAR-10 runs at CFG scales 2.5 and 5.5. Remote PR refs still show only #1 and #2. The live PR status check hit the GitHub API rate limit.
 - Checked the supplied teammate message about the instructor's suggestion to try a color-image dataset. CIFAR-10 provides ten classes of 32 x 32 color images. The CIFAR-10 experiment loads an Airbench96 checkpoint and labels generated images as wrong-class when the final prediction differs from the requested class. The teammate's classifier audit reports 96.04% accuracy on the real CIFAR-10 test split. The checkpoint's training or download provenance remains unverified.
 - Rechecked the remote refs and local checkpoint directory on December 8. The remote tips are unchanged, and the local checkpoint directory contains the seed-33 protocol JSON only. Reviewed the teammate's training budget and warning-onset implementation to plan the MNIST follow-up.
+- Scanned all six GitHub branch trees and their reachable history for `.pt` files on December 8. No matching files were found. GitHub returned no Releases and zero Actions artifacts. The experiment records reference checkpoint paths.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
