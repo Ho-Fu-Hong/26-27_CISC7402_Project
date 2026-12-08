@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 ## Done
 - Topic chosen: course direction 3.1.2, "Can a diffusion model recognize its own bad generations?"
@@ -42,6 +42,7 @@ Last updated: 2026-12-07
 - Fetched GitHub on November 29. PR #2 remains the latest merge to `master`, and there are no open PRs. `branch_chen` remains at `f8e801d`. The November 27 additions to `branche_astral` include CIFAR-10 DDPM training, Airbench96 outcome labels, and AUC curves for three training-free signals and a per-step probe.
 - Fetched GitHub on December 7. `master`, `main`, `max-branch`, and `branch_chen` have the same remote tips as on November 29. `branche_astral` advanced to `30f3988` on December 2, adding CIFAR-10 runs at CFG scales 2.5 and 5.5. Remote PR refs still show only #1 and #2. The live PR status check hit the GitHub API rate limit.
 - Checked the supplied teammate message about the instructor's suggestion to try a color-image dataset. CIFAR-10 provides ten classes of 32 x 32 color images. The CIFAR-10 experiment loads an Airbench96 checkpoint and labels generated images as wrong-class when the final prediction differs from the requested class. The teammate's classifier audit reports 96.04% accuracy on the real CIFAR-10 test split. The checkpoint's training or download provenance remains unverified.
+- Rechecked the remote refs and local checkpoint directory on December 8. The remote tips are unchanged, and the local checkpoint directory contains the seed-33 protocol JSON only. Reviewed the teammate's training budget and warning-onset implementation to plan the MNIST follow-up.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
@@ -55,7 +56,8 @@ Last updated: 2026-12-07
 
 ## Next
 - Draft the main report now from the completed 2D Gaussian and teammate MNIST evidence. Keep the warning criteria and schedules specific to each setting. Add a CIFAR-10 appendix only if the different AUC class coverage is documented.
-- Arrange the seed-33 MNIST checkpoint handoff. Obtain `judge.pt`, `ddpm.pt`, and the matching `protocol.json`. Verify the model settings, fixed split, schedule, and strict loading. If the weights cannot be obtained in time, use a fresh training seed with the same models, split, schedule, training budget, and validation checkpoint selection for a separate replication.
+- Prioritize one MNIST wrong-digit follow-up. For the same trained models, obtain and verify the seed-33 `judge.pt` and `ddpm.pt` and evaluate new generation seeds. For independent training, use a new training seed and match the fixed MNIST split, LeNet-5 five-epoch budget, and base-32 DDPM with 5,000 updates and 500 sampling steps. Confirm the smoke test and local runtime before committing the remaining report time.
+- Before comparing onset steps, align the checkpoint grid and the sustained warning rule with the teammate's protocol. The local evaluator records every ten DDPM steps. The teammate's onset analysis uses a separate grid and a simultaneous bootstrap band. Report per-digit wrong-digit counts, eligible classes, and within-digit Hal AUC with the new seed and model provenance.
 - Before the December 15 submission, record team contributions and AI use. Include any fresh MNIST results only once verified, and describe pending replication as a limitation if it remains incomplete.
 - Prepare the later local commits for a separate validation PR. Get approval before pushing or opening it.
 - Before any confirmed LeNet-5 training, verify best-validation checkpoint selection on a smoke run. Train with `--validation-only`, monitor epoch metrics in PowerShell, and plot them in the notebook.
