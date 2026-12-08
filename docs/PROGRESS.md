@@ -47,6 +47,7 @@ Last updated: 2026-12-08
 - Completed a CUDA smoke reproduction of the teammate's MNIST implementation at `f8e801d`. Trained fresh seed-33 LeNet-5 and base-32 DDPM checkpoints with the fixed MNIST split using the same five epochs and 5,000 DDPM updates. The judge's best validation accuracy was 98.38%. See `results/mnist_reproduction/README.md` for commands, logs, and checkpoint hashes.
 - Reproduced the primary MNIST wrong-digit Hal result on the local seed-33 run. The judge flagged 93 of 1,000 held-out samples. Hal first met the same sustained warning rule at step 201 in both runs. The local Hal AUROC at that step was 0.62916, compared with 0.62948 in the original. See `results/mnist_reproduction/seed33/hal_reproduction.png`.
 - Completed the full local seed-33 report with all 2,000 parent trajectories and 35,200 cloning continuations. Wrong-digit onset was also reproduced for perturbation sensitivity at step 275 and the per-step probe at step 425. Cloning reached the same criterion at step 100 locally and step 50 in the original run, on the matched cloning subset. The complete run released the shared GPU lock.
+- Published the seed-33 MNIST reproduction artifacts and both reproduced `.pt` checkpoints on `codex/mnist-reproduction-seed33` at `503b94c`. Opened PR #3 against `master`. Both checkpoints passed a strict CPU load and matched their recorded SHA-256 hashes.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
@@ -73,5 +74,5 @@ Last updated: 2026-12-08
 - Consider the small MLP probe comparison once trained MNIST trajectories are available.
 
 ## Notes
-- The seed-33 reproduction checkpoints are local. The MNIST covariance reference describes the data and schedule. MNIST smoke-test outputs verify that the pipeline runs.
+- The seed-33 reproduction checkpoints are available on the branch for PR #3. The MNIST covariance reference describes the data and schedule. MNIST smoke-test outputs verify that the pipeline runs.
 - `project_hub.html` is the old handbook and is no longer updated.
