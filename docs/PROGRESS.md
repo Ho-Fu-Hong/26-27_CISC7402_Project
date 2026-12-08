@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-08
+Last updated: 2026-12-09
 
 ## Done
 - Topic chosen: course direction 3.1.2, "Can a diffusion model recognize its own bad generations?"
@@ -52,6 +52,7 @@ Last updated: 2026-12-08
 - Completed the first local color-image DDPM pilot on CIFAR-10 using the 50,000-image official training split and the teammate's base-32 configuration at `30f3988`. Passed the CUDA smoke test, completed 5,000 updates in 133.83 seconds, and saved 40 RGB previews at CFG 1 and CFG 4. The checkpoints, commands, and figures are documented in `results/cifar10_pilot/README.md`.
 - Reviewed the color-image scoring methods in proposal sections 3.4 and 3.5. Guo et al.'s supervised probe can be adapted to locally defined outcome labels. Aithal et al.'s rolling Hal score can be computed directly from RGB clean-image predictions. The review and proposed evaluation are in `docs/cifar10_scoring_review.md`.
 - Prepared the RGB Hal validation pilot at CFG 4 from the frozen CIFAR-10 checkpoint. Generated 100 fresh images, ten per requested class, with 50 Hal measurements per image. The CUDA smoke test confirmed identical outputs with and without Hal recording. Verified the blinded HTML packet, JSON export and consensus analysis flow. Commands and observed checks are in `results/cifar10_pilot/README.md`.
+- Re-sampled all 100 CIFAR-10 validation images with Hal recording disabled and verified pixel equality with every PNG embedded in the review form. Compared a packet preview with examples from the official training split at the same 32 × 32 resolution. See `results/cifar10_pilot/README.md` for the pilot outcome and image checks.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
@@ -59,14 +60,14 @@ Last updated: 2026-12-08
 - The December 7 check found no trained checkpoint files in the remote branch trees or the local `checkpoints/` directory. The workspace contains the proposal LaTeX sources. A final-report draft was not found.
 - The CIFAR-10 runs are exploratory. The CFG-4 run has 25 wrong-class outcomes among 500 held-out samples, with five classes eligible for within-class AUC. The run without CFG used a different checkpoint and averaged AUC across ten eligible classes.
 - The CFG 2.5, 4, and 5.5 runs record the same DDPM and Airbench96 checkpoints and sampling seed. The held-out wrong-class counts are 67, 25, and 20 out of 500, respectively. The AUC averages cover eight, five, and four eligible classes, respectively. Interpret the wrong-class counts and the AUC curves separately.
-- The local CIFAR-10 blind review form is ready at `results/cifar10_pilot/blind_hal_seed749000/review.html`. Two independent review exports are pending. The agreement rate, within-class label support, and Hal AUROC depend on those exports.
+- The first CIFAR-10 reviewer reported marking all 100 images unrecognizable. The raw export is pending. Under the fixed consensus rule, this batch cannot supply any jointly recognizable images if the export confirms the report. Hal AUROC and a supervised probe are unsupported by this batch.
 - Reviewed complementary directions for MNIST. ResNet-18 can serve as a second judge on matched samples. A small MLP probe can test whether nonlinear predictions improve on the existing logistic probe.
 - Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending.
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
 - Draft the main report now from the completed 2D Gaussian and teammate MNIST evidence. Keep the warning criteria and schedules specific to each setting. Add a CIFAR-10 appendix only if the different AUC class coverage is documented.
-- Collect both blind CIFAR-10 review exports. Report agreement and each requested class's correct, wrong-class, unrecognizable and disagreement counts. Compute Hal AUROC for classes with both clear outcomes. Use label agreement and support to decide whether collecting separate probe fitting and evaluation data is warranted.
+- Preserve the first CIFAR-10 review export. If the color extension continues, screen a small fresh validation batch from a stronger RGB checkpoint for recognizable images before enlarging the review. Proceed to Hal AUROC only once both reviewers agree on recognizable outcomes and a class has both correct and wrong-class labels.
 - Use the completed seed-33 reproduction in the final report. If time permits, reuse the local checkpoints and evaluate new generation seeds to check whether the Hal warning remains stable. Keep the original checkpoint grid and onset rule when comparing warning steps. Report per-digit wrong-digit counts, eligible classes, and within-digit Hal AUC with the new seed and model provenance.
 - Before the December 15 submission, record team contributions and AI use. Include any fresh MNIST results only once verified, and describe pending replication as a limitation if it remains incomplete.
 - Prepare the later local commits for a separate validation PR. Get approval before pushing or opening it.
