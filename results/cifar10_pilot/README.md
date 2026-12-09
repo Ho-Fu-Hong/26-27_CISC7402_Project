@@ -93,3 +93,39 @@ On December 9, 2026, one reviewer reported marking all 100 images unrecognizable
 Re-ran the saved seeds `749000–749099` in batches of 20 using `run_pilot.sample(model, diffusion, batch, 4.0)` with Hal recording disabled, a strict load of the same EMA checkpoint, and the same 500-step schedule. Quantized the outputs with `np.rint(255 * rgb).astype(np.uint8)` and joined the decoded HTML PNGs by blind ID. All 100 images matched pixel for pixel. The local `pixel_check.json` records the comparison. A visual check found weak subject contours in the packet compared with CIFAR-10 training examples at the same resolution. Similar ambiguity is visible in the original pilot previews at both CFG 1 and CFG 4.
 
 For a follow-up, screen a small validation batch with a stronger RGB checkpoint before committing to a second large review. The teammate's base-64, 20,000-update run at `30f3988` provides a reference configuration and sample grid. Its logged CFG-4 outcomes use a different checkpoint and a classifier, so they do not establish human agreement for the local pilot.
+
+## Base-64 follow-up feasibility screen
+
+Use the teammate's base-64, 20,000-update settings from `30f3988` with seed 0, batch size 64, and learning rate 0.0002. Train from random weights on the same 50,000 official training images and retain the 500-step stochastic schedule and CFG 4 for generation. Width and update budget both change, so this screen only compares the resulting checkpoints for labeling feasibility.
+
+From the project root, after extracting the source snapshot and dataset as described above:
+
+```powershell
+. .\env.ps1
+$env:CISC7402_CIFAR_PILOT_ROOT = (Get-Location).Path
+Copy-Item -LiteralPath results/cifar10_pilot/run_pilot.py,results/cifar10_pilot/blind_hal.py -Destination .cache/cifar10-30f3988
+Push-Location -LiteralPath .cache/cifar10-30f3988
+try {
+    python -u -m run_pilot --protocol base64_protocol.json --smoke
+    if ($LASTEXITCODE -ne 0) { throw 'Base-64 training smoke failed.' }
+    python -u -m run_pilot --protocol base64_protocol.json
+    if ($LASTEXITCODE -ne 0) { throw 'Base-64 training failed.' }
+    python -u -m blind_hal --protocol blind_hal_base64_protocol.json prepare --smoke
+    if ($LASTEXITCODE -ne 0) { throw 'Base-64 sampling smoke failed.' }
+    python -u -m blind_hal --protocol blind_hal_base64_protocol.json prepare
+    if ($LASTEXITCODE -ne 0) { throw 'Base-64 sampling failed.' }
+} finally { Pop-Location }
+```
+
+The blind runner verifies the EMA checkpoint hash saved by the formal training run. The smoke samples use seeds `752000–752009`. The follow-up packet uses seeds `751000–751019`, two independent trajectories per requested class. Hal uses the same ten-estimate window and 50 checkpoints as the first pilot. Reviewers share only `blind_hal_seed751000/review.html`, make independent selections, and save both exports in that folder. Use the previous `analyze` command with `$blindOut` pointing to `blind_hal_seed751000` and insert `--protocol blind_hal_base64_protocol.json` before `analyze`.
+
+Twenty samples screen recognizable agreement and show where both outcomes occur. With two examples per requested class, even an eligible class supplies at most one correct-versus-wrong comparison. A larger freshly seeded validation batch is needed before interpreting Hal's ranking. Probe fitting requires a separate labeled batch.
+
+### Observed follow-up results
+
+On December 10, 2026, the 20-update CUDA smoke training run finished in 2.62 seconds. The formal run completed 20,000 updates in 1,082.46 seconds on the local RTX 3070 Laptop GPU. Mini-batch loss was 0.12884 at update 100 and 0.03794 at update 20,000. The final EMA checkpoint is 9,722,072 bytes with SHA-256 `de6f0dd4e849959d1e14430b80474b8c7fcd13573bb5c3fd645047925a97c9ab`.
+
+The sampling smoke test strictly loaded that checkpoint and produced ten RGB images and 500 finite Hal scores. The final arrays were identical with Hal recording enabled and disabled. The formal sample run produced 20 unique valid RGB PNGs and 1,000 finite Hal scores in 6.61 seconds. The packet was checked for balance and disclosure of hidden fields. Edge loaded the local form, and the GPU lock was released. Both human ratings are pending.
+
+- [Follow-up loss curve](base64_seed0/training_loss.png) and [training run record](base64_seed0/run.json)
+- [Local 20-image blind review form](blind_hal_seed751000/review.html)

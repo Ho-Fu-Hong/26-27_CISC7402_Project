@@ -1,7 +1,9 @@
 """Train and preview the pilot from a copy inside the pinned source snapshot."""
 
 import argparse
+import hashlib
 import json
+import math
 import os
 from collections import deque
 from dataclasses import asdict
@@ -82,12 +84,13 @@ def draw_loss(path, metrics):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--protocol", default="protocol.json")
     args = parser.parse_args()
     root = Path(os.environ["CISC7402_CIFAR_PILOT_ROOT"])
     result_root = root / "results" / "cifar10_pilot"
-    protocol = json.loads((result_root / "protocol.json").read_text())
+    protocol = json.loads((result_root / args.protocol).read_text())
     split = json.loads((root / "data" / "splits" / "cifar10_split.json").read_text())
-    out = result_root / ("smoke" if args.smoke else "seed0")
+    out = result_root / (protocol.get("smoke_output", "smoke") if args.smoke else protocol.get("output", "seed0"))
     if (out / "ddpm.pt").exists():
         raise FileExistsError(f"The output already contains trained weights: {out / 'ddpm.pt'}")
     if not torch.cuda.is_available():
@@ -108,21 +111,27 @@ def main():
     with utils.gpu_lock("CIFAR-10 pilot smoke" if args.smoke else "CIFAR-10 pilot"):
         ema, diffusion, metrics = train_ddpm(cfg, device, steps=updates, batch_size=protocol["batch_size"],
                                               lr=protocol["learning_rate"], seed=seed, train_set=train_set)
+        if not all(math.isfinite(row["loss"]) for row in metrics["loss_log"]):
+            raise RuntimeError("The DDPM training loss is non-finite.")
         checkpoint = out / "ddpm.pt"
         torch.save({"state_dict": ema.state_dict(), "config": asdict(cfg)}, checkpoint)
-        sample_ids = list(range(protocol["sample_seed_start"], protocol["sample_seed_start"] + 10 * per_class))
+        preview_start = protocol.get("sample_seed_start")
+        sample_ids = [] if preview_start is None else list(range(preview_start, preview_start + 10 * per_class))
         previews = []
         for scale in protocol["cfg_scales"]:
             print(f"Sampling {len(sample_ids)} RGB previews at CFG {scale:g}", flush=True)
             previews.append((scale, sample(ema, diffusion, sample_ids, scale)))
+        metrics["cuda_peak_allocated_mib"] = round(torch.cuda.max_memory_allocated() / (1024 ** 2), 2)
 
-    draw_previews(out / "generated_previews.png", previews, train_set.classes, per_class)
+    if previews:
+        draw_previews(out / "generated_previews.png", previews, train_set.classes, per_class)
     draw_loss(out / "training_loss.png", metrics)
     info = utils.run_info({"source_commit": protocol["source_commit"], "training_seed": seed,
                            "smoke": args.smoke, "train_samples": len(train_set), "sample_seeds": sample_ids,
                            "cfg_scales": protocol["cfg_scales"], "diffusion_config": asdict(cfg),
-                           "metrics": metrics})
-    info["command"] = "python -u -m run_pilot" + (" --smoke" if args.smoke else "")
+                           "metrics": metrics, "training_protocol": args.protocol,
+                           "checkpoint_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest()})
+    info["command"] = f"python -u -m run_pilot --protocol {args.protocol}" + (" --smoke" if args.smoke else "")
     utils.write_json(out / "run.json", info)
     print(f"Complete. {updates:,} updates in {metrics['train_seconds']:.2f}s.", flush=True)
 

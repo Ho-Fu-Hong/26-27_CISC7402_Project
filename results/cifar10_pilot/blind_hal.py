@@ -33,7 +33,7 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
-def prepare(root, result_root, out, protocol, smoke):
+def prepare(root, result_root, out, protocol_name, protocol, smoke):
     import torch
     from PIL import Image
 
@@ -46,9 +46,19 @@ def prepare(root, result_root, out, protocol, smoke):
     if out.exists():
         raise FileExistsError(f"The output directory already exists: {out}")
 
-    checkpoint = result_root / "seed0" / "ddpm.pt"
+    training_name = protocol.get("training_protocol", "protocol.json")
+    training = read_json(result_root / training_name)
+    training_out = result_root / training.get("output", "seed0")
+    expected_hash = protocol.get("checkpoint_sha256")
+    if expected_hash is None:
+        training_run = read_json(training_out / "run.json")
+        if (training_run["training_protocol"] != training_name or training_run["smoke"]
+                or training_run["metrics"]["steps"] != training["training_updates"]):
+            raise ValueError("The RGB training record does not match the protocol.")
+        expected_hash = training_run["checkpoint_sha256"]
+    checkpoint = training_out / "ddpm.pt"
     sha256 = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
-    if sha256 != protocol["checkpoint_sha256"]:
+    if sha256 != expected_hash:
         raise ValueError("The RGB checkpoint does not match the protocol.")
     state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     cfg = DiffusionConfig(**state["config"])
@@ -120,8 +130,8 @@ def prepare(root, result_root, out, protocol, smoke):
     write_json(out / "private_key.json", private)
     np.savez_compressed(out / "hal_scores.npz", ids=ids, hal=hal, reverse_steps=steps,
                         ddpm_t=cfg.timesteps - np.asarray(steps))
-    training = read_json(result_root / "protocol.json")
-    info.update({"command": "python -u -m blind_hal prepare" + (" --smoke" if smoke else ""),
+    command = f"python -u -m blind_hal --protocol {protocol_name} prepare"
+    info.update({"command": command + (" --smoke" if smoke else ""), "training_protocol": training_name,
                  "source_commit": training["source_commit"], "training_seed": training["training_seed"],
                  "checkpoint": checkpoint.relative_to(root).as_posix(), "checkpoint_sha256": sha256,
                  "packet_id": packet_id, "protocol": protocol, "smoke": smoke,
@@ -209,17 +219,19 @@ def analyze(out, review_paths):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--protocol", default="blind_hal_protocol.json")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("prepare").add_argument("--smoke", action="store_true")
     commands.add_parser("analyze").add_argument("--reviews", type=Path, nargs=2, required=True)
     args = parser.parse_args()
     root = Path(os.environ["CISC7402_CIFAR_PILOT_ROOT"])
     result_root = root / "results" / "cifar10_pilot"
-    protocol = read_json(result_root / "blind_hal_protocol.json")
+    protocol = read_json(result_root / args.protocol)
     smoke = getattr(args, "smoke", False)
-    out = result_root / ("blind_smoke" if smoke else f"blind_hal_seed{protocol['validation_seed_start']}")
+    name = protocol.get("smoke_output", "blind_smoke") if smoke else f"blind_hal_seed{protocol['validation_seed_start']}"
+    out = result_root / name
     if args.command == "prepare":
-        prepare(root, result_root, out, protocol, smoke)
+        prepare(root, result_root, out, args.protocol, protocol, smoke)
     else:
         analyze(out, args.reviews)
 

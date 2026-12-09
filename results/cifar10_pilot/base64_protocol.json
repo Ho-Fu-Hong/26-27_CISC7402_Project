@@ -1,0 +1,15 @@
+{
+  "source_commit": "30f3988",
+  "output": "base64_seed0",
+  "smoke_output": "base64_smoke",
+  "training_seed": 0,
+  "training_updates": 20000,
+  "smoke_updates": 20,
+  "batch_size": 64,
+  "learning_rate": 0.0002,
+  "base_channels": 64,
+  "image_channels": 3,
+  "timesteps": 500,
+  "samples_per_class": 0,
+  "cfg_scales": []
+}
