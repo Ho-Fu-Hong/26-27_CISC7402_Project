@@ -55,6 +55,7 @@ Last updated: 2026-12-10
 - Re-sampled all 100 CIFAR-10 validation images with Hal recording disabled and verified pixel equality with every PNG embedded in the review form. Compared a packet preview with examples from the official training split at the same 32 × 32 resolution. See `results/cifar10_pilot/README.md` for the pilot outcome and image checks.
 - Trained a new base-64 CIFAR-10 DDPM locally with seed 0 using the teammate configuration at `30f3988`. After a 20-update CUDA smoke test, the 20,000-update run completed in 1,082.46 seconds. Verified the saved EMA checkpoint and generated a blinded feasibility packet with 20 fresh CFG-4 RGB images and 50 finite Hal scores per image. The packet contains two images per requested class. See `results/cifar10_pilot/README.md`.
 - Completed a separate visual AI blind review of the base-64 packet. The AI assigned a single class to 9 of 20 images and marked 11 unrecognizable. Saved the per-image ratings locally as `blind_hal_seed751000/ai_review.json`. The independent human reviews remain pending.
+- Joined the frozen AI ratings to the requested classes. All 9 recognizable images matched their requested classes, so none of the 10 classes provided both a correct and a recognizable wrong-class example. Saved the per-class outcome counts in `blind_hal_seed751000/ai_review_class_counts.json`.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
