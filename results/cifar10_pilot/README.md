@@ -129,3 +129,7 @@ The sampling smoke test strictly loaded that checkpoint and produced ten RGB ima
 
 - [Follow-up loss curve](base64_seed0/training_loss.png) and [training run record](base64_seed0/run.json)
 - [Local 20-image blind review form](blind_hal_seed751000/review.html)
+
+### Exploratory AI blind review
+
+On December 10, 2026, an AI reviewer inspected the 20 final PNGs in the randomized order of packet `9dffafaf166bf69a` at nearest-neighbor enlargement. The review used only the images and blind IDs. It assigned a single CIFAR-10 class to 9 images and marked 11 unrecognizable. Several unclear images showed animal-like shapes with too little detail to distinguish a class. The 20 decisions are saved locally in `blind_hal_seed751000/ai_review.json` under reviewer role `AI`. This first pass measures recognizability for the AI reviewer. Both independent human ratings are pending for the planned consensus analysis.
