@@ -187,3 +187,17 @@ python -m results.cifar10_pilot.ai_recognizability results/cifar10_pilot/blind_h
 ```
 
 Local outputs: [50-checkpoint AUC curve](blind_hal_seed753000/ai_recognizability_auc.png), [AUC table](blind_hal_seed753000/ai_recognizability_auc.csv), and [fixed-checkpoint summary](blind_hal_seed753000/ai_recognizability_summary.json).
+
+### Human review of the 90-image packet
+
+Share only the [offline review form](blind_hal_seed753000/review.html). Reviewers A and B complete the same 90 images independently and export their JSON files. Two `Unrecognizable` ratings define a positive outcome. Two ratings selecting the same named class define a recognizable outcome. Record all other pairs as disagreements and exclude them from the consensus AUROC. The two checkpoints remain truck at reverse step 120 and bird at reverse step 190.
+
+Keep the exports in the packet directory and run from the project root:
+
+```powershell
+. .\env.ps1
+$packet = 'results/cifar10_pilot/blind_hal_seed753000'
+python -m results.cifar10_pilot.ai_recognizability $packet --reviews "$packet/cifar10-review-A.json" "$packet/cifar10-review-B.json"
+```
+
+The command writes `human_ai_recognizability_summary.json` with agreement and outcome counts by requested class. It compares human-consensus AUROC and AI AUROC on the same consensus images and includes the original AI AUROC on all images. A class needs both outcomes for AUROC and at least two of each for the percentile interval. The offline form and analysis were checked with synthetic ratings. The human exports are pending.

@@ -1,4 +1,4 @@
-"""Compare RGB Hal against the frozen AI recognizability ratings."""
+"""Compare RGB Hal against AI ratings and optional independent human ratings."""
 
 import argparse
 import csv
@@ -9,6 +9,7 @@ from pathlib import Path
 import matplotlib
 import numpy as np
 
+from results.cifar10_pilot.blind_hal import UNRECOGNIZABLE, read_human_reviews, write_json
 from src.metrics import auc_pooled
 
 matplotlib.use("Agg")
@@ -34,10 +35,63 @@ def draw_auc(path, steps, by_class, macro, primary):
     plt.close(fig)
 
 
+def estimate(scores, bad, protocol):
+    bad_scores, good_scores = scores[bad], scores[~bad]
+    support = min(len(bad_scores), len(good_scores))
+    result = {"auc": auc_pooled(scores, bad) if support else None, "bootstrap_95_percent_interval": None}
+    if support >= 2:
+        rng = np.random.default_rng(protocol["bootstrap_seed"])
+        n = protocol["bootstrap_resamples"]
+        bad_draws = rng.choice(bad_scores, (n, len(bad_scores)))[:, :, None]
+        good_draws = rng.choice(good_scores, (n, len(good_scores)))[:, None, :]
+        resampled = (bad_draws > good_draws).mean(axis=(1, 2)) + 0.5 * (bad_draws == good_draws).mean(axis=(1, 2))
+        result["bootstrap_95_percent_interval"] = np.quantile(resampled, [0.025, 0.975]).tolist()
+    return result
+
+
+def compare_human_reviews(folder, review_paths, key, protocol, hal, steps, ddpm_t, requested, ai_bad, review_hash):
+    checks = protocol.get("primary_reverse_steps")
+    if not checks:
+        raise ValueError("The review packet has no fixed Hal checkpoints to compare.")
+    reviews = read_human_reviews(review_paths, key)
+    ids = [row["id"] for row in key["rows"]]
+    first, second = (np.asarray([reviews[rater][image_id] for image_id in ids]) for rater in ("A", "B"))
+    agree = first == second
+    human_bad = first == UNRECOGNIZABLE
+    outcomes, fixed = {}, {}
+    for name in protocol["requested_classes"]:
+        in_class = requested == name
+        included = in_class & agree
+        outcomes[name] = {
+            "human_recognizable": int(np.count_nonzero(included & ~human_bad)),
+            "human_unrecognizable": int(np.count_nonzero(included & human_bad)),
+            "human_disagreement": int(np.count_nonzero(in_class & ~agree)),
+            "ai_unrecognizable_on_consensus_images": int(np.count_nonzero(included & ai_bad)),
+            "ai_agreement_on_recognizability": int(np.count_nonzero(included & (ai_bad == human_bad))),
+        }
+        if name in checks:
+            step = checks[name]
+            position = steps.tolist().index(step)
+            scores = hal[:, position]
+            fixed[name] = {
+                "reverse_step": step, "ddpm_t": int(ddpm_t[position]),
+                "human_consensus": estimate(scores[included], human_bad[included], protocol),
+                "ai_on_consensus_images": estimate(scores[included], ai_bad[included], protocol),
+                "ai_on_all_images": estimate(scores[in_class], ai_bad[in_class], protocol),
+            }
+    result_path = folder / "human_ai_recognizability_summary.json"
+    write_json(result_path, {"packet_id": key["packet_id"], "ai_review_sha256": review_hash,
+                             "human_exact_agreement_count": int(agree.sum()), "sample_count": len(ids),
+                             "outcomes": outcomes, "fixed_checkpoint_results": fixed})
+    print(f"Saved fixed-checkpoint human–AI comparison to {result_path}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packet_dir", type=Path)
-    folder = parser.parse_args().packet_dir
+    parser.add_argument("--reviews", type=Path, nargs=2, metavar=("REVIEW_A", "REVIEW_B"))
+    args = parser.parse_args()
+    folder = args.packet_dir
 
     review_bytes = (folder / "ai_review.json").read_bytes()
     review = json.loads(review_bytes)
@@ -64,7 +118,10 @@ def main():
 
     requested = np.asarray([row["requested"] for row in rows])
     labels = np.asarray([ratings[image_id] for image_id in ids])
-    bad = labels == "unrecognizable"
+    bad = labels == UNRECOGNIZABLE
+    if args.reviews:
+        compare_human_reviews(folder, args.reviews, key, protocol, hal, steps, ddpm_t, requested, bad, review_hash)
+        return
     by_class = {}
     counts = {}
     for name in protocol.get("requested_classes", key["labels"][:-1]):
@@ -81,19 +138,8 @@ def main():
     primary = {}
     for name, step in protocol.get("primary_reverse_steps", {}).items():
         position = steps.tolist().index(step)
-        primary[name] = {"reverse_step": step, "auc": None, "bootstrap_95_percent_interval": None}
-        if name not in by_class:
-            continue
-        primary[name]["auc"] = by_class[name][position]
-        bad_scores = hal[(requested == name) & bad, position]
-        good_scores = hal[(requested == name) & ~bad, position]
-        if min(len(bad_scores), len(good_scores)) >= 2:
-            rng = np.random.default_rng(protocol["bootstrap_seed"])
-            n = protocol["bootstrap_resamples"]
-            bad_draws = rng.choice(bad_scores, (n, len(bad_scores)))[:, :, None]
-            good_draws = rng.choice(good_scores, (n, len(good_scores)))[:, None, :]
-            resampled = (bad_draws > good_draws).mean(axis=(1, 2)) + 0.5 * (bad_draws == good_draws).mean(axis=(1, 2))
-            primary[name]["bootstrap_95_percent_interval"] = np.quantile(resampled, [0.025, 0.975]).tolist()
+        in_class = requested == name
+        primary[name] = {"reverse_step": step, **estimate(hal[in_class, position], bad[in_class], protocol)}
 
     with (folder / "ai_recognizability_auc.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)

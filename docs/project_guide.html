@@ -235,7 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">獨立盲審新一批 20 張彩圖</div><div class="d">從<a href="../results/cifar10_pilot/blind_hal_seed751000/review.html">新版盲審表</a>各自選 A 或 B，完成後匯出 JSON。這輪先看兩人能否一致辨認。舊一輪評分可在<a href="../results/cifar10_pilot/blind_hal_seed749000/review.html">原盲審表</a>另行匯出。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">兩人各自盲審 90 張彩圖</div><div class="d">下載<a href="../results/cifar10_pilot/blind_hal_seed753000/review.html">90 張盲審表</a>，兩位評閱者各選 A 或 B，分開填寫並匯出 JSON。兩人都選「無法辨認」才算壞圖，意見不同另記。再用同一批有共識的圖比較人工和 AI 的 Hal AUC。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">把 MNIST 復現結果寫入期末報告</div><div class="d">本機和隊友的 Hal 都在第 201 步達標，當步 AUC 都約 0.629。若時間允許，再用本機權重換生成 seeds，檢查預警表現是否穩定。<a href="../results/mnist_reproduction/seed33/hal_reproduction.png">Hal 對照圖</a>。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">起草 12/15 期末報告</div><div class="d">先用已完成的 2D Gaussian 和隊友的 MNIST 結果寫正文，並列明各自的預警規則、團隊分工和 AI 使用。CIFAR-10 若放入附錄，須交代各 CFG 設定的 AUC 涵蓋不同類別。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">看 speciation 和 Hal 的時間差</div><div class="d">在<a href="../results/gmm_pilot/speciation/comparison.png">同一張圖</a>找第 48、60 和 70 個去噪步，分別是理論參考、Hal 首次達標和確認點。</div></div></div>
@@ -299,6 +299,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-11T00:48+08:00">2026-12-11 00:48</time>
+      <ul>
+        <li>已交付 90 張彩圖盲審表，並驗證離線填寫、A／B 角色分開和 JSON 匯出</li>
+        <li>人工與 AI 的比較流程已準備好，待兩份評分後重算卡車第 120 步和鳥第 190 步的 Hal AUC</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-11T00:06+08:00">2026-12-11 00:06</time>
       <ul>

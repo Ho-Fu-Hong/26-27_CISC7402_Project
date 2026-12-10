@@ -152,13 +152,8 @@ def prepare(root, result_root, out, protocol_name, protocol, smoke):
     print(f"Saved {len(seeds)} images and {len(steps)} Hal checkpoints per image in {out}", flush=True)
 
 
-def analyze(out, review_paths):
-    from sklearn.metrics import roc_auc_score
-
-    key = read_json(out / "private_key.json")
-    rows = key["rows"]
-    classes = key["labels"][:-1]
-    ids = [row["id"] for row in rows]
+def read_human_reviews(review_paths, key):
+    ids = {row["id"] for row in key["rows"]}
     reviews = {}
     for path in review_paths:
         review = read_json(path)
@@ -166,9 +161,22 @@ def analyze(out, review_paths):
         ratings = review["ratings"]
         if rater not in {"A", "B"} or rater in reviews or review["packet_id"] != key["packet_id"]:
             raise ValueError(f"Expected distinct reviewers A and B using the same packet: {path.name}")
-        if set(ratings) != set(ids) or not set(ratings.values()).issubset(key["labels"]):
+        if set(ratings) != ids or not set(ratings.values()).issubset(key["labels"]):
             raise ValueError(f"Expected one valid rating for each image: {path.name}")
         reviews[rater] = ratings
+    if set(reviews) != {"A", "B"}:
+        raise ValueError("Both independent review exports are required.")
+    return reviews
+
+
+def analyze(out, review_paths):
+    from sklearn.metrics import roc_auc_score
+
+    key = read_json(out / "private_key.json")
+    rows = key["rows"]
+    classes = key["labels"][:-1]
+    ids = [row["id"] for row in rows]
+    reviews = read_human_reviews(review_paths, key)
 
     with np.load(out / "hal_scores.npz") as data:
         hal, steps, ddpm_t = data["hal"], data["reverse_steps"], data["ddpm_t"]
