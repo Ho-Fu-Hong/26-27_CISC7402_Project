@@ -135,3 +135,22 @@ The sampling smoke test strictly loaded that checkpoint and produced ten RGB ima
 On December 10, 2026, an AI reviewer inspected the 20 final PNGs in the randomized order of packet `9dffafaf166bf69a` at nearest-neighbor enlargement. The review used only the images and blind IDs. It assigned a single CIFAR-10 class to 9 images and marked 11 unrecognizable. Several unclear images showed animal-like shapes with too little detail to distinguish a class. The 20 decisions are saved locally in `blind_hal_seed751000/ai_review.json` under reviewer role `AI`. This first pass measures recognizability for the AI reviewer. Both independent human ratings are pending for the planned consensus analysis.
 
 After freezing the AI ratings, joined the saved ratings to the requested classes by packet ID and image ID. The 20 images yielded 9 correct, 0 recognizable wrong-class, and 11 unrecognizable outcomes. All 9 recognizable images matched the requested class. Airplane, automobile, and ship each had two correct images. Bird, horse, and truck each had one correct and one unrecognizable image. The remaining four classes each had two unrecognizable images. No requested class supplied both correct and recognizable wrong-class outcomes, so the primary Hal AUROC cannot be calculated from the AI ratings. Per-class counts and the saved review hash are in the local `blind_hal_seed751000/ai_review_class_counts.json`.
+
+### Hal ranking with unrecognizability as the outcome
+
+In this exploratory reanalysis, a positive label means the frozen AI review marked the final image unrecognizable. The same 20 trajectories supply one recognizable and one unrecognizable image each for bird, horse, and truck. At each of the 50 recorded reverse steps, a class receives AUROC 1 when Hal ranks its unrecognizable image higher, 0 for the reverse ranking, and 0.5 for a tie. The macro AUROC gives each of the three classes equal weight. The same six images are compared at each checkpoint.
+
+| Requested class | First correct ranking | Correct checkpoints | First checkpoint with correct ranking through step 500 |
+| --- | ---: | ---: | ---: |
+| Bird | 30 | 39/50 | 190 |
+| Horse | 10 | 28/50 | 500 |
+| Truck | 10 | 46/50 | 120 |
+
+Macro AUROC first reached 1 at reverse step 30 (DDPM `t=470`) and dropped to 2/3 at step 40. All three pairs ranked correctly at 15 of 50 checkpoints. The horse pair reversed repeatedly and was still reversed at step 490. The bird and truck sequences show earlier persistent rankings for their individual pairs. The small number of independently labeled pairs and repeated use of the same images limit the analysis to describing these trajectories. Step 500 is an endpoint reference.
+
+Reproduce the local [curve](blind_hal_seed751000/ai_recognizability_auc.png) and [50-checkpoint table](blind_hal_seed751000/ai_recognizability_auc.csv) from the project root:
+
+```powershell
+. .\env.ps1
+python -m results.cifar10_pilot.ai_recognizability results/cifar10_pilot/blind_hal_seed751000
+```
