@@ -154,3 +154,36 @@ Reproduce the local [curve](blind_hal_seed751000/ai_recognizability_auc.png) and
 . .\env.ps1
 python -m results.cifar10_pilot.ai_recognizability results/cifar10_pilot/blind_hal_seed751000
 ```
+
+### Fresh-seed replication on bird, horse, and truck
+
+The replication freezes the same base-64 checkpoint by SHA-256, CFG 4, the last-ten-estimate Hal window, and the same 50 reverse checkpoints. The protocol requests 30 trajectories per class with new seeds `753000–753089` and specifies truck at step 120 and bird at step 190 before sampling. Horse and the remaining recorded checkpoints are exploratory. The `Unrecognizable` visual label defines a positive outcome. At each fixed checkpoint the AUROC uses the within-class Hal ranking, and a 95% percentile interval resamples the recognizable and unrecognizable images separately within that class (10,000 draws, seed `753200`).
+
+On December 11, 2026, the GPU smoke check with seeds `754000–754002` reproduced the final images with Hal enabled and disabled. The formal sampling run took 33.26 seconds, produced 90 unique RGB images and 4,500 finite Hal scores, and released the GPU lock. The AI reviewed packet `30bafee678280531` before any per-image requested classes or Hal scores were inspected. The reviewer knew the three sampled conditions and used the full CIFAR-10 label list in shuffled display order. The per-image ratings were frozen in `ai_review.json` with SHA-256 `761e90b359dc0be42bb2caa1009430c0f13648164036b2a87337ea4623d1cc16` before joining the data.
+
+| Requested class | Recognizable | Unrecognizable | Fixed reverse step | Hal AUROC | 95% bootstrap interval |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Truck | 25 | 5 | 120 | 0.368 | 0.072–0.712 |
+| Bird | 10 | 20 | 190 | 0.265 | 0.095–0.460 |
+| Horse | 28 | 2 | | | |
+
+All 63 recognizable images matched their requested classes. At the fixed checkpoint, Hal ranked the unrecognizable image higher in 46 of 125 truck comparisons and 53 of 200 bird comparisons, with zero ties. The positive ranking direction from the first pilot did not recur at either step. The truck interval spans 0.5, and the bird estimate showed reversed ranking in this batch. These intervals describe sampling uncertainty under one AI review. The small unrecognizable count for horse limits interpretation of its exploratory curve.
+
+From the project root, after preparing the pinned source snapshot and base-64 checkpoint as above:
+
+```powershell
+. .\env.ps1
+$env:CISC7402_CIFAR_PILOT_ROOT = (Get-Location).Path
+Copy-Item -LiteralPath results/cifar10_pilot/run_pilot.py,results/cifar10_pilot/blind_hal.py -Destination .cache/cifar10-30f3988
+Push-Location -LiteralPath .cache/cifar10-30f3988
+try {
+    python -u -m blind_hal --protocol blind_hal_replication_protocol.json prepare --smoke
+    if ($LASTEXITCODE -ne 0) { throw 'Replication sampling smoke failed.' }
+    python -u -m blind_hal --protocol blind_hal_replication_protocol.json prepare
+    if ($LASTEXITCODE -ne 0) { throw 'Replication sampling failed.' }
+} finally { Pop-Location }
+# After the independent AI ratings are frozen in ai_review.json and ai_review.sha256:
+python -m results.cifar10_pilot.ai_recognizability results/cifar10_pilot/blind_hal_seed753000
+```
+
+Local outputs: [50-checkpoint AUC curve](blind_hal_seed753000/ai_recognizability_auc.png), [AUC table](blind_hal_seed753000/ai_recognizability_auc.csv), and [fixed-checkpoint summary](blind_hal_seed753000/ai_recognizability_summary.json).

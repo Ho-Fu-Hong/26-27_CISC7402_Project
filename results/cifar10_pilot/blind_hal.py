@@ -66,14 +66,20 @@ def prepare(root, result_root, out, protocol_name, protocol, smoke):
     model.load_state_dict(state["state_dict"], strict=True)
 
     classes = protocol["classes"]
+    requested_classes = protocol.get("requested_classes", classes)
+    if not requested_classes or len(set(requested_classes)) != len(requested_classes):
+        raise ValueError("The requested class cycle must contain unique class names.")
+    class_cycle = [classes.index(label) for label in requested_classes]
+    class_count = len(class_cycle)
     seed_start = protocol["smoke_seed_start" if smoke else "validation_seed_start"]
     per_class = 1 if smoke else protocol["samples_per_class"]
-    seeds = list(range(seed_start, seed_start + len(classes) * per_class))
-    batch_size = len(classes) if smoke else protocol["sampling_batch_size"]
+    seeds = list(range(seed_start, seed_start + class_count * per_class))
+    conditions = class_cycle * per_class
+    batch_size = class_count if smoke else protocol["sampling_batch_size"]
     window = protocol["hal_window"]
     interval = protocol["reverse_step_interval"]
     steps = list(range(interval, cfg.timesteps + 1, interval))
-    if cfg.image_channels != 3 or len(classes) != 10 or batch_size % len(classes) or not steps or steps[0] < window:
+    if cfg.image_channels != 3 or len(classes) != 10 or batch_size % class_count or not steps or steps[0] < window:
         raise ValueError("The protocol requires complete class cycles, an RGB model, and full Hal windows.")
 
     if not torch.cuda.is_available():
@@ -88,12 +94,14 @@ def prepare(root, result_root, out, protocol_name, protocol, smoke):
         info = utils.run_info()
         for start in range(0, len(seeds), batch_size):
             batch = seeds[start:start + batch_size]
+            class_ids = conditions[start:start + batch_size]
             records = dict.fromkeys(steps)
-            rgb = sample(model, diffusion, batch, protocol["cfg_scale"], hal_records=records, hal_window=window)
+            rgb = sample(model, diffusion, batch, protocol["cfg_scale"], class_ids=class_ids,
+                         hal_records=records, hal_window=window)
             scores.append(torch.stack(list(records.values()), dim=1).cpu().numpy())
             images.append(rgb)
             if smoke:
-                reference = sample(model, diffusion, batch, protocol["cfg_scale"])
+                reference = sample(model, diffusion, batch, protocol["cfg_scale"], class_ids=class_ids)
                 if not np.array_equal(rgb, reference):
                     raise RuntimeError("Recording Hal changed the final RGB samples under the same seeds.")
             print(f"Sampled {start + len(batch)}/{len(seeds)} RGB images", flush=True)
@@ -120,8 +128,8 @@ def prepare(root, result_root, out, protocol_name, protocol, smoke):
     labels = classes + [UNRECOGNIZABLE]
     payload = json.dumps({"packet_id": packet_id, "labels": labels, "images": public})
     private = {"packet_id": packet_id, "labels": labels,
-               "rows": [{"id": image_id, "seed": seed, "requested": classes[index % len(classes)]}
-                        for index, (image_id, seed) in enumerate(zip(ids, seeds))]}
+               "rows": [{"id": image_id, "seed": seed, "requested": classes[class_id]}
+                        for image_id, seed, class_id in zip(ids, seeds, conditions)]}
     template = (result_root / "blind_review_template.html").read_text(encoding="utf-8")
     if template.count("__PACKET__") != 1:
         raise ValueError("The review template must contain one packet slot.")

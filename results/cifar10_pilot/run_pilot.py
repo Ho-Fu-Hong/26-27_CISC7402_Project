@@ -23,9 +23,14 @@ from src.train import train_ddpm
 
 
 @torch.inference_mode()
-def sample(model, diffusion, sample_ids, scale, *, hal_records=None, hal_window=10):
+def sample(model, diffusion, sample_ids, scale, *, class_ids=None, hal_records=None, hal_window=10):
     device = diffusion.device
-    classes = torch.arange(len(sample_ids), device=device) % 10
+    if class_ids is None:
+        classes = torch.arange(len(sample_ids), device=device) % 10
+    else:
+        if len(class_ids) != len(sample_ids):
+            raise ValueError("Each sampling seed requires one class ID.")
+        classes = torch.as_tensor(class_ids, device=device, dtype=torch.long)
     streams = [generator(device, seed) for seed in sample_ids]
 
     def noise():

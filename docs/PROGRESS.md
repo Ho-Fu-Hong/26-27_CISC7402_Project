@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-10
+Last updated: 2026-12-11
 
 ## Done
 - Topic chosen: course direction 3.1.2, "Can a diffusion model recognize its own bad generations?"
@@ -57,6 +57,7 @@ Last updated: 2026-12-10
 - Completed a separate visual AI blind review of the base-64 packet. The AI assigned a single class to 9 of 20 images and marked 11 unrecognizable. Saved the per-image ratings locally as `blind_hal_seed751000/ai_review.json`. The independent human reviews remain pending.
 - Joined the frozen AI ratings to the requested classes. All 9 recognizable images matched their requested classes, so none of the 10 classes provided both a correct and a recognizable wrong-class example. Saved the per-class outcome counts in `blind_hal_seed751000/ai_review_class_counts.json`.
 - Used unrecognizability as the positive outcome in a separate exploratory Hal analysis of the frozen AI ratings. Computed all 50 checkpoints for one pair each in bird, horse, and truck. Truck and bird ranked correctly at every recorded checkpoint from steps 120 and 190 respectively through step 500. Horse continued to reverse, and macro AUROC fell from 1 at step 30 to 2/3 at step 40. The curves describe three pairs. See `results/cifar10_pilot/README.md`.
+- Tested the two fixed Hal checkpoints on 90 fresh trajectories from the same RGB checkpoint at CFG 4, with 30 each for bird, horse, and truck. One blind AI review flagged 20 bird, 2 horse, and 5 truck images unrecognizable. The positive ranking did not replicate, with truck AUROC 0.368 at step 120 and bird AUROC 0.265 at step 190. Verified all 150 class-level AUROC values by direct ranking. See `results/cifar10_pilot/README.md` for uncertainty intervals and the command.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
@@ -72,7 +73,7 @@ Last updated: 2026-12-10
 
 ## Next
 - Draft the main report now from the completed 2D Gaussian and teammate MNIST evidence. Keep the warning criteria and schedules specific to each setting. Add a CIFAR-10 appendix only if the different AUC class coverage is documented.
-- Preserve the first CIFAR-10 review export and collect independent ratings of the 20-image base-64 follow-up. Report recognizable agreement and outcome counts by class. Expand to a fresh validation batch for Hal AUROC if the new checkpoint provides clear outcomes. Use separate labeled fitting and evaluation batches for any probe.
+- Preserve the first CIFAR-10 review export. If continuing the color extension, use independent human ratings to check the AI unrecognizability label before more warning-time or probe comparisons. Report the fresh-seed result in the color appendix with its fixed checkpoints and single-reviewer limitation.
 - Use the completed seed-33 reproduction in the final report. If time permits, reuse the local checkpoints and evaluate new generation seeds to check whether the Hal warning remains stable. Keep the original checkpoint grid and onset rule when comparing warning steps. Report per-digit wrong-digit counts, eligible classes, and within-digit Hal AUC with the new seed and model provenance.
 - Before the December 15 submission, record team contributions and AI use. Include any fresh MNIST results only once verified, and describe pending replication as a limitation if it remains incomplete.
 - Prepare the later local commits for a separate validation PR. Get approval before pushing or opening it.
