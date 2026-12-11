@@ -60,18 +60,23 @@ def load_denoiser(filename, checksum, label_dim, device):
 class GuidedDenoiser:
     """Combine separate conditional and unconditional VP denoisers at the same noise level."""
 
-    def __init__(self, conditional, unconditional, scale):
+    def __init__(self, conditional, unconditional, scale, sigma_range=None):
         if (conditional.sigma_min, conditional.sigma_max) != (unconditional.sigma_min, unconditional.sigma_max):
             raise ValueError("The two CFG networks must accept the same noise range.")
         self.conditional = conditional
         self.unconditional = unconditional
         self.scale = scale
+        self.sigma_range = sigma_range
+        self.guide_calls = 0
         self.sigma_min = conditional.sigma_min
         self.sigma_max = conditional.sigma_max
         self.round_sigma = conditional.round_sigma
 
     def __call__(self, x, sigma, labels):
         cond = self.conditional(x, sigma, labels)
+        if self.sigma_range is not None and not self.sigma_range[0] < float(sigma) <= self.sigma_range[1]:
+            return cond
+        self.guide_calls += 1
         return cond + (self.scale - 1) * (cond - self.unconditional(x, sigma))
 
 
@@ -126,8 +131,12 @@ def main():
     variant = variants[name]
     sampler_settings = {**settings["edm_sampler"], **variant.get("edm_sampler", {})}
     guidance_scale = variant.get("guidance_scale", 1.0)
+    sigma_range = variant.get("guidance_sigma_range")
     if sampler_settings["S_churn"] <= 0 or not np.isfinite(guidance_scale) or guidance_scale < 1:
         raise ValueError("Expected a stochastic sampler and a finite guidance scale of at least one.")
+    if sigma_range is not None and (len(sigma_range) != 2 or not np.isfinite(sigma_range).all()
+                                    or not 0 <= sigma_range[0] < sigma_range[1] or guidance_scale <= 1):
+        raise ValueError("Expected an increasing guidance noise interval with an active guidance scale.")
     smoke_path = f"smoke/{name}" if args.variant else "edm_smoke"
     out = work / (smoke_path if smoke else args.phase if holdout else f"validation/{name}")
     if out.exists():
@@ -161,7 +170,7 @@ def main():
         if guidance_scale > 1:
             guide_record = settings["unconditional_checkpoint"]
             guide = load_denoiser(guide_record["filename"], guide_record["sha256"], 0, device)
-            model = GuidedDenoiser(model, guide, guidance_scale)
+            model = GuidedDenoiser(model, guide, guidance_scale, sigma_range)
         batches = []
         hal_batches = []
         for start in range(0, len(seeds), batch_size):
@@ -203,6 +212,9 @@ def main():
                 protocol_file=args.protocol, phase=args.phase, elapsed_seconds=round(time.perf_counter() - started, 2))
     if guide_record:
         info["unconditional_checkpoint"] = guide_record
+        info["guidance_calls"] = model.guide_calls
+    if sigma_range is not None:
+        info["protocol"]["guidance_sigma_range"] = sigma_range
     if hal_steps:
         info.update(hal_steps=hal_steps, hal_window=hal_window, hal_smoke_pixels_equal=True if smoke else None)
     out.mkdir(parents=True)

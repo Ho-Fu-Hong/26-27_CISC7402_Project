@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 ## Done
 - Topic chosen: course direction 3.1.2, "Can a diffusion model recognize its own bad generations?"
@@ -67,6 +67,7 @@ Last updated: 2026-12-11
 - Generated 20 bird targets from each CIFAR-10 checkpoint on matched fresh seeds `773000–773019`. Mixed all 40 anonymous PNGs into a single offline form and verified byte equality with each source PNG. Froze visual AI labels before scoring the packet with Airbench96. The per-arm scores and source key are internal pending both human exports.
 - Tried the NVIDIA EDM 40-step baseline, 80 steps, and CFG scales 1.5 and 2.0 on 12 new matched seeds. All four arms had 10 clear birds by blind AI review and 12 Airbench96 bird matches. The sampler variants did not qualify for confirmation. See `results/cifar10_pilot/README.md`.
 - Compared choosing the lower-Hal sample with keeping the first seed on another 16 bird pairs. The first-seed baseline had 9/16 clear birds, EDM step 20 had 8/16, and step 30 had 10/16. The visual oracle was 13/16 and Airbench96 had 15/16 in all three policies. Verified identical smoke PNG pixels with and without Hal. The best policy fell short of the preregistered improvement gate.
+- Compared limited-interval CFG with full CFG and the original 40-step EDM sampler. On 16 new matched seeds, the best interval rose from 14/16 to 15/16 clear birds. A retrospective 32-seed recheck rose from 18 to 25, with seven gains and zero losses. A fixed comparison on another 32 fresh seeds rose from 24 to 25, with two gains and one loss. Airbench96 matched all 32 targets in both fresh arms. The four-image replication criterion was missed. Retained the baseline and existing human review packet. See `results/cifar10_pilot/README.md`.
 
 ## In progress
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.

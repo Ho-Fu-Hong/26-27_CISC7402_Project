@@ -385,3 +385,26 @@ Activate `. .\env.ps1`, then run `sample_edm_reference smoke` and `sample_edm_re
 | Choose lower Hal at EDM step 30 | 10/16 | 15/16 | 2 | 1 |
 
 The oracle found a clear bird in 13 of 16 pairs. Step 30 gained one clear image overall and fell short of the gate. No confirmation packet was run. Verified matching smoke PNG pixels with and without Hal, the Hal formula on a fixed fixture, separate seeds from the earlier bird review and sampler screen, and paired selections from the archived scores. The local validation summary is `quality_improvement/edm_bird_hal/validation_summary.json`.
+
+### Limit bird guidance to a noise interval
+
+Test the approach in [Applying Guidance in a Limited Interval Improves Sample and Distribution Quality in Diffusion Models, sections 3.2 and 4](https://proceedings.neurips.cc/paper_files/paper/2024/file/dd540e1c8d26687d56d296e64d35949f-Paper-Conference.pdf#page=4) on the existing CIFAR-10 bird generator. The two candidate intervals come from the ImageNet experiments in Table 1 and are starting points for this bird-only validation. Use the same NVIDIA conditional and unconditional VP checkpoints and 40-step stochastic EDM sampler throughout. Compare the baseline without added guidance, full-trajectory CFG 2.0, and CFG 2.0 on either `0.28 < sigma <= 2.90` or `0.60 < sigma <= 5.00`. Outside the interval, use only the conditional denoiser. Use the actual evaluation noise level for both Heun evaluations.
+
+`quality_protocol_edm_bird_interval.json` pins smoke seeds `784000–784002`, validation seeds `785000–785015`, and separate confirmation seeds `786000–786019`. Validation requires at least 12 clear birds and a gain of at least three over the baseline. The highest qualifying count wins, with ties resolved in protocol order. Confirmation requires at least 15 clear birds and the same minimum gain of three. Freeze visual ratings before Airbench96 and use only visual ratings for selection. These are practical screening criteria for one AI reviewer.
+
+Run the same `sample_edm_reference`, `quality_review`, and Airbench96 commands as in the sampling adjustment experiment, substituting `quality_protocol_edm_bird_interval.json`. Confirm only the selected candidate and the baseline with fresh seeds. A CPU fixture covers the lower and upper interval boundaries and verifies that the unconditional denoiser is called only inside the interval. The sampler records the number of unconditional calls per run. Output is under `quality_improvement/edm_bird_interval/`.
+
+| Sampler | Clear birds by AI | Airbench96 bird matches | Unconditional evaluations per trajectory |
+| --- | ---: | ---: | ---: |
+| 40-step baseline | 14/16 | 15/16 | 0 |
+| CFG 2.0 throughout | 13/16 | 16/16 | 79 |
+| CFG 2.0, interval (0.28, 2.90] | 15/16 | 16/16 | 17 |
+| CFG 2.0, interval (0.60, 5.00] | 14/16 | 16/16 | 18 |
+
+The baseline left room for only two improvements on this set. None reached the fixed gain of three, so the scheduled 20-seed confirmation remained unused. The best interval produced one additional clear bird in validation.
+
+For a retrospective diagnosis, rerun the best interval on all 32 seeds from the earlier archived EDM Hal validation packet, `781000–781031`. Keep the earlier baseline PNGs and their frozen AI labels, including all clear and unclear outcomes. Rate the new predictions in random order before applying Airbench96 and matching them to the old seeds. The protocol is `quality_protocol_edm_bird_interval_recheck.json`. Run the candidate through `sample_edm_reference validation --variant edm_cfg_mid`, use `quality_review prepare`, freeze the visual review, run `airbench_predict`, and then run `python -m results.cifar10_pilot.compare_bird_interval_recheck`. The three-image interval smoke run above used the same sampler and checkpoints.
+
+On this archived validation batch, the clear bird count rose from 18/32 to 25/32, with seven improving pairs and zero regressions. Airbench96 class matches rose from 31/32 to 32/32. These baseline examples came from a previously reviewed validation batch. The follow-up comparison on 32 previously unused seeds `790000–790031` fixes the one interval before generation and requires at least four net additional and at least 24 clear birds. Reproduce the same two-arm sampling, blinds, and scoring workflow with `quality_protocol_edm_bird_interval_confirm.json`.
+
+On those fresh seeds, clear bird counts were 24/32 for the baseline and 25/32 for the interval. Two pairs improved, one regressed, and the other 29 had the same visual outcome. Airbench96 matched 32/32 for each. The net gain of one missed the fixed four-image criterion. The larger archival gain did not repeat, so retain the current sampler and human review packet. Both fresh comparisons used one AI visual reviewer. The three analyses retain their raw ratings, source-seed keys, Airbench96 outputs, and summaries in their configured output directories.
