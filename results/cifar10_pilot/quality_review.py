@@ -118,8 +118,11 @@ def rank_variants(quality, protocol):
         results.append({**variant, **scores})
     gate = None
     if "quality_gates" in protocol:
-        baseline, candidate = results
-        gate = quality_gate(baseline, candidate, protocol["quality_gates"]["validation"])
+        baseline, *candidates = results
+        gates = {row["name"]: quality_gate(baseline, row, protocol["quality_gates"]["validation"]) for row in candidates}
+        candidate = max(candidates, key=lambda row: (gates[row["name"]]["passed"],
+                                                     row["per_class"]["bird"]["ai_correct"], row["ai_correct"]))
+        gate = gates[candidate["name"]]
         chosen = candidate if gate["passed"] else baseline
     elif protocol.get("selection_priority") == "bird":
         baseline = results[0]
@@ -132,6 +135,8 @@ def rank_variants(quality, protocol):
     summary = {"chosen_variant": chosen["name"], "visual_review_sha256": digest, "variants": results}
     if gate is not None:
         summary["quality_gate"] = gate
+        if len(gates) > 1:
+            summary["candidate_gates"] = gates
     write_json(quality / "validation_summary.json", summary)
     for result in results:
         print(f"{result['name']}: AI correct {result['ai_correct']}, Airbench correct {result['airbench_correct']}.")

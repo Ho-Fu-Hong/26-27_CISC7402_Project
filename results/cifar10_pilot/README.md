@@ -350,3 +350,38 @@ python -m results.cifar10_pilot.bird_review compare --human 'path/to/cifar10-rev
 ```
 
 The last command validates distinct and complete exports from the same packet. It writes per-arm clear bird, other class, and unrecognizable counts for each visual reviewer, human agreement, Airbench96 class matches and top-1 confidence, per-image disagreements, and gains and losses by paired seed. Human labels are pending.
+
+### EDM sampling adjustments for bird recognition
+
+The project owner informally reported recognizing about 60% of the mixed bird packet. No exported labels accompanied that observation. The existing human packet remains available for independent review. The sampler experiment uses new seeds and the NVIDIA conditional DDPM++ VP as its baseline.
+
+Compare the 40-step stochastic baseline, an 80-step variant, and two 40-step classifier-free guidance variants at scale 1.5 and 2.0. The guidance variants combine the conditional denoiser output with the output of the separately trained unconditional VP checkpoint, using `D_cond + (scale - 1) * (D_cond - D_uncond)` at each evaluation. This uses the combination in [Classifier-Free Diffusion Guidance, section 3](https://openreview.net/pdf?id=qw8AKxfYbI#page=3). The [NVIDIA checkpoint list](https://docs.nvidia.com/fastgen/networks#edmedm2-checkpoints) identifies both checkpoints. The config pins their hashes. The sampler settings retain positive stochastic churn. Airbench96 scores the completed images after the blinded visual review is frozen.
+
+The frozen protocol uses smoke seeds `776000–776002`, paired validation seeds `777000–777011`, and paired confirmation seeds `778000–778011`. Validation requires at least two additional birds clearly recognized and at least 9/12 clear bird ratings. The highest qualifying visual count wins, with ties resolved in the protocol order. Confirmation requires both at least two additional birds clearly recognized and at least 10/12 clear bird ratings. The small sample and single visual reviewer make these practical screening criteria.
+
+Activate `. .\env.ps1` and use `quality_protocol_edm_bird_sampling.json`. Run `sample_edm_reference smoke --protocol quality_protocol_edm_bird_sampling.json --variant <variant>` for each configured arm, followed by `validation` for each. Pool all validation images with `quality_review prepare --protocol quality_protocol_edm_bird_sampling.json`. Save the blinded ratings to `visual_validation/ai_review.json` before running `airbench_predict` on each validation folder and `quality_review rank --protocol quality_protocol_edm_bird_sampling.json`. For a passing candidate, the same sampler module's `review` and `control` phases use the frozen candidate and baseline on fresh confirmation seeds. Generate the contact sheets with `quality_review holdout`, freeze ratings in `visual_holdout/ai_review.json`, run Airbench96 on both folders, and summarize with `quality_review summarize-holdout` using the same protocol.
+
+| Sampler | Clear birds by AI | Airbench96 bird matches |
+| --- | ---: | ---: |
+| Stochastic EDM, 40 steps | 10/12 | 12/12 |
+| Stochastic EDM, 80 steps | 10/12 | 12/12 |
+| Stochastic EDM, 40 steps, CFG 1.5 | 10/12 | 12/12 |
+| Stochastic EDM, 40 steps, CFG 2.0 | 10/12 | 12/12 |
+
+All arms passed the three-image CUDA smoke run. All three variants tied the baseline in clear bird count on validation. The confirmation gate was closed, and the 40-step baseline was retained. Per-arm outputs and the frozen labels are in `quality_improvement/edm_bird_sampling/`.
+
+### Choosing one of two bird images with EDM Hal
+
+On another set of fresh seeds, generate two bird candidates per pair with the same 40-step baseline. Pair consecutive seeds in generation order. Compare always keeping the first seed with selecting the lower-Hal candidate at step 20 or 30 from exactly the same pool. Observe the denoiser's first clean estimate at each stochastic EDM step, after its noise increase and before the Heun correction. At the chosen step, compute the mean pixel-channel population variance over the most recent ten clean estimates. The steps refer to the EDM sampling loop and have their own noise schedule.
+
+The frozen `quality_protocol_edm_bird_hal.json` uses `780000–780002` for the CUDA smoke run, `781000–781031` for validation, and `782000–782031` for confirmation if the rule qualifies. Choose the validation checkpoint by the number of clear birds, resolving ties in favor of the earlier step. Both stages require a net gain of at least two and at least 12 clear birds out of 16 selections. Compare with an oracle that counts pairs where the frozen reviewer found at least one clear bird. Every trajectory was completed for evaluation.
+
+Activate `. .\env.ps1`, then run `sample_edm_reference smoke` and `sample_edm_reference validation` with `--protocol quality_protocol_edm_bird_hal.json`. Run `edm_hal_birds prepare` to render the shuffled contact sheets. Pipe an ordered JSON array of all 32 visual labels into `edm_hal_birds record-ai` before running `airbench_predict` on `quality_improvement/edm_bird_hal/validation/edm_cond_vp` with the same fixed classifier. Run `edm_hal_birds score` to reproduce the paired summary. For a passing rule, generate the new seeds with `sample_edm_reference review` and add `--cohort review` to the three `edm_hal_birds` commands.
+
+| Equal candidate pool | Clear birds by AI | Airbench96 bird matches | AI gains | AI losses |
+| --- | ---: | ---: | ---: | ---: |
+| Keep first seed | 9/16 | 15/16 | 0 | 0 |
+| Choose lower Hal at EDM step 20 | 8/16 | 15/16 | 2 | 3 |
+| Choose lower Hal at EDM step 30 | 10/16 | 15/16 | 2 | 1 |
+
+The oracle found a clear bird in 13 of 16 pairs. Step 30 gained one clear image overall and fell short of the gate. No confirmation packet was run. Verified matching smoke PNG pixels with and without Hal, the Hal formula on a fixed fixture, separate seeds from the earlier bird review and sampler screen, and paired selections from the archived scores. The local validation summary is `quality_improvement/edm_bird_hal/validation_summary.json`.

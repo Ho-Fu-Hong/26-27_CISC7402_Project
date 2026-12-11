@@ -273,6 +273,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">比較鳥圖的兩代加權續訓</div><div class="d">原版和現有改良版的配對鳥圖，AI 由 3／10 增至 4／10，Airbench96 都命中 10／10。再續訓 4,000 與 10,000 步後，兩版的鳥圖盲看均低於現有版。更高 CFG 與現有版持平。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">對照訓練更充分的 CIFAR-10 checkpoint</div><div class="d">使用 NVIDIA 官方 DDPM++ VP 和現有 CFG 5.5 版，各用相同 seeds 做兩批配對。AI 盲看鳥圖分別由 5／12 增至 11／12、由 4／10 增至 7／10。確認批三類合計由 24／30 增至 26／30。這輪評估成品，兩版的 Hal 去噪時間要另行校準。<a href="../results/cifar10_pilot/README.md">設定與評分</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">準備只比較鳥圖的配對盲審</div><div class="d">兩個 checkpoint 各用相同的 20 組新 seeds，合共 40 張圖，打亂後以匿名編號顯示。已保存 AI 盲看和 Airbench96 的逐圖評分，等兩份人工 JSON 到齊後對照。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">測試更多去噪步、較強條件和 Hal 選圖</div><div class="d">40 步、80 步和兩種 CFG 在 12 張的新驗證批都認對 10 張。另一批 16 對圖，固定取第一張認對 9 張，按 EDM 第 20 步 Hal 選到 8 張，第 30 步選到 10 張。兩個實驗都未達預定改善門檻。<a href="../results/cifar10_pilot/README.md">實驗紀錄</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 首輪</div><div class="d">兩種去噪方式各生成 5,000 點。公式去噪有 8 點在中間，小型 MLP 有 69 點。MLP 的 Hal AUC 在 DDPM <code>t=50</code> 為 0.638，<code>t=25</code> 為 0.853。<a href="../results/gmm_pilot/README.md">設定與重跑說明</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 換 seed 重跑</div><div class="d">公式去噪有 10 個紅點，小型 MLP 有 59 個。MLP 的 Hal AUC 在 <code>t=50</code> 為 0.555，<code>t=25</code> 為 0.828。<a href="../results/gmm_pilot/validation_seed1002/sample_comparison.png">散點圖</a> · <a href="../results/gmm_pilot/validation_seed1002/hal_auc.png">Hal 曲線</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">找 Hal 最早的穩定預警</div><div class="d">預先要求同樣至少 11 組 seed 在相鄰兩點的 Hal AUC 都高於 0.60。第一對達標點是 <code>t=40 → 30</code>，12 組全數達標。<a href="../results/gmm_pilot/README.md">結果與判定方法</a>。</div></div></div>
@@ -304,6 +305,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-11T23:20+08:00">2026-12-11 23:20</time>
+      <ul>
+        <li>記錄非正式盲看約六成可辨認，正式結果等兩份逐圖評分</li>
+        <li>同一批新 seeds 比較 40 步、80 步、CFG 1.5 和 2.0，AI 四組均認對 10／12</li>
+        <li>另一批每對兩張用 Hal 選圖，第 30 步認對 10／16，比固定取第一張多一張</li>
+        <li>兩輪都未達改善門檻，保留現有鳥圖盲審表</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-11T17:59+08:00">2026-12-11 17:59</time>
       <ul>
