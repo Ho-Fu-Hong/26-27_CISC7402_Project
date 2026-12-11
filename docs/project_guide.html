@@ -268,6 +268,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">用 base-64 彩圖模型做小批盲審</div><div class="d">已按隊友設定完成 20,000 次訓練更新，並用 CFG 4 生成 20 張新圖，每張記錄 50 個 Hal 分數。AI 評分與指定類別核對後有 9 張符合、0 張錯類、11 張無法辨認，暫無類別可算錯類 AUC。等兩份獨立人工評分。<a href="../results/cifar10_pilot/base64_seed0/training_loss.png">訓練曲線</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">試算 Hal 對「無法辨認」的排序</div><div class="d">鳥、馬、卡車各有一對能與不能辨認的圖。卡車從第 120 步、鳥從第 190 步起在每個記錄點都排對，馬多次反轉。只有三對圖，無法確定可靠的預警時間。<a href="../results/cifar10_pilot/blind_hal_seed751000/ai_recognizability_auc.png">Hal AUC 曲線</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">用 90 張新圖驗證兩個預警步數</div><div class="d">沿用同一個 base-64 checkpoint 和 CFG 4，鳥、馬、卡車各 30 張。AI 先盲審再對照 Hal。卡車第 120 步 AUC 為 0.368，鳥第 190 步為 0.265，兩個時間點都未重現原來的排序方向。<a href="../results/cifar10_pilot/blind_hal_seed753000/ai_recognizability_auc.png">新樣本 AUC 曲線</a>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">記錄 90 張成品的 Airbench96 分數</div><div class="d">用官方程式在本機訓練一份新的 Airbench96，沿用 32×32 RGB、0–1 輸入和六視角推論。已保存每張圖的預測類別和最高信心分數。等兩份人工盲審交回，再與 AI 比較。<a href="../results/cifar10_pilot/README.md">權重來源與流程</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 首輪</div><div class="d">兩種去噪方式各生成 5,000 點。公式去噪有 8 點在中間，小型 MLP 有 69 點。MLP 的 Hal AUC 在 DDPM <code>t=50</code> 為 0.638，<code>t=25</code> 為 0.853。<a href="../results/gmm_pilot/README.md">設定與重跑說明</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 換 seed 重跑</div><div class="d">公式去噪有 10 個紅點，小型 MLP 有 59 個。MLP 的 Hal AUC 在 <code>t=50</code> 為 0.555，<code>t=25</code> 為 0.828。<a href="../results/gmm_pilot/validation_seed1002/sample_comparison.png">散點圖</a> · <a href="../results/gmm_pilot/validation_seed1002/hal_auc.png">Hal 曲線</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">找 Hal 最早的穩定預警</div><div class="d">預先要求同樣至少 11 組 seed 在相鄰兩點的 Hal AUC 都高於 0.60。第一對達標點是 <code>t=40 → 30</code>，12 組全數達標。<a href="../results/gmm_pilot/README.md">結果與判定方法</a>。</div></div></div>
@@ -299,6 +300,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-11T13:20+08:00">2026-12-11 13:20</time>
+      <ul>
+        <li>核對隊友用的是 32×32 RGB、0–1 輸入和六視角推論；從官方程式訓練本機 Airbench96</li>
+        <li>已保存全部 90 張的預測類別和最高信心分數，等待兩份真人盲審後再比較</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-11T00:48+08:00">2026-12-11 00:48</time>
       <ul>

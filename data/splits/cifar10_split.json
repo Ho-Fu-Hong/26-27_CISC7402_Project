@@ -6,6 +6,13 @@
     "split": "official train",
     "count": 50000
   },
+  "airbench96": {
+    "split": "official train",
+    "train_indices": [0, 45000],
+    "validation_indices": [45000, 50000],
+    "index_bounds": "start inclusive, stop exclusive",
+    "training_seed": 0
+  },
   "official_test": {
     "count": 10000,
     "used_in_pilot": false

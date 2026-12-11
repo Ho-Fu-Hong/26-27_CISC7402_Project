@@ -9,7 +9,7 @@ from pathlib import Path
 import matplotlib
 import numpy as np
 
-from results.cifar10_pilot.blind_hal import UNRECOGNIZABLE, read_human_reviews, write_json
+from results.cifar10_pilot.blind_hal import UNRECOGNIZABLE, read_human_reviews, read_json, write_json
 from src.metrics import auc_pooled
 
 matplotlib.use("Agg")
@@ -49,12 +49,33 @@ def estimate(scores, bad, protocol):
     return result
 
 
-def compare_human_reviews(folder, review_paths, key, protocol, hal, steps, ddpm_t, requested, ai_bad, review_hash):
+def read_airbench_predictions(path, key, ids):
+    meta = read_json(path.with_suffix(".json"))
+    if (meta["packet_id"] != key["packet_id"]
+            or meta["predictions_sha256"] != hashlib.sha256(path.read_bytes()).hexdigest()):
+        raise ValueError("The Airbench predictions do not match the packet or their saved hash.")
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    predictions = {row["image_id"]: row for row in rows}
+    if (len(rows) != len(ids) or set(predictions) != set(ids)
+            or any(row["packet_id"] != key["packet_id"] or row["predicted_class"] not in key["labels"][:-1]
+                   for row in rows)):
+        raise ValueError("Expected one Airbench class prediction per image in the packet.")
+    labels = np.asarray([predictions[image_id]["predicted_class"] for image_id in ids])
+    confidence = np.asarray([float(predictions[image_id]["top1_confidence"]) for image_id in ids])
+    if not np.all(np.isfinite(confidence) & (confidence >= 0) & (confidence <= 1)):
+        raise ValueError("Expected finite Airbench confidence scores in [0,1].")
+    return labels, 1 - confidence, meta
+
+
+def compare_human_reviews(folder, review_paths, key, protocol, hal, steps, ddpm_t, requested, ai_bad, review_hash,
+                          airbench_path):
     checks = protocol.get("primary_reverse_steps")
     if not checks:
         raise ValueError("The review packet has no fixed Hal checkpoints to compare.")
     reviews = read_human_reviews(review_paths, key)
     ids = [row["id"] for row in key["rows"]]
+    airbench = read_airbench_predictions(airbench_path, key, ids) if airbench_path else None
     first, second = (np.asarray([reviews[rater][image_id] for image_id in ids]) for rater in ("A", "B"))
     agree = first == second
     human_bad = first == UNRECOGNIZABLE
@@ -69,6 +90,15 @@ def compare_human_reviews(folder, review_paths, key, protocol, hal, steps, ddpm_
             "ai_unrecognizable_on_consensus_images": int(np.count_nonzero(included & ai_bad)),
             "ai_agreement_on_recognizability": int(np.count_nonzero(included & (ai_bad == human_bad))),
         }
+        if airbench:
+            labels, uncertainty, _ = airbench
+            wrong_class = labels != requested
+            outcomes[name].update(
+                airbench_wrong_class=int(np.count_nonzero(in_class & wrong_class)),
+                airbench_human_class_agreement=int(np.count_nonzero(included & ~human_bad & (labels == first))),
+                airbench_uncertainty_vs_human=estimate(uncertainty[included], human_bad[included], protocol),
+                ai_binary_recognizability_vs_human=estimate(ai_bad[included].astype(float), human_bad[included], protocol),
+            )
         if name in checks:
             step = checks[name]
             position = steps.tolist().index(step)
@@ -79,10 +109,16 @@ def compare_human_reviews(folder, review_paths, key, protocol, hal, steps, ddpm_
                 "ai_on_consensus_images": estimate(scores[included], ai_bad[included], protocol),
                 "ai_on_all_images": estimate(scores[in_class], ai_bad[in_class], protocol),
             }
+            if airbench:
+                fixed[name]["airbench_wrong_class_hal"] = estimate(scores[in_class], wrong_class[in_class], protocol)
     result_path = folder / "human_ai_recognizability_summary.json"
-    write_json(result_path, {"packet_id": key["packet_id"], "ai_review_sha256": review_hash,
-                             "human_exact_agreement_count": int(agree.sum()), "sample_count": len(ids),
-                             "outcomes": outcomes, "fixed_checkpoint_results": fixed})
+    summary = {"packet_id": key["packet_id"], "ai_review_sha256": review_hash,
+               "human_exact_agreement_count": int(agree.sum()), "sample_count": len(ids),
+               "outcomes": outcomes, "fixed_checkpoint_results": fixed}
+    if airbench:
+        meta = airbench[2]
+        summary["airbench"] = {field: meta[field] for field in ("model_source", "checkpoint_sha256", "predictions_sha256")}
+    write_json(result_path, summary)
     print(f"Saved fixed-checkpoint human–AI comparison to {result_path}")
 
 
@@ -90,7 +126,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packet_dir", type=Path)
     parser.add_argument("--reviews", type=Path, nargs=2, metavar=("REVIEW_A", "REVIEW_B"))
+    parser.add_argument("--airbench", type=Path, help="Airbench prediction CSV for the same review packet")
     args = parser.parse_args()
+    if args.airbench and not args.reviews:
+        parser.error("--airbench requires the two human review exports.")
     folder = args.packet_dir
 
     review_bytes = (folder / "ai_review.json").read_bytes()
@@ -120,7 +159,8 @@ def main():
     labels = np.asarray([ratings[image_id] for image_id in ids])
     bad = labels == UNRECOGNIZABLE
     if args.reviews:
-        compare_human_reviews(folder, args.reviews, key, protocol, hal, steps, ddpm_t, requested, bad, review_hash)
+        compare_human_reviews(folder, args.reviews, key, protocol, hal, steps, ddpm_t, requested, bad, review_hash,
+                              args.airbench)
         return
     by_class = {}
     counts = {}

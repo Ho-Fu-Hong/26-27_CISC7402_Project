@@ -201,3 +201,33 @@ python -m results.cifar10_pilot.ai_recognizability $packet --reviews "$packet/ci
 ```
 
 The command writes `human_ai_recognizability_summary.json` with agreement and outcome counts by requested class. It compares human-consensus AUROC and AI AUROC on the same consensus images and includes the original AI AUROC on all images. A class needs both outcomes for AUROC and at least two of each for the percentile interval. The offline form and analysis were checked with synthetic ratings. The human exports are pending.
+
+### Airbench96 scores on the 90 final images
+
+The teammate's audit at `30f3988` records a TorchScript checkpoint named `cifar10_airbench96_seed0.pt`, input `float32 RGB NCHW 32x32 [0,1]`, and six-view test-time augmentation. The scorer in that branch supplies rounded eight-bit RGB values scaled to `[0,1]`. The remote branch and local project do not contain that checkpoint. GitHub API access limited the Releases and Actions artifact checks.
+
+The [official Airbench repository](https://github.com/KellerJordan/cifar10-airbench) provides source code, and the pinned tree and [Releases page](https://github.com/KellerJordan/cifar10-airbench/releases) did not provide weights. The local fallback uses upstream `train96` at `4c1b6d1e3889b037efadcfd5c0ea65b246592362`, seed 0, and the fixed 45,000/5,000 train/validation partition of the official training images in `data/splits/cifar10_split.json`. The loader's validation cache supplies the held-out part of that partition. The exported TorchScript wrapper accepts the same eight-bit RGB input contract and uses upstream normalization and six-view augmentation. Record the fallback as a newly trained checkpoint with its own fingerprint.
+
+Train and score from the project root after fetching the pinned source into `.cache/cifar10-airbench-upstream`:
+
+```powershell
+. .\env.ps1
+python -m results.cifar10_pilot.train_airbench96 --smoke
+python -m results.cifar10_pilot.train_airbench96
+$packet = 'results/cifar10_pilot/blind_hal_seed753000'
+python -m results.cifar10_pilot.airbench_predict $packet --checkpoint checkpoints/cifar10_airbench96_upstream_seed0.pt --source upstream-local
+```
+
+The prediction command reads the embedded blind PNGs and exports one row per blind image ID with the predicted class and the highest softmax probability. The sidecar JSON records the packet and checkpoint hashes. Use `--source team` with the teammate's trusted TorchScript file if it becomes available. Use `--outputs probabilities` if that verified export returns probabilities directly. The two sources write separate filenames.
+
+After both human exports are available, use the same 90-image packet and add the prediction CSV to the comparison:
+
+```powershell
+. .\env.ps1
+$packet = 'results/cifar10_pilot/blind_hal_seed753000'
+python -m results.cifar10_pilot.ai_recognizability $packet --reviews "$packet/cifar10-review-A.json" "$packet/cifar10-review-B.json" --airbench "$packet/airbench96_upstream-local_predictions.csv"
+```
+
+The human consensus remains the reference for recognizability. Compare the AI binary label and Airbench uncertainty (`1 - top1_confidence`) on exactly the same agreed images within each requested class. Count Airbench predictions that differ from the requested class separately and use that outcome for the team-style Hal AUROC at the two fixed steps. No confidence threshold is selected.
+
+On December 11, the CUDA smoke check completed and matched the TorchScript export to upstream six-view logits. The formal local run trained for 37 epochs at batch size 1,024 and took 1,089.84 seconds. Its accuracy on the 5,000 held-out real training images was 95.64%. The checkpoint SHA-256 is `402f59e693e330a02cdc6f8df030bea70624d19135d748f7809eba3673538486`. Scored and verified all 90 blind images in packet `30bafee678280531` and saved `airbench96_upstream-local_predictions.csv` and its provenance sidecar in the packet folder. The CSV and checkpoint hashes matched recorded metadata, and the GPU lock was released. The human comparisons are pending both exports.
