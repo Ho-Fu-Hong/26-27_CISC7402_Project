@@ -94,6 +94,15 @@ def score_variant(folder, ratings, protocol, sample_count, visual_count):
             "airbench_mean_confidence": float(np.mean(1 - uncertainty))}
 
 
+def quality_gate(baseline, candidate, requirements):
+    bird_count = candidate["per_class"]["bird"]["ai_correct"]
+    observed = {"additional_bird_matches": bird_count - baseline["per_class"]["bird"]["ai_correct"],
+                "additional_total_matches": candidate["ai_correct"] - baseline["ai_correct"],
+                "min_bird_matches": bird_count}
+    return {"passed": all(observed[key] >= minimum for key, minimum in requirements.items()),
+            "observed": observed, "requirements": requirements}
+
+
 def rank_variants(quality, protocol):
     ratings, digest = read_visual_ratings(quality / "visual_validation", protocol)
     results = []
@@ -103,7 +112,12 @@ def rank_variants(quality, protocol):
         scores = score_variant(folder, ratings[name], protocol, protocol["validation_samples_per_class"],
                                protocol["visual_samples_per_class"])
         results.append({**variant, **scores})
-    if protocol.get("selection_priority") == "bird":
+    gate = None
+    if "quality_gates" in protocol:
+        baseline, candidate = results
+        gate = quality_gate(baseline, candidate, protocol["quality_gates"]["validation"])
+        chosen = candidate if gate["passed"] else baseline
+    elif protocol.get("selection_priority") == "bird":
         baseline = results[0]
         candidates = [result for result in results if result["ai_correct"] >= baseline["ai_correct"]]
         chosen = max(candidates, key=lambda row: (row["per_class"]["bird"]["ai_correct"], row["ai_correct"],
@@ -111,8 +125,10 @@ def rank_variants(quality, protocol):
     else:
         chosen = max(results, key=lambda row: (row["ai_correct"], row["per_class"]["bird"]["ai_correct"],
                                                 row["airbench_correct"], row["airbench_mean_confidence"]))
-    write_json(quality / "validation_summary.json",
-               {"chosen_variant": chosen["name"], "visual_review_sha256": digest, "variants": results})
+    summary = {"chosen_variant": chosen["name"], "visual_review_sha256": digest, "variants": results}
+    if gate is not None:
+        summary["quality_gate"] = gate
+    write_json(quality / "validation_summary.json", summary)
     for result in results:
         print(f"{result['name']}: AI correct {result['ai_correct']}, Airbench correct {result['airbench_correct']}.")
     print(f"Chosen validation variant: {chosen['name']}.")
@@ -146,6 +162,9 @@ def summarize_holdout(quality, protocol):
         path.with_suffix(".sha256").write_text(hashlib.sha256(path.read_bytes()).hexdigest() + "\n", encoding="ascii")
     summary["newly_clear_and_correct"] = sum(matches["review"][seed] and not matches["control"][seed] for seed in expected_seeds)
     summary["no_longer_clear_and_correct"] = sum(matches["control"][seed] and not matches["review"][seed] for seed in expected_seeds)
+    if "quality_gates" in protocol:
+        summary["quality_gate"] = quality_gate(summary["arms"]["control"], summary["arms"]["review"],
+                                              protocol["quality_gates"]["holdout"])
     write_json(quality / "holdout_summary.json", summary)
     for phase, result in summary["arms"].items():
         print(f"{phase}: AI matches {result['ai_correct']}, bird {result['per_class']['bird']['ai_correct']}; "

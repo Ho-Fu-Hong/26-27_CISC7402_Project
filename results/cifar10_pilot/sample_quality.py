@@ -11,6 +11,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("smoke", "validation", "review", "control"))
     parser.add_argument("--protocol", default="quality_protocol.json")
+    parser.add_argument("--variant", help="Run a single local variant for validation or smoke testing")
     args = parser.parse_args()
     root = Path(os.environ["CISC7402_CIFAR_PILOT_ROOT"])
     result_root = root / "results/cifar10_pilot"
@@ -25,6 +26,12 @@ def main():
         variants = [next(item for item in variants if item["name"] == chosen)]
     if smoke:
         variants = [variants[-1]]
+    if args.variant:
+        if review:
+            parser.error("--variant is only valid for validation and smoke testing.")
+        variants = [variant for variant in protocol["variants"] if variant["name"] == args.variant]
+        if not variants:
+            parser.error("The requested variant is missing from the protocol.")
 
     for variant in variants:
         name = variant["name"]

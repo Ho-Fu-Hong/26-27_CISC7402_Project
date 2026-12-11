@@ -33,9 +33,31 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
+def encode_review_packet(template, rgb, classes, conditions, seeds, order_seed):
+    from PIL import Image
+
+    order_rng = random.Random(order_seed)
+    ids = [str(image_id) for image_id in order_rng.sample(range(1000000, 10000000), len(seeds))]
+    order = list(range(len(seeds)))
+    order_rng.shuffle(order)
+    public = []
+    for index in order:
+        png = io.BytesIO()
+        Image.fromarray(np.rint(255 * rgb[index]).astype(np.uint8)).save(png, format="PNG")
+        public.append({"id": ids[index], "png": base64.b64encode(png.getvalue()).decode("ascii")})
+    packet_id = hashlib.sha256(json.dumps(public).encode()).hexdigest()[:16]
+    labels = classes + [UNRECOGNIZABLE]
+    payload = json.dumps({"packet_id": packet_id, "labels": labels, "images": public})
+    private = {"packet_id": packet_id, "labels": labels,
+               "rows": [{"id": image_id, "seed": seed, "requested": classes[class_id]}
+                        for image_id, seed, class_id in zip(ids, seeds, conditions)]}
+    if template.count("__PACKET__") != 1:
+        raise ValueError("The review template must contain one packet slot.")
+    return private, template.replace("__PACKET__", payload)
+
+
 def prepare(root, result_root, out, protocol_name, protocol, smoke):
     import torch
-    from PIL import Image
 
     from run_pilot import sample
     from src import utils
@@ -120,25 +142,9 @@ def prepare(root, result_root, out, protocol_name, protocol, smoke):
     if hal.shape != (len(seeds), len(steps)) or not np.all(np.isfinite(hal) & (hal >= 0)):
         raise RuntimeError("The Hal array does not match the protocol.")
 
-    order_rng = random.Random(protocol["review_order_seed"])
-    ids = order_rng.sample(range(1000000, 10000000), len(seeds))
-    ids = [str(image_id) for image_id in ids]
-    order = list(range(len(seeds)))
-    order_rng.shuffle(order)
-    public = []
-    for index in order:
-        png = io.BytesIO()
-        Image.fromarray(np.rint(255 * rgb[index]).astype(np.uint8)).save(png, format="PNG")
-        public.append({"id": ids[index], "png": base64.b64encode(png.getvalue()).decode("ascii")})
-    packet_id = hashlib.sha256(json.dumps(public).encode()).hexdigest()[:16]
-    labels = classes + [UNRECOGNIZABLE]
-    payload = json.dumps({"packet_id": packet_id, "labels": labels, "images": public})
-    private = {"packet_id": packet_id, "labels": labels,
-               "rows": [{"id": image_id, "seed": seed, "requested": classes[class_id]}
-                        for image_id, seed, class_id in zip(ids, seeds, conditions)]}
     template = (result_root / "blind_review_template.html").read_text(encoding="utf-8")
-    if template.count("__PACKET__") != 1:
-        raise ValueError("The review template must contain one packet slot.")
+    private, html = encode_review_packet(template, rgb, classes, conditions, seeds, protocol["review_order_seed"])
+    ids = [row["id"] for row in private["rows"]]
 
     out.mkdir()
     write_json(out / "private_key.json", private)
@@ -148,13 +154,13 @@ def prepare(root, result_root, out, protocol_name, protocol, smoke):
     info.update({"command": command + (" --smoke" if smoke else ""), "training_protocol": training_name,
                  "source_commit": training["source_commit"], "training_seed": training["training_seed"],
                  "checkpoint": checkpoint.relative_to(root).as_posix(), "checkpoint_sha256": sha256,
-                 "packet_id": packet_id, "protocol": protocol, "smoke": smoke,
+                 "packet_id": private["packet_id"], "protocol": protocol, "smoke": smoke,
                  "smoke_final_images_equal": True if smoke else None, "sample_seeds": seeds,
                  "sample_count": len(seeds), "samples_per_requested_class": per_class,
                  "hal_shape": list(hal.shape), "hal_finite_nonnegative": bool(np.all(np.isfinite(hal) & (hal >= 0))),
                  "reverse_steps": steps, "elapsed_seconds": round(time.perf_counter() - started, 2)})
     write_json(out / "run.json", info)
-    (out / "review.html").write_text(template.replace("__PACKET__", payload), encoding="utf-8")
+    (out / "review.html").write_text(html, encoding="utf-8")
     print(f"Saved {len(seeds)} images and {len(steps)} Hal checkpoints per image in {out}", flush=True)
 
 
