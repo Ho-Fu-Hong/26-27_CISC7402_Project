@@ -29,7 +29,8 @@ def main():
     for variant in variants:
         name = variant["name"]
         updates = variant["additional_updates"]
-        checkpoint_dir = f"quality_improvement/models/plus{updates}" if updates else protocol["baseline_dir"]
+        model_store = protocol.get("model_dir", "quality_improvement/models")
+        checkpoint_dir = f"{model_store}/plus{updates}" if updates else protocol["baseline_dir"]
         path = result_root / checkpoint_dir
         checkpoint_hash = read_json(path / "run.json")["checkpoint_sha256"] if updates else protocol["baseline_sha256"]
         output = quality / args.phase if review or smoke else quality / "validation" / name

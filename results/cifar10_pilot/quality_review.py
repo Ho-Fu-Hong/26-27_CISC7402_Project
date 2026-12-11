@@ -50,62 +50,119 @@ def prepare_visual_review(quality, protocol, holdout=False):
     print(f"Prepared {len(selected)} blinded views without class or variant labels.")
 
 
-def rank_variants(quality, protocol):
-    visual = quality / "visual_validation"
+def read_visual_ratings(visual, protocol):
     labels_file = visual / "ai_review.json"
     review = read_json(labels_file)
     paired = read_json(visual / "private_key.json")["rows"]
     ratings = review["ratings"]
     if (review["reviewer"] != "AI" or len(ratings) != len(paired)
             or not set(ratings).issubset([*protocol["classes"], UNRECOGNIZABLE])):
-        raise ValueError("An independent visual rating is required for every validation view.")
+        raise ValueError("An independent visual rating is required for every blinded view.")
+    grouped = {}
+    for row, rating in zip(paired, ratings):
+        variant = grouped.setdefault(row["variant"], {})
+        if row["id"] in variant:
+            raise ValueError("The visual review contains duplicated image IDs.")
+        variant[row["id"]] = rating
+    return grouped, hashlib.sha256(labels_file.read_bytes()).hexdigest()
+
+
+def score_variant(folder, ratings, protocol, sample_count, visual_count):
+    key = read_json(folder / "private_key.json")
+    rows = key["rows"]
+    ids = [row["id"] for row in rows]
+    target = np.asarray([row["requested"] for row in rows])
+    predictions, uncertainty, meta = read_airbench_predictions(
+        folder / "airbench96_upstream-local_predictions.csv", key, ids)
+    if meta["checkpoint_sha256"] != protocol["airbench_sha256"]:
+        raise ValueError("The variant must use the fixed Airbench96 checkpoint.")
+    if not set(ratings).issubset(ids):
+        raise ValueError("The visual review contains an image outside its packet.")
+    per_class = {}
+    for label in protocol["requested_classes"]:
+        visual_labels = [ratings[row["id"]] for row in rows if row["requested"] == label and row["id"] in ratings]
+        group = target == label
+        if len(visual_labels) != visual_count or group.sum() != sample_count:
+            raise ValueError("The rated samples are not balanced as specified.")
+        per_class[label] = {"ai_recognizable": sum(rating != UNRECOGNIZABLE for rating in visual_labels),
+                            "ai_correct": visual_labels.count(label),
+                            "airbench_correct": int(np.count_nonzero((predictions == label) & group)),
+                            "airbench_mean_confidence": float(np.mean(1 - uncertainty[group]))}
+    return {"per_class": per_class, "ai_recognizable": sum(v["ai_recognizable"] for v in per_class.values()),
+            "ai_correct": sum(v["ai_correct"] for v in per_class.values()),
+            "airbench_correct": int(np.count_nonzero(predictions == target)),
+            "airbench_mean_confidence": float(np.mean(1 - uncertainty))}
+
+
+def rank_variants(quality, protocol):
+    ratings, digest = read_visual_ratings(quality / "visual_validation", protocol)
     results = []
     for variant in protocol["variants"]:
         name = variant["name"]
         folder = quality / "validation" / name
-        key = read_json(folder / "private_key.json")
-        ids = [row["id"] for row in key["rows"]]
-        target = np.asarray([row["requested"] for row in key["rows"]])
-        predictions, uncertainty, meta = read_airbench_predictions(
-            folder / "airbench96_upstream-local_predictions.csv", key, ids)
-        if meta["checkpoint_sha256"] != protocol["airbench_sha256"]:
-            raise ValueError("The validation variant must use the fixed Airbench96 checkpoint.")
-        rows = [(row["requested"], rating) for row, rating in zip(paired, ratings) if row["variant"] == name]
-        per_class = {}
-        for label in protocol["requested_classes"]:
-            visual_labels = [rating for requested, rating in rows if requested == label]
-            group = target == label
-            if (len(visual_labels) != protocol["visual_samples_per_class"]
-                    or group.sum() != protocol["validation_samples_per_class"]):
-                raise ValueError("The validation samples are not balanced as specified.")
-            per_class[label] = {"ai_recognizable": sum(rating != UNRECOGNIZABLE for rating in visual_labels),
-                                "ai_correct": visual_labels.count(label),
-                                "airbench_correct": int(np.count_nonzero((predictions == label) & group)),
-                                "airbench_mean_confidence": float(np.mean(1 - uncertainty[group]))}
-        results.append({**variant, "per_class": per_class, "ai_recognizable": sum(v["ai_recognizable"] for v in per_class.values()),
-                        "ai_correct": sum(v["ai_correct"] for v in per_class.values()),
-                        "airbench_correct": int(np.count_nonzero(predictions == target)),
-                        "airbench_mean_confidence": float(np.mean(1 - uncertainty))})
-    # Retain the earlier variant when the predeclared validation metrics tie.
-    chosen = max(results, key=lambda row: (row["ai_correct"], row["per_class"]["bird"]["ai_correct"],
-                                            row["airbench_correct"], row["airbench_mean_confidence"]))
+        scores = score_variant(folder, ratings[name], protocol, protocol["validation_samples_per_class"],
+                               protocol["visual_samples_per_class"])
+        results.append({**variant, **scores})
+    if protocol.get("selection_priority") == "bird":
+        baseline = results[0]
+        candidates = [result for result in results if result["ai_correct"] >= baseline["ai_correct"]]
+        chosen = max(candidates, key=lambda row: (row["per_class"]["bird"]["ai_correct"], row["ai_correct"],
+                                                  row["airbench_correct"], row["airbench_mean_confidence"]))
+    else:
+        chosen = max(results, key=lambda row: (row["ai_correct"], row["per_class"]["bird"]["ai_correct"],
+                                                row["airbench_correct"], row["airbench_mean_confidence"]))
     write_json(quality / "validation_summary.json",
-               {"chosen_variant": chosen["name"], "visual_review_sha256": hashlib.sha256(labels_file.read_bytes()).hexdigest(),
-                "variants": results})
+               {"chosen_variant": chosen["name"], "visual_review_sha256": digest, "variants": results})
     for result in results:
         print(f"{result['name']}: AI correct {result['ai_correct']}, Airbench correct {result['airbench_correct']}.")
     print(f"Chosen validation variant: {chosen['name']}.")
 
 
+def summarize_holdout(quality, protocol):
+    grouped, digest = read_visual_ratings(quality / "visual_holdout", protocol)
+    chosen = read_json(quality / "validation_summary.json")["chosen_variant"]
+    summary = {"chosen_variant": chosen, "visual_review_sha256": digest, "arms": {}}
+    matches = {}
+    frozen_reviews = []
+    count = protocol["review_samples_per_class"]
+    expected_seeds = list(range(protocol["review_seed_start"], protocol["review_seed_start"] + count * len(protocol["requested_classes"])))
+    for phase, expected in (("review", chosen), ("control", protocol["variants"][0]["name"])):
+        folder = quality / phase
+        key = read_json(folder / "private_key.json")
+        run = read_json(folder / "run.json")
+        if run["protocol"]["name"] != expected or [row["seed"] for row in key["rows"]] != expected_seeds:
+            raise ValueError("The held-out packet does not match the frozen choice or seed sequence.")
+        ratings = grouped[phase]
+        summary["arms"][phase] = {"variant": expected, **score_variant(folder, ratings, protocol, count, count)}
+        matches[phase] = {row["seed"]: ratings[row["id"]] == row["requested"] for row in key["rows"]}
+        path = folder / "ai_review.json"
+        review = {"packet_id": key["packet_id"], "reviewer": "AI", "ratings": ratings}
+        if path.exists() and read_json(path) != review:
+            raise ValueError("The saved held-out ratings differ from the blinded review.")
+        frozen_reviews.append((path, review))
+    for path, review in frozen_reviews:
+        if not path.exists():
+            write_json(path, review)
+        path.with_suffix(".sha256").write_text(hashlib.sha256(path.read_bytes()).hexdigest() + "\n", encoding="ascii")
+    summary["newly_clear_and_correct"] = sum(matches["review"][seed] and not matches["control"][seed] for seed in expected_seeds)
+    summary["no_longer_clear_and_correct"] = sum(matches["control"][seed] and not matches["review"][seed] for seed in expected_seeds)
+    write_json(quality / "holdout_summary.json", summary)
+    for phase, result in summary["arms"].items():
+        print(f"{phase}: AI matches {result['ai_correct']}, bird {result['per_class']['bird']['ai_correct']}; "
+              f"Airbench matches {result['airbench_correct']}.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("prepare", "rank", "holdout"))
+    parser.add_argument("phase", choices=("prepare", "rank", "holdout", "summarize-holdout"))
     parser.add_argument("--protocol", default="quality_protocol.json")
     args = parser.parse_args()
     protocol = read_json(ROOT / args.protocol)
     quality = ROOT / protocol.get("work_dir", "quality_improvement")
     if args.phase == "rank":
         rank_variants(quality, protocol)
+    elif args.phase == "summarize-holdout":
+        summarize_holdout(quality, protocol)
     else:
         prepare_visual_review(quality, protocol, holdout=args.phase == "holdout")
 
