@@ -44,6 +44,8 @@ def main():
         output.parent.mkdir(parents=True, exist_ok=True)
         effective = {field: protocol[field] for field in ("classes", "requested_classes", "sampling_batch_size",
                                                           "hal_window", "reverse_step_interval", "smoke_seed_start")}
+        if "smoke_samples_per_class" in protocol:
+            effective["smoke_samples_per_class"] = protocol["smoke_samples_per_class"]
         effective.update(variant, training_protocol="base64_protocol.json", checkpoint_dir=checkpoint_dir,
                          checkpoint_sha256=checkpoint_hash, continuation_seed=protocol["training_seed"],
                          validation_seed_start=protocol["review_seed_start" if review else "validation_seed_start"],

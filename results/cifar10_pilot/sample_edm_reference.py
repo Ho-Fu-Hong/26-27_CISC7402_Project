@@ -48,8 +48,9 @@ def upstream_sampler(upstream, revision):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("smoke", "validation", "review"))
+    parser.add_argument("--protocol", default="quality_protocol_edm.json")
     args = parser.parse_args()
-    settings = read_json(PILOT / "quality_protocol_edm.json")
+    settings = read_json(PILOT / args.protocol)
     work = PILOT / settings["work_dir"]
     smoke = args.phase == "smoke"
     review = args.phase == "review"
@@ -65,7 +66,8 @@ def main():
     sample, random_streams = upstream_sampler(ROOT / ".cache/edm-upstream", settings["checkpoint_source_commit"])
     classes = settings["classes"]
     class_cycle = [classes.index(name) for name in settings["requested_classes"]]
-    per_class = 1 if smoke else settings["review_samples_per_class" if review else "validation_samples_per_class"]
+    per_class = (settings.get("smoke_samples_per_class", 1) if smoke
+                 else settings["review_samples_per_class" if review else "validation_samples_per_class"])
     conditions = class_cycle * per_class
     seed_start = settings["smoke_seed_start" if smoke else "review_seed_start" if review else "validation_seed_start"]
     seeds = list(range(seed_start, seed_start + len(conditions)))
@@ -106,7 +108,7 @@ def main():
                 checkpoint=checkpoint.relative_to(ROOT).as_posix(), source_commit=settings["checkpoint_source_commit"],
                 checkpoint_url=settings["checkpoint_url"],
                 protocol={"name": "edm_cond_vp", "sampler": settings["edm_sampler"]},
-                phase=args.phase, elapsed_seconds=round(time.perf_counter() - started, 2))
+                protocol_file=args.protocol, phase=args.phase, elapsed_seconds=round(time.perf_counter() - started, 2))
     out.mkdir(parents=True)
     write_json(out / "private_key.json", key)
     write_json(out / "run.json", info)

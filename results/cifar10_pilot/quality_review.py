@@ -39,15 +39,19 @@ def prepare_visual_review(quality, protocol, holdout=False):
     out.mkdir()
     write_json(out / "private_key.json", {"rows": [{**row, "blind_index": i + 1}
                                                    for i, (row, _) in enumerate(selected)]})
-    for start in range(0, len(selected), 15):
+    write_contact_sheets(out, [rgb for _, rgb in selected])
+    print(f"Prepared {len(selected)} blinded views without class or variant labels.")
+
+
+def write_contact_sheets(out, images):
+    for start in range(0, len(images), 15):
         sheet = Image.new("RGB", (1260, 786), color=(251, 251, 251))
         draw = ImageDraw.Draw(sheet)
-        for offset, (_, rgb) in enumerate(selected[start:start + 15]):
+        for offset, rgb in enumerate(images[start:start + 15]):
             left, top = (offset % 5) * 252 + 6, (offset // 5) * 262 + 4
             sheet.paste(Image.fromarray(rgb).resize((240, 240), Image.Resampling.NEAREST), (left, top))
             draw.text((left + 5, top + 244), str(start + offset + 1), fill=(20, 20, 20))
         sheet.save(out / f"blind_{start // 15 + 1}.png")
-    print(f"Prepared {len(selected)} blinded views without class or variant labels.")
 
 
 def read_visual_ratings(visual, protocol):

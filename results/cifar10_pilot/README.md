@@ -329,3 +329,24 @@ Clone the official code under `.cache/edm-upstream` and save the fixed checkpoin
 The reference passed validation. In confirmation, five bird pairs gained a clear, correct rating and two lost one. The overall confirmation gain was two, below the required three, so the new packet stays internal. Confirmation horse matches fell from ten to nine and truck matches stayed at ten. Airbench96 matched all ten confirmation bird targets in the local arm, including six judged unrecognizable in the visual review. It matched eight in the reference arm, including one judged unrecognizable. Both phases used a single AI visual reviewer and the same Airbench96 checkpoint.
 
 Verified the two three-image smoke runs, paired seed and class sequences, disjoint validation and confirmation seeds, checkpoint hashes, packet completeness, and that each blinded visual review was saved before its Airbench96 scores. Results are in `quality_improvement/edm_reference/validation_summary.json` and `quality_improvement/edm_reference/holdout_summary.json`. The NVIDIA comparison covers final-image quality. A separate experiment would be required to calibrate Hal on its denoising trajectory.
+
+### Bird-only paired human review
+
+Use the same checkpoints and stochastic samplers for all 20 new bird seeds `773000–773019` in `quality_protocol_edm_birds.json`. Two retrospective screening batches suggested better bird recognizability by the AI. This targeted follow-up checks whether the improvement extends to independent human reviewers. It covers the bird class only and measures final-image recognition. Retain every sample from each seed and arm. The public HTML contains the 40 mixed PNGs and their anonymous IDs. The private key joins IDs to seeds and arms. Give the same HTML to both reviewers and keep the key and AI and Airbench96 outputs private until both human exports are collected.
+
+With the same PowerShell setup as the previous experiment, run `sample_edm_reference smoke --protocol quality_protocol_edm_birds.json` and the paired `sample_quality smoke --protocol quality_protocol_edm_birds.json --variant local_cfg55` in the pinned source snapshot. The three-image local GPU smoke passed identical-output checks with and without Hal. A single-image diagnosis under the same seed showed small GPU differences even between two runs with Hal disabled. Separate smoke seeds were excluded from the human packet. Run `bird_review prepare --smoke` for smoke packaging. Repeat both sampling commands with `validation` in place of `smoke` for the fixed bird set, then run `bird_review prepare` as a project-root module.
+
+The shareable HTML is at `quality_improvement/edm_bird_review/mixed/review.html`. Select reviewer A or B, pick one class when it is clear, and choose **Unrecognizable** when uncertain. Each reviewer exports an independent JSON with **Download ratings** after scoring all 40 images. The AI reviewed numbered contact sheets from the same public order and the ordered ratings were piped into `bird_review record-ai` as JSON. Airbench96 then scored these exact PNGs with the same upstream-local checkpoint. Keep the two reviews independent and release the joined scores after both are complete.
+
+An initial mixed-packet encoding failed its source-pixel check because uint8 pixels were passed into an encoder that expects float RGB in `[0,1]`. The corrected HTML preserves every source PNG byte. Both AI and Airbench96 scores were regenerated on the corrected packet before release.
+
+Run the following from the project root after activating `. .\env.ps1`.
+
+```powershell
+$packet = 'results/cifar10_pilot/quality_improvement/edm_bird_review/mixed'
+python -m results.cifar10_pilot.airbench_predict $packet --checkpoint checkpoints/cifar10_airbench96_upstream_seed0.pt --source upstream-local
+python -m results.cifar10_pilot.bird_review compare
+python -m results.cifar10_pilot.bird_review compare --human 'path/to/cifar10-review-A.json' 'path/to/cifar10-review-B.json'
+```
+
+The last command validates distinct and complete exports from the same packet. It writes per-arm clear bird, other class, and unrecognizable counts for each visual reviewer, human agreement, Airbench96 class matches and top-1 confidence, per-image disagreements, and gains and losses by paired seed. Human labels are pending.

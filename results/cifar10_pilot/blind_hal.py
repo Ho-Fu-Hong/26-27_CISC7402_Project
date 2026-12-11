@@ -94,10 +94,10 @@ def prepare(root, result_root, out, protocol_name, protocol, smoke):
     class_cycle = [classes.index(label) for label in requested_classes]
     class_count = len(class_cycle)
     seed_start = protocol["smoke_seed_start" if smoke else "validation_seed_start"]
-    per_class = 1 if smoke else protocol["samples_per_class"]
+    per_class = protocol.get("smoke_samples_per_class", 1) if smoke else protocol["samples_per_class"]
     seeds = list(range(seed_start, seed_start + class_count * per_class))
     conditions = class_cycle * per_class
-    batch_size = class_count if smoke else protocol["sampling_batch_size"]
+    batch_size = len(seeds) if smoke else protocol["sampling_batch_size"]
     window = protocol["hal_window"]
     interval = protocol["reverse_step_interval"]
     noise_scale = protocol.get("noise_scale", 1.0)
