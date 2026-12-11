@@ -235,7 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">兩人各自盲審 90 張彩圖</div><div class="d">下載<a href="../results/cifar10_pilot/blind_hal_seed753000/review.html">90 張盲審表</a>，兩位評閱者各選 A 或 B，分開填寫並匯出 JSON。兩人都選「無法辨認」才算壞圖，意見不同另記。再用同一批有共識的圖比較人工和 AI 的 Hal AUC。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">盲審改良版的 30 張彩圖</div><div class="d">下載<a href="../results/cifar10_pilot/quality_improvement/round2/review/review.html">新版盲審表</a>，鳥、馬、卡車各 10 張。兩人各選 A 或 B，獨立評分並匯出 JSON。先確認人是否也覺得較容易辨認。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">把 MNIST 復現結果寫入期末報告</div><div class="d">本機和隊友的 Hal 都在第 201 步達標，當步 AUC 都約 0.629。若時間允許，再用本機權重換生成 seeds，檢查預警表現是否穩定。<a href="../results/mnist_reproduction/seed33/hal_reproduction.png">Hal 對照圖</a>。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">起草 12/15 期末報告</div><div class="d">先用已完成的 2D Gaussian 和隊友的 MNIST 結果寫正文，並列明各自的預警規則、團隊分工和 AI 使用。CIFAR-10 若放入附錄，須交代各 CFG 設定的 AUC 涵蓋不同類別。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">看 speciation 和 Hal 的時間差</div><div class="d">在<a href="../results/gmm_pilot/speciation/comparison.png">同一張圖</a>找第 48、60 和 70 個去噪步，分別是理論參考、Hal 首次達標和確認點。</div></div></div>
@@ -269,6 +269,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">試算 Hal 對「無法辨認」的排序</div><div class="d">鳥、馬、卡車各有一對能與不能辨認的圖。卡車從第 120 步、鳥從第 190 步起在每個記錄點都排對，馬多次反轉。只有三對圖，無法確定可靠的預警時間。<a href="../results/cifar10_pilot/blind_hal_seed751000/ai_recognizability_auc.png">Hal AUC 曲線</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">用 90 張新圖驗證兩個預警步數</div><div class="d">沿用同一個 base-64 checkpoint 和 CFG 4，鳥、馬、卡車各 30 張。AI 先盲審再對照 Hal。卡車第 120 步 AUC 為 0.368，鳥第 190 步為 0.265，兩個時間點都未重現原來的排序方向。<a href="../results/cifar10_pilot/blind_hal_seed753000/ai_recognizability_auc.png">新樣本 AUC 曲線</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">記錄 90 張成品的 Airbench96 分數</div><div class="d">用官方程式在本機訓練一份新的 Airbench96，沿用 32×32 RGB、0–1 輸入和六視角推論。已保存每張圖的預測類別和最高信心分數。等兩份人工盲審交回，再與 AI 比較。<a href="../results/cifar10_pilot/README.md">權重來源與流程</a>。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">改善 CIFAR-10 成品的可辨認程度</div><div class="d">原有一份人工評分把 90 張中的 84 張判為無法辨認。已加訓兩代並比較不同去噪設定。在 30 個新 seeds 的配對盲看，AI 能清楚辨認且符合指定類別的數量從 20 張增至 22 張。已保留新一批的 Hal 和 Airbench96 分數，等真人驗證。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 首輪</div><div class="d">兩種去噪方式各生成 5,000 點。公式去噪有 8 點在中間，小型 MLP 有 69 點。MLP 的 Hal AUC 在 DDPM <code>t=50</code> 為 0.638，<code>t=25</code> 為 0.853。<a href="../results/gmm_pilot/README.md">設定與重跑說明</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 換 seed 重跑</div><div class="d">公式去噪有 10 個紅點，小型 MLP 有 59 個。MLP 的 Hal AUC 在 <code>t=50</code> 為 0.555，<code>t=25</code> 為 0.828。<a href="../results/gmm_pilot/validation_seed1002/sample_comparison.png">散點圖</a> · <a href="../results/gmm_pilot/validation_seed1002/hal_auc.png">Hal 曲線</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">找 Hal 最早的穩定預警</div><div class="d">預先要求同樣至少 11 組 seed 在相鄰兩點的 Hal AUC 都高於 0.60。第一對達標點是 <code>t=40 → 30</code>，12 組全數達標。<a href="../results/gmm_pilot/README.md">結果與判定方法</a>。</div></div></div>
@@ -300,6 +301,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-11T15:59+08:00">2026-12-11 15:59</time>
+      <ul>
+        <li>核對原 90 張中的一份人工評分，84 張無法辨認。Airbench96 在同一批命中 87 張指定類別</li>
+        <li>用 CIFAR-10 續訓並比較五個設定，再測兩種去噪調整。選定加訓 15,000 步、CFG 5.5 的版本</li>
+        <li>在 30 個新 seeds 的配對盲看，清楚且畫對的圖由 20 張增至 22 張。新版 30 張盲審表已備妥</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-11T13:20+08:00">2026-12-11 13:20</time>
       <ul>

@@ -48,7 +48,7 @@ def prepare(root, result_root, out, protocol_name, protocol, smoke):
 
     training_name = protocol.get("training_protocol", "protocol.json")
     training = read_json(result_root / training_name)
-    training_out = result_root / training.get("output", "seed0")
+    training_out = result_root / protocol.get("checkpoint_dir", training.get("output", "seed0"))
     expected_hash = protocol.get("checkpoint_sha256")
     if expected_hash is None:
         training_run = read_json(training_out / "run.json")
@@ -78,6 +78,11 @@ def prepare(root, result_root, out, protocol_name, protocol, smoke):
     batch_size = class_count if smoke else protocol["sampling_batch_size"]
     window = protocol["hal_window"]
     interval = protocol["reverse_step_interval"]
+    noise_scale = protocol.get("noise_scale", 1.0)
+    if not np.isfinite(noise_scale) or noise_scale <= 0:
+        raise ValueError("The reverse noise scale must be finite and positive.")
+    sampling_options = {"noise_scale": noise_scale, "cfg_final": protocol.get("cfg_final"),
+                        "clip_denoised": protocol.get("clip_denoised", False)}
     steps = list(range(interval, cfg.timesteps + 1, interval))
     if cfg.image_channels != 3 or len(classes) != 10 or batch_size % class_count or not steps or steps[0] < window:
         raise ValueError("The protocol requires complete class cycles, an RGB model, and full Hal windows.")
@@ -97,11 +102,12 @@ def prepare(root, result_root, out, protocol_name, protocol, smoke):
             class_ids = conditions[start:start + batch_size]
             records = dict.fromkeys(steps)
             rgb = sample(model, diffusion, batch, protocol["cfg_scale"], class_ids=class_ids,
-                         hal_records=records, hal_window=window)
+                         hal_records=records, hal_window=window, **sampling_options)
             scores.append(torch.stack(list(records.values()), dim=1).cpu().numpy())
             images.append(rgb)
             if smoke:
-                reference = sample(model, diffusion, batch, protocol["cfg_scale"], class_ids=class_ids)
+                reference = sample(model, diffusion, batch, protocol["cfg_scale"], class_ids=class_ids,
+                                   **sampling_options)
                 if not np.array_equal(rgb, reference):
                     raise RuntimeError("Recording Hal changed the final RGB samples under the same seeds.")
             print(f"Sampled {start + len(batch)}/{len(seeds)} RGB images", flush=True)
@@ -244,7 +250,8 @@ def main():
     result_root = root / "results" / "cifar10_pilot"
     protocol = read_json(result_root / args.protocol)
     smoke = getattr(args, "smoke", False)
-    name = protocol.get("smoke_output", "blind_smoke") if smoke else f"blind_hal_seed{protocol['validation_seed_start']}"
+    name = (protocol.get("smoke_output", "blind_smoke") if smoke
+            else protocol.get("output", f"blind_hal_seed{protocol['validation_seed_start']}"))
     out = result_root / name
     if args.command == "prepare":
         prepare(root, result_root, out, args.protocol, protocol, smoke)

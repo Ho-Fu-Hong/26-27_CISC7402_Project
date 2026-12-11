@@ -231,3 +231,60 @@ python -m results.cifar10_pilot.ai_recognizability $packet --reviews "$packet/ci
 The human consensus remains the reference for recognizability. Compare the AI binary label and Airbench uncertainty (`1 - top1_confidence`) on exactly the same agreed images within each requested class. Count Airbench predictions that differ from the requested class separately and use that outcome for the team-style Hal AUROC at the two fixed steps. No confidence threshold is selected.
 
 On December 11, the CUDA smoke check completed and matched the TorchScript export to upstream six-view logits. The formal local run trained for 37 epochs at batch size 1,024 and took 1,089.84 seconds. Its accuracy on the 5,000 held-out real training images was 95.64%. The checkpoint SHA-256 is `402f59e693e330a02cdc6f8df030bea70624d19135d748f7809eba3673538486`. Scored and verified all 90 blind images in packet `30bafee678280531` and saved `airbench96_upstream-local_predictions.csv` and its provenance sidecar in the packet folder. The CSV and checkpoint hashes matched recorded metadata, and the GPU lock was released. The human comparisons are pending both exports.
+
+## CIFAR-10 recognizability improvement
+
+The project owner's independent export for packet `30bafee678280531` marked 84 of 90 images unrecognizable. It marked all 30 bird targets, 25 of 30 horse targets, and 29 of 30 truck targets unrecognizable. The other six ratings identified five horse targets as horse and one truck target as automobile. The other reviewer was reported to have similar impressions. No second export was available. Airbench96 chose the requested class for 87 of the 90 images, making its class-match count a weak proxy for the owner's recognition of an image. This prompted the quality sweep. The earlier packet contributes no labels for choosing between the new variants.
+
+The protocol freezes the original base-64 model and the same Airbench96 classifier. Continue the DDPM once on the full official CIFAR-10 training split, starting from the saved EMA weights. Initialize a new Adam optimizer, keep condition dropout and the 500-step schedule, and decay the learning rate from `0.0001` to `0.00002`. Save EMA checkpoints after 5,000 and 15,000 additional updates. Compare both with the baseline at CFG 4 and unit reverse noise. At the 15,000-update checkpoint also test CFG 5.5 and, separately, CFG 4 with reverse transition noise scaled by 0.85. The initial noise is shared, and all variants retain stochastic transitions.
+
+Use matched validation seeds `755000–755035`, 12 per requested class, with all 36 outputs assessed by Airbench96 for each variant. Blind the AI reviewer to the variant and requested class across the same first five validation trajectories per class for each variant. Choose by the number of clearly recognizable images matching the requested class, then bird matches, then Airbench class matches, then Airbench mean top-1 confidence. This selection rule gives visual review priority because the measurements on the earlier packet diverged. Freeze the chosen variant before sampling the full new blind packet on disjoint seeds `756000–756029`. Include every generated image in its class-balanced batch and record Hal at all 50 checkpoints. The new packet estimates visual feasibility. AI ratings and generated-image classifier scores both require human assessment of the new batch.
+
+From the project root after preparing the pinned source snapshot:
+
+```powershell
+. .\env.ps1
+$env:CISC7402_CIFAR_PILOT_ROOT = (Get-Location).Path
+Copy-Item -LiteralPath results/cifar10_pilot/continue_rgb.py,results/cifar10_pilot/sample_quality.py,results/cifar10_pilot/run_pilot.py,results/cifar10_pilot/blind_hal.py -Destination .cache/cifar10-30f3988
+Push-Location .cache/cifar10-30f3988
+try {
+    python -u -m continue_rgb --smoke
+    if ($LASTEXITCODE -ne 0) { throw 'Continuation smoke failed.' }
+    python -u -m continue_rgb
+    if ($LASTEXITCODE -ne 0) { throw 'Continuation failed.' }
+    python -u -m sample_quality smoke
+    if ($LASTEXITCODE -ne 0) { throw 'Sampling smoke failed.' }
+    python -u -m sample_quality validation
+    if ($LASTEXITCODE -ne 0) { throw 'Validation sampling failed.' }
+} finally { Pop-Location }
+$quality = 'results/cifar10_pilot/quality_improvement'
+$protocol = Get-Content results/cifar10_pilot/quality_protocol.json -Raw | ConvertFrom-Json
+foreach ($variant in $protocol.variants) {
+    python -m results.cifar10_pilot.airbench_predict "$quality/validation/$($variant.name)" --checkpoint checkpoints/cifar10_airbench96_upstream_seed0.pt --source upstream-local
+    if ($LASTEXITCODE -ne 0) { throw 'Validation scoring failed.' }
+}
+python -m results.cifar10_pilot.quality_review prepare
+# Save the blinded visual labels in visual_validation/ai_review.json, then rank the variants.
+python -m results.cifar10_pilot.quality_review rank
+```
+
+### December 11 results
+
+The CUDA continuation smoke check passed. The checkpoints at 5,000 and 15,000 additional updates were saved after 307.92 and 917.73 seconds, respectively. The 15,000-update continuation has SHA-256 `e10947e70bd6711ebbe721fcbdac534955795b1cf3ec701a075314bcfb225e39`.
+
+In round one, the baseline, both CFG-4 continuations, and the 15,000-update CFG-5.5 candidate each had 10 of 15 recognizable and correct visual ratings. Their Airbench96 matches out of 36 were 34, 35, 35, and 36. The 0.85 reverse-noise candidate had 6 of 15 visual matches and 28 of 36 Airbench96 matches. The higher classifier match count alone provided little evidence of clearer subjects.
+
+In round two, `quality_protocol_round2.json` reused the original and round-one choice as controls on matched validation seeds `759100–759135`. The two new variants clipped the predicted clean image to `[-1,1]` before the sampler update. The second of those also decreased CFG linearly from 6 to 2 over the reverse trajectory. These variants and the unmodified CFG-5.5 candidate each had 15 of 21 clear, correct visual ratings, compared with 14 of 21 for the original. The original and both constant CFG-5.5 candidates matched all 36 targets by Airbench96. The annealed variant matched 31. The ranking chose the 15,000-update checkpoint at constant CFG 5.5 with unit stochastic noise and the original update. Sampling smoke checks verified identical final pixels with and without Hal recording.
+
+After selection, ran both the frozen choice and the baseline on the same 30 held-out seeds `756000–756029`. The AI reviewed their 60 final images with both variant and requested class hidden. Two pairs became recognizable and correct, and none changed in the opposite direction. The small gain was one bird and one horse. Airbench96 assigned the requested class to all 30 images in each arm.
+
+| Requested class | Baseline visual matches | Chosen variant visual matches | Samples per arm |
+| --- | ---: | ---: | ---: |
+| Bird | 3 | 4 | 10 |
+| Horse | 9 | 10 | 10 |
+| Truck | 8 | 8 | 10 |
+| Total | 20 | 22 | 30 |
+
+The holdout describes this AI review. The bird images still include six marked unrecognizable. The [new 30-image packet](quality_improvement/round2/review/review.html) contains every selected-variant image from the frozen batch. Its Hal archive contains 1,500 finite scores, and Airbench96 recorded the top class and confidence on every PNG. Human review may now independently check recognition in a smaller batch. Existing comparison code can join the two future exports, the frozen AI labels, and Airbench96 predictions by this packet's blind IDs.
+
+To reproduce round two, use `--protocol quality_protocol_round2.json` on the `sample_quality` and `quality_review` commands, and use `results/cifar10_pilot/quality_improvement/round2` for the outputs. After selection, `sample_quality review` prepares the chosen variant and `sample_quality control` prepares the matched baseline. Run `airbench_predict` for both final folders and `quality_review holdout --protocol quality_protocol_round2.json` for the pooled blind visual assessment. The per-arm totals are in `quality_improvement/round2/holdout_summary.json`.

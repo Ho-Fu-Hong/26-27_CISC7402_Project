@@ -23,7 +23,8 @@ from src.train import train_ddpm
 
 
 @torch.inference_mode()
-def sample(model, diffusion, sample_ids, scale, *, class_ids=None, hal_records=None, hal_window=10):
+def sample(model, diffusion, sample_ids, scale, *, class_ids=None, hal_records=None, hal_window=10,
+           noise_scale=1.0, cfg_final=None, clip_denoised=False):
     device = diffusion.device
     if class_ids is None:
         classes = torch.arange(len(sample_ids), device=device) % 10
@@ -38,19 +39,28 @@ def sample(model, diffusion, sample_ids, scale, *, class_ids=None, hal_records=N
 
     x = noise()
     window = deque(maxlen=hal_window) if hal_records is not None else None
+    last_step = max(diffusion.T - 1, 1)
     for t in reversed(range(diffusion.T)):
+        guidance = scale if cfg_final is None else scale + (cfg_final - scale) * (diffusion.T - 1 - t) / last_step
         times = torch.full_like(classes, t)
         estimate = model(x, times, classes)
-        if scale != 1:
+        if guidance != 1:
             unconditioned = model(x, times, torch.full_like(classes, NULL_CLASS))
-            estimate = unconditioned + scale * (estimate - unconditioned)
+            estimate = unconditioned + guidance * (estimate - unconditioned)
+        if window is not None or clip_denoised:
+            clean = diffusion.x0_from_eps(x, t, estimate)
         if window is not None:
-            window.append(diffusion.x0_from_eps(x, t, estimate))
+            window.append(clean)
             reverse_step = diffusion.T - t
             if len(window) == hal_window and reverse_step in hal_records:
                 variance = torch.stack(tuple(window)).var(dim=0, unbiased=False)
                 hal_records[reverse_step] = variance.flatten(1).mean(1)
-        x = advance(diffusion, x, t, estimate, noise() if t else None)
+        if clip_denoised:
+            estimate = (x - diffusion.sqrt_abar[t] * clean.clamp(-1, 1)) / diffusion.sqrt_1m_abar[t]
+        innovation = noise() if t else None
+        if t and noise_scale != 1.0:
+            innovation = innovation * noise_scale
+        x = advance(diffusion, x, t, estimate, innovation)
 
     if not torch.isfinite(x).all():
         raise RuntimeError("The generated RGB samples contain non-finite values.")

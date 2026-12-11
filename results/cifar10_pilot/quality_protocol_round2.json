@@ -1,0 +1,29 @@
+{
+  "work_dir": "quality_improvement/round2",
+  "baseline_dir": "base64_seed0",
+  "baseline_sha256": "de6f0dd4e849959d1e14430b80474b8c7fcd13573bb5c3fd645047925a97c9ab",
+  "airbench_sha256": "402f59e693e330a02cdc6f8df030bea70624d19135d748f7809eba3673538486",
+  "training_seed": 1,
+  "variants": [
+    {"name": "base_cfg4", "additional_updates": 0, "cfg_scale": 4.0, "noise_scale": 1.0},
+    {"name": "plus15k_cfg55", "additional_updates": 15000, "cfg_scale": 5.5, "noise_scale": 1.0},
+    {"name": "plus15k_cfg55_clip", "additional_updates": 15000, "cfg_scale": 5.5, "noise_scale": 1.0, "clip_denoised": true},
+    {"name": "plus15k_annealed_clip", "additional_updates": 15000, "cfg_scale": 6.0, "cfg_final": 2.0, "noise_scale": 1.0, "clip_denoised": true}
+  ],
+  "validation_seed_start": 759100,
+  "validation_samples_per_class": 12,
+  "visual_samples_per_class": 7,
+  "review_seed_start": 756000,
+  "review_samples_per_class": 10,
+  "smoke_seed_start": 757100,
+  "review_order_seed": 758200,
+  "review_packet_order_seed": 758100,
+  "bootstrap_seed": 759000,
+  "bootstrap_resamples": 10000,
+  "primary_reverse_steps": {"truck": 120, "bird": 190},
+  "sampling_batch_size": 18,
+  "hal_window": 10,
+  "reverse_step_interval": 10,
+  "classes": ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"],
+  "requested_classes": ["bird", "horse", "truck"]
+}
