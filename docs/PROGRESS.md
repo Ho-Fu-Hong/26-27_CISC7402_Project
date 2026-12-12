@@ -103,6 +103,8 @@ Last updated: 2026-12-13
 
 - Ran a post hoc [panel-size sensitivity check](../results/mnist_robustness/panels.csv) on all three contiguous 1,000-seed blocks per generator and judge. Of 18 overlapping comparisons, 17 showed onsets at 151–325 and one had no onset. The simultaneous bands widened. This check adds no independent samples.
 
+- Verified both early preview checkpoints exactly on all 9,000 paths and separated the post-hoc control. The [comparison figures](../results/mnist_robustness/ranking.png) and score tables passed 40 CPU checks. The [equal-budget follow-up](../results/mnist_equal_budget/protocol.json) uses new validation and confirmation seeds with an explicit policy lock.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.

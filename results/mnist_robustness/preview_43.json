@@ -1,0 +1,23 @@
+{
+  "command": "python -u -m scripts.mnist_preview_check 43",
+  "started": "2026-12-13T03:35:21",
+  "protocol_sha256": "1aa8c92189541a577737ec0f5d72cdd03b81cc19586931ea901baab96f6482cc",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "python": "3.10.10",
+  "numpy": "1.26.4",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "preview_protocol_sha256": "43b1ee9742c32dddba6587a80d307112e76824fff671d27ff6b1ae18767a05b5",
+  "script_sha256": "365d8558b560fb82b33bd6a83bdc43e3b8e70a307f5d73d0709d86d59c815e00",
+  "source_sha256": "10ae487f4af384a63d8d2bdb955078c3e695a5815b6e13ab6e4f9549134d21ae",
+  "training_seed": 43,
+  "seed_first": 834000,
+  "seed_last": 836999,
+  "matched_hal_rms_and_external": true,
+  "archive_sha256": "52769ca6567580b3d3d4d83edb3b20bb2525ad6f2a9b4c518473e1a2e64bc0f2",
+  "count": 3000,
+  "elapsed_seconds": 152.2092288999993,
+  "peak_reserved_bytes": 195035136,
+  "peak_allocated_bytes": 158644736,
+  "finished": "2026-12-13T03:37:53"
+}

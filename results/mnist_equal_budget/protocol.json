@@ -1,0 +1,52 @@
+{
+  "rationale": "New follow-up motivated by unequal costs and the target-only preview control. No previous generation seed is reused. All models use the matched study weights.",
+  "model_seeds": [
+    33,
+    43,
+    53
+  ],
+  "timesteps": 500,
+  "nfe_budget": 781,
+  "batch": 100,
+  "smoke": [
+    840000,
+    100
+  ],
+  "validation": [
+    841000,
+    1000
+  ],
+  "confirmation": [
+    843000,
+    5000
+  ],
+  "policies": {
+    "hal": [
+      281,
+      0
+    ],
+    "rms": [
+      279,
+      1
+    ],
+    "target": [
+      273,
+      4
+    ],
+    "margin": [
+      201,
+      40
+    ]
+  },
+  "cost": "[decision step, extra denoiser evaluations per candidate]. One retained path costs 500 + decision step + 2 * extras. All four policies cost 781. Random may ignore its observations. The archive completes both paths and collects all scores.",
+  "sampler": "Identical stream rule and weights as results/mnist_robustness/protocol.json. Seeds are [first, count] per model. Digit = offset modulo ten. Each pair uses consecutive seeds of the same digit. Retain lower risk, seeded uniform ties.",
+  "auxiliary": "Same corruption key, noise steps, repeat count and 8-bit scaling as results/mnist_robustness/preview_protocol.json. Target-only queries the requested class without computing other labels.",
+  "decision": "Minimize total validation LeNet wrong-digit count across the three generators. Ties use policy order in this file. Lock one policy for all three before any confirmation sampling. Save held-out scores and choices for every pair before completing either image.",
+  "primary": "Absolute reduction in LeNet-5 error rate for the chosen policy relative to exact uniform expectation on confirmation, averaged over these three fixed models. Success requires the lower endpoint of the two-sided 95% paired percentile interval above zero. No second choice.",
+  "secondary": "Same comparison with ResNet-18. Report other fixed policies, per-model reductions, gains/losses against one seeded uniform draw, oracle and chosen minus Hal benefits descriptively. No selection by confirmation results.",
+  "bootstrap": "Resample within each digit by the original pair index. Take all three generators and all policies together to preserve pairing. Conditions on these three fitted models.",
+  "tie_seed": 849001,
+  "random_seed": 849002,
+  "bootstrap_seed": 849003,
+  "bootstrap_repeats": 10000
+}

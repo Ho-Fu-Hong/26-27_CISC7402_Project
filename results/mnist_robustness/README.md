@@ -79,6 +79,22 @@ Both classifiers use the same MNIST training split. Agreement measures sensitivi
 
 ## Additional controls
 
+![Rankings across models, judges and signals](ranking.png)
+
+The [100-path replay smoke](preview_smoke.json) passed. In the full replay, both checkpoints matched archived Hal, RMS and external preview scores exactly on every path. These are **supplementary** comparisons on the same 9,000 outputs.
+
+| DDPM seed | Target error at 201 | Rival margin at 201 | Target error at 300 | Rival margin at 300 | Final-image diagnostic |
+|---|---:|---:|---:|---:|---:|
+| 33 | 0.721 | 0.635 | 0.707 | 0.732 | 0.596 |
+| 43 | 0.671 | 0.600 | 0.672 | 0.639 | 0.585 |
+| 53 | 0.660 | 0.608 | 0.679 | 0.675 | 0.570 |
+
+These are within-digit LeNet wrong-digit AUROCs. Target error alone ranked failures better than subtracting the best competing error at 201. Each paired 95% interval for margin minus target excluded zero under LeNet. Under ResNet this held for seeds 33 and 43 only. At 300 all six such intervals included zero. These pointwise comparisons have no family-wide correction. The most plausible alternative matched the final wrong LeNet digit in 57/266, 77/265 and 80/284 cases at 201, rising to 98/266, 109/265 and 123/284 at 300. See [paired contrasts](preview_auc.csv), [per-image scores](preview_scores.csv) and [policy counts](preview_policy.csv).
+
+![Selection policies at their respective evaluation budgets](retention.png)
+
+At 300, the margin reduced the LeNet error rate by 2.57–4.53 percentage points relative to uniform retention. This gives up more of the denoising budget and uses more scoring calls than Hal at 201. Comparisons across rows here do not establish relative performance at equal compute.
+
 The [preview plan](preview_protocol.json) uses the team's class-error routine from `f8e801d`. At steps 201 and 300 it scores the denoiser's own clamped, 8-bit clean preview. All ten class labels see identical noise for each of two draws at DDPM indices 100 and 250. The risk margin equals target noise MSE minus the lowest competing MSE. A positive margin means another digit explains the preview better by this criterion. The external LeNet control consumes the floating-point preview. Neither classifier contributes to the internal margin.
 
 The separate post-hoc diagnostic uses the completed floating-point output, one Gaussian noise vector shared across indices 150 down to 100 inclusive and a 51-estimate variance window. This implements the project's local sanity check. It uses no early selection budget. Do not interpret it as a future-blind predictor or as a reproduction of a published numerical result.
@@ -110,6 +126,8 @@ foreach ($modelSeed in @(33,43,53)) {
     if ($LASTEXITCODE) { throw "Preview check failed." }
 }
 python -m scripts.mnist_preview_report
+python -m scripts.plot_mnist_robustness
+python -m unittest discover -s tests
 ```
 
 The [training smoke](smoke_resnet18.json) included checkpoint restoration and [three DDPM updates](smoke_ddpm_93.json). The [sampling smoke](seed33_smoke.json) used 100 paths. Recording scores left all 100 floating-point final images unchanged. Each model receives the same 2,000 fitting seeds 831000–832999 and 3,000 held-out seeds 834000–836999. Each digit receives 200 and 300 paths, respectively. The per-trajectory CUDA RNG stream drives initialization and stochastic updates. Perturbations use a separate CUDA stream seeded by the first generation seed in each 100-path batch plus 839000.

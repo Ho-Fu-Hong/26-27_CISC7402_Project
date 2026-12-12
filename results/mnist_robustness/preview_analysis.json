@@ -1,0 +1,9 @@
+{
+  "command": "python -m scripts.mnist_preview_report",
+  "preview_protocol_sha256": "43b1ee9742c32dddba6587a80d307112e76824fff671d27ff6b1ae18767a05b5",
+  "rows": {
+    "preview_scores": 9000,
+    "preview_auc": 66,
+    "preview_policy": 12
+  }
+}
