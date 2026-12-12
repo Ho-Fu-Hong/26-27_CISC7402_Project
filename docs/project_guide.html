@@ -236,7 +236,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <h2>下一步</h2>
     <div class="steps">
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">對照中期簡報第 14 頁</div><div class="d">已核對兩次 MNIST 的三種失敗及五種方法，見<a href="../results/mnist_reproduction/report_gap_audit.md">主線缺口與結果對照表</a>。先寫已有結果，再補新 seeds 與同等算力選圖。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">建議合併兩個 MNIST 問題</div><div class="d">固定 DDPM 和 LeNet-5，用全新生成 seeds 檢查第 201 步的 Hal，並在每個數字內比較隨機二選一和低 Hal 二選一。兩種方法用相同的運算預算，這輪尚未執行。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">三批全新 MNIST 生成 seeds</div><div class="d">已固定<a href="../results/mnist_reproduction/fresh/protocol.json">驗證規則</a>。依序檢驗 Hal 預警、同等算力二選一及 condition strength 的方向。獨立 validation 不計入正式結果。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">最新盲審：CIFAR-10 十類共 44 張</div><div class="d">只分享<a href="../results/cifar10_pilot/quality_improvement/ten_class_share/review.html">十類離線盲審表</a>。你選 Reviewer A，隊友選 Reviewer B。三種尺寸是同一張圖，拿不準選 Unrecognizable。兩人分開評完後按 Download ratings，交回 ten-class-review-A.json 和 ten-class-review-B.json。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">十類生成後選圖</div><div class="d">160 張候選圖分成 40 組，每組比較第一張和模型自選。AI 先評完所有入選圖片及真圖參照。這次測試生成後選圖，與 Hal 預警分開。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">AI 已完成獨立批次盲評</div><div class="d">AI 評完 64 張新成品和 16 張遮蔽圖後才執行 Airbench96。這次沒有更新權重，兩位人評的條件和門檻保持不變。</div></div></div>
@@ -310,6 +310,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T01:50+08:00">2026-12-13 01:50</time>
+      <ul>
+        <li>已固定 MNIST 權重、全新 seeds、步數和二選一規則。</li>
+        <li>20 張 smoke test 與原程式完全一致，舊資料也重現第 201 步的預警。</li>
+        <li>獨立 validation 的 1,000 張中有 84 張錯字，正向 condition strength 達到另行檢驗的門檻。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-12T23:16+08:00">2026-12-12 23:16</time>
       <ul>

@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
 ## Done
 - Topic chosen: course direction 3.1.2, "Can a diffusion model recognize its own bad generations?"
@@ -79,7 +79,10 @@ Last updated: 2026-12-12
 
 - Audited the slide 14 roadmap, proposal, course requirements, team branches and matched MNIST results. The [main study audit](../results/mnist_reproduction/report_gap_audit.md) pairs the two three-outcome onset tables, distinguishes the separate seed-0 preview study and records the selection budget. No models were run for the audit.
 
+- Froze the [fresh MNIST protocol](../results/mnist_reproduction/fresh/protocol.json), verified exact observer parity on 20 paths and replicated the original analysis on archived parents. The independent 1,000-path validation passed the positive RMS gate at step 201 with AUROC 0.6656 and pointwise 95% interval 0.6068 to 0.7233. The original negative score remains in scope.
+
 ## In progress
+- Generate cohorts A, B and C with fixed weights, then analyze Hal, matched selection and the condition direction in that order.
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
