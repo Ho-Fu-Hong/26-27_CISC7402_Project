@@ -123,6 +123,8 @@ Last updated: 2026-12-13
 
 - The [continuation smoke](../results/mnist_continuations/smoke.json) matched all 100 uninterrupted originals. It took 48.36 seconds and reserved 822 MiB. Started the separate 2,000-parent study with 16 continuations per checkpoint. The standalone judge command also moves selected weights to the CPU before releasing the GPU lock.
 
+- Completed [96,000 independent continuations](../results/mnist_continuations/README.md) of 2,000 new parents. LeNet same-prefix disagreement decreased by 7.30 points from 115 to 279 (95% interval 6.56–8.11). Split-half rank correlations rose from 0.335 to 0.728. Six tests passed, including explicit enumeration of sibling pairs from the saved labels. The GPU lock was released.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.

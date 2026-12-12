@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">同一狀態能否走向不同結果？</div><div class="d"><a href="../results/mnist_continuations/continuations.png">96,000 次續跑</a>顯示，LeNet 判定兩次續跑一對一錯的機率由第 115 步的 14.91% 降至第 279 步的 7.60%。</div></div></div>
       <div class="step"><span><span class="tag doing">進行中</span></span><div><div class="t">續跑實驗通過試跑</div><div class="d">100 條原始路徑均與不量測時完全一致，正在處理獨立正式批。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">逐數字檢查選圖的代價</div><div class="d">30 個模型與數字組合均少了錯字，但組內平均像素平方距離的相對變化為 −3.13%。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">相同預算下的選圖通過確認</div><div class="d"><a href="../results/mnist_equal_budget/comparison.png">每張保留圖 781 次預測</a>，第 279 步選較低 RMS，LeNet 錯字率由隨機期望 9.13% 降至 6.08%。</div></div></div>
@@ -329,6 +330,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T04:54+08:00">2026-12-13 04:54</time>
+      <ul>
+        <li>正式批以 2,000 條原始軌跡為重抽樣單位，差異為 7.30 個百分點，95% 區間 6.56–8.11。</li>
+        <li>第 115 步的兩組 8 次續跑風險排名相關僅 0.335，少量續跑不能當成理論上限。</li>
+        <li>全部成品已保存，GPU 鎖已釋放，6 項續跑測試通過。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T04:11+08:00">2026-12-13 04:11</time>
       <ul>

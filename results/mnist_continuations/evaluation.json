@@ -1,0 +1,109 @@
+{
+  "command": "python -u -m scripts.mnist_continuations evaluation",
+  "started": "2026-12-13T04:07:41",
+  "protocol_sha256": "1aa8c92189541a577737ec0f5d72cdd03b81cc19586931ea901baab96f6482cc",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "python": "3.10.10",
+  "numpy": "1.26.4",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "continuation_protocol": "0c530cd40e62e9f874a5b0e9ad271a53cdabdecb8e533a7f2adffee1dbca9f6f",
+  "runner_sha256": "b468dd17f2557cbff9171100e8a193cb2069e7c707c1b389ee6b49943120f983",
+  "split": {
+    "start": 851000,
+    "count": 2000,
+    "siblings": 16,
+    "noise_base": 870000
+  },
+  "ddpm_sha256": "157c9968dbebe044b7c5471f9d00e73a1890c06c6d559fd1eb09f02eef08de4f",
+  "lenet_sha256": "0480cdda969db60822a408896fa4f974f7216160e7719d8d4dbb85f26d775d1c",
+  "resnet_sha256": "c8bac57fda69fec33d66d31143f9234359603bcb95904c0d85796da801f907a5",
+  "blocks": [
+    {
+      "index": 0,
+      "archive_sha256": "506b7ab9882ffaecb436ada51c218ac06f799fb3c6c06cd33ac9afbfdea70109"
+    },
+    {
+      "index": 1,
+      "archive_sha256": "a66c4c99a7535d0bf9d4f83966eaaeaa4810215ef8f265cf523ebaa3523f14f5"
+    },
+    {
+      "index": 2,
+      "archive_sha256": "6d2ebccfe4212caec0ba0fc16b9d3068a23cf0b1c6bda32c3f7be8ea6fc1605f"
+    },
+    {
+      "index": 3,
+      "archive_sha256": "f6f36de466b9c1c19112f4ec4e47bb1e8390eebaf687827891133c982f0b8fd8"
+    },
+    {
+      "index": 4,
+      "archive_sha256": "9411140efcade015579ddd92a89278bcf0e09bf721ea5920748a40ad775cd128"
+    },
+    {
+      "index": 5,
+      "archive_sha256": "2fcc76b3727d3762098c86d349964164144424fb9e67b9fa6544412e35f9db24"
+    },
+    {
+      "index": 6,
+      "archive_sha256": "7da96642befe0053404c2a22f4ec4d1f270a3e5675eba902b2478f29066ddf1b"
+    },
+    {
+      "index": 7,
+      "archive_sha256": "1689bc9fe1f883242618e703aeb19ccdc04c1fb23bf2b14d379f6bd986419ac7"
+    },
+    {
+      "index": 8,
+      "archive_sha256": "e66f0e00f6d0b2609bee320f77c75bb4762fe87cdc5f4afde57149d139557e41"
+    },
+    {
+      "index": 9,
+      "archive_sha256": "c8883e2d20e21ce869b9f1a361149b0864cae3ba144298a69d533992379150c4"
+    },
+    {
+      "index": 10,
+      "archive_sha256": "242871f547b7442ee766333365b93b84b2696d3706daa073ed02d2a6136fc4d3"
+    },
+    {
+      "index": 11,
+      "archive_sha256": "dfcfd636325e84c3e3391d422ab607a4918de692686e8a28ee47be491ba429fa"
+    },
+    {
+      "index": 12,
+      "archive_sha256": "92c7fe153b797869c83a7b6474b5556c34273b68732a83345254dde32db6674a"
+    },
+    {
+      "index": 13,
+      "archive_sha256": "5ce25a56ba75546f298a1b1e603a92a80e3699404f525280e2a9212d32d08cf8"
+    },
+    {
+      "index": 14,
+      "archive_sha256": "a58b1d76694de4c9d216bb6271ab237ef7976535c22644ecbbdcfe13cf214508"
+    },
+    {
+      "index": 15,
+      "archive_sha256": "10dd3f47fc7f195c622f931e4097fee4154c6987772389d37be040a5c8881acb"
+    },
+    {
+      "index": 16,
+      "archive_sha256": "53920f1a7e16f58cfc283a7ae5c7cc13252f65315ca733572eb93d3e5114a936"
+    },
+    {
+      "index": 17,
+      "archive_sha256": "22461b20a5cf852a3032a003d328b15ae5776c3fff1cd4b00c011dc3f50e1531"
+    },
+    {
+      "index": 18,
+      "archive_sha256": "a9d8041b439d4a31fd08b04981e918ae85334dcf490290d29aa167fe3bfff9b7"
+    },
+    {
+      "index": 19,
+      "archive_sha256": "cc0e1e8d3664c114bc1be5d952568826c2d4cc32b07934f8a9c7b8a883d67bf4"
+    }
+  ],
+  "csv_sha256": "b2b23ea7f5d1df362d08029b7c58efbc52127667ffc8d82ff58e222d4621cb1f",
+  "matched_uninterrupted": null,
+  "elapsed_seconds": 2717.0813828000028,
+  "peak_reserved_bytes": 861929472,
+  "peak_allocated_bytes": 463586816,
+  "finished": "2026-12-13T04:52:58"
+}

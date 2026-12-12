@@ -7,8 +7,9 @@ import numpy as np
 import torch
 from torch import nn
 
-from scripts.mnist_continuations import G, branch, checks
-from scripts.mnist_continuations_report import disagreement, rank, rates
+from scripts.mnist_continuations import G, OUT, branch, checks
+from scripts.mnist_continuations_report import analyze, disagreement, panel, rank, rates
+from scripts.mnist_fresh import read
 
 
 class ContinuationTests(unittest.TestCase):
@@ -70,3 +71,27 @@ class ContinuationTests(unittest.TestCase):
         self.assertEqual(a["rho"], b["rho"])
         self.assertEqual(a["all_digits"], 1)
         self.assertIsNone(rows[1]["first"])
+
+    def test_published_disagreements_and_intervals(self):
+        for split in ("smoke", "evaluation"):
+            published = read(OUT / f"{split}_summary.json")
+            recomputed = analyze(split)
+            for judge in ("lenet", "resnet"):
+                digits, original, siblings, _ = panel(split, judge)
+                observed = published[judge]
+                rebuilt = recomputed[judge]
+                for j, point in enumerate(observed["checkpoints"]):
+                    risks = siblings[:, j]
+                    pairs = [np.mean(risks[:, a] != risks[:, b])
+                             for a, b in itertools.combinations(range(risks.shape[1]), 2)]
+                    self.assertAlmostEqual(np.mean(pairs), point["same"]["value"])
+                    self.assertEqual(sum(r["n"] for r in point["digits"]), len(digits))
+                    self.assertEqual(point["ranking"]["wrong"], original.sum())
+                    row = rebuilt["checkpoints"][j]
+                    for key in ("same", "across", "remaining"):
+                        for field in ("low", "value", "high"):
+                            self.assertAlmostEqual(point[key][field], row[key][field])
+                    for key, value in point["ranking"].items():
+                        self.assertAlmostEqual(row["ranking"][key], value)
+                for key, value in observed["early_minus_late"].items():
+                    self.assertAlmostEqual(rebuilt["early_minus_late"][key], value)
