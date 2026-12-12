@@ -107,6 +107,8 @@ Last updated: 2026-12-13
 
 - Completed the [equal-budget validation](../results/mnist_equal_budget/README.md) after smoke and CPU checks. Locked lower RMS at 279 on 81/1,500 validation errors versus 105 for Hal, 88 for target error and 104 for rival margin. Independently reconstructed the choice from the frozen validation CSV files before confirmation.
 
+- Fixed the [continuation protocol](../results/mnist_continuations/protocol.json) for seed 33 before collecting any new parents or siblings. Five CPU tests cover stream timing, parent-level resampling, label separation and explicit pair enumeration.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.
