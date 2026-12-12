@@ -514,3 +514,27 @@ python -m results.cifar10_pilot.ten_class compare --human "$work/rank/human/ten-
 ```
 
 The local run stores the full pool under `validation/edm_cond_vp` and all per-label errors in `rank/errors.npz`. The independent human packet is a subset of the AI cohort. Share only the standalone HTML. The paired summary and per-image classes and confidence are in the corresponding `rank/ai` or `rank/human` comparison files.
+
+#### December 12 ten-class results
+
+The protocol was frozen before generation (SHA-256 `29880529b29ae47c8fa751f9b398e1624ee02c86cb48a87097ba1cd35f408077`). The 40-image smoke took 29.22 s for sampling and 28.40 s for scoring. The 160-image validation took 109.73 s and 103.52 s for the same stages, with respective peak PyTorch reservations of 630 and 1,246 MiB. The 76-image classifier stage took 7.90 s. The timing fields come from the stage records and exclude process startup. The GPU lock was released.
+
+One AI reviewer saw 66 distinct generated choices and 10 real controls in packet `639467cebaac5e39`. The two policies coincided in 14 of the 40 pools. The AI answers were frozen before classification (SHA-256 `796bd3af0998fc3c6ac6c6de624e17e97ac536ff75324e336939c8885c22c0f7`). All entries below are visual AI class matches out of four pools per class.
+
+| Target | First | Selected | Gains | Losses |
+| --- | ---: | ---: | ---: | ---: |
+| Airplane | 3 | 3 | 0 | 0 |
+| Automobile | 4 | 4 | 0 | 0 |
+| Bird | 3 | 3 | 0 | 0 |
+| Cat | 1 | 3 | 2 | 0 |
+| Deer | 3 | 3 | 1 | 1 |
+| Dog | 4 | 4 | 0 | 0 |
+| Frog | 3 | 3 | 0 | 0 |
+| Horse | 4 | 4 | 0 | 0 |
+| Ship | 3 | 4 | 1 | 0 |
+| Truck | 3 | 4 | 1 | 0 |
+| Total | 31 | 35 | 5 | 1 |
+
+Unclear responses fell from eight to four. Both policies had one clear but incorrect class. The AI screen passed with a net gain of four, including no net change for birds. Airbench96 matched 40/40 for each policy, with mean top-1 confidence 0.7987 and 0.8170 respectively. On the ten real controls, the AI recognized seven correctly and abstained on three. Airbench96 matched eight. A single small validation batch cannot establish that generated images are easier to recognize than real images or that the improvement generalizes to people.
+
+The human validation packet `fbdf3a881f3f1156` has 34 distinct generated choices for 20 paired comparisons and 10 real controls. Share only `quality_improvement/ten_class_share/review.html`. Its SHA-256 is `0f5acb7a213eabaa706ec2cac7f569c1dd96f6fd0046889937b7ef7a79f27a2d`. Checked the pixel identities, all group winners, the independent paired counts, class balance and the human lookup against the AI packet. Both roles passed simulated navigation, edits and export. All 14 unit tests passed. No human result was inferred from the AI review.
