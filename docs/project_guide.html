@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">四種選圖方法採相同預算</div><div class="d">每張成品都分配 781 次預測。<a href="../results/mnist_equal_budget/selected.json">獨立驗證</a>選出第 279 步採較低 RMS 的方法，再用全新 seeds 確認。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">生成模型如何辨認錯字</div><div class="d"><a href="../results/mnist_robustness/ranking.png">同一時間點比較</a>顯示，在第 201 步，重加雜訊後只查指定數字的預測誤差比扣除最佳替代數字的誤差更有預測力。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">小批樣本的預警時間波動較大</div><div class="d">在同一批 3,000 張內，固定每 1,000 張重算一次。這是事後敏感度分析，不能當作新的獨立實驗。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">重訓後仍能預警，判讀方式會影響時間</div><div class="d"><a href="../results/mnist_robustness/README.md">每個生成模型 3,000 張</a>，Hal 對 LeNet-5 錯字的首次達標均為第 151 步，對 ResNet-18 均為第 126 步。</div></div></div>
@@ -320,6 +321,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T03:49+08:00">2026-12-13 03:49</time>
+      <ul>
+        <li>四個方法在 1,500 次驗證選擇中，Hal 錯 105 次、RMS 錯 81 次、指定數字誤差錯 88 次、扣除替代數字後錯 104 次。</li>
+        <li>已獨立重算並固定 RMS，不會按正式結果改選。</li>
+        <li>100 條 smoke 路徑在暫停再接續後，浮點成品與不中斷版本完全相同。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T03:42+08:00">2026-12-13 03:42</time>
       <ul>

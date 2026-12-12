@@ -105,6 +105,8 @@ Last updated: 2026-12-13
 
 - Verified both early preview checkpoints exactly on all 9,000 paths and separated the post-hoc control. The [comparison figures](../results/mnist_robustness/ranking.png) and score tables passed 40 CPU checks. The [equal-budget follow-up](../results/mnist_equal_budget/protocol.json) uses new validation and confirmation seeds with an explicit policy lock.
 
+- Completed the [equal-budget validation](../results/mnist_equal_budget/README.md) after smoke and CPU checks. Locked lower RMS at 279 on 81/1,500 validation errors versus 105 for Hal, 88 for target error and 104 for rival margin. Independently reconstructed the choice from the frozen validation CSV files before confirmation.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.

@@ -1,0 +1,13 @@
+{
+  "frozen_at": "2026-12-13T03:48:42",
+  "selected": "rms",
+  "validation_pairs": 1500,
+  "wrong": {
+    "hal": 105,
+    "rms": 81,
+    "target": 88,
+    "margin": 104
+  },
+  "protocol_sha256": "52b8a4f1a330e75fe430e3a3af0dfb31c8da9f056f74ee522a12ce6b710ea093",
+  "validation_sha256": "1a97646715e6e0155df2a6a8f6b292e7c7d6027c4bfa699362355df148a23f15"
+}
