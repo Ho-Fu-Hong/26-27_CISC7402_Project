@@ -235,16 +235,16 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">對照中期簡報第 14 頁</div><div class="d">已核對兩次 MNIST 的三種失敗及五種方法，見<a href="../results/mnist_reproduction/report_gap_audit.md">主線缺口與結果對照表</a>。先寫已有結果，再補新 seeds 與同等算力選圖。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">建議合併兩個 MNIST 問題</div><div class="d">固定 DDPM 和 LeNet-5，用全新生成 seeds 檢查第 201 步的 Hal，並在每個數字內比較隨機二選一和低 Hal 二選一。兩種方法用相同的運算預算，這輪尚未執行。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">最新盲審：CIFAR-10 十類共 44 張</div><div class="d">只分享<a href="../results/cifar10_pilot/quality_improvement/ten_class_share/review.html">十類離線盲審表</a>。你選 Reviewer A，隊友選 Reviewer B。三種尺寸是同一張圖，拿不準選 Unrecognizable。兩人分開評完後按 Download ratings，交回 ten-class-review-A.json 和 ten-class-review-B.json。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">十類生成後選圖</div><div class="d">160 張候選圖分成 40 組，每組比較第一張和模型自選。AI 先評完所有入選圖片及真圖參照。這次測試生成後選圖，與 Hal 預警分開。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">AI 已完成獨立批次盲評</div><div class="d">AI 評完 64 張新成品和 16 張遮蔽圖後才執行 Airbench96。這次沒有更新權重，兩位人評的條件和門檻保持不變。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">上輪鳥圖另計</div><div class="d">舊 40 張的 A 檔尚未核對，隊友口頭評價不代替 B 檔。原定確認批仍須兩份逐圖評分通過<a href="../results/cifar10_pilot/bird_human_plan.md">原有門檻</a>。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">12/14 18:00 前結束實驗</div><div class="d">若首輪人評未齊或未達標，停止新增鳥圖。時間允許才以固定 MNIST 權重和新 seeds 檢查第 201 步預警。Airbench96 的類別與信心另報，不能代替人評。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">把 MNIST 復現結果寫入期末報告</div><div class="d">本機和隊友的 Hal 都在第 201 步達標，當步 AUC 都約 0.629。若時間允許，再用本機權重換生成 seeds，檢查預警表現是否穩定。<a href="../results/mnist_reproduction/seed33/hal_reproduction.png">Hal 對照圖</a>。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">起草 12/15 期末報告</div><div class="d">先用已完成的 2D Gaussian 和隊友的 MNIST 結果寫正文，並列明各自的預警規則、團隊分工和 AI 使用。CIFAR-10 若放入附錄，須交代各 CFG 設定的 AUC 涵蓋不同類別。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">看 speciation 和 Hal 的時間差</div><div class="d">在<a href="../results/gmm_pilot/speciation/comparison.png">同一張圖</a>找第 48、60 和 70 個去噪步，分別是理論參考、Hal 首次達標和確認點。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認下一個驗證 PR</div><div class="d">PR 草稿已整理好，包含驗證、probe、cloning 和 LeNet-5 可視化，等你確認後推送及開 PR。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">用確認過的 checkpoint 跑首輪驗證</div><div class="d">換一批 seed 生成 validation 樣本，由「判錯數字」開始，看盲審圖、各類失敗數和同類別 AUC。確認有足夠的失敗樣本後，再加入 probe 和 cloning。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：先回答 Q1</div><div class="d">到<a href="#papers">「論文」分頁</a>上方看評分機制，先用自己的話解釋 MNIST 的最終評分。逐題確認後，再對照 Hal 公式和程式。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認計劃書是否已在 10/25 提交，交的是哪一版</div><div class="d">指南目前顯示的是 <code>proposal_2page.tex</code>；交出的版本若不同，請給我最終 PDF 或 .tex。</div></div></div>
     </div>
@@ -310,6 +310,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-12T23:16+08:00">2026-12-12 23:16</time>
+      <ul>
+        <li>核對兩版簡報講稿、課程要求、計劃書及隊友分支。</li>
+        <li>三類失敗已有預警時間，筆畫碎片的弱條件訊號早於 Hal 達標。</li>
+        <li>兩次 seed 33 的結果反映同設定復現，仍須另驗新生成 seeds 與同等算力選圖。</li>
+        <li>整合分支仍缺 2D Gaussian 程式與結果，報告需交代成員分工和 AI 使用。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-12T23:00+08:00">2026-12-12 23:00</time>
       <ul>

@@ -77,6 +77,8 @@ Last updated: 2026-12-12
 - Extended the scope to all ten CIFAR-10 classes. The CUDA smoke sampled 40 images and tested the frozen denoiser's reconstruction margin as a selector within four-draw pools. All ten smoke winners were independently recomputed. Source pixels, non-overlapping controls and both HTML reviewer roles passed the checks.
 - Completed ten-class validation using seeds 821000–821159. The AI matched 31/40 first draws and 35/40 model choices, with five gains and one loss. Bird stayed at 3/4. Airbench96 matched 40/40 for both policies. See the December 12 ten-class results in the pilot README. Verified all 40 winners and all 14 unit tests. The lock was released.
 
+- Audited the slide 14 roadmap, proposal, course requirements, team branches and matched MNIST results. The [main study audit](../results/mnist_reproduction/report_gap_audit.md) pairs the two three-outcome onset tables, distinguishes the separate seed-0 preview study and records the selection budget. No models were run for the audit.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.
@@ -94,9 +96,9 @@ Last updated: 2026-12-12
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
-- Draft the main report now from the completed 2D Gaussian and teammate MNIST evidence. Keep the warning criteria and schedules specific to each setting. Add a CIFAR-10 appendix only if the different AUC class coverage is documented.
+- Start the main report with the 2D Gaussian results and both seed-33 MNIST executions. Compare warning times by outcome, report matched uncertainty and distinguish the pooled covariance reference from trajectory commitment. The Gaussian scripts and evidence still need a reviewed integration path. Do not push or open a PR without approval.
 - Join the two ten-class exports to packet `fbdf3a881f3f1156` and compare individual and joint recognition, paired changes, real controls and Airbench96. For the separate bird comparison, retain the original December 13 at 18:00 Macau decision deadline. Keep the bird-only confirmation closed unless both exports pass its gates. Freeze experiments by December 14 at 18:00 for the December 15 23:59 deadline.
-- Use the completed seed-33 reproduction in the final report. If time permits, reuse the local checkpoints and evaluate new generation seeds to check whether the Hal warning remains stable. Keep the original checkpoint grid and onset rule when comparing warning steps. Report per-digit wrong-digit counts, eligible classes, and within-digit Hal AUC with the new seed and model provenance.
+- Combine the fresh generation-seed check with an equal-budget within-digit two-candidate comparison of causal Hal and random selection. Keep the original grid and onset rule. Freeze decisions on validation before a fresh evaluation. Preserve the original weak-condition sign and label any alternative direction as a separate hypothesis.
 - Before the December 15 submission, record team contributions and AI use. Include any fresh MNIST results only once verified, and describe pending replication as a limitation if it remains incomplete.
 - Prepare the later local commits for a separate validation PR. Get approval before pushing or opening it.
 - Before any confirmed LeNet-5 training, verify best-validation checkpoint selection on a smoke run. Train with `--validation-only`, monitor epoch metrics in PowerShell, and plot them in the notebook.
