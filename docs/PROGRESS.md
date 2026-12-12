@@ -113,6 +113,8 @@ Last updated: 2026-12-13
 
 - Prepared six [masked sheets](../results/mnist_visual_audit/protocol.json) with 150 stratified MNIST outputs and 30 validation controls. No per-image key was written. The exploratory AI audit is separate from the frozen policy and classifier evaluation.
 
+- Committed [all 180 AI reads](../results/mnist_visual_audit/ai.txt) before decoding the shuffled group, requested digit, classifier labels or real-control status for individual items.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.

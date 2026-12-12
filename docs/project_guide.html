@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">AI 判讀已封存</div><div class="d">六頁圖片均以數字或無法辨認記錄，尚未開啟對照表。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">加入 MNIST 遮蔽判讀</div><div class="d">在相同模型的樣本中，分開抽取兩個分類器一致、分歧和筆畫分裂的案例，混入 30 張真實驗證圖。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">確認批已封存所有選擇</div><div class="d">每個策略各有 7,500 個決定，來自三個模型共用的 2,500 組 seed 配對。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">固定 MNIST 後續雜訊實驗</div><div class="d">從同一狀態獨立續跑，檢查第 115、201、279 步之後還有多少結果會因隨機性而改變。</div></div></div>
@@ -324,6 +325,12 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T04:03+08:00">2026-12-13 04:03</time>
+      <ul>
+        <li>六頁共 180 個判讀已全部提交，下一步才依流水號對照真圖與生成圖。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T04:02+08:00">2026-12-13 04:02</time>
       <ul>
