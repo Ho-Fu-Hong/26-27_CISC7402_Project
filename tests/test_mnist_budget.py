@@ -1,4 +1,5 @@
 """Check the accounting, target-only shortcut, independent choices and paired uncertainty."""
+import itertools
 import unittest
 
 import numpy as np
@@ -7,6 +8,7 @@ from torch import nn
 
 from scripts.mnist_budget import B, P, Q, DC, POLICIES, prefix, read_rows, select, suffix, validate_plan
 from scripts.mnist_budget_report import analyze, bootstrap, verify_outcomes
+from scripts.mnist_retention_audit import expected_spread, risk_table
 from scripts.mnist_robustness_sample import record
 from src.diffusion import Diffusion
 
@@ -71,3 +73,22 @@ class BudgetTests(unittest.TestCase):
                     self.assertAlmostEqual(value, float(expected[key]), places=9)
             self.assertEqual(row["net"], row["gains"] - row["losses"])
             self.assertEqual(row["net"], row["random_wrong"] - row["wrong"])
+
+    def test_spread_matches_every_possible_retention(self):
+        images = np.array([[[0, 1], [0, 1]], [[1, 1], [1, 0]], [[2, 0], [2, 1]]])
+        distances = [np.mean((x - y) ** 2) for output in itertools.product(*images)
+                     for x, y in itertools.combinations(output, 2)]
+        self.assertAlmostEqual(expected_spread(images), np.mean(distances))
+
+    def test_published_per_digit_results(self):
+        rows, *_ = risk_table()
+        stored = read_rows("per_digit")
+        self.assertEqual(len(stored), 30)
+        for record, actual in zip(stored, rows):
+            for name, value in actual.items():
+                if name == "policy":
+                    self.assertEqual(record[name], value)
+                else:
+                    self.assertAlmostEqual(float(record[name]), value)
+            ratio = float(record["retained_msd"]) / float(record["expected_msd"])
+            self.assertAlmostEqual(100 * (ratio - 1), float(record["change_pct"]))

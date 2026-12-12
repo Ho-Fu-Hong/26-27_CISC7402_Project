@@ -119,6 +119,8 @@ Last updated: 2026-12-13
 
 - The [budget confirmation](../results/mnist_equal_budget/README.md) passed its locked criterion. Expected uniform LeNet error was 9.13%, versus 6.08% for lower RMS, down 3.05 percentage points (95% paired interval 2.49–3.62). The seeded comparison saved 205 errors. ResNet reduction was 2.80 points. All 53 current tests passed, including reconstruction of the 32 published contrasts.
 
+- Checked the locked policy by requested digit and generator. Both judges showed fewer errors than the uniform expectation in each of the [30 cells](../results/mnist_equal_budget/per_digit.csv). Within-cell mean squared image distance fell by 3.13% on average. This post hoc check is descriptive. Eight budget tests passed.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.

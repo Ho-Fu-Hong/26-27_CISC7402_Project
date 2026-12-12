@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">逐數字檢查選圖的代價</div><div class="d">30 個模型與數字組合均少了錯字，但組內平均像素平方距離的相對變化為 −3.13%。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">相同預算下的選圖通過確認</div><div class="d"><a href="../results/mnist_equal_budget/comparison.png">每張保留圖 781 次預測</a>，第 279 步選較低 RMS，LeNet 錯字率由隨機期望 9.13% 降至 6.08%。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">分類器分歧時，圖像常難判讀</div><div class="d"><a href="../results/mnist_visual_audit/README.md">AI 遮蔽判讀</a>遇到兩個分類器只有一個答對的 60 張圖，當中 30 張無法清楚辨認。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">AI 判讀已封存</div><div class="d">六頁圖片均以數字或無法辨認記錄，尚未開啟對照表。</div></div></div>
@@ -327,6 +328,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T04:10+08:00">2026-12-13 04:10</time>
+      <ul>
+        <li>這是確認後的探索性分析，沿用已鎖定的 RMS 策略。</li>
+        <li>像素差異也包含筆畫位置和錯字，不能單靠它判斷模型是否失去多樣性。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T04:08+08:00">2026-12-13 04:08</time>
       <ul>

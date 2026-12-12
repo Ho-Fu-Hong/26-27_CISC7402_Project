@@ -49,6 +49,14 @@ Each row uses its judge's uniform expectation (724 errors for ResNet). In the pa
 
 One fixed random draw made 661 LeNet errors. Gains switch its wrong choice to a correct one. Losses reverse this change. The net count of 205 belongs to this realized control. The primary uniform expectation averages over both possible choices per pair. Under ResNet the same seeded policy made 692 errors, with 404 gains and 226 losses for RMS. Even a selector with access to final labels would make 81 LeNet errors and 95 ResNet errors where both candidates failed. See [all paired estimates](effects.csv).
 
+## Exploratory check of digit mix and image variation
+
+After confirmation we examined [all 30 model-by-digit cells](per_digit.csv) for the locked RMS policy. Each cell has 250 returns. The observed wrong-digit reduction against uniform expectation was positive in every cell under both judges. Averaging the three models, LeNet reductions ranged from 1.67 points for digits 0 and 6 to 6.80 for digit 9. These are descriptive observations without cellwise significance claims.
+
+The selected images also showed less pixel variation. The mean squared distance between two returns from different pools of the same digit and generator fell in 28 of 30 cells. The average relative change across cells was −3.13%. The largest average decrease was for digit 7 (−8.53%). This statistic mixes changes in style, stroke position and mistakes. It cannot establish loss of semantic diversity or rule out mode collapse.
+
+For the exact uniform reference, take twice the sample variance of the pool means plus twice the average population variance within pools, averaged over pixels. A retained image is a singleton pool. Use clamped floating-point images in [−1, 1], including mistakes. The CPU command `python -m scripts.mnist_retention_audit` verifies the local final archives and regenerates the table. The tests recompute each error count from tracked data and verify the distance identity by exhaustive enumeration on a fixture.
+
 ## Audit and replay
 
 Smoke seeds 840000–840099 are excluded from formal results. The first smoke comparison used different CUDA forward batch sizes, yielding a maximum absolute target error difference of 0.00001203. Matching the reference forward shape passed the original numerical tolerance without relaxing it. All 100 saved-prefix continuations reproduced uninterrupted final images exactly. The tests also verify that duplicating a generator cannot narrow the interval.
