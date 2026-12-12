@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">分類器分歧時，圖像常難判讀</div><div class="d"><a href="../results/mnist_visual_audit/README.md">AI 遮蔽判讀</a>遇到兩個分類器只有一個答對的 60 張圖，當中 30 張無法清楚辨認。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">AI 判讀已封存</div><div class="d">六頁圖片均以數字或無法辨認記錄，尚未開啟對照表。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">加入 MNIST 遮蔽判讀</div><div class="d">在相同模型的樣本中，分開抽取兩個分類器一致、分歧和筆畫分裂的案例，混入 30 張真實驗證圖。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">確認批已封存所有選擇</div><div class="d">每個策略各有 7,500 個決定，來自三個模型共用的 2,500 組 seed 配對。</div></div></div>
@@ -325,6 +326,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T04:04+08:00">2026-12-13 04:04</time>
+      <ul>
+        <li>在兩個分類器均判錯的 30 張中，AI 將 19 張讀成另一個數字，10 張無法判讀，1 張符合要求。</li>
+        <li>30 張真實驗證圖均讀對，抽樣刻意增加錯例，不能外推至全體或當作人評。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T04:03+08:00">2026-12-13 04:03</time>
       <ul>

@@ -115,6 +115,8 @@ Last updated: 2026-12-13
 
 - Committed [all 180 AI reads](../results/mnist_visual_audit/ai.txt) before decoding the shuffled group, requested digit, classifier labels or real-control status for individual items.
 
+- Decoded the [masked audit](../results/mnist_visual_audit/README.md) after freezing all readings. In the two disagreement strata, 30/60 outputs were unclear to the AI reviewer. All 30 real controls matched. Two CPU tests verified the sheets, ballot, source strata and counts.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.
