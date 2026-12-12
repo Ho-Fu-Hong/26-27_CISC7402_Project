@@ -235,10 +235,10 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">AI 先做獨立盲評</div><div class="d">8 對 smoke test 通過。另取 32 對新樣本比較兩個固定生成流程，AI 先評，不會影響人評門檻。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">AI 已完成獨立批次盲評</div><div class="d">AI 評完 64 張新成品和 16 張遮蔽圖後才執行 Airbench96。這次沒有更新權重，兩位人評的條件和門檻保持不變。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">兩人各自盲審原定 40 張</div><div class="d">只分享這份<a href="../results/cifar10_pilot/quality_improvement/human_validation_share/review.html">離線盲審 HTML</a>。你選 Reviewer A，隊友選 Reviewer B，各自在自己的裝置評分。拿不準就選 Unrecognizable。評完按 Download ratings，交回兩份 JSON 後才揭盲。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">人評通過後才跑確認批</div><div class="d">先看現有 20 對。兩人都選 bird 才算成功，分歧保留在分母。若 12/13 18:00 前 NVIDIA 至少 12／20、淨增至少 3 張，且兩位各自都沒退步，才做 smoke test 和新 32 對確認。新批須至少 20／32、淨增至少 4 張，兩位各自都沒退步。<a href="../results/cifar10_pilot/bird_human_plan.md">實驗設計與指令</a>。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">12/14 18:00 前結束實驗</div><div class="d">若首輪人評未齊或未達標，停止新增鳥圖。時間允許才以固定 MNIST 權重和新 seeds 檢查第 201 步預警。Airbench96 的類別與信心另報，不能代替人評。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">兩人各自盲審 40 張鳥圖</div><div class="d">用同一份<a href="../results/cifar10_pilot/quality_improvement/edm_bird_review/mixed/review.html">鳥圖盲審 HTML</a>，你選 Reviewer A，隊友選 Reviewer B。只選看得清楚的類別，拿不準就選 Unrecognizable。全部評完後按 Download ratings，交回兩份 JSON 再揭盲。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">把 MNIST 復現結果寫入期末報告</div><div class="d">本機和隊友的 Hal 都在第 201 步達標，當步 AUC 都約 0.629。若時間允許，再用本機權重換生成 seeds，檢查預警表現是否穩定。<a href="../results/mnist_reproduction/seed33/hal_reproduction.png">Hal 對照圖</a>。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">起草 12/15 期末報告</div><div class="d">先用已完成的 2D Gaussian 和隊友的 MNIST 結果寫正文，並列明各自的預警規則、團隊分工和 AI 使用。CIFAR-10 若放入附錄，須交代各 CFG 設定的 AUC 涵蓋不同類別。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">看 speciation 和 Hal 的時間差</div><div class="d">在<a href="../results/gmm_pilot/speciation/comparison.png">同一張圖</a>找第 48、60 和 70 個去噪步，分別是理論參考、Hal 首次達標和確認點。</div></div></div>
@@ -309,6 +309,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-12T22:39+08:00">2026-12-12 22:39</time>
+      <ul>
+        <li>另用 32 對新 seeds 完成 AI 盲評，所有成品均已保留。</li>
+        <li>先鎖定全部 80 個答案，再排除 16 張遮蔽圖並核對分類器與配對結果。</li>
+        <li>12 項測試通過，GPU 已釋放，原定人評確認批尚未生成。</li>
+        <li>已單獨放好 40 張人評表，核對檔案與原版完全一致。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-12T22:33+08:00">2026-12-12 22:33</time>
       <ul>

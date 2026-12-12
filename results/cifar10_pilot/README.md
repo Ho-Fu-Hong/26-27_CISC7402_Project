@@ -443,3 +443,31 @@ if ($LASTEXITCODE) { throw 'Smoke inference failed.' }
 ```
 
 The eight-pair smoke cohort used `804000–804007`. EDM, local DDPM with a replay, and Airbench96 recorded 12.45, 10.78 and 1.09 seconds inside their GPU stages. Peak PyTorch reservations were 408, 56 and 46 MiB. The initial shell invocation split the smoke argument into characters. The corrected array above packaged the same 16 PNGs. All source bytes matched, all 32 displayed crops including masks matched nearest-neighbor enlargement, local replay matched with Hal off, and the lock was released. The smoke cohort contributes no ratings.
+
+After smoke passes, use the same activated PowerShell session. For a new rating, enter one JSON array of 80 labels in numbered order from `mixed/visual/blind_1.png` through `blind_6.png`. Store the input in `ordered_ai_labels.json` in the work directory. Never reuse ratings across different packets or adjust labels after unblinding.
+
+```powershell
+New-AiBirdCohort validation
+# Stop for the independent visual pass before running these commands.
+Get-Content "$work/ordered_ai_labels.json" -Raw | python -m results.cifar10_pilot.bird_review record-ai --protocol $protocol
+if ($LASTEXITCODE) { throw 'Rating freeze failed.' }
+python -m results.cifar10_pilot.airbench_predict "$work/mixed" --checkpoint checkpoints/cifar10_airbench96_upstream_seed0.pt --source upstream-local
+if ($LASTEXITCODE) { throw 'Inference failed.' }
+python -m results.cifar10_pilot.bird_review compare --protocol $protocol
+python -m unittest discover -s tests -v
+```
+
+#### December 12 supplementary AI results
+
+Revision `865af8a`, packet `f814840642aa5295`, 32 bird pairs. One visual AI rated all 80 displayed images before the classifier ran. The ordered input was piped directly to `record-ai` and archived afterward. The frozen AI file SHA-256 is `50523248d0dc493783d86df7fc6fcbe89a634fc5ce7db411bb0337f70476f840`. The 16 archival masks are absent from the table.
+
+| Pipeline | Clear bird by AI | Unrecognizable by AI | Other class by AI | Airbench bird | Mean top-1 confidence | Airbench bird but visually unclear |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Local CFG 5.5 | 13/32 | 19 | 0 | 31/32 | 0.7479 | 18 |
+| NVIDIA conditional VP | 24/32 | 8 | 0 | 32/32 | 0.7299 | 8 |
+
+The visual AI gained 15, lost 4 and had 13 unchanged pairs (9 jointly successful, 4 jointly unsuccessful), a net gain of 11/32 or 34.375 percentage points. Airbench gained one and lost none. The candidate's mean top-1 confidence was lower despite the larger visual count. This single review measures the complete generation pipelines on one additional validation cohort. It does not establish human recognition, isolate the effect of weights, establish a Hal warning or change the earlier three-class decision.
+
+The local, NVIDIA and Airbench stages recorded 18.51, 29.34 and 8.07 seconds respectively, with peak PyTorch reservations of 56, 408 and 64 MiB. The process wall times including startup were 27.46, 34.43 and 12.93 seconds. The lock was released. Verified all 64 PNGs against source bytes, all 80 numbered crops, seed separation, the frozen answer order, paired counts and mean confidences. All 12 unit tests passed, including masked-order and joint-recognition fixtures. The local `quality_improvement/bird_ai_first/` directory contains the protocol, hashes, logs, source packets, display, reviews, Airbench class and confidence CSV and joined `mixed/internal_comparison.{json,csv}`.
+
+Only share `quality_improvement/human_validation_share/review.html` for the next human step. Its SHA-256 is `09e9848593a1014966c0baf60d2520ade7f6484429327379b8b9b75572dbb3b5`, identical to the existing 40-image human validation HTML. Keep those two reviews independent and the original key private. The fresh human confirmation remains gated on both valid human exports.
