@@ -471,3 +471,46 @@ The visual AI gained 15, lost 4 and had 13 unchanged pairs (9 jointly successful
 The local, NVIDIA and Airbench stages recorded 18.51, 29.34 and 8.07 seconds respectively, with peak PyTorch reservations of 56, 408 and 64 MiB. The process wall times including startup were 27.46, 34.43 and 12.93 seconds. The lock was released. Verified all 64 PNGs against source bytes, all 80 numbered crops, seed separation, the frozen answer order, paired counts and mean confidences. All 12 unit tests passed, including masked-order and joint-recognition fixtures. The local `quality_improvement/bird_ai_first/` directory contains the protocol, hashes, logs, source packets, display, reviews, Airbench class and confidence CSV and joined `mixed/internal_comparison.{json,csv}`.
 
 Only share `quality_improvement/human_validation_share/review.html` for the next human step. Its SHA-256 is `09e9848593a1014966c0baf60d2520ade7f6484429327379b8b9b75572dbb3b5`, identical to the existing 40-image human validation HTML. Keep those two reviews independent and the original key private. The fresh human confirmation remains gated on both valid human exports.
+
+### Ten-class validation with denoiser selection
+
+The new [ten-class protocol](quality_protocol_ten_class.json) tests a different question from the bird-only comparison. Can the frozen generator itself select a more recognizable image among four completed draws? Run the same NVIDIA stochastic sampler for airplane, automobile, bird, cat, deer, dog, frog, horse, ship and truck. Keep all 160 PNGs, ordered seed keys and scores. No additional training, CFG, Hal threshold, external selector or use of the official test split. The human bird confirmation stays separate and unopened.
+
+- Smoke uses `820000–820039`. Validation uses `821000–821159`, cycling through the ten classes. Each class has four non-overlapping pools of four samples in seed order. Compare keeping the first with choosing one from the **same pool**. The selected seed can differ. A shared output receives just one rating. This compares selection policies, not two generators at the same single-draw cost.
+- Decode each PNG back to RGB in [-1,1]. At sigma 0.5 and 1.0 add two independent Gaussian perturbations and their negatives per level. Share perturbations across candidates within each pool and across labels. Score each of the ten conditioning labels by mean squared clean-image reconstruction error divided by sigma squared, averaged across those eight perturbations. Select the image maximizing the smallest non-target error minus target error. Break ties by generation order. This requires 80 extra label-conditioned predictions per completed image. It tests post-generation self-selection and does not measure early warning.
+- AI validation uses all 40 pools. The independent reviewers see the first two pools per class fixed before generation. Both packets add one randomly selected real image per class from [45000,50000) of the official training split, using the fixed Airbench validation partition. Smoke references are disjoint. These are resolution and review controls, with just one example per class. They do not count toward the generation result. All unique first and selected choices are shown in anonymous shuffled order. There is no manual curation.
+- The primary visual outcome is a clear identification matching the requested class. Also separate wrong labels, unclear responses and human disagreement. Count paired gains, regressions and ties. The descriptive AI screen requires at least 30/40 correct and net +3. Human success requires both reviewers to identify the requested class. Report individuals alongside the joint result. Shared images receive the same rating for both policies. Airbench96 runs only after the frozen AI export. It scores the exact reviewed PNGs and plays no role in selection.
+- The human HTML shows the original 32×32 image with smooth and pixelated browser zooms. All views use the same bytes. The AI uses the existing numbered nearest-neighbor sheets. Avoid attributing a difference between AI and human scores solely to reviewer ability. The two evaluations share images and have different displays.
+
+Run from the project root with fresh output paths. The sampler, scoring and classification processes take `results/GPU.lock` separately.
+
+```powershell
+. .\env.ps1
+$protocol = 'quality_protocol_ten_class.json'
+$work = 'results/cifar10_pilot/quality_improvement/ten_class'
+New-Item -ItemType Directory -Path $work -ErrorAction Stop
+Copy-Item "results/cifar10_pilot/$protocol" "$work/protocol.json"
+function New-TenClassCohort([ValidateSet('smoke','validation')] [string]$Phase) {
+    $extra = @()
+    if ($Phase -eq 'smoke') { $extra += '--smoke' }
+    python -u -m results.cifar10_pilot.sample_edm_reference $Phase --protocol $protocol
+    if ($LASTEXITCODE) { throw 'Generation failed.' }
+    python -u -m results.cifar10_pilot.ten_class rank @extra
+    if ($LASTEXITCODE) { throw 'Scoring failed.' }
+    python -u -m results.cifar10_pilot.ten_class prepare @extra
+    if ($LASTEXITCODE) { throw 'Packaging failed.' }
+}
+New-TenClassCohort smoke
+# Check the smoke run, complete pool alignment, image identity and available VRAM.
+New-TenClassCohort validation
+# Use only rank/ai/visual/blind_*.png to supply a JSON array of labels in display order.
+Get-Content "$work/ordered_ai_labels.json" -Raw | python -m results.cifar10_pilot.ten_class record-ai
+if ($LASTEXITCODE) { throw 'Review freeze failed.' }
+python -m results.cifar10_pilot.airbench_predict "$work/rank/ai" --checkpoint checkpoints/cifar10_airbench96_upstream_seed0.pt --source upstream-local
+if ($LASTEXITCODE) { throw 'Airbench inference failed.' }
+python -m results.cifar10_pilot.ten_class compare
+# After both ten-class exports are frozen in the human folder
+python -m results.cifar10_pilot.ten_class compare --human "$work/rank/human/ten-class-review-A.json" "$work/rank/human/ten-class-review-B.json"
+```
+
+The local run stores the full pool under `validation/edm_cond_vp` and all per-label errors in `rank/errors.npz`. The independent human packet is a subset of the AI cohort. Share only the standalone HTML. The paired summary and per-image classes and confidence are in the corresponding `rank/ai` or `rank/human` comparison files.

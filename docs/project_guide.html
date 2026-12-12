@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">十類辨認與模型自行選圖</div><div class="d">每組生成 4 張，比較固定第一張和模型自選。真圖只用來了解 32×32 的辨認難度。這是生成後的選圖實驗，與 Hal 預警分開。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">AI 已完成獨立批次盲評</div><div class="d">AI 評完 64 張新成品和 16 張遮蔽圖後才執行 Airbench96。這次沒有更新權重，兩位人評的條件和門檻保持不變。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">兩人各自盲審原定 40 張</div><div class="d">只分享這份<a href="../results/cifar10_pilot/quality_improvement/human_validation_share/review.html">離線盲審 HTML</a>。你選 Reviewer A，隊友選 Reviewer B，各自在自己的裝置評分。拿不準就選 Unrecognizable。評完按 Download ratings，交回兩份 JSON 後才揭盲。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">人評通過後才跑確認批</div><div class="d">先看現有 20 對。兩人都選 bird 才算成功，分歧保留在分母。若 12/13 18:00 前 NVIDIA 至少 12／20、淨增至少 3 張，且兩位各自都沒退步，才做 smoke test 和新 32 對確認。新批須至少 20／32、淨增至少 4 張，兩位各自都沒退步。<a href="../results/cifar10_pilot/bird_human_plan.md">實驗設計與指令</a>。</div></div></div>
@@ -309,6 +310,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-12T22:55+08:00">2026-12-12 22:55</time>
+      <ul>
+        <li>新增 CIFAR-10 全部十類，模型用各類別的去噪誤差在同一組內選出一張。</li>
+        <li>40 張 smoke 圖片已完成，十組選圖結果都通過獨立重算。</li>
+        <li>人評可同看原尺寸與兩種放大方式，已用模擬答案測試兩個角色和匯出功能。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-12T22:39+08:00">2026-12-12 22:39</time>
       <ul>

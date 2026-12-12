@@ -74,7 +74,10 @@ Last updated: 2026-12-12
 - Approved the frozen pipeline comparison with a separate AI review first. Passed the eight-pair CUDA smoke, including PNG, masked display, classifier and lock checks. See `results/cifar10_pilot/quality_protocol_bird_ai_first.json` and the pilot README.
 - Completed the separate AI comparison on seeds 805000–805031. One reviewer scored 64 new images mixed with 16 archival masks. The conditional NVIDIA pipeline gained 15 clear bird ratings and lost 4 against the local control. Airbench96 gained one and lost none. The independent checks and 12 unit tests passed. No weights changed. See the December 12 supplementary results in `results/cifar10_pilot/README.md`.
 
+- Extended the scope to all ten CIFAR-10 classes. The CUDA smoke sampled 40 images and tested the frozen denoiser's reconstruction margin as a selector within four-draw pools. All ten smoke winners were independently recomputed. Source pixels, non-overlapping controls and both HTML reviewer roles passed the checks.
+
 ## In progress
+- Ten-class validation uses 40 pools and fixed real-image controls. The new selection study has a separate key and export names. The teammate's qualitative agreement on the earlier packet does not constitute a second image-level export.
 - Both human exports are pending. The standalone copy at `results/cifar10_pilot/quality_improvement/human_validation_share/review.html` is byte-identical to the 40-image packet. Keep the model key and its AI and classifier results private. Seeds 801000–801031 remain unused.
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
 - Rechecked branch trees, Releases, Actions artifacts, and the local workspace on November 29. The trained MNIST checkpoints remain unavailable through those sources. The local `checkpoints/proposal/protocol.json` records the seed-33 run from `f8e801d` and matches the loader's 500-step, base-32 schedule.
