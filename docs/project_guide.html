@@ -144,8 +144,23 @@ details { background: var(--surface); border: 1px solid var(--line); border-radi
 details > summary { cursor: pointer; padding: 10px 14px; font-weight: 700; }
 details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
 
+/* Learning units */
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; display: grid; gap: 6px; }
+.box ul, .box ol { margin: 0; padding-left: 1.3em; display: grid; gap: 2px; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+.flow .node { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 0.86rem; flex: 1 1 110px; display: grid; gap: 2px; align-content: start; }
+.flow .node b { font-size: 0.9rem; }
+.flow .node > span:not(.tag) { color: var(--muted); font-size: 0.8rem; }
+.flow .node > .tag { justify-self: start; margin-top: 2px; }
+.flow .node.here { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.flow .arrow { align-self: center; color: var(--muted); }
+.qa { display: grid; gap: 8px; }
+.qa p { margin: 0; }
+
 @media (max-width: 560px) {
   h1 { font-size: 1.35rem; }
+  .flow { flex-direction: column; }
+  .flow .arrow { transform: rotate(90deg); }
   .title-row .sub { display: none; }
   .step { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .paper dl { grid-template-columns: minmax(0, 1fr); }
@@ -185,6 +200,33 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   </section>
 
   <section>
+    <h2>你現在在哪裡</h2>
+    <p class="small muted">正文以 2D Gaussian mixture 和 MNIST 為主。CIFAR-10 延伸已包含十類，等待兩位評審獨立盲審。期末報告於澳門時間 12/15 23:59 截止。</p>
+    <div class="flow">
+      <div class="node"><b>① 計劃書</b><span>題目、三篇精讀、方法</span><span class="tag ok">完成</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>② 定義「壞圖」和評分方式</b><span>MNIST 以 wrong-digit 為主</span><span class="tag ok">完成</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>③ 訓練評分器和 DDPM</b><span>MNIST seed 33 權重已核對</span><span class="tag ok">完成</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>④ 生成並記錄訊號</b><span>另有 1,000 張驗證、3,000 張新評估樣本</span><span class="tag ok">完成</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>⑤ 可預測度曲線與上限</b><span>Hal 舊批第 201 步，新批第 176 至 250 步</span><span class="tag ok">完成</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node here"><b>⑥ 簡報與報告</b><span>簡報已完成，整理期末證據</span><span class="tag run">進行中</span></div>
+    </div>
+    <div class="box">
+      <b>工作方式：先懂，再做</b>
+      <ol>
+        <li>每一步先由我用簡短的講解和表格說明。</li>
+        <li>你用自己的話回答確認問題，我逐題回饋。</li>
+        <li>你答得出來，才開始動手。能由你做的部分（跑指令、讀輸出、做決定）由你自己做。</li>
+        <li>每個單元記下你做了什麼、AI 做了什麼；期末報告要寫 AI 使用說明時會用到。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
     <h2>截止日</h2>
     <div class="cards" id="deadlines"></div>
     <p class="small muted">日期來自 <code>course_project_guidelines.pdf</code> 第 1 節。第 5 節另寫「December 4」報告成果，兩處不一致。</p>
@@ -193,10 +235,20 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認簡報日期和講稿需求</div><div class="d">今天就是第一個簡報日。要準備講稿的話，告訴我，我會寫進「報告」分頁並附複製按鈕。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">條件訊號的方向</div><div class="d">看<a href="../results/mnist_reproduction/fresh/fresh_mnist.png">三項結果圖</a>右欄。正向 RMS 三批均能預警，負向均未達標。這是另經驗證的新假設，不能推論加強引導會造成錯字，也未證明勝過 Hal。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">同等算力選圖</div><div class="d">第 201 步以較低 Hal 選圖，對比固定隨機選擇，1,500 對淨少 6 張錯字。<a href="../results/mnist_reproduction/fresh/selection.json">主要比較的信賴區間</a>跨過零，仍不能斷言選圖可靠。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">對照中期簡報第 14 頁</div><div class="d">已核對兩次 MNIST 的三種失敗及五種方法，見<a href="../results/mnist_reproduction/report_gap_audit.md">主線缺口與結果對照表</a>。先前兩輪使用相同生成 seeds，另列本輪的獨立樣本。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">三批全新 MNIST 生成 seeds</div><div class="d">三批均能預警，首次達標為第 176、250、250 步。第 201 步有預測力，不能當作固定起點。詳見<a href="../results/mnist_reproduction/fresh/README.md">結果與規則</a>。只更換生成 seeds，沒有重新訓練。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">最新盲審：CIFAR-10 十類共 44 張</div><div class="d">只分享<a href="../results/cifar10_pilot/quality_improvement/ten_class_share/review.html">十類離線盲審表</a>。你選 Reviewer A，隊友選 Reviewer B。三種尺寸是同一張圖，拿不準選 Unrecognizable。兩人分開評完後按 Download ratings，交回 ten-class-review-A.json 和 ten-class-review-B.json。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">十類生成後選圖</div><div class="d">160 張候選圖分成 40 組，每組比較第一張和模型自選。AI 先評完所有入選圖片及真圖參照。這次測試生成後選圖，與 Hal 預警分開。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">AI 已完成獨立批次盲評</div><div class="d">AI 評完 64 張新成品和 16 張遮蔽圖後才執行 Airbench96。這次沒有更新權重，兩位人評的條件和門檻保持不變。</div></div></div>
+      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">上輪鳥圖另計</div><div class="d">舊 40 張的 A 檔尚未核對，隊友口頭評價不代替 B 檔。原定確認批仍須兩份逐圖評分通過<a href="../results/cifar10_pilot/bird_human_plan.md">原有門檻</a>。</div></div></div>
+      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">12/14 18:00 前結束實驗</div><div class="d">若首輪人評未齊或未達標，停止新增鳥圖。Airbench96 的類別與信心另報，不能代替人評。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">起草 12/15 期末報告</div><div class="d">先用已完成的 2D Gaussian 和隊友的 MNIST 結果寫正文，並列明各自的預警規則、團隊分工和 AI 使用。CIFAR-10 若放入附錄，須交代各 CFG 設定的 AUC 涵蓋不同類別。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">看 speciation 和 Hal 的時間差</div><div class="d">在<a href="../results/gmm_pilot/speciation/comparison.png">同一張圖</a>找第 48、60 和 70 個去噪步，分別是理論參考、Hal 首次達標和確認點。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">審閱實驗結果的草稿 PR</div><div class="d">新分支已推送，<a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/4">PR #4</a> 的目標是 <code>max-branch</code>，包含 2D Gaussian、MNIST 和 CIFAR-10 的實驗結果及重跑工具。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：先回答 Q1</div><div class="d">到<a href="#papers">「論文」分頁</a>上方看評分機制，先用自己的話解釋 MNIST 的最終評分。逐題確認後，再對照 Hal 公式和程式。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認計劃書是否已在 10/25 提交，交的是哪一版</div><div class="d">指南目前顯示的是 <code>proposal_2page.tex</code>；交出的版本若不同，請給我最終 PDF 或 .tex。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">檢視並合併 PR #2</div><div class="d"><a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>：從 <code>max-branch</code> 合入 <code>master</code>，內容是環境、程式、文件和 smoke test 紀錄。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">同意開始正式訓練</div><div class="d">兩個分類器和 DDPM 的正式訓練會長時間佔用 GPU。smoke test 實測：DDPM 每步 0.076 秒（batch 128）。</div></div></div>
     </div>
   </section>
 
@@ -207,21 +259,46 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">計劃書兩頁版</div><div class="d"><code>proposal_2page.tex</code>，見「計劃書」分頁。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">計劃書提交</div><div class="d">沒有提交紀錄，等你確認。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">專案規則與專題指南</div><div class="d">改寫 <code>AGENTS.md</code>；建立本指南並發佈為 Claude Artifact。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">簡報（11/18、11/25）</div><div class="d">還沒有投影片或講稿。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">課程中期簡報（11/25）</div><div class="d">已完成簡報。據組員回報，教授覺得題目有趣，團隊也回答了現場所有問題。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">專題內部進度匯報</div><div class="d">七頁繁中簡報已存到 ChatGPT 個人空間，包含分工、二維高斯和 MNIST 結果，以及接下來四步。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">實驗環境與 code repo</div><div class="d"><code>.venv</code>、<code>requirements.txt</code>；團隊 repo <code>Ho-Fu-Hong/26-27_CISC7402_Project</code>；<code>max-branch</code>（你的個人 branch，我在這裡 commit）每完成一個階段，就用 PR 合入 <code>master</code>（全隊主工作區）；<code>main</code> 保持不動。</div></div></div>
-      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">PR #2 合入 master</div><div class="d">已開 <a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a>，等你檢視和合併。PR #1 已關閉。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分標準套用方式與 smoke test</div><div class="d">Q1–Q4 都選 A；smoke test 全部流程跑通，見 <code>results/smoke/README.md</code>。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">MNIST 分類器與 DDPM 正式訓練</div><div class="d">程式已寫好，等你同意後開始。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">2D Gaussian mixture</div><div class="d">尚未開始。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">訊號、probe、cloning ceiling 與 speciation 對照</div><div class="d">尚未開始。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">期末報告（12/15）</div><div class="d">尚未開始。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">PR #2 合入 master</div><div class="d"><a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/2" target="_blank" rel="noopener">PR #2</a> 在 11 月 24 日合入 <code>master</code>（<code>07ec4d8</code>），包含初版 MNIST pipeline、計劃書、專案文件及 smoke test。<code>main</code> 仍在初始版本。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分標準套用方式與 smoke test</div><div class="d">評分設計記在 <code>DECISIONS.md</code>，smoke test 紀錄見 <code>results/smoke/README.md</code>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">評分文獻與隊友 notebook 核對</div><div class="d">建議用獨立 MNIST 分類器判定成品，測試 causal Hal，並以 <span lang="en">per-step probe</span> 作監督式基準。驗證流程與 CFG notebook 的限制見<a href="mnist_scoring_review.html">研究備忘錄</a>。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：評分機制</div><div class="d">講解在「論文」分頁，目前等你回答第一題。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">隊友的 MNIST 實驗</div><div class="d"><code>branch_chen</code> 有訓練紀錄、三種壞圖標籤、同類別 AUC、probe 和 cloning 的結果。LeNet-5 的 validation accuracy 為 98.3%，Hal 對錯數字的持續預警在第 201 步達標。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">隊友的 CIFAR-10 探索</div><div class="d">據隊友轉述，CIFAR-10 用來回應教授提出的彩色圖片方向。Airbench96 負責判定生成成品是否符合指定類別。<code>branche_astral</code> 的 CFG 2.5、4、5.5 在各 500 張留出圖中分別有 67、25、20 張被判為錯類，可計算 AUC 的類別分別有 8、5、4 個。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">本機訓練 MNIST 分類器與 DDPM</div><div class="d">照隊友 seed 33 的設定從隨機權重訓練。LeNet-5 最高驗證準確率為 98.38%，DDPM 完成 5,000 次更新。兩份權重與結果已透過<a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/3" target="_blank" rel="noopener">PR #3</a>合入 master。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">本機首輪 CIFAR-10 彩色 DDPM</div><div class="d">用 50,000 張 RGB 訓練圖完成 5,000 次更新，再用 CFG 1 和 CFG 4 各生成 20 張預覽。<a href="../results/cifar10_pilot/seed0/training_loss.png">訓練曲線</a> · <a href="../results/cifar10_pilot/seed0/generated_previews.png">彩色預覽</a>。</div></div></div>
+      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">彩圖 Hal 首輪盲審缺少可辨認樣本</div><div class="d">第一位評閱者回報 100 張都無法辨認，等 JSON 確認。已核對盲審圖與原始取樣像素完全相同。按原定規則，這批欠缺雙方都認得的圖，無法用同類別 AUC 評估 Hal。<a href="../results/cifar10_pilot/README.md">實驗紀錄</a>。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">用 base-64 彩圖模型做小批盲審</div><div class="d">已按隊友設定完成 20,000 次訓練更新，並用 CFG 4 生成 20 張新圖，每張記錄 50 個 Hal 分數。AI 評分與指定類別核對後有 9 張符合、0 張錯類、11 張無法辨認，暫無類別可算錯類 AUC。等兩份獨立人工評分。<a href="../results/cifar10_pilot/base64_seed0/training_loss.png">訓練曲線</a>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">試算 Hal 對「無法辨認」的排序</div><div class="d">鳥、馬、卡車各有一對能與不能辨認的圖。卡車從第 120 步、鳥從第 190 步起在每個記錄點都排對，馬多次反轉。只有三對圖，無法確定可靠的預警時間。<a href="../results/cifar10_pilot/blind_hal_seed751000/ai_recognizability_auc.png">Hal AUC 曲線</a>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">用 90 張新圖驗證兩個預警步數</div><div class="d">沿用同一個 base-64 checkpoint 和 CFG 4，鳥、馬、卡車各 30 張。AI 先盲審再對照 Hal。卡車第 120 步 AUC 為 0.368，鳥第 190 步為 0.265，兩個時間點都未重現原來的排序方向。<a href="../results/cifar10_pilot/blind_hal_seed753000/ai_recognizability_auc.png">新樣本 AUC 曲線</a>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">記錄 90 張成品的 Airbench96 分數</div><div class="d">用官方程式在本機訓練一份新的 Airbench96，沿用 32×32 RGB、0–1 輸入和六視角推論。已保存每張圖的預測類別和最高信心分數。等兩份人工盲審交回，再與 AI 比較。<a href="../results/cifar10_pilot/README.md">權重來源與流程</a>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">改善 CIFAR-10 成品的可辨認程度</div><div class="d">原有一份人工評分把 90 張中的 84 張判為無法辨認。已加訓兩代並比較不同去噪設定。在 30 個新 seeds 的配對盲看，AI 能清楚辨認且符合指定類別的數量從 20 張增至 22 張。已保留這批的 Hal 和 Airbench96 分數。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">比較鳥圖的兩代加權續訓</div><div class="d">原版和現有改良版的配對鳥圖，AI 由 3／10 增至 4／10，Airbench96 都命中 10／10。再續訓 4,000 與 10,000 步後，兩版的鳥圖盲看均低於現有版。更高 CFG 與現有版持平。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">對照訓練更充分的 CIFAR-10 checkpoint</div><div class="d">使用 NVIDIA 官方 DDPM++ VP 和現有 CFG 5.5 版，各用相同 seeds 做兩批配對。AI 盲看鳥圖分別由 5／12 增至 11／12、由 4／10 增至 7／10。確認批三類合計由 24／30 增至 26／30。這輪評估成品，兩版的 Hal 去噪時間要另行校準。<a href="../results/cifar10_pilot/README.md">設定與評分</a>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">準備只比較鳥圖的配對盲審</div><div class="d">兩個 checkpoint 各用相同的 20 組新 seeds，合共 40 張圖，打亂後以匿名編號顯示。已保存 AI 盲看和 Airbench96 的逐圖評分，等兩份人工 JSON 到齊後對照。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">測試更多去噪步、較強條件和 Hal 選圖</div><div class="d">40 步、80 步和兩種 CFG 在 12 張的新驗證批都認對 10 張。另一批 16 對圖，固定取第一張認對 9 張，按 EDM 第 20 步 Hal 選到 8 張，第 30 步選到 10 張。兩個實驗都未達預定改善門檻。<a href="../results/cifar10_pilot/README.md">實驗紀錄</a>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">只在部分去噪階段加強鳥類條件</div><div class="d">初篩由 14／16 增至 15／16。重查較難的舊驗證批由 18／32 增至 25／32。用另一批全新 seeds 時由 24／32 增至 25／32，未達至少多認出 4 張的門檻。Airbench96 在最後一批兩版都判對 32／32。<a href="../results/cifar10_pilot/README.md">實驗紀錄</a>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 首輪</div><div class="d">兩種去噪方式各生成 5,000 點。公式去噪有 8 點在中間，小型 MLP 有 69 點。MLP 的 Hal AUC 在 DDPM <code>t=50</code> 為 0.638，<code>t=25</code> 為 0.853。<a href="../results/gmm_pilot/README.md">設定與重跑說明</a>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D Gaussian mixture 換 seed 重跑</div><div class="d">公式去噪有 10 個紅點，小型 MLP 有 59 個。MLP 的 Hal AUC 在 <code>t=50</code> 為 0.555，<code>t=25</code> 為 0.828。<a href="../results/gmm_pilot/validation_seed1002/sample_comparison.png">散點圖</a> · <a href="../results/gmm_pilot/validation_seed1002/hal_auc.png">Hal 曲線</a>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">找 Hal 最早的穩定預警</div><div class="d">預先要求同樣至少 11 組 seed 在相鄰兩點的 Hal AUC 都高於 0.60。第一對達標點是 <code>t=40 → 30</code>，12 組全數達標。<a href="../results/gmm_pilot/README.md">結果與判定方法</a>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">二維高斯的理論時間對照</div><div class="d">speciation 參考在 <code>t=52</code>。Hal 首次達標在 <code>t=40</code>，晚 12 個去噪步。<a href="../results/gmm_pilot/speciation/comparison.png">共用時間軸</a>。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST speciation 參考步數</div><div class="d">用 train split 的 pixel covariance 計算。合併數字類別的基準是 DDPM <code>t=385</code>，到這一步前已去噪 114 次。逐類別診斷在 <code>t=381–417</code>。<a href="../results/speciation/mnist_train.json">計算紀錄</a></div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">MNIST 首輪驗證程式</div><div class="d">可用一條指令生成盲審圖、同類別 AUC 和供 probe 使用的特徵。已用未訓練的 checkpoint 做 CPU 與 GPU 功能測試。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">可載入隊友的 checkpoint 格式</div><div class="d">加上 <code>--proposal-protocol</code> 即可讀取隊友 DDPM 的封裝格式。CPU smoke test 使用相同未訓練權重和 seed，各種封裝產生相同輸出。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">單一去噪步的 cloning 程式</div><div class="d">從同一個狀態用新雜訊續跑，在相同原始樣本上和各訊號比較同類別 AUC。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">Per-step logistic probe 程式</div><div class="d">各步用一批生成樣本擬合，另一批評估，並在相同樣本上比較訊號與 cloning。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">正式比較訊號、probe 與 cloning</div><div class="d">已完成 2,000 條生成軌跡與 35,200 次 cloning 續跑。錯數字的 Hal、perturbation sensitivity 和 probe 達標步數與隊友一致。Cloning 本機第 100 步達標，隊友為第 50 步。<a href="../results/mnist_reproduction/seed33/wrong_digit.png">完整 AUC 圖</a> · <a href="../results/mnist_reproduction/seed33/training_progress.png">訓練進度圖</a>。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">期末報告（12/15）</div><div class="d">目前專案資料夾有計劃書 LaTeX 檔，未見期末報告初稿。可先整理已核對的 2D 和 MNIST 結果。</div></div></div>
     </div>
   </section>
 
   <section>
     <h2>注意事項</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">還沒有正式實驗結果</div><div class="d">目前只有 smoke test 紀錄（<code>results/smoke/</code>）。它只用 8 張圖和沒訓練完的模型，數字不能當結果引用。</div></div></div>
+      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">本地正式驗證尚未執行</div><div class="d"><code>results/smoke/</code> 的數字只用於檢查流程。隊友的實驗結果另見其 branch 的 <code>results/proposal/</code>。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">簡報日期在課程指引中前後不一致</div><div class="d">第 1 節寫 11/18、11/25，第 5 節寫 12/4，以 TA 公告為準。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">舊手冊停止更新</div><div class="d"><code>project_hub.html</code> 和它的 Artifact 保留備查，之後只更新本指南。</div></div></div>
     </div>
@@ -235,6 +312,503 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T02:47+08:00">2026-12-13 02:47</time>
+      <ul>
+        <li>已把本機實驗結果推到 GitHub 新分支，24 項測試通過</li>
+        <li>草稿 PR #4 以 <code>max-branch</code> 為目標，等待審閱</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-13T02:01+08:00">2026-12-13 02:01</time>
+      <ul>
+        <li>原假設認為條件訊號越弱越容易出錯，三批均未達預警門檻。</li>
+        <li>獨立 validation 鎖定的新假設得到支持，正向 RMS 在第 201 步的 AUROC 為 0.621、0.644、0.606。</li>
+        <li>正向 RMS 與 Hal 的三個配對差異區間都包含零，尚無法判定哪種方法較好。</li>
+        <li>已產生報告用圖並通過 24 項測試，包括直接重算所有配對決策。</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-13T01:59+08:00">2026-12-13 01:59</time>
+      <ul>
+        <li>第 201 步同數字二選一共 1,500 對，隨機選圖錯 107 張，低 Hal 錯 101 張。</li>
+        <li>改善 51 對、退步 45 對，淨少 6 張錯字，錯誤率降低 0.40 個百分點。</li>
+        <li>主要比較的 95% 區間為 −0.87 至 +1.67 個百分點，選圖效益尚未確立。</li>
+        <li>兩種策略的模擬成本均為 701 次條件預測，實驗實際完成所有候選供比較。</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-13T01:58+08:00">2026-12-13 01:58</time>
+      <ul>
+        <li>三批全新生成 seeds 共 3,000 張，LeNet-5 判錯 237 張。</li>
+        <li>第 201 步的 Hal AUROC 為 0.622、0.597、0.573，三批的逐點 95% 區間下限均高於 0.5。</li>
+        <li>按連續兩個檢查點的同時信賴帶判定，首次達標依序是第 176、250、250 步。</li>
+        <li>部分數字只有兩張錯字，個別數字的預測力仍不穩定。</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-13T01:50+08:00">2026-12-13 01:50</time>
+      <ul>
+        <li>已固定 MNIST 權重、全新 seeds、步數和二選一規則。</li>
+        <li>20 張 smoke test 與原程式完全一致，舊資料也重現第 201 步的預警。</li>
+        <li>獨立 validation 的 1,000 張中有 84 張錯字，正向 condition strength 達到另行檢驗的門檻。</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-12T23:16+08:00">2026-12-12 23:16</time>
+      <ul>
+        <li>核對兩版簡報講稿、課程要求、計劃書及隊友分支。</li>
+        <li>三類失敗已有預警時間，筆畫碎片的弱條件訊號早於 Hal 達標。</li>
+        <li>兩次 seed 33 的結果反映同設定復現，仍須另驗新生成 seeds 與同等算力選圖。</li>
+        <li>整合分支仍缺 2D Gaussian 程式與結果，報告需交代成員分工和 AI 使用。</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-12T23:00+08:00">2026-12-12 23:00</time>
+      <ul>
+        <li>十類 160 張候選圖全部保留，模型已在每組四張中自行選圖。</li>
+        <li>AI 盲評先鎖定 76 個答案，再另外計算 Airbench96 命中和信心。</li>
+        <li>人評版有 44 張，含真圖參照，兩種選法選到同一張時只評一次。</li>
+        <li>14 項測試都通過，已釋放 GPU。</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-12T22:55+08:00">2026-12-12 22:55</time>
+      <ul>
+        <li>新增 CIFAR-10 全部十類，模型用各類別的去噪誤差在同一組內選出一張。</li>
+        <li>40 張 smoke 圖片已完成，十組選圖結果都通過獨立重算。</li>
+        <li>人評可同看原尺寸與兩種放大方式，已用模擬答案測試兩個角色和匯出功能。</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-12T22:39+08:00">2026-12-12 22:39</time>
+      <ul>
+        <li>另用 32 對新 seeds 完成 AI 盲評，所有成品均已保留。</li>
+        <li>先鎖定全部 80 個答案，再排除 16 張遮蔽圖並核對分類器與配對結果。</li>
+        <li>12 項測試通過，GPU 已釋放，原定人評確認批尚未生成。</li>
+        <li>已單獨放好 40 張人評表，核對檔案與原版完全一致。</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-12T22:33+08:00">2026-12-12 22:33</time>
+      <ul>
+        <li>採用固定兩組權重的方案，先以獨立批次做 AI 盲評，再由兩人各自評分。</li>
+        <li>8 對 smoke 圖片與來源一致，16 張額外遮蔽圖只用於打亂 AI 看到的類別。</li>
+        <li>三個 GPU 階段完成，最高 PyTorch 預留記憶體為 408 MiB。</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-12T21:52+08:00">2026-12-12 21:52</time>
+      <ul>
+        <li>核對兩個生成模型和 Airbench96 的 SHA-256，現有 40 張盲審 PNG 均與來源逐一相符。</li>
+        <li>已擬定兩輪人工配對規則，分開記錄改善、退步、淨增及評審分歧。</li>
+        <li>等確認方案與兩份評分，尚未啟動 GPU、取樣或訓練。</li>
+        <li>若首輪未能通過，優先保留時間給 MNIST 新 seeds 驗證和期末報告。</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-12T01:52+08:00">2026-12-12 01:52</time>
+      <ul>
+        <li>比較全程加強條件和兩個限時版本，最佳版在初篩由 14／16 增至 15／16</li>
+        <li>重查舊驗證批的全部 32 個 seeds，7 張變得可辨認，原本可辨認的圖沒有退步</li>
+        <li>另用 32 個全新 seeds 重試，2 張變得可辨認，1 張退步，整體只多認對 1 張</li>
+        <li>保留目前取樣器及人工盲審表，等兩份正式評分</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-11T23:20+08:00">2026-12-11 23:20</time>
+      <ul>
+        <li>記錄非正式盲看約六成可辨認，正式結果等兩份逐圖評分</li>
+        <li>同一批新 seeds 比較 40 步、80 步、CFG 1.5 和 2.0，AI 四組均認對 10／12</li>
+        <li>另一批每對兩張用 Hal 選圖，第 30 步認對 10／16，比固定取第一張多一張</li>
+        <li>兩輪都未達改善門檻，保留現有鳥圖盲審表</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-11T17:59+08:00">2026-12-11 17:59</time>
+      <ul>
+        <li>用兩個 checkpoint 各生成 20 張鳥圖，每對沿用同一個新 seed</li>
+        <li>將 40 張原始成品混洗成一份離線 HTML，核對圖片未經改色</li>
+        <li>先鎖定 AI 的逐圖盲評，再記錄 Airbench96 的預測和信心分數</li>
+        <li>兩位評審各自完成 A、B 匯出後，再比較每個版本的辨認率和配對得失</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-11T17:40+08:00">2026-12-11 17:40</time>
+      <ul>
+        <li>固定兩批新 seeds，逐一比較 NVIDIA DDPM++ VP 和現有 CIFAR-10 CFG 5.5 版</li>
+        <li>AI 先盲看，鳥圖在驗證批由 5／12 增至 11／12，在確認批由 4／10 增至 7／10</li>
+        <li>Airbench96 在確認批的鳥圖由 10／10 降至 8／10，原版有 6 張 AI 看不懂但分類器仍命中指定類別</li>
+        <li>確認批三類合計只多認對 2 張，低於 3 張門檻，暫緩發新盲審表</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-11T17:18+08:00">2026-12-11 17:18</time>
+      <ul>
+        <li>核對現有鳥圖，AI 盲看 3／10 增至 4／10，兩版 Airbench96 都命中 10／10，新人評尚待匯出</li>
+        <li>兩代鳥類加權續訓各達 5／12，現有版在相同 seeds 為 6／12</li>
+        <li>更高 CFG 與現有版同為 4／8，增加逆向噪聲只有 2／8，因此保留現有版</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-11T15:59+08:00">2026-12-11 15:59</time>
+      <ul>
+        <li>核對原 90 張中的一份人工評分，84 張無法辨認。Airbench96 在同一批命中 87 張指定類別</li>
+        <li>用 CIFAR-10 續訓並比較五個設定，再測兩種去噪調整。選定加訓 15,000 步、CFG 5.5 的版本</li>
+        <li>在 30 個新 seeds 的配對盲看，清楚且畫對的圖由 20 張增至 22 張。新版 30 張盲審表已備妥</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-11T13:20+08:00">2026-12-11 13:20</time>
+      <ul>
+        <li>核對隊友用的是 32×32 RGB、0–1 輸入和六視角推論；從官方程式訓練本機 Airbench96</li>
+        <li>已保存全部 90 張的預測類別和最高信心分數，等待兩份真人盲審後再比較</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-11T00:48+08:00">2026-12-11 00:48</time>
+      <ul>
+        <li>已交付 90 張彩圖盲審表，並驗證離線填寫、A／B 角色分開和 JSON 匯出</li>
+        <li>人工與 AI 的比較流程已準備好，待兩份評分後重算卡車第 120 步和鳥第 190 步的 Hal AUC</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-11T00:06+08:00">2026-12-11 00:06</time>
+      <ul>
+        <li>用新 seeds 生成 90 張彩圖並完成 AI 盲審，鳥、馬、卡車各 30 張</li>
+        <li>卡車第 120 步 AUC 為 0.368，鳥第 190 步為 0.265，兩個時間點都未重現早前的正向排序</li>
+        <li>這輪只有一位 AI 評閱者，後續若繼續做彩圖，先用獨立人工盲審核對「無法辨認」的判定</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-10T17:50+08:00">2026-12-10 17:50</time>
+      <ul>
+        <li>用已保存的 AI 評分，把「無法辨認」當壞圖，試算鳥、馬、卡車的 50 個 Hal AUC 檢查點</li>
+        <li>第 30 步三類首次同時排對，第 40 步平均 AUC 降回 2/3，未能確認共同的可靠預警時間</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-10T15:33+08:00">2026-12-10 15:33</time>
+      <ul>
+        <li>以既有 AI 評分核對指定類別，可辨認的 9 張全數符合；其餘 11 張無法辨認</li>
+        <li>10 個指定類別均欠缺可辨認的錯類例子，這批 AI 評分無法用來算錯類 Hal AUC</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-10T15:26+08:00">2026-12-10 15:26</time>
+      <ul>
+        <li>AI 完成 20 張彩圖盲審初篩，9 張能選出單一類別，11 張選「無法辨認」</li>
+        <li>逐張評分已另存。等真人獨立填寫盲審表後再對照</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-10T06:49+08:00">2026-12-10 06:49</time>
+      <ul>
+        <li>完成 base-64 CIFAR-10 DDPM 的 20,000 次更新，正式訓練約 18 分鐘</li>
+        <li>以同樣的 CFG 4 產生 20 張新彩圖，每類兩張，已確認 1,000 個 Hal 分數有效</li>
+        <li>新盲審表等兩份獨立評分，先確認物件能否一致辨認，再考慮擴大樣本計算 AUC</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-09T00:28+08:00">2026-12-09 00:28</time>
+      <ul>
+        <li>第一位評閱者回報 CFG 4 的首批 100 張彩圖都無法辨認，待匯出評分</li>
+        <li>停用 Hal 並用相同 seeds 重跑，100 張都與盲審表的 PNG 逐像素相同</li>
+        <li>同類別 AUC 需要可辨認的對例和錯例。若繼續彩圖，先小批盲審較清楚的 checkpoint</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-08T22:25+08:00">2026-12-08 22:25</time>
+      <ul>
+        <li>已用 CFG 4 生成 100 張新彩圖，每張在 50 個去噪步記錄 RGB Hal</li>
+        <li>已準備並測試成品盲審表。需要兩份獨立評分，才能計算一致率、各類對錯數和 Hal AUROC</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-08T20:13+08:00">2026-12-08 20:13</time>
+      <ul>
+        <li>核對計劃書 3.4 和 3.5。Hal 可直接處理 RGB，Probe-Select 要有成品標籤才可訓練</li>
+        <li>建議以人工盲審為彩圖成品提供獨立標籤，分開記錄畫錯類別和無法辨認</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-08T18:53+08:00">2026-12-08 18:53</time>
+      <ul>
+        <li>同步已合併的 PR #3，核對本機 MNIST 權重和 master 一致</li>
+        <li>完成本機 CIFAR-10 smoke test、5,000 次正式更新和 40 張彩色預覽</li>
+        <li>已核對本機 RGB checkpoint，正式錯類率和 Hal AUC 仍待接上分類器</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-08T15:29+08:00">2026-12-08 15:29</time>
+      <ul>
+        <li>將 MNIST 復現結果、圖表及兩份通過載入與雜湊檢查的 .pt 權重推送到獨立分支</li>
+        <li>已開啟指向 master 的 PR #3，目前等待審閱</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-08T15:05+08:00">2026-12-08 15:05</time>
+      <ul>
+        <li>完整完成本機 MNIST 復現與 35,200 次 cloning，核對結束後已釋放 GPU lock</li>
+        <li>錯數字的 Hal、perturbation sensitivity 和 probe 達標步數與隊友相同，cloning 達標時間有差異</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-08T14:46+08:00">2026-12-08 14:46</time>
+      <ul>
+        <li>生成 2,000 條 MNIST 去噪軌跡，留出的 1,000 張圖有 93 張被判為錯數字</li>
+        <li>本機 Hal 第 201 步首次達標，與隊友相同，該步兩輪 AUC 都約 0.629</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-08T14:38+08:00">2026-12-08 14:38</time>
+      <ul>
+        <li>完成 GPU smoke test，再照隊友 seed 33 的設定從零訓練 MNIST 的 LeNet-5 和 DDPM</li>
+        <li>LeNet-5 最佳驗證準確率為 98.38%，DDPM 完成 5,000 次更新，接著執行取樣與預警評估</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-08T14:29+08:00">2026-12-08 14:29</time>
+      <ul>
+        <li>逐一檢查 GitHub 六個分支、可追溯的歷史、Releases 和 Actions artifacts，未找到 .pt 權重檔</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-08T14:24+08:00">2026-12-08 14:24</time>
+      <ul>
+        <li>核對遠端分支和本地權重狀態，建議 12/15 前只新增一輪 MNIST 錯數字驗證</li>
+        <li>首選沿用隊友權重並換生成 seeds；若無法交接，可短試跑後按相同設定獨立訓練</li>
+        <li>預警步數要在相同檢查點和達標規則下比較，CIFAR-10 先整理已取得的結果</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-07T02:03+08:00">2026-12-07 02:03</time>
+      <ul>
+        <li>核對隊友轉述，CIFAR-10 對應教授提到的彩色圖片方向</li>
+        <li>確認程式用 Airbench96 判定生成圖的最終類別，分類器在真實 CIFAR-10 test split 的準確率為 96.04%</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-12-07T01:56+08:00">2026-12-07 01:56</time>
+      <ul>
+        <li>核對 GitHub，主分支和既有 MNIST 結果未變，branche_astral 新增 CIFAR-10 的 CFG 2.5 和 5.5 結果</li>
+        <li>三個 CFG 設定的錯類數下降，但可計算 AUC 的類別也減少，報告須分開解讀</li>
+        <li>先用已核對的 2D 和 MNIST 結果起草期末報告，同步安排 MNIST 權重交接</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-29T12:57+08:00">2026-11-29 12:57</time>
+      <ul>
+        <li>11/25 中期簡報已完成，教授對題目有興趣，團隊回答了現場問題</li>
+        <li>核對 GitHub，PR #2 仍是 master 最新合併的 PR，目前沒有開啟的 PR</li>
+        <li>隊友在 branche_astral 新增 CIFAR-10 訓練和預警實驗，可作探索性補充</li>
+        <li>近期優先交接 MNIST 權重並跑新 seeds，同時起草期末報告</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-25T21:41+08:00">2026-11-25 21:41</time>
+      <ul>
+        <li>改寫簡報 P.7–10 的講者備註，數字和紀錄重新核對過，目標時間維持不變</li>
+        <li>P.7 補上失敗的定義；P.8 說清楚 Direct 是 ground truth、Analytic 是 baseline</li>
+        <li>P.9 強調規則在跑之前已定好；P.10 補上解讀和 10 步間隔的限制</li>
+        <li>修改前的版本另存為 <code>ppt/CISC7402_project_slides_draft.before-notes-edit.pptx</code></li>
+        <li>PowerPoint 可以正常開啟，只有這 4 頁的備註有變動</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-25T21:20+08:00">2026-11-25 21:20</time>
+      <ul>
+        <li>讀取 GitHub 全部 branch：master 已合入 PR #2；branch_chen 有另一套獨立的 MNIST 實驗；branche_astral 只有一個 notebook</li>
+        <li>本地 max-branch 比 GitHub 多 24 個 commit，還沒 push；簡報 P.7–10 的結果都在這些本地 commit 裡</li>
+        <li>在 chat 解釋簡報 P.7–10：2D Gaussian 的設定、落在 gap 的點、Hal 預警規則，以及和 speciation 參考時間的比較</li>
+        <li>重新核對過：Bonferroni 門檻是 12 個 seed 中至少 11 個，p = 0.002197，和紀錄一致</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-25T18:51+08:00">2026-11-25 18:51</time>
+      <ul>
+        <li>逐頁檢查 Canva 匯出的 15 頁英文簡報，並核對 2D 和 MNIST 主結果</li>
+        <li>第 12 頁目前只畫四種方法，需對齊第 5 頁和第 12 頁的 cloning 說明</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-25T18:10+08:00">2026-11-25 18:10</time>
+      <ul>
+        <li>更新中期簡報第 14 頁及英文講稿，將 MNIST 重跑列為近期下一步</li>
+        <li>提出兩個開放問題：不同失敗類型的最早可靠預警，以及固定算力下用 Hal 選擇樣本</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-25T04:53+08:00">2026-11-25 04:53</time>
+      <ul>
+        <li>完成全英文中期簡報初稿，12 頁正文另加封面、目錄與結尾</li>
+        <li>加入隊友的 MNIST 錯類例圖和 AUC 曲線，並排比較兩個實驗的 Hal 預警時間</li>
+        <li>講者備註列明三人的分工和時間，各 4 分 30 秒，合計預留 1 分 30 秒轉場</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-24T17:42+08:00">2026-11-24 17:42</time>
+      <ul>
+        <li>同軸比較顯示，二維高斯的 Hal 首次達標比 speciation 參考晚 12 個去噪步</li>
+        <li>以解析分布計出左右兩團的判定信心，並用另一種數值方法核對</li>
+        <li>已存隊友當次的配套設定到本地，MNIST 驗證仍等兩個權重檔</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-24T17:06+08:00">2026-11-24 17:06</time>
+      <ul>
+        <li>完成七頁繁中進度簡報並存入 ChatGPT 個人空間</li>
+        <li>整理你和隊友的進度，放入二維高斯散點圖和跨 seed 的 Hal 曲線</li>
+        <li>列出理論對照、權重交接、MNIST 驗證和期末報告的順序</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-24T15:16+08:00">2026-11-24 15:16</time>
+      <ul>
+        <li>用 12 組新 seed 檢查可靠預警，逐組核對紅點和 AUC</li>
+        <li><code>t=50 → 40</code> 只有 8 組達標，<code>t=40 → 30</code> 是最早達標的一對，12 組全部通過</li>
+        <li>12 組都重現 MLP 比公式去噪有更多紅點，結果已存入 repo</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-24T15:12+08:00">2026-11-24 15:12</time>
+      <ul>
+        <li>先固定可靠預警的 AUC 門檻、每十步檢查一次的安排和新 seed</li>
+        <li>要在相鄰兩點由同樣至少 11 組 seed 都達標，才算持續預警</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-24T15:01+08:00">2026-11-24 15:01</time>
+      <ul>
+        <li>換一組訓練和取樣 seed 重跑，模型、紅框、步數和 Hal 視窗沿用首輪設定</li>
+        <li>兩輪都是小型 MLP 紅點較多，Hal 到後半段比較能分辨</li>
+        <li>中段 AUC 隨 seed 變動，最早可靠的預警步數仍待確認</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-24T14:12+08:00">2026-11-24 14:12</time>
+      <ul>
+        <li>二維高斯 CPU smoke test 和正式首輪已跑完，九項單元測試通過</li>
+        <li>公式去噪與 MLP 共用起點和雜訊，落在中間區的樣本分別是 8 和 69</li>
+        <li>散點圖和 Hal 曲線已保存，下一步可用另一組 seed 驗證</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-24T13:43+08:00">2026-11-24 13:43</time>
+      <ul>
+        <li>列出二維高斯首輪的對照方式、輸出和資源預算</li>
+        <li>已用現有環境測量小型 MLP 的 CPU 運算與同等輸出大小，正式實作等你確認</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-24T13:11+08:00">2026-11-24 13:11</time>
+      <ul>
+        <li>從論文與現有程式核對三個方向：第二裁判、MLP probe、二維高斯對照</li>
+        <li>二維高斯實驗可先做，沿用計劃書的解析 score 對照，也無需等待 MNIST 權重</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-24T13:07+08:00">2026-11-24 13:07</time>
+      <ul>
+        <li>驗證程式已支援隊友的 checkpoint 格式，並記錄配套設定檔的 SHA-256</li>
+        <li>CPU smoke test 與現有六項單元測試通過，驗證 PR 草稿已準備好</li>
+        <li>可沿用隊友權重，也可用另一組 seed 獨立重做，目前等你選定</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-24T12:52+08:00">2026-11-24 12:52</time>
+      <ul>
+        <li>PR #2 已合入 <code>master</code>，本地 <code>max-branch</code> 已同步</li>
+        <li>核對隊友已有 AUC、probe、cloning 和預警步數紀錄，仍需取得模型權重</li>
+        <li>隊友的第 115 個反向步與本地 <code>t=385</code> 指向同一個 speciation 參考位置</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-24T12:44+08:00">2026-11-24 12:44</time>
+      <ul>
+        <li>核對 PR #2 的合併範圍，初版 MNIST pipeline 已可合併</li>
+        <li>後續驗證與 LeNet-5 可視化仍在本地，預計另開 PR</li>
+        <li>首輪正式驗證優先確認能否沿用隊友的 LeNet-5 和 DDPM 權重</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-24T12:10+08:00">2026-11-24 12:10</time>
+      <ul>
+        <li>LeNet-5 會在 PowerShell 即時顯示每個 epoch 的平均 loss 和 validation accuracy</li>
+        <li>新增 LeNet-5 Notebook，從訓練紀錄畫出兩條曲線</li>
+        <li>用 CPU 合成資料驗證兩項可視化，正式訓練等你確認</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-20T15:19+08:00">2026-11-20 15:19</time>
+      <ul>
+        <li>新增 per-step logistic probe，用不同 seed 生成擬合與 validation 樣本</li>
+        <li>用未訓練的 checkpoint 跑完整 500 步排程，50 個記錄步都完成 probe 擬合</li>
+        <li>以同一批有可用分數的 validation 樣本比較 probe、訊號與 cloning</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-20T15:11+08:00">2026-11-20 15:11</time>
+      <ul>
+        <li>新增可選的 cloning 試跑，從指定去噪步保留原精度的狀態</li>
+        <li>每次續跑用新雜訊，clone 壞圖比例用來預測原始續跑的結果</li>
+        <li>CPU 和 GPU 已做功能驗證，AUC 比較沿用同一批有可用分數的原始樣本</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-20T14:49+08:00">2026-11-20 14:49</time>
+      <ul>
+        <li>新增 <code>scripts.mnist_validation</code>，可讀取已訓練的分類器和 DDPM checkpoint</li>
+        <li>首輪驗證以認錯數字作壞圖定義，可在生成 validation set 上另試低信心門檻</li>
+        <li>輸出包括只顯示圖像與 ID 的盲審圖，以及在資料足夠時繪製的同類別 AUC 圖</li>
+        <li>CPU 與 GPU 功能測試已通過，正式效能等訓練後再實測</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-20T00:25+08:00">2026-11-20 00:25</time>
+      <ul>
+        <li>以 CPU 和 55,000 張 MNIST train split 圖計算 covariance，最大特徵值 Λ 約為 20.4401</li>
+        <li>用現有 DDPM 排程找 ᾱ<sub>t</sub>Λ 首次達到 1 的反向步數，得到 <code>t=385</code></li>
+        <li>逐類別 covariance 參考範圍為 <code>t=381–417</code>，壞圖何時可預測要等同類別 AUC 實測</li>
+        <li>ChatGPT Library 上傳先暫停</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-20T00:06+08:00">2026-11-20 00:06</time>
+      <ul>
+        <li>已核對固定的 MNIST train 與 validation 切分，兩者沒有重疊</li>
+        <li>分類器新增 <code>--validation-only</code>，以 CPU 合成資料驗證會略過 test set</li>
+        <li>「快速上手」加入單元 2 的 LeNet-5 指令，正式訓練等你開始</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-19T23:50+08:00">2026-11-19 23:50</time>
+      <ul>
+        <li>核對 <code>branche_astral</code> 的 <code>decrepat.ipynb</code>，記下 CFG sweep 的用途及 FID／IS 的輸入與累積問題</li>
+        <li>3.4 的 probe 適合作監督式基準，3.5 的 Hal 可改用當前步以前的估計來測試早期預測</li>
+        <li>研究備忘錄列出替代方法、validation 流程和同類別 AUC 的比較方式</li>
+        <li>HTML 已存入 <code>docs/mnist_scoring_review.html</code>，ChatGPT Library 上傳待處理</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-19T23:20+08:00">2026-11-19 23:20</time>
+      <ul>
+        <li>Codex 已讀取交接紀錄和評分決定，並確認 <code>max-branch</code> 已包含 <code>origin/master</code> 的最新 commit</li>
+        <li>學習單元 1 從 Q1 開始，先用自己的話解釋評分器怎麼判定 MNIST 的完成圖</li>
+        <li>補充 probe 的參照角色，以及 Hal 窗口長度只能用 validation set 調整</li>
+        <li>正式訓練尚未開始，預定在單元 2 由你執行</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <time datetime="2026-11-18T19:53+08:00">2026-11-18 19:53</time>
+      <ul>
+        <li>工作方式改成「先懂，再做」：先講解，你回答確認問題，再動手</li>
+        <li>總覽新增「你現在在哪裡」，標出目前在第 ② 步</li>
+        <li>「論文」分頁最上方新增學習單元 1：3.4、3.5 的評分機制怎麼用在 MNIST</li>
+        <li>單元 1 用四個問題對照兩篇論文和我們的做法，並附 4 題確認問題</li>
+        <li>正式訓練改在單元 2 由你自己執行</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-11-18T19:46+08:00">2026-11-18 19:46</time>
       <ul>
@@ -381,7 +955,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
         <tbody>
           <tr><td>x̂₀</td><td>模型在第 t 步預測的最終乾淨圖（Tweedie 估計）</td></tr>
           <tr><td>condition strength</td><td>有條件和無條件預測的差距，需要訓練時做 condition dropout</td></tr>
-          <tr><td>cloning ceiling</td><td>從同一個 x<sub>t</sub> 複製多份、用新雜訊跑完，壞圖比例估出 P(bad | x<sub>t</sub>)，是任何預測方法的上限</td></tr>
+          <tr><td>cloning ceiling</td><td>從同一個 x<sub>t</sub> 複製多份、用新雜訊跑完。壞圖比例估計 P(bad | x<sub>t</sub>, t, c)，可用來參照最佳預測表現。續跑次數少時，這個估計容易波動。</td></tr>
           <tr><td>speciation time</td><td>反向過程中軌跡選定類別的時間（Biroli et al., 2024）</td></tr>
           <tr><td>mode interpolation</td><td>在相鄰 mode 之間插值，生成分布外的樣本（Aithal et al., 2024）</td></tr>
           <tr><td>within-condition AUC</td><td>只在同一類別的 seed 之間比較，避免類別本身的難易撐高分數</td></tr>
@@ -401,6 +975,16 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     </ul>
     <div class="copy"><span class="label">PowerShell：在專案根目錄執行 smoke test</span><pre id="copy-smoke">. .\env.ps1
 python -m scripts.smoke_test</pre><button class="btn" type="button" data-copy="copy-smoke">複製</button></div>
+    <div class="copy"><span class="label">單元 2：先訓練 LeNet-5，只讀 validation accuracy</span><pre id="copy-judge-validation">. .\env.ps1
+python -m scripts.train_classifier --name lenet5 --epochs 5 --validation-only</pre><button class="btn" type="button" data-copy="copy-judge-validation">複製</button></div>
+    <p class="small muted">每個 epoch 結束時，PowerShell 會即時顯示平均 loss 和 <code>val_acc</code>。跑完後可用支援 Python Notebook 的編輯器打開<a href="../notebooks/lenet5_training.ipynb"> LeNet-5 Notebook</a>，讀取 <code>results/classifiers/lenet5_seed0.json</code> 並畫圖。模型會存到 <code>checkpoints/lenet5_seed0.pt</code>。</p>
+    <h3>分類器與 DDPM 訓練後的首輪驗證</h3>
+    <p>以下是檔名範例，請換成實際的 checkpoint。預設每個數字生成 8 張，先看認錯數字的情況。</p>
+    <div class="copy"><span class="label">PowerShell：讀取 checkpoint 並生成驗證樣本</span><pre id="copy-mnist-validation">. .\env.ps1
+python -m scripts.mnist_validation --judge checkpoints/lenet5_seed0.pt --ddpm checkpoints/ddpm_base64_steps30000_seed0.pt</pre><button class="btn" type="button" data-copy="copy-mnist-validation">複製</button></div>
+    <p>結果在 <code>results/mnist_validation/</code>。先看 <code>blind_audit.png</code>，按 ID 寫下你辨認的數字或「看不清」，之後再對照分類器。<code>summary.json</code> 會列出每類的好圖與壞圖數量。若有類別同時具備兩種結果，程式會繪製同類別 AUC 曲線，並標出可用的類別數。</p>
+    <p>要在一個步數加做 cloning，可在指令後加 <code>--clone-step 380 --clones 8</code>。每類最多取 4 個原始狀態。<code>summary.json</code> 的 <code>cloning</code> 會將 clone 壞圖比例和各訊號分別在相同樣本上比較。</p>
+    <p>要比較 logistic probe，用相同 checkpoint 另跑一批加上 <code>--split probe-train</code> 的樣本，省略 cloning 選項。然後用 <code>python -m scripts.mnist_probe --train 擬合資料夾 --validation 驗證資料夾</code>。程式用擬合資料學習，再輸出 validation 的同類別 AUC。</p>
   </section>
 </article>
 
@@ -409,6 +993,82 @@ python -m scripts.smoke_test</pre><button class="btn" type="button" data-copy="c
   <section>
     <h1>論文</h1>
     <p class="lede">計劃書引用的六篇論文。紫色區塊是論文報告的數字，附出處；我們自己的實驗數字不會放在這裡。</p>
+  </section>
+
+  <section>
+    <span class="tag run">進行中</span>
+    <h2>學習單元 1：3.4、3.5 的評分機制怎麼用在 MNIST</h2>
+    <div class="box">
+      <b>讀完後，你應該能用自己的話說出</b>
+      <ul>
+        <li>任何評分機制都要回答的四個問題</li>
+        <li>3.4（Guo et al.）和 3.5（Aithal et al.）各自怎麼回答這四個問題</li>
+        <li>我們換掉了什麼、保留了什麼，以及原因</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h3>先看全貌：「早期預測」在預測什麼</h3>
+    <div class="flow">
+      <div class="node"><b>x<sub>T</sub></b><span>純雜訊</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node here"><b>第 t 步</b><span>x<sub>t</sub>、x̂₀、中間層特徵</span><span>預測器只能看這裡</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>x<sub>0</sub></b><span>完成的圖</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>評分器</b><span>給出「答案」</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node"><b>分數／壞圖標籤</b><span>預測的目標</span></div>
+    </div>
+    <p>「早期預測」就是只看第 t 步的東西，猜最後評分器會給什麼答案。t 越大（越早），越難猜。我們要畫的「可預測度曲線」，就是每個 t 能猜得多準。</p>
+  </section>
+
+  <section>
+    <h3>任何評分機制都要回答四個問題</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>問題</th><th>3.4 Guo et al.（Probe-Select）</th><th>3.5 Aithal et al.（Hal）</th><th>我們（MNIST）</th></tr></thead>
+        <tbody>
+          <tr><td>① 評什麼</td><td>同一條 prompt、不同 seed 生成的圖</td><td>生成的樣本有沒有落在資料分布外（hallucination）</td><td>同一個類別 c、不同 seed 生成的數字</td></tr>
+          <tr><td>② 答案從哪來（評分器）</td><td>8 個預訓練的外部評分器，例如讀取圖和文字 prompt 的 ImageReward</td><td>用資料本身的已知結構判斷，例如樣本落在兩個 mode 之間、同一形狀出現兩次；Hands 用人工標註</td><td>自己訓練的分類器（LeNet-5、ResNet-18）。分數是 p(c | x)；壞圖是判成別的類別，或 p(c | x) 低於門檻 τ</td></tr>
+          <tr><td>③ 早期預測器</td><td>監督式 probe：讀中間層特徵，需要大量帶分數的軌跡來訓練，學評分器分數的排序</td><td>免訓練：Hal(x) 是 x̂₀ 在一段步數內的變異數（Eq. 4）。晃得越厲害，越可能是壞圖</td><td>主角是三個免訓練訊號（Hal、condition strength、perturbation sensitivity），加上「分類器直接評早期的 x̂₀」。參照組是簡單的 per-step probe（監督式），上限是 cloning ceiling</td></tr>
+          <tr><td>④ 怎麼算預測得好</td><td>Spearman：預測分數和真實分數的排名有多一致。選 seed：5 條只把最好的 1 條跑完（Table 2），看分數提高多少、省多少計算</td><td>設一個門檻：壞圖擋掉多少（removal），好圖保留多少（retention）</td><td>對每個 t，在同一類別內算 AUC 和 Spearman，畫成可預測度曲線。另外算 removal／retention 和 5 選 1，並附 oracle（全部跑完再挑）當對照</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">論文細節見下方兩張論文卡片和 <code>reading_notes.md</code>；設計決定記在 <code>DECISIONS.md</code>（2026-11-18）。</p>
+  </section>
+
+  <section>
+    <h3>我們改了三件事</h3>
+    <div class="steps">
+      <div class="step"><span class="muted"><b>改動 1</b></span><div><div class="t">評分器：ImageReward 等 → 分類器</div><div class="d">ImageReward 可以評估圖像是否符合文字 prompt。MNIST 的條件是一個數字類別，因此用真實 MNIST 訓練獨立的分類器，評估生成圖符合指定類別的程度。</div></div></div>
+      <div class="step"><span class="muted"><b>改動 2</b></span><div><div class="t">評估範圍：全部混在一起 → 同一類別內</div><div class="d">混在一起算時，預測器只要知道「8 比 1 難畫」就能拿高分，卻分不出同一類別的不同 seed。我們的題目問的是 seed。3.4 沒寫清楚它是怎麼算的，這是我們對它的主要批評。</div></div></div>
+      <div class="step"><span class="muted"><b>改動 3</b></span><div><div class="t">Hal 的窗口：事後窗口 → 到第 t 步為止，掃過所有 t</div><div class="d">3.5 的 MNIST 設定要先有完成的圖，再重新加雜訊計算，這不算「早期」。作者也承認窗口要手動挑。我們改成只用到第 t 步為止的資訊，並把原設定重現一次當對照。</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>確認問題</h3>
+    <p>先不要展開答案。在 chat 用自己的話回答，一兩句就好，我會逐題回饋。</p>
+    <div class="qa">
+      <details><summary>Q1　以 ImageReward 為例，為什麼 MNIST 要換評分器？我們用什麼取代？兩者在回答什麼共同的問題？</summary><div><p>ImageReward 接收圖像和文字 prompt。MNIST 的圖是 28×28 手寫數字，條件是指定類別 c。我們用獨立的 MNIST 分類器給完成圖 x₀ 打分，取 p(c | x₀)。兩者都可以評估生成圖是否符合指定條件。</p></div></details>
+      <details><summary>Q2　3.4 的 probe 和 3.5 的 Hal(x) 都能用來評分，最大的分別是什麼？為什麼這個分別對我們的題目重要？</summary><div><p>probe 用最終分數做監督訓練。Hal 直接量度模型預測的 x̂₀ 在一段步數內的變動，免訓練。專題以免訓練的內部訊號為主，並以 probe 作為監督式參照，檢驗中間層特徵能否學出可用的預測。</p></div></details>
+      <details><summary>Q3　為什麼要在同一個類別內算 AUC 和 Spearman，而不是 10 類混在一起算？</summary><div><p>混在一起算時，類別本身的難易度會撐高分數：預測器只要知道「8 比較難」就能排得不錯，卻分不出同一類別裡哪個 seed 會壞。我們要回答的是「固定條件、只換 seed」的情況。</p></div></details>
+      <details><summary>Q4　3.5 在 MNIST 用的窗口是事後算的。為什麼我們的主要結果不能照抄？我們怎麼改？</summary><div><p>事後窗口要先有完成的圖，再重新加雜訊。早期預測只能用反向去噪已走過的步數，所以每個 t 的窗口在當前步結束。掃過各個 t 可以畫出曲線，窗口長度若要調整，只用 validation set。論文原設定會重現一次作為對照。</p></div></details>
+    </div>
+  </section>
+
+  <section>
+    <h3>你自己做</h3>
+    <div class="steps">
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">回答 Q1–Q4</div><div class="d">在 chat 用自己的話回答，先不要看答案。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">找出 Hal 的公式</div><div class="d">打開 <code>paper/3.5.pdf</code> 找 Eq. 4，自己把 Hal(x) 寫一次，標出窗口的兩端和「逐維平均」在哪裡。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">對照程式</div><div class="d">打開 <code>src/signals.py</code> 的 <code>hal_variance</code>（第 5–15 行），指出哪一行是「變異數」，哪一行是「逐維平均」。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">找出 3.4 的基準方法</div><div class="d">打開 <code>paper/3.4.pdf</code> 找 §8.5，看它怎麼把早期的 x̂₀ 直接交給評分器。這就是我們的 <code>judge_x0</code> 訊號。</div></div></div>
+    </div>
+    <p class="small muted">下一個單元：訓練評分器。由你自己執行分類器的訓練指令、讀 validation accuracy，並理解門檻 τ 為什麼只能用 validation set 決定。</p>
   </section>
 
   <section class="paper">

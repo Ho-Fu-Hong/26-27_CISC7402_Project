@@ -40,6 +40,77 @@ Writes `results/smoke/summary.json` and `results/smoke/samples.png`. The smoke t
 deliberately undertrained models; its numbers only show that the pipeline runs and how long
 each part takes.
 
+## LeNet-5 training progress
+
+```powershell
+. .\env.ps1
+python -m scripts.train_classifier --name lenet5 --epochs 5 --validation-only
+```
+
+PowerShell shows mean training loss and validation accuracy after every epoch. After the run,
+open [the LeNet-5 notebook](notebooks/lenet5_training.ipynb) with a Python notebook kernel
+that has Matplotlib. The notebook plots the epoch history from
+`results/classifiers/lenet5_seed0.json`. This command evaluates the validation split.
+
+## First MNIST validation run
+
+After training the judge and the DDPM, pass the actual checkpoint paths. For example:
+
+```powershell
+. .\env.ps1
+python -m scripts.mnist_validation --judge checkpoints/lenet5_seed0.pt --ddpm checkpoints/ddpm_base64_steps30000_seed0.pt
+```
+
+To use the proposal run's shared weights, place its `judge.pt`, `ddpm.pt`, and matching
+`protocol.json` in `checkpoints/proposal/`. The runner uses the proposal's fixed linear
+beta schedule and reads the number of timesteps and model width from the protocol.
+
+```powershell
+. .\env.ps1
+python -m scripts.mnist_validation --judge checkpoints/proposal/judge.pt --ddpm checkpoints/proposal/ddpm.pt --proposal-protocol checkpoints/proposal/protocol.json
+```
+
+The pilot uses a fixed validation seed and one batch of eight samples per digit. It starts with
+wrong-digit labels. Add `--tau` only to try a confidence cutoff on generated validation samples.
+Reuse the same DDPM, device and batch size when comparing judge classifiers. Use
+`--judge-name resnet18` with a ResNet-18 checkpoint. CUDA runs use deterministic
+arithmetic with the fixed pilot seeds on the same software and hardware.
+
+Each run creates a separate local directory in `results/mnist_validation/`:
+
+- `summary.json` records the inputs, seeds, class counts and per-step within-class metrics. A
+  missing AUC appears as `null` when no digit has both good and bad scored samples.
+- `within_class_auc.png` shows early checkpoints with usable within-class AUC. It marks the
+  covariance reference when the checkpoint uses the matching DDPM schedule and shows how many
+  digits contribute to the plotted points.
+- `blind_audit.png` presents up to 40 images with IDs only. Label the visible digit or mark the
+  image illegible before looking at the judge labels.
+- `samples.npz` stores images, final judge scores, per-step scores and bottleneck features.
+  ID `A001` corresponds to the first entry of `audit_indices`, a row index into the sample arrays.
+
+For a cloning check, add `--clone-step 380 --clones 8` to the validation command.
+Pick a recorded positive DDPM step. The pilot repeats up to four original states per digit
+with fresh noise and reports the fraction that fail. The original completion supplies the label.
+Find the clone counts in `samples.npz` and the paired AUC comparisons in `summary.json` under
+`cloning`. Each pair uses the same eligible originals. A finite number of repeats gives a
+sampled reference whose precision depends on the number of repeats.
+
+### Per-step logistic probe
+
+Reuse the generated validation run and generate a separate fitting archive with the same DDPM
+and judge checkpoints. Add `--split probe-train` to the sampling command and leave out cloning
+options. For example, given run folders named `probe_train` and `pilot`:
+
+```powershell
+python -m scripts.mnist_probe --train results/mnist_validation/probe_train --validation results/mnist_validation/pilot
+```
+
+The fitting and validation modes use separate configured seed ranges. The probe applies the
+validation run's failure rule to both sets. It fits a logistic model and a feature scaler on
+the fitting archive at each recorded step, then reports scores on the validation rows only.
+The report includes matched AUC comparisons with the existing signals and any saved cloning
+reference. Steps with a single fitting outcome have no probe score.
+
 ## Conventions
 
 - Time uses the DDPM index: larger `t` means more noise.

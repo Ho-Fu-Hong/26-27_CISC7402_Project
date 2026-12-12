@@ -1,0 +1,29 @@
+{
+  "work_dir": "quality_improvement/bird_sampling",
+  "baseline_dir": "quality_improvement/models/plus15000",
+  "baseline_sha256": "e10947e70bd6711ebbe721fcbdac534955795b1cf3ec701a075314bcfb225e39",
+  "airbench_sha256": "402f59e693e330a02cdc6f8df030bea70624d19135d748f7809eba3673538486",
+  "training_seed": 1,
+  "selection_priority": "bird",
+  "variants": [
+    {"name": "current_cfg55", "additional_updates": 0, "cfg_scale": 5.5, "noise_scale": 1.0},
+    {"name": "current_cfg75", "additional_updates": 0, "cfg_scale": 7.5, "noise_scale": 1.0},
+    {"name": "current_cfg55_noise110", "additional_updates": 0, "cfg_scale": 5.5, "noise_scale": 1.1}
+  ],
+  "validation_seed_start": 765000,
+  "validation_samples_per_class": 12,
+  "visual_samples_per_class": 8,
+  "review_seed_start": 761000,
+  "review_samples_per_class": 10,
+  "smoke_seed_start": 766000,
+  "review_order_seed": 767000,
+  "review_packet_order_seed": 767100,
+  "bootstrap_seed": 764000,
+  "bootstrap_resamples": 10000,
+  "primary_reverse_steps": {"truck": 120, "bird": 190},
+  "sampling_batch_size": 18,
+  "hal_window": 10,
+  "reverse_step_interval": 10,
+  "classes": ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"],
+  "requested_classes": ["bird", "horse", "truck"]
+}

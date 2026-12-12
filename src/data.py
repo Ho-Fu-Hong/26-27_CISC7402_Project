@@ -29,10 +29,12 @@ def make_split(force: bool = False) -> dict:
     return split
 
 
-def get_subsets():
+def get_subsets(*, include_test: bool = True):
+    """Return the fixed train and validation subsets and optionally load the test set."""
     split = make_split()
     full = load_mnist(train=True)
-    return Subset(full, split["train"]), Subset(full, split["val"]), load_mnist(train=False)
+    test = load_mnist(train=False) if include_test else None
+    return Subset(full, split["train"]), Subset(full, split["val"]), test
 
 
 def loader(dataset, batch_size: int, shuffle: bool, seed: int = SEED, num_workers: int = 0):

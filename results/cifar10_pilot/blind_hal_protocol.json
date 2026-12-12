@@ -1,0 +1,12 @@
+{
+  "checkpoint_sha256": "4ae1de0c3a91818b44ce1f14d0b98ed509d1305d66315614166a8ccf0dd97e73",
+  "cfg_scale": 4.0,
+  "hal_window": 10,
+  "reverse_step_interval": 10,
+  "validation_seed_start": 749000,
+  "smoke_seed_start": 750000,
+  "samples_per_class": 10,
+  "sampling_batch_size": 20,
+  "review_order_seed": 749100,
+  "classes": ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"]
+}

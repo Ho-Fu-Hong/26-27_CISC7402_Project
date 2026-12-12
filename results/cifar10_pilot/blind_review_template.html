@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIFAR-10 image review</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 36rem; margin: 1.5rem auto; padding: 0 1rem; line-height: 1.45; }
+    h1 { margin-bottom: 0.35rem; font-size: 1.6rem; }
+    p { margin: 0.6rem 0; }
+    #progress { font-variant-numeric: tabular-nums; }
+    figure { margin: 1rem 0; text-align: center; }
+    #image { width: min(100%, 240px); height: auto; image-rendering: pixelated; }
+    #choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); gap: 0.4rem; }
+    button, select { font: inherit; padding: 0.45rem 0.6rem; }
+    button { border: 1px solid GrayText; border-radius: 0.35rem; cursor: pointer; }
+    button:disabled { cursor: default; }
+    button[aria-pressed="true"] { background: Highlight; color: HighlightText; }
+    #choices button:last-child { grid-column: 1 / -1; }
+    nav { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+    #export { margin-left: auto; }
+  </style>
+</head>
+<body>
+  <h1>CIFAR-10 image review</h1>
+  <p>Review the images independently. Pick the class you can identify clearly. Choose <strong>Unrecognizable</strong> if there is no clear single class or you would have to guess.</p>
+  <label>Reviewer
+    <select id="reviewer">
+      <option value="">Select your role</option>
+      <option value="A">Reviewer A</option>
+      <option value="B">Reviewer B</option>
+    </select>
+  </label>
+  <p id="progress" role="status"></p>
+  <figure>
+    <img id="image" width="32" height="32" alt="Image to classify">
+    <figcaption id="image-id"></figcaption>
+  </figure>
+  <div id="choices" role="group" aria-label="Image class"></div>
+  <nav aria-label="Review controls">
+    <button id="back" type="button">Back</button>
+    <button id="next" type="button">Next</button>
+    <button id="export" type="button">Download ratings</button>
+  </nav>
+  <p id="storage-status" role="status"></p>
+  <script id="packet" type="application/json">__PACKET__</script>
+  <script>
+    const packet = JSON.parse(document.getElementById('packet').textContent);
+    const byId = (id) => document.getElementById(id);
+    const reviewer = byId('reviewer');
+    const choices = byId('choices');
+    const sessions = {};
+    let index = 0;
+    let ratings = {};
+
+    function render() {
+      const item = packet.images[index];
+      const done = Object.keys(ratings).length;
+      byId('image').src = 'data:image/png;base64,' + item.png;
+      byId('image-id').textContent = 'Image ' + item.id;
+      byId('progress').textContent = `Image ${index + 1} of ${packet.images.length} · ${done} rated`;
+      for (const button of choices.children) {
+        button.disabled = !reviewer.value;
+        button.setAttribute('aria-pressed', String(button.value === ratings[item.id]));
+      }
+      byId('back').disabled = index === 0;
+      byId('next').disabled = index === packet.images.length - 1;
+      byId('export').disabled = !reviewer.value || done !== packet.images.length;
+    }
+
+    function storageKey() {
+      return `image-review-${packet.packet_id}-${reviewer.value}`;
+    }
+
+    reviewer.addEventListener('change', () => {
+      ratings = sessions[reviewer.value] || {};
+      if (reviewer.value) {
+        try {
+          const saved = localStorage.getItem(storageKey());
+          if (saved) ratings = JSON.parse(saved);
+        } catch {
+          byId('storage-status').textContent = 'Progress will stay in this tab until it is closed or reloaded.';
+        }
+        sessions[reviewer.value] = ratings;
+      }
+      const unrated = packet.images.findIndex((item) => !(item.id in ratings));
+      index = unrated === -1 ? 0 : unrated;
+      render();
+    });
+
+    for (const label of packet.labels) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.value = label;
+      button.textContent = label[0].toUpperCase() + label.slice(1);
+      button.addEventListener('click', () => {
+        ratings[packet.images[index].id] = label;
+        try {
+          localStorage.setItem(storageKey(), JSON.stringify(ratings));
+        } catch {
+          byId('storage-status').textContent = 'Progress will stay in this tab until it is closed or reloaded.';
+        }
+        if (index + 1 < packet.images.length) index++;
+        render();
+      });
+      choices.append(button);
+    }
+
+    byId('back').addEventListener('click', () => { index--; render(); });
+    byId('next').addEventListener('click', () => { index++; render(); });
+    byId('export').addEventListener('click', () => {
+      const data = { packet_id: packet.packet_id, reviewer: reviewer.value, ratings };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `cifar10-review-${reviewer.value}.json`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    render();
+  </script>
+</body>
+</html>

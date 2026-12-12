@@ -11,14 +11,18 @@ RESULTS_DIR = ROOT / "results"
 GPU_LOCK = RESULTS_DIR / "GPU.lock"
 
 SEED = 0
+VALIDATION_SEED = SEED + 1_000
+PROBE_TRAIN_SEED = SEED + 2_000
 NUM_CLASSES = 10
+VALIDATION_CLONE_SEED = VALIDATION_SEED + 2 * NUM_CLASSES + 1
 NULL_CLASS = NUM_CLASSES  # label used for the unconditional branch
 VAL_SIZE = 5000
 
 
 @dataclass
 class DiffusionConfig:
-    # T = 500 and a linear schedule follow the MNIST setup of Aithal et al. (2024), Appendix A.3.
+    # Appendix A.3 of the mode interpolation paper specifies T = 500 for MNIST.
+    # The linear beta schedule is a project setting.
     timesteps: int = 500
     beta_start: float = 1e-4
     beta_end: float = 0.02

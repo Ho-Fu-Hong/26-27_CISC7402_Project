@@ -1,0 +1,20 @@
+{
+  "dataset": "CIFAR-10",
+  "release": "original Python archive",
+  "archive_md5": "c58f30108f718f92721af3b95e74349a",
+  "ddpm_train": {
+    "split": "official train",
+    "count": 50000
+  },
+  "airbench96": {
+    "split": "official train",
+    "train_indices": [0, 45000],
+    "validation_indices": [45000, 50000],
+    "index_bounds": "start inclusive, stop exclusive",
+    "training_seed": 0
+  },
+  "official_test": {
+    "count": 10000,
+    "used_in_pilot": false
+  }
+}
