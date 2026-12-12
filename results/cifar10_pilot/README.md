@@ -408,3 +408,38 @@ For a retrospective diagnosis, rerun the best interval on all 32 seeds from the 
 On this archived validation batch, the clear bird count rose from 18/32 to 25/32, with seven improving pairs and zero regressions. Airbench96 class matches rose from 31/32 to 32/32. These baseline examples came from a previously reviewed validation batch. The follow-up comparison on 32 previously unused seeds `790000–790031` fixes the one interval before generation and requires at least four net additional and at least 24 clear birds. Reproduce the same two-arm sampling, blinds, and scoring workflow with `quality_protocol_edm_bird_interval_confirm.json`.
 
 On those fresh seeds, clear bird counts were 24/32 for the baseline and 25/32 for the interval. Two pairs improved, one regressed, and the other 29 had the same visual outcome. Airbench96 matched 32/32 for each. The net gain of one missed the fixed four-image criterion. The larger archival gain did not repeat, so retain the current sampler and human review packet. Both fresh comparisons used one AI visual reviewer. The three analyses retain their raw ratings, source-seed keys, Airbench96 outputs, and summaries in their configured output directories.
+
+### AI review before the human bird comparison
+
+The [AI-only protocol](quality_protocol_bird_ai_first.json) supplements the [human plan](bird_human_plan.md). The old packet already has frozen AI labels. Keep all 32 fresh seed pairs `805000–805031` from the same two pipelines as in the human comparison. The improvement under study is the switch from the local CFG-5.5 sampler to the frozen conditional NVIDIA 40-step sampler. No weight updates or candidate search. Descriptively report clear birds, changes in both directions and net gain. No decision about human confirmation uses the AI result.
+
+Shuffle 16 masking images among the 64 new images for one visual AI review. Use the first four horse and four truck targets per arm in ascending seed order from the earlier three-class validation. No selection by quality. Only the anonymous numbered sheets are viewed before recording all 80 answers. Choose any of the ten classes when clear, otherwise use `unrecognizable`. The reviewer knows the experimental design. Never reveal the mapping, earlier scores or predictions during rating. Save all answers, hash the order and labels, then run Airbench96 on the 64 new PNGs only. Never include masking examples in the paired result.
+
+Run in PowerShell from the project root, with the cached source at `30f3988` and the pinned EDM checkout. Each GPU runner takes the shared lock. Use fresh output paths only.
+
+```powershell
+. .\env.ps1
+$env:CISC7402_CIFAR_PILOT_ROOT = (Get-Location).Path
+$protocol = 'quality_protocol_bird_ai_first.json'
+$work = 'results/cifar10_pilot/quality_improvement/bird_ai_first'
+Copy-Item -LiteralPath results/cifar10_pilot/blind_hal.py -Destination .cache/cifar10-30f3988/blind_hal.py
+function New-AiBirdCohort([ValidateSet('smoke','validation')] [string]$Phase) {
+    if (Test-Path results/GPU.lock) { throw 'GPU busy.' }
+    python -u -m results.cifar10_pilot.sample_edm_reference $Phase --protocol $protocol
+    if ($LASTEXITCODE) { throw 'EDM failed.' }
+    Push-Location .cache/cifar10-30f3988
+    try {
+        python -u -m sample_quality $Phase --protocol $protocol --variant local_cfg55
+        if ($LASTEXITCODE) { throw 'DDPM failed.' }
+    } finally { Pop-Location }
+    $extra = @()
+    if ($Phase -eq 'smoke') { $extra += '--smoke' }
+    python -m results.cifar10_pilot.bird_review prepare --protocol $protocol @extra
+    if ($LASTEXITCODE) { throw 'Packet failed.' }
+}
+New-AiBirdCohort smoke
+python -m results.cifar10_pilot.airbench_predict "$work/mixed_smoke" --checkpoint checkpoints/cifar10_airbench96_upstream_seed0.pt --source upstream-local
+if ($LASTEXITCODE) { throw 'Smoke inference failed.' }
+```
+
+The eight-pair smoke cohort used `804000–804007`. EDM, local DDPM with a replay, and Airbench96 recorded 12.45, 10.78 and 1.09 seconds inside their GPU stages. Peak PyTorch reservations were 408, 56 and 46 MiB. The initial shell invocation split the smoke argument into characters. The corrected array above packaged the same 16 PNGs. All source bytes matched, all 32 displayed crops including masks matched nearest-neighbor enlargement, local replay matched with Hal off, and the lock was released. The smoke cohort contributes no ratings.

@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import re
+import time
 from pathlib import Path
 
 import numpy as np
@@ -55,11 +56,12 @@ def main():
         if training["smoke"] or training["checkpoint_sha256"] != checkpoint_hash or args.outputs != "logits":
             raise ValueError("The upstream source requires its verified formal checkpoint and logits output.")
     packet_id, ids, pixels = load_packet(args.packet_dir)
-    if not torch.cuda.is_available():
-        raise RuntimeError("The Airbench96 export requires CUDA for its FP16 inference.")
-
     with gpu_lock("Airbench96 blind RGB inference"), torch.inference_mode():
+        if not torch.cuda.is_available():
+            raise RuntimeError("The Airbench96 export requires CUDA for its FP16 inference.")
+        started = time.perf_counter()
         info = run_info()
+        info["cuda_free_start_mib"] = torch.cuda.mem_get_info()[0] // 2**20
         model = torch.jit.load(str(args.checkpoint), map_location="cuda").eval()
         batches = []
         for batch in pixels.split(32):
@@ -74,6 +76,10 @@ def main():
                 scores = scores.softmax(dim=1)
             batches.append(scores.cpu())
         confidence, top = torch.cat(batches).max(1)
+        info["cuda_peak_allocated_mib"] = round(torch.cuda.max_memory_allocated() / 2**20, 2)
+        info["cuda_peak_reserved_mib"] = round(torch.cuda.max_memory_reserved() / 2**20, 2)
+        info["cuda_free_end_mib"] = torch.cuda.mem_get_info()[0] // 2**20
+        info["elapsed_seconds"] = round(time.perf_counter() - started, 2)
 
     rows = [{"packet_id": packet_id, "image_id": image_id, "predicted_class": CIFAR10_CLASSES[index],
              "top1_confidence": value} for image_id, index, value in zip(ids, top.tolist(), confidence.tolist())]

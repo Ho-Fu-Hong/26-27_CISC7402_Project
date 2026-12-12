@@ -235,7 +235,8 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認鳥圖人評方案，暫不續訓</div><div class="d">先看現有 20 對。兩人都選 bird 才算成功，分歧保留在分母。若 12/13 18:00 前 NVIDIA 至少 12／20、淨增至少 3 張，且兩位各自都沒退步，才做 smoke test 和新 32 對確認。新批須至少 20／32、淨增至少 4 張，兩位各自都沒退步。<a href="../results/cifar10_pilot/bird_human_plan.md">實驗設計與指令</a>。</div></div></div>
+      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">AI 先做獨立盲評</div><div class="d">8 對 smoke test 通過。另取 32 對新樣本比較兩個固定生成流程，AI 先評，不會影響人評門檻。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">人評通過後才跑確認批</div><div class="d">先看現有 20 對。兩人都選 bird 才算成功，分歧保留在分母。若 12/13 18:00 前 NVIDIA 至少 12／20、淨增至少 3 張，且兩位各自都沒退步，才做 smoke test 和新 32 對確認。新批須至少 20／32、淨增至少 4 張，兩位各自都沒退步。<a href="../results/cifar10_pilot/bird_human_plan.md">實驗設計與指令</a>。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">12/14 18:00 前結束實驗</div><div class="d">若首輪人評未齊或未達標，停止新增鳥圖。時間允許才以固定 MNIST 權重和新 seeds 檢查第 201 步預警。Airbench96 的類別與信心另報，不能代替人評。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">兩人各自盲審 40 張鳥圖</div><div class="d">用同一份<a href="../results/cifar10_pilot/quality_improvement/edm_bird_review/mixed/review.html">鳥圖盲審 HTML</a>，你選 Reviewer A，隊友選 Reviewer B。只選看得清楚的類別，拿不準就選 Unrecognizable。全部評完後按 Download ratings，交回兩份 JSON 再揭盲。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">把 MNIST 復現結果寫入期末報告</div><div class="d">本機和隊友的 Hal 都在第 201 步達標，當步 AUC 都約 0.629。若時間允許，再用本機權重換生成 seeds，檢查預警表現是否穩定。<a href="../results/mnist_reproduction/seed33/hal_reproduction.png">Hal 對照圖</a>。</div></div></div>
@@ -308,6 +309,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-12T22:33+08:00">2026-12-12 22:33</time>
+      <ul>
+        <li>採用固定兩組權重的方案，先以獨立批次做 AI 盲評，再由兩人各自評分。</li>
+        <li>8 對 smoke 圖片與來源一致，16 張額外遮蔽圖只用於打亂 AI 看到的類別。</li>
+        <li>三個 GPU 階段完成，最高 PyTorch 預留記憶體為 408 MiB。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-12T21:52+08:00">2026-12-12 21:52</time>
       <ul>

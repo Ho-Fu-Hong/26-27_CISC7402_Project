@@ -109,12 +109,13 @@ def prepare(root, result_root, out, protocol_name, protocol, smoke):
     if cfg.image_channels != 3 or len(classes) != 10 or batch_size % class_count or not steps or steps[0] < window:
         raise ValueError("The protocol requires complete class cycles, an RGB model, and full Hal windows.")
 
-    if not torch.cuda.is_available():
-        raise RuntimeError("This pilot requires CUDA in the project environment.")
     utils.GPU_LOCK = root / "results" / "GPU.lock"
     started = time.perf_counter()
     images, scores = [], []
     with utils.gpu_lock("CIFAR-10 RGB Hal blind review"):
+        if not torch.cuda.is_available():
+            raise RuntimeError("This pilot requires CUDA in the project environment.")
+        free_start = torch.cuda.mem_get_info()[0] // 2**20
         device = torch.device("cuda")
         model.to(device).eval()
         diffusion = Diffusion(cfg, device)
@@ -134,6 +135,10 @@ def prepare(root, result_root, out, protocol_name, protocol, smoke):
                     raise RuntimeError("Recording Hal changed the final RGB samples under the same seeds.")
             print(f"Sampled {start + len(batch)}/{len(seeds)} RGB images", flush=True)
         torch.cuda.synchronize()
+        info["cuda_free_start_mib"] = free_start
+        info["cuda_peak_allocated_mib"] = round(torch.cuda.max_memory_allocated() / 2**20, 2)
+        info["cuda_peak_reserved_mib"] = round(torch.cuda.max_memory_reserved() / 2**20, 2)
+        info["cuda_free_end_mib"] = torch.cuda.mem_get_info()[0] // 2**20
 
     rgb = np.concatenate(images)
     hal = np.concatenate(scores)

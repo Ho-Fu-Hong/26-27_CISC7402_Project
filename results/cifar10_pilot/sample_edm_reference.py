@@ -157,15 +157,15 @@ def main():
     if hal_steps and (sorted(set(hal_steps)) != hal_steps or hal_window < 2
                       or hal_steps[0] < hal_window or hal_steps[-1] > sampler_settings["num_steps"]):
         raise ValueError("Hal requires ordered unique checkpoints with a full denoising window.")
-    if not torch.cuda.is_available():
-        raise RuntimeError("The reference image comparison requires CUDA.")
-
     device = torch.device("cuda")
     checkpoint_file = "edm-cifar10-32x32-cond-vp.pkl"
     guide_record = {}
     with gpu_lock("NVIDIA EDM CIFAR-10 blind quality reference"), torch.inference_mode():
+        if not torch.cuda.is_available():
+            raise RuntimeError("The reference image comparison requires CUDA.")
         started = time.perf_counter()
         info = run_info()
+        info["cuda_free_start_mib"] = torch.cuda.mem_get_info()[0] // 2**20
         model = load_denoiser(checkpoint_file, settings["checkpoint_sha256"], len(classes), device)
         if guidance_scale > 1:
             guide_record = settings["unconditional_checkpoint"]
@@ -198,6 +198,9 @@ def main():
             batches.append(((draw.clamp(-1, 1) + 1) / 2).float().permute(0, 2, 3, 1).cpu().numpy())
             print(f"{name}: sampled {start + len(batch_seeds)}/{len(seeds)} RGB images.", flush=True)
         torch.cuda.synchronize()
+        info["cuda_peak_allocated_mib"] = round(torch.cuda.max_memory_allocated() / 2**20, 2)
+        info["cuda_peak_reserved_mib"] = round(torch.cuda.max_memory_reserved() / 2**20, 2)
+        info["cuda_free_end_mib"] = torch.cuda.mem_get_info()[0] // 2**20
 
     rgb = np.concatenate(batches)
     if rgb.shape != (len(seeds), 32, 32, 3):

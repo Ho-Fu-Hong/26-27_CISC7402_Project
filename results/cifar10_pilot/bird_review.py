@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -27,7 +28,7 @@ def as_rgb(pixels):
     return np.rint(pixels.permute(0, 2, 3, 1).numpy() * 255).astype(np.uint8)
 
 
-def prepare(work, protocol, smoke):
+def prepare(work, protocol, smoke, protocol_name=None):
     if smoke:
         sources = [work / "smoke", work / "edm_smoke"]
         first = protocol["smoke_seed_start"]
@@ -46,9 +47,10 @@ def prepare(work, protocol, smoke):
         run = read_json(source / "run.json")
         key = read_json(source / "private_key.json")
         rows = key["rows"]
-        if (key["packet_id"] != packet or set(ids) != {row["id"] for row in rows}
+        if (key["packet_id"] != packet or sorted(ids) != sorted(row["id"] for row in rows)
                 or run["checkpoint_sha256"] != checksum or run["protocol"]["name"] != arm
-                or [row["seed"] for row in rows] != seeds or any(row["requested"] != BIRD for row in rows)):
+                or run["sample_seeds"] != seeds or [row["seed"] for row in rows] != seeds
+                or any(row["requested"] != BIRD for row in rows)):
             raise ValueError(f"The source packet differs from the fixed bird protocol: {arm}.")
         by_id = dict(zip(ids, pixels.permute(0, 2, 3, 1).numpy()))
         images.extend(by_id[row["id"]] for row in rows)
@@ -66,24 +68,62 @@ def prepare(work, protocol, smoke):
     (out / "review.html").write_text(html, encoding="utf-8")
     write_json(out / "private_key.json", key)
     write_json(out / "run.json", {"packet_id": key["packet_id"], "sample_count": len(images),
-                                 "paired_seeds": seeds, "source_packets": source_packets, "protocol": PROTOCOL})
-    _, _, shuffled = load_packet(out)
+                                 "paired_seeds": seeds, "source_packets": source_packets,
+                                 "protocol": protocol_name or PROTOCOL})
+    _, ids, shuffled = load_packet(out)
+    original = dict(zip((row["id"] for row in key["rows"]), images))
+    if not np.array_equal(shuffled.permute(0, 2, 3, 1).numpy(), np.stack([original[i] for i in ids])):
+        raise ValueError("Mixed packet changed the source pixels.")
     sheets = out / "visual"
     sheets.mkdir()
-    write_contact_sheets(sheets, as_rgb(shuffled))
+    if "ai_mask" in protocol:
+        masked_sheets(sheets, ids, shuffled, protocol["ai_mask"])
+    else:
+        write_contact_sheets(sheets, as_rgb(shuffled))
     print(f"Prepared a shuffled blind review for {len(images)} images from {len(seeds)} seed pairs.")
+
+
+def masked_sheets(sheets, ids, shuffled, mask):
+    """Mix fixed archival examples into the AI display only. Keep the matched cohort intact."""
+    items = [({"id": i, "cohort": "paired"}, rgb) for i, rgb in zip(ids, as_rgb(shuffled))]
+    count = mask["first_per_class_per_arm"]
+    for arm in (BASELINE, CANDIDATE):
+        source = PILOT / mask["source"] / arm
+        packet, source_ids, pixels = load_packet(source)
+        key = read_json(source / "private_key.json")
+        if packet != key["packet_id"] or sorted(source_ids) != sorted(r["id"] for r in key["rows"]):
+            raise ValueError("Invalid archival packet.")
+        by_id = dict(zip(source_ids, as_rgb(pixels)))
+        for label in mask["classes"]:
+            rows = sorted((r for r in key["rows"] if r["requested"] == label), key=lambda r: r["seed"])
+            if label == BIRD or len(rows) < count:
+                raise ValueError("Missing or invalid masking class.")
+            for row in rows[:count]:
+                items.append(({"id": row["id"], "cohort": "mask", "packet_id": packet}, by_id[row["id"]]))
+    random.Random(mask["shuffle_seed"]).shuffle(items)
+    write_json(sheets / "private_order.json", [row for row, _ in items])
+    write_contact_sheets(sheets, [rgb for _, rgb in items])
 
 
 def record_ai(out):
     packet, ids, _ = load_packet(out)
     labels = json.load(sys.stdin)
     allowed = read_json(out / "private_key.json")["labels"]
-    if not isinstance(labels, list) or len(labels) != len(ids) or any(label not in allowed for label in labels):
+    order_path = out / "visual/private_order.json"
+    order = read_json(order_path) if order_path.exists() else [{"id": i, "cohort": "paired"} for i in ids]
+    if (not isinstance(labels, list) or len(labels) != len(order) or any(label not in allowed for label in labels)
+            or sorted(r["id"] for r in order if r["cohort"] == "paired") != sorted(ids)):
         raise ValueError("Enter one valid visual rating for each sheet image in display order.")
-    with (out / "ai_review.json").open("x", encoding="utf-8") as stream:
-        json.dump({"packet_id": packet, "reviewer": "AI", "ratings": dict(zip(ids, labels))}, stream, indent=2)
+    ratings = {r["id"]: label for r, label in zip(order, labels) if r["cohort"] == "paired"}
+    review = {"packet_id": packet, "reviewer": "AI", "ratings": ratings}
+    if order_path.exists():
+        review.update(sheet_ratings=labels, order_sha256=hashlib.sha256(order_path.read_bytes()).hexdigest())
+    path = out / "ai_review.json"
+    with path.open("x", encoding="utf-8") as stream:
+        json.dump(review, stream, indent=2)
         stream.write("\n")
-    print(f"Saved {len(labels)} independent AI visual ratings.")
+    (out / "ai_review.sha256").write_text(hashlib.sha256(path.read_bytes()).hexdigest() + "\n", encoding="ascii")
+    print(f"Froze {len(labels)} visual ratings covering {len(ratings)} paired images.")
 
 
 def compare(out, protocol, human_paths):
@@ -91,6 +131,11 @@ def compare(out, protocol, human_paths):
     key = read_json(out / "private_key.json")
     ai_path = out / "ai_review.json"
     ai = read_json(ai_path)
+    if "ai_mask" in protocol:
+        order_path = out / "visual/private_order.json"
+        if (ai.get("order_sha256") != hashlib.sha256(order_path.read_bytes()).hexdigest()
+                or (out / "ai_review.sha256").read_text().strip() != hashlib.sha256(ai_path.read_bytes()).hexdigest()):
+            raise ValueError("The AI review or the presentation order changed after the freeze.")
     if (ai["reviewer"] != "AI" or ai["packet_id"] != packet or key["packet_id"] != packet
             or set(ai["ratings"]) != set(ids) or not set(ai["ratings"].values()).issubset(key["labels"])):
         raise ValueError("The frozen visual review does not match the mixed blind packet.")
@@ -135,27 +180,38 @@ def compare(out, protocol, human_paths):
     summary["paired_changes"] = {}
     for name in classifiers:
         paired_results = [(baseline[seed][name] == BIRD, candidate[seed][name] == BIRD) for seed in expected]
-        summary["paired_changes"][name] = {"gains": paired_results.count((False, True)),
-                                            "losses": paired_results.count((True, False))}
+        summary["paired_changes"][name] = paired_counts(paired_results)
+    if human_paths:
+        summary["paired_changes"]["both_clear_bird"] = paired_counts([
+            tuple(arm[s]["A"] == arm[s]["B"] == BIRD for arm in (baseline, candidate)) for s in expected
+        ])
     stem = "review_comparison" if human_paths else "internal_comparison"
     write_json(out / f"{stem}.json", summary)
     write_csv(out / f"{stem}.csv", [row for paired in by_arm.values() for row in paired.values()])
     print(f"Saved {stem} for {len(expected)} seed pairs.")
 
 
+def paired_counts(pairs):
+    gains, losses = pairs.count((False, True)), pairs.count((True, False))
+    return {"gains": gains, "losses": losses, "net": gains - losses,
+            "both_success": pairs.count((True, True)), "both_failure": pairs.count((False, False)),
+            "unchanged": len(pairs) - gains - losses, "rate_difference": (gains - losses) / len(pairs)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("prepare", "record-ai", "compare"))
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--protocol", default=PROTOCOL)
     parser.add_argument("--human", type=Path, nargs=2, metavar=("REVIEW_A", "REVIEW_B"))
     args = parser.parse_args()
     if args.human and args.phase != "compare":
         parser.error("--human requires the compare phase.")
-    protocol = read_json(PILOT / PROTOCOL)
+    protocol = read_json(PILOT / args.protocol)
     work = PILOT / protocol["work_dir"]
     out = work / ("mixed_smoke" if args.smoke else "mixed")
     if args.phase == "prepare":
-        prepare(work, protocol, args.smoke)
+        prepare(work, protocol, args.smoke, args.protocol)
     elif args.phase == "record-ai":
         record_ai(out)
     else:

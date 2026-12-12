@@ -71,8 +71,10 @@ Last updated: 2026-12-12
 
 - Designed the next bird-only human comparison in `results/cifar10_pilot/bird_human_plan.md` with a separate proposed confirmation JSON. Verified the two generator files and local Airbench96 against their SHA-256 records. All 40 embedded PNGs in packet `9024f8065564b56b` matched the source bytes and both arms covered seeds 773000 through 773019. No training, sampling or GPU checks were run for this design.
 
+- Approved the frozen pipeline comparison with a separate AI review first. Passed the eight-pair CUDA smoke, including PNG, masked display, classifier and lock checks. See `results/cifar10_pilot/quality_protocol_bird_ai_first.json` and the pilot README.
+
 ## In progress
-- The proposed human protocol awaits approval and both independent exports. Keep the old packet for validation only. The same-seed comparison measures two complete pipelines. Individual and joint human recognition must be reported separately from AI and Airbench96.
+- The AI-only cohort uses separate seeds and 16 archival masking images. Both human exports are pending. Keep the old packet for human validation only. The same-seed comparison measures two complete pipelines. Individual and joint human recognition must be reported separately from AI and Airbench96.
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
 - Rechecked branch trees, Releases, Actions artifacts, and the local workspace on November 29. The trained MNIST checkpoints remain unavailable through those sources. The local `checkpoints/proposal/protocol.json` records the seed-33 run from `f8e801d` and matches the loader's 500-step, base-32 schedule.
 - The December 7 check found no trained checkpoint files in the remote branch trees or the local `checkpoints/` directory. The workspace contains the proposal LaTeX sources. A final-report draft was not found.
@@ -89,7 +91,7 @@ Last updated: 2026-12-12
 
 ## Next
 - Draft the main report now from the completed 2D Gaussian and teammate MNIST evidence. Keep the warning criteria and schedules specific to each setting. Add a CIFAR-10 appendix only if the different AUC class coverage is documented.
-- After approval, check both exports by December 13 at 18:00 Macau time. Advance only on the proposed joint and individual gates. Run smoke before any fresh 32-pair confirmation. If validation is incomplete or misses the gate, reserve remaining compute for the fixed-weight MNIST seed check if time permits. Freeze experiments by December 14 at 18:00 for the December 15 23:59 deadline.
+- Check both exports by December 13 at 18:00 Macau time. Advance only on the frozen joint and individual gates. Run smoke before any fresh 32-pair confirmation. If validation is incomplete or misses the gate, reserve remaining compute for the fixed-weight MNIST seed check if time permits. Freeze experiments by December 14 at 18:00 for the December 15 23:59 deadline.
 - Use the completed seed-33 reproduction in the final report. If time permits, reuse the local checkpoints and evaluate new generation seeds to check whether the Hal warning remains stable. Keep the original checkpoint grid and onset rule when comparing warning steps. Report per-digit wrong-digit counts, eligible classes, and within-digit Hal AUC with the new seed and model provenance.
 - Before the December 15 submission, record team contributions and AI use. Include any fresh MNIST results only once verified, and describe pending replication as a limitation if it remains incomplete.
 - Prepare the later local commits for a separate validation PR. Get approval before pushing or opening it.

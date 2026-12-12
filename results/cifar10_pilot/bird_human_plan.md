@@ -1,6 +1,6 @@
 # Bird recognition before the report deadline
 
-**Design only, 2026-12-12 (Macau).** Await approval before any run, including smoke. The proposed [settings](quality_protocol_bird_human_confirm.json) require no training, downloads or new packages. They do not authorize execution. The decision gates below are new practical criteria set before seeing either human export. They do not change any earlier result.
+**Approved on 2026-12-12 (Macau), with AI review first.** Run a separate [AI validation](quality_protocol_bird_ai_first.json) before collecting human exports. The original [human settings](quality_protocol_bird_human_confirm.json) remain frozen. The additional run cannot select a model, replace either reviewer, open the confirmation gate, or consume the confirmation seeds. No training, downloads or new packages are needed.
 
 ## Decision and evidence
 
@@ -40,7 +40,7 @@ These floors ask for roughly three in five images recognized jointly and a paire
 4. Join Airbench by packet and blind image ID after human freeze. Report each top-1 class and confidence, per-arm bird hits and mean top-1 confidence, and hits without joint human recognition. Top-1 confidence need not be the bird probability. No threshold, ranking, filtering, tie-breaking or replacement of a missing reviewer. Keep existing AI labels separate. No new AI review is required.
 5. No CIFAR Hal claim here. For any later exploratory Hal study require at least 10 agreed bird and 10 jointly unrecognizable examples **within each fixed pipeline and bird cohort** before computing that endpoint. Exclude disagreements and named other classes for that separate analysis. For wrong-class Hal require at least 10 agreed bird and 10 agreed same non-bird labels instead. These are minimum support checks, not precision guarantees. Lock a causal window and checkpoint on separate validation trajectories per sampler before fresh confirmation. Never transfer DDPM steps to EDM or pool arms. This packet has no matching EDM Hal archive.
 
-## Local runbook after approval
+## Local runbook for human review
 
 Use PowerShell at the project root. Keep a command transcript, Git revision, protocol hash, checkpoints, ordered seeds, timings, peak memory, output sizes, PNGs, blind keys, frozen reviews, sidecars and paired tables under the respective `results/` run folders. Never overwrite an existing packet. The proposed JSON is input to the samplers. They do **not** enforce the human gates. Record the validation decision before running the next block.
 
@@ -58,7 +58,7 @@ python -m results.cifar10_pilot.bird_review compare --human "$old/cifar10-review
 if ($LASTEXITCODE) { throw 'Check human exports.' }
 ```
 
-The original `compare` reports gains and losses per reviewer and joint totals per arm. Compute **joint paired** changes separately. The following CPU calculation uses the raw exports in either mixed directory. Save its output with the decision. Run it on the old packet first, then on the new packet only after both new exports are frozen.
+The updated `compare` reports changes per reviewer and under `both_clear_bird` for joint success. The following independent CPU calculation uses the raw exports in either mixed directory. Save its output with the decision. Run it on the old packet first, then on the new packet only after both new exports are frozen.
 
 ```powershell
 $score = @'
@@ -89,7 +89,7 @@ python -c $score $old 773000 20
 if ($LASTEXITCODE) { throw 'Invalid paired validation.' }
 ```
 
-**Stop here until the human validation gate passes.** Recheck all planned seeds against other local runs and reserved protocols. Use the cached `30f3988` source and matching pilot runners as in the [original paired review](README.md#bird-only-paired-human-review). The legacy phase named `validation` writes both source arms in the layout expected by `bird_review.prepare`. In the **new directory only**, it is the single held-out confirmation, never a selection batch. The original `bird_review` CLI hard-codes the old protocol and requires an AI export for `compare`. Call its packaging function with the new protocol and use the independent calculation above.
+**Stop here until the human validation gate passes.** Recheck all planned seeds against other local runs and reserved protocols. Use the cached `30f3988` source and matching pilot runners as in the [original paired review](README.md#bird-only-paired-human-review). The legacy phase named `validation` writes both source arms in the layout expected by `bird_review.prepare`. In the **human confirmation directory only**, it is the single held-out confirmation, never a selection batch. The `bird_review` CLI now accepts a protocol override but requires an AI export for `compare`. Use the independent calculation above for human-only packets.
 
 ```powershell
 $env:CISC7402_CIFAR_PILOT_ROOT = (Get-Location).Path
