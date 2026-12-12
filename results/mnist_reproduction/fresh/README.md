@@ -2,6 +2,10 @@
 
 The follow-up varies only generation randomness. Both [seed-33 weights](../README.md) stay fixed throughout. No training or real MNIST test images are used. The endpoint is LeNet-5 disagreement with the requested digit on the unquantized, clamped final sample. This is a classifier proxy for failure.
 
+![Fresh MNIST warning, paired risk reduction and score direction](fresh_mnist.png)
+
+[Vector figure](fresh_mnist.svg). Each cohort contains 1,000 trajectories. Panel A displays macro AUROC and marks the first of two qualifying checkpoints. Panel B shows the paired difference in wrong-digit percentages at a matched budget. Panel C compares the two signs of the same RMS feature at step 201. The plot command also writes a local vector PDF for LaTeX.
+
 ## 1. Replication across generation seeds
 
 The fresh sample contains 237 wrong digits in 3,000 images. Every cohort supports above-chance ranking at the prespecified step 201 by its individual pointwise interval. The exact warning time varies. None of these cohorts first crosses at 201.
@@ -30,6 +34,18 @@ Each pair contains consecutive seeds within the same cohort and requested digit.
 For a **secondary comparison**, average over both possible random choices per pair. This gives 118.5 expected errors (7.90%) and a 1.17 percentage point reduction (95% paired interval 0.23 to 2.10). This expectation removes random choice noise. It is separate from the 107 observed baseline failures. Only 213 pairs had one correct and one wrong candidate. Hal chose correctly in 124 of them. Both candidates failed in 12 pairs, the oracle error count.
 
 The offline replay charges each policy 2 × 201 + 299 = 701 conditional denoiser evaluations per output. A single unselected path costs 500. Finishing both for an oracle costs 1,000. Actual archive generation completed both paths and measured RMS at 21 steps on each, totaling 1,042 per pair including null predictions. These budgets count per-sample evaluations, with no measured speedup claim. See [all decisions](selection_pairs.csv), [per-digit results](selection_digits.csv) and [intervals](selection.json).
+
+## 3. Condition strength as a risk score
+
+The proposal treated a weak condition signal as evidence of risk. The earlier seed-33 runs motivated the opposite hypothesis. After an independent [validation decision](validation_gate.json), all three new cohorts supported the **positive association** at step 201. Larger RMS differences between conditional and null predictions tended to accompany later errors within the same requested digit. We never varied guidance strength, so this association does not establish a causal effect.
+
+| Cohort | Original −RMS AUROC | New +RMS AUROC (pointwise 95% interval) | +RMS onset → confirmation | +RMS minus Hal (paired 95% interval) |
+| --- | ---: | ---: | ---: | ---: |
+| A | 0.3789 | 0.6211 (0.5560, 0.6799) | 176 → 201 | −0.0010 (−0.0713, 0.0688) |
+| B | 0.3556 | 0.6444 (0.5833, 0.6998) | 176 → 201 | +0.0479 (−0.0340, 0.1260) |
+| C | 0.3940 | 0.6060 (0.5484, 0.6597) | 250 → 275 | +0.0334 (−0.0320, 0.1034) |
+
+The original direction never met the onset rule. Reversing the same ranking complements its AUROC, including half credit for ties. The two signs represent one feature. All step-201 paired intervals against Hal include zero, so superiority remains unestablished. RMS requires an extra null prediction at each measured checkpoint. The selection experiment used Hal alone. See [step-201 RMS](strength.csv), [digit support](condition_digits.csv), [onsets](condition.json), [grid](condition_grid.csv) and [paired estimates](paired_auc.csv).
 
 ## Frozen design
 
@@ -63,6 +79,11 @@ python -u scripts/mnist_fresh.py sample B
 python -u scripts/mnist_fresh.py sample C
 python scripts/mnist_fresh_report.py hal
 python -m scripts.mnist_pair_selection
+python scripts/mnist_fresh_report.py condition
+python scripts/plot_mnist_fresh.py
+python -m unittest discover -s tests -v
 ```
+
+All 24 tests passed. The [output checks](../../../tests/test_mnist_fresh_outputs.py) independently compare all wrong/correct score pairs at 201, recompute onset from the lower bounds and verify every random and Hal choice using only tracked tables. The generation and bootstrap scripts use the pinned source snapshot. The figure and output checks can run without that snapshot.
 
 The initial snapshot integrity check stopped before sampling due to Windows line endings. Normalizing CRLF for the Git blob check resolved this. The [smoke run](smoke_run.json) took 4.98 seconds for 20 paths and 14.18 seconds including comparison to the original full observer. Images, class predictions, target probabilities, IDs, all Hal values and every recorded RMS value matched exactly. The compressed archive used 44,381 bytes. Linear smoke projections per 1,000 trajectories were about 249 seconds and 2.22 MB, within the planned 30 minutes and 1 GiB. These are estimates. The optional [regression check](regression.json) needs the original local parent archives and reproduces the archived onset, AUROC and simultaneous width.

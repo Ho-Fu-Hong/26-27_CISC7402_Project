@@ -85,8 +85,9 @@ Last updated: 2026-12-13
 
 - Replayed the [matched Hal policy](../results/mnist_reproduction/fresh/selection.json) on 1,500 disjoint pairs at step 201. Hal had 101 errors versus 107 for seeded random, with 51 gains and 45 losses. The primary risk reduction was 0.40 percentage points (95% paired interval −0.87 to 1.67). The secondary contrast against exact uniform expectation was 1.17 points (0.23 to 2.10). Both policies cost 701 simulated conditional evaluations per retained sample.
 
+- Verified the positive condition-strength hypothesis in all three fresh cohorts. At step 201 the original negative RMS score yielded 0.3789, 0.3556 and 0.3940 AUROC. Positive RMS yielded 0.6211, 0.6444 and 0.6060. All paired differences from Hal included zero in their pointwise 95% intervals. The [figure](../results/mnist_reproduction/fresh/fresh_mnist.png) and [reproduction commands](../results/mnist_reproduction/fresh/README.md) cover all three questions. All 24 tests passed, including direct checks from the tracked tables.
+
 ## In progress
-- Evaluate both signs of the condition signal on the frozen A, B and C archives.
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
@@ -106,7 +107,7 @@ Last updated: 2026-12-13
 - Start the main report with the 2D Gaussian results and both seed-33 MNIST executions. Compare warning times by outcome, report matched uncertainty and distinguish the pooled covariance reference from trajectory commitment. The Gaussian scripts and evidence still need a reviewed integration path. Do not push or open a PR without approval.
 - Join the two ten-class exports to packet `fbdf3a881f3f1156` and compare individual and joint recognition, paired changes, real controls and Airbench96. For the separate bird comparison, retain the original December 13 at 18:00 Macau decision deadline. Keep the bird-only confirmation closed unless both exports pass its gates. Freeze experiments by December 14 at 18:00 for the December 15 23:59 deadline.
 - Keep the fixed step 201 separate from data-dependent warning times and distinguish generation randomness from variability across trained models.
-- Before the December 15 submission, record team contributions and AI use. Include any fresh MNIST results only once verified, and describe pending replication as a limitation if it remains incomplete.
+- Use the fresh MNIST figure to distinguish risk prediction from policy utility. State that the sign reversal was motivated by older results and validated separately. Record team contributions and AI use before the December 15 submission.
 - Prepare the later local commits for a separate validation PR. Get approval before pushing or opening it.
 - Before any confirmed LeNet-5 training, verify best-validation checkpoint selection on a smoke run. Train with `--validation-only`, monitor epoch metrics in PowerShell, and plot them in the notebook.
 - Run a small pilot with fresh generated validation seeds and the verified checkpoints. Start with wrong-digit labels, review the blind audit sheet, and check failure counts and within-digit AUC for the training-free signals. Use only validation samples to assess any confidence cutoff. Compare the curves with the fixed training-covariance reference when the noise schedule matches.

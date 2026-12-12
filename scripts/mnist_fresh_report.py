@@ -123,8 +123,39 @@ def hal_report():
     write_tables("hal", summary, digits, grid)
 
 
+def condition_report():
+    from src.proposal_report import bootstrap_grid
+
+    gate_result = read(OUT / "validation_gate.json")
+    methods = {"weak_condition": -1}
+    if gate_result["test_positive_rms"]:
+        methods["strong_condition"] = 1
+    hal = read(OUT / "hal.json")
+    summary, digits, grid, paired, values = {}, [], [], [], []
+    for name in TEST:
+        data, y, bad = held_out(name)
+        summary[name] = {}
+        strength = data["strength"]
+        values.extend(zip([name] * len(y), data["seeds"], y, strength[:, J]))
+        hal_step = data["hal"][:, STEP - 1]
+        shared = np.stack([hal_step, strength[:, J]], axis=-1)
+        runs = bootstrap_grid(shared[:, None], y, bad, [0], P["bootstrap"])[:, 0, :]
+        np.testing.assert_allclose(runs[0, 0], hal[name]["auc_201"])
+        for method, sign in methods.items():
+            row, counts, rows, boot = summarize(sign * strength, y, bad, method)
+            summary[name][method] = row
+            digits.extend([[name, method, *c] for c in counts])
+            grid.extend([[name, method, *r] for r in rows])
+            np.testing.assert_allclose(boot[:, J], runs[:, 1] if sign == 1 else 1 - runs[:, 1])
+            diff = boot[:, J] - runs[:, 0]
+            paired.append([name, method, STEP, diff[0], *interval(diff[1:])])
+    write_csv(OUT / "strength.csv", "cohort seed digit rms_201", values)
+    write_csv(OUT / "paired_auc.csv", "cohort method step auc_minus_hal point_low point_high", paired)
+    write_tables("condition", summary, digits, grid)
+
+
 if __name__ == "__main__":
-    actions = {"regression": regression, "gate": gate, "hal": hal_report}
+    actions = {"regression": regression, "gate": gate, "hal": hal_report, "condition": condition_report}
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("analysis", choices=actions)
     args = parser.parse_args()
