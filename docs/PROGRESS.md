@@ -125,6 +125,8 @@ Last updated: 2026-12-13
 
 - Completed [96,000 independent continuations](../results/mnist_continuations/README.md) of 2,000 new parents. LeNet same-prefix disagreement decreased by 7.30 points from 115 to 279 (95% interval 6.56–8.11). Split-half rank correlations rose from 0.335 to 0.728. Six tests passed, including explicit enumeration of sibling pairs from the saved labels. The GPU lock was released.
 
+- Prepared [report-ready empirical findings](RESULTS.md), refreshed the evidence index, verified 109 local links across seven Markdown files and passed all 56 CPU tests. The personal guide's report tab is unchanged. PR #5 targets `max-branch` and remains a draft for review. No further GPU jobs are running.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.
@@ -134,24 +136,17 @@ Last updated: 2026-12-13
 - The base-64 follow-up blind form is ready at `results/cifar10_pilot/blind_hal_seed751000/review.html`. Both independent label exports are pending. The follow-up measures recognizability and class support before allocating a larger batch.
 - The first independent review of the 90-image packet is saved. The similar impression from the second reviewer was reported without a second export. The color work has shifted to improving recognizability before collecting another pair of human reviews.
 - The project owner informally recognized about 60% of the mixed bird packet. Treat the report as an informal impression pending the two image-level exports.
-- Reviewed complementary directions for MNIST. ResNet-18 can serve as a second judge on matched samples. A small MLP probe can test whether nonlinear predictions improve on the existing logistic probe.
 - Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending.
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
-- Start the main report with the 2D Gaussian results and both seed-33 MNIST executions. Compare warning times by outcome, report matched uncertainty and distinguish the pooled covariance reference from trajectory commitment. The Gaussian scripts and evidence still need a reviewed integration path. Do not push or open a PR without approval.
+- Review draft PR #5 into `max-branch` and use the [results summary](RESULTS.md) to draft the report. Prioritize the Gaussian timing distinction, matched MNIST risk rankings, continuation uncertainty and the prospective retention result.
 - Join the two ten-class exports to packet `fbdf3a881f3f1156` and compare individual and joint recognition, paired changes, real controls and Airbench96. For the separate bird comparison, retain the original December 13 at 18:00 Macau decision deadline. Keep the bird-only confirmation closed unless both exports pass its gates. Freeze experiments by December 14 at 18:00 for the December 15 23:59 deadline.
 - Keep the fixed step 201 separate from data-dependent warning times and distinguish generation randomness from variability across trained models.
 - Use the fresh MNIST figure to distinguish risk prediction from policy utility. State that the sign reversal was motivated by older results and validated separately. Record team contributions and AI use before the December 15 submission.
 - The validation, probe, cloning and LeNet-5 visualization tools are now on `max-branch`. Review the remaining changes relative to `master` before proposing team integration. Obtain approval for that separate PR and any merge.
-- Before any confirmed LeNet-5 training, verify best-validation checkpoint selection on a smoke run. Train with `--validation-only`, monitor epoch metrics in PowerShell, and plot them in the notebook.
-- Run a small pilot with fresh generated validation seeds and the verified checkpoints. Start with wrong-digit labels, review the blind audit sheet, and check failure counts and within-digit AUC for the training-free signals. Use only validation samples to assess any confidence cutoff. Compare the curves with the fixed training-covariance reference when the noise schedule matches.
 - Start with Q1 on the final-image judge, then give feedback on the remaining answers before the project owner works through the Hal equation and implementation.
-- Use the optional cloning check near the covariance reference on generated validation trajectories. Revisit the number of continuations if the estimated ranking is unstable.
-- Generate a separate `--split probe-train` archive and run the logistic probe against the validation archive using the frozen validation label rule.
-- Reproduce the post-hoc MNIST Hal setting of Aithal et al. as a sanity check.
-- Review the Gaussian chart with the project owner. If needed for the theory section, measure per-trajectory commitment times separately from the analytic per-step posterior fraction.
-- Consider the small MLP probe comparison once trained MNIST trajectories are available.
+- Describe the final-image Hal diagnostic as a local implementation. Exact reproduction of an external numerical result remains outside the completed checks.
 
 ## Notes
 - The seed-33 reproduction checkpoints are available on `master` through PR #3. The MNIST covariance reference describes the data and schedule. MNIST smoke-test outputs verify that the pipeline runs.

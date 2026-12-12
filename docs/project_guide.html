@@ -207,11 +207,11 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="arrow" aria-hidden="true">→</div>
       <div class="node"><b>② 定義「壞圖」和評分方式</b><span>MNIST 以 wrong-digit 為主</span><span class="tag ok">完成</span></div>
       <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><b>③ 訓練評分器和 DDPM</b><span>MNIST seed 33 權重已核對</span><span class="tag ok">完成</span></div>
+      <div class="node"><b>③ 訓練評分器和 DDPM</b><span>三個 DDPM、兩個判讀模型</span><span class="tag ok">完成</span></div>
       <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><b>④ 生成並記錄訊號</b><span>另有 1,000 張驗證、3,000 張新評估樣本</span><span class="tag ok">完成</span></div>
+      <div class="node"><b>④ 生成並記錄訊號</b><span>9,000 張跨模型評估，另有 96,000 次續跑</span><span class="tag ok">完成</span></div>
       <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><b>⑤ 可預測度曲線與上限</b><span>Hal 舊批第 201 步，新批第 176 至 250 步</span><span class="tag ok">完成</span></div>
+      <div class="node"><b>⑤ 預警與選圖</b><span>第 279 步以 RMS 選圖，錯字率降低 3.05 個百分點</span><span class="tag ok">完成</span></div>
       <div class="arrow" aria-hidden="true">→</div>
       <div class="node here"><b>⑥ 簡報與報告</b><span>簡報已完成，整理期末證據</span><span class="tag run">進行中</span></div>
     </div>
@@ -235,24 +235,9 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">同一狀態能否走向不同結果？</div><div class="d"><a href="../results/mnist_continuations/continuations.png">96,000 次續跑</a>顯示，LeNet 判定兩次續跑一對一錯的機率由第 115 步的 14.91% 降至第 279 步的 7.60%。</div></div></div>
-      <div class="step"><span><span class="tag doing">進行中</span></span><div><div class="t">續跑實驗通過試跑</div><div class="d">100 條原始路徑均與不量測時完全一致，正在處理獨立正式批。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">逐數字檢查選圖的代價</div><div class="d">30 個模型與數字組合均少了錯字，但組內平均像素平方距離的相對變化為 −3.13%。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">相同預算下的選圖通過確認</div><div class="d"><a href="../results/mnist_equal_budget/comparison.png">每張保留圖 781 次預測</a>，第 279 步選較低 RMS，LeNet 錯字率由隨機期望 9.13% 降至 6.08%。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">分類器分歧時，圖像常難判讀</div><div class="d"><a href="../results/mnist_visual_audit/README.md">AI 遮蔽判讀</a>遇到兩個分類器只有一個答對的 60 張圖，當中 30 張無法清楚辨認。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">AI 判讀已封存</div><div class="d">六頁圖片均以數字或無法辨認記錄，尚未開啟對照表。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">加入 MNIST 遮蔽判讀</div><div class="d">在相同模型的樣本中，分開抽取兩個分類器一致、分歧和筆畫分裂的案例，混入 30 張真實驗證圖。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">確認批已封存所有選擇</div><div class="d">每個策略各有 7,500 個決定，來自三個模型共用的 2,500 組 seed 配對。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">固定 MNIST 後續雜訊實驗</div><div class="d">從同一狀態獨立續跑，檢查第 115、201、279 步之後還有多少結果會因隨機性而改變。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">四種選圖方法採相同預算</div><div class="d">每張成品都分配 781 次預測。<a href="../results/mnist_equal_budget/selected.json">獨立驗證</a>選出第 279 步採較低 RMS 的方法，再用全新 seeds 確認。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">生成模型如何辨認錯字</div><div class="d"><a href="../results/mnist_robustness/ranking.png">同一時間點比較</a>顯示，在第 201 步，重加雜訊後只查指定數字的預測誤差比扣除最佳替代數字的誤差更有預測力。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">小批樣本的預警時間波動較大</div><div class="d">在同一批 3,000 張內，固定每 1,000 張重算一次。這是事後敏感度分析，不能當作新的獨立實驗。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">重訓後仍能預警，判讀方式會影響時間</div><div class="d"><a href="../results/mnist_robustness/README.md">每個生成模型 3,000 張</a>，Hal 對 LeNet-5 錯字的首次達標均為第 151 步，對 ResNet-18 均為第 126 步。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">獨立訓練樣本已備妥</div><div class="d">三個生成模型各保留 2,000 張專供 probe 訓練。額外的候選數字比較不使用分類器來計分。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">配對評估與監督式 probe 檢查</div><div class="d">以獨立訓練樣本試跑統計程式，未使用正式評估樣本。另固定第 201 和 300 步的候選數字比較。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">重訓兩個 DDPM，加入第二個判讀模型</div><div class="d"><a href="../results/mnist_robustness/README.md">跨模型驗證</a>保留原本的 seed 33，另外訓練 seed 43 和 53。ResNet-18 的 validation 準確率為 98.96%。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D 軌跡何時穩定？</div><div class="d"><a href="../results/gmm_pilot/commitment/paths.png">軌跡圖</a>顯示半數路徑第 43 步曾越線，第 52 步才維持在最後一側。第 48 步是整體理論參考。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">固定跨模型驗證與軌跡判定規則</div><div class="d">新 DDPM 和 ResNet-18 的訓練檢查通過。2D 實驗沿用 0.90 的信心門檻，區分首次越線和其後持續穩定。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">期末報告的實驗材料已整理</div><div class="d">從<a href="RESULTS.md">英文實驗摘要</a>可查看四個研究問題、主要圖表、各項限制和原始紀錄。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">審閱 PR #5</div><div class="d">目標是 <code>max-branch</code>，尚未合併。先看<a href="RESULTS.md">實驗結論與限制</a>及<a href="../results/mnist_equal_budget/comparison.png">相同預算的選圖比較</a>。</div></div></div>
+      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">報告須區分預警和實際選圖</div><div class="d">第 201 步 Hal 能排序錯字風險，最初的隨機對照仍無定論。新實驗鎖定第 279 步的 RMS，使用獨立確認批和相同的 781 次預測預算。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">條件訊號的方向</div><div class="d">看<a href="../results/mnist_reproduction/fresh/fresh_mnist.png">三項結果圖</a>右欄。正向 RMS 三批均能預警，負向均未達標。這是另經驗證的新假設，不能推論加強引導會造成錯字，也未證明勝過 Hal。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">同等算力選圖</div><div class="d">第 201 步以較低 Hal 選圖，對比固定隨機選擇，1,500 對淨少 6 張錯字。<a href="../results/mnist_reproduction/fresh/selection.json">主要比較的信賴區間</a>跨過零，仍不能斷言選圖可靠。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">對照中期簡報第 14 頁</div><div class="d">已核對兩次 MNIST 的三種失敗及五種方法，見<a href="../results/mnist_reproduction/report_gap_audit.md">主線缺口與結果對照表</a>。先前兩輪使用相同生成 seeds，另列本輪的獨立樣本。</div></div></div>
@@ -309,14 +294,20 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">單一去噪步的 cloning 程式</div><div class="d">從同一個狀態用新雜訊續跑，在相同原始樣本上和各訊號比較同類別 AUC。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">Per-step logistic probe 程式</div><div class="d">各步用一批生成樣本擬合，另一批評估，並在相同樣本上比較訊號與 cloning。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">正式比較訊號、probe 與 cloning</div><div class="d">已完成 2,000 條生成軌跡與 35,200 次 cloning 續跑。錯數字的 Hal、perturbation sensitivity 和 probe 達標步數與隊友一致。Cloning 本機第 100 步達標，隊友為第 50 步。<a href="../results/mnist_reproduction/seed33/wrong_digit.png">完整 AUC 圖</a> · <a href="../results/mnist_reproduction/seed33/training_progress.png">訓練進度圖</a>。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">期末報告（12/15）</div><div class="d">目前專案資料夾有計劃書 LaTeX 檔，未見期末報告初稿。可先整理已核對的 2D 和 MNIST 結果。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D 軌跡何時穩定？</div><div class="d"><a href="../results/gmm_pilot/commitment/paths.png">軌跡圖</a>顯示半數路徑第 43 步曾越線，第 52 步才維持在最後一側。第 48 步是整體理論參考。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">重訓後仍能預警，判讀方式會影響時間</div><div class="d"><a href="../results/mnist_robustness/README.md">每個生成模型 3,000 張</a>，Hal 對 LeNet-5 錯字的首次達標均為第 151 步，對 ResNet-18 均為第 126 步。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">分類器分歧時，圖像常難判讀</div><div class="d"><a href="../results/mnist_visual_audit/README.md">AI 遮蔽判讀</a>遇到兩個分類器只有一個答對的 60 張圖，當中 30 張無法清楚辨認。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">同一狀態能否走向不同結果？</div><div class="d"><a href="../results/mnist_continuations/continuations.png">96,000 次續跑</a>顯示，LeNet 判定兩次續跑一對一錯的機率由第 115 步的 14.91% 降至第 279 步的 7.60%。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">相同預算下的選圖通過確認</div><div class="d"><a href="../results/mnist_equal_budget/comparison.png">每張保留圖 781 次預測</a>，第 279 步選較低 RMS，LeNet 錯字率由隨機期望 9.13% 降至 6.08%。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">逐數字檢查選圖的代價</div><div class="d">30 個模型與數字組合均少了錯字，但組內平均像素平方距離的相對變化為 −3.13%。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">期末報告（12/15）</div><div class="d"><a href="RESULTS.md">英文實驗摘要與圖表</a>已備妥。正式報告須另行排版，補上經全組核實的貢獻和 AI 使用說明。</div></div></div>
     </div>
   </section>
 
   <section>
     <h2>注意事項</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">本地正式驗證尚未執行</div><div class="d"><code>results/smoke/</code> 的數字只用於檢查流程。隊友的實驗結果另見其 branch 的 <code>results/proposal/</code>。</div></div></div>
+      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">各批實驗要分開引用</div><div class="d">試跑只檢查流程。正式確認的 7,500 個選擇共用 2,500 組 seeds，區間以每組配對為單位重抽樣。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">簡報日期在課程指引中前後不一致</div><div class="d">第 1 節寫 11/18、11/25，第 5 節寫 12/4，以 TA 公告為準。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">舊手冊停止更新</div><div class="d"><code>project_hub.html</code> 和它的 Artifact 保留備查，之後只更新本指南。</div></div></div>
     </div>
@@ -330,6 +321,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T04:57+08:00">2026-12-13 04:57</time>
+      <ul>
+        <li>已把 2D 軌跡、跨模型預警、續跑不確定性與相同預算選圖整理成英文材料。</li>
+        <li>56 項 CPU 測試通過，已核對七份文件共 109 個本機連結，未更動「報告」分頁。</li>
+        <li>PR #5 維持草稿，正式提交前仍須核實組員貢獻及全專題的 AI 使用說明。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T04:54+08:00">2026-12-13 04:54</time>
       <ul>
