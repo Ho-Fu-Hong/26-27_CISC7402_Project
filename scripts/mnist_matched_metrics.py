@@ -100,7 +100,7 @@ def pair_indices(seeds, digits):
     return a, b
 
 
-def selection(seeds, digits, score, bad, repeats):
+def selection(seeds, digits, score, bad, repeats, step=STEP):
     """All policies use the same paired candidates and random draws."""
     a, b = pair_indices(seeds, digits)
     if not np.isfinite(score).all():
@@ -129,4 +129,4 @@ def selection(seeds, digits, score, bad, repeats):
                 gains=int((vs_random > 0).sum()), losses=int((vs_random < 0).sum()),
                 net=int(vs_random.sum()), random_gain_pp=float(100 * vs_random.mean()),
                 random_low=low, random_high=high, oracle_wrong=int((bad[a] & bad[b]).sum()),
-                conditional_calls=P["timesteps"] + STEP)
+                conditional_calls=P["timesteps"] + step)

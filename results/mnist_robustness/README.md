@@ -21,6 +21,12 @@ Both classifiers use the same MNIST training split. Agreement measures sensitivi
 - For selection, pair consecutive seeds within each requested digit at step 201. The new primary comparison uses the exact expected error under uniform retention to remove the random choice noise seen previously. The original fresh-seed study keeps its separate seeded-random primary comparison. Retain seeded random as a sensitivity check here. Positive differences denote fewer mistakes relative to the stated control. Use 10,000 bootstrap resamples of entire pairs within digit. Report each generator independently.
 - The training-free [preview comparison](preview_protocol.json) was specified separately before generating the evaluation seeds. The auxiliary class-error code comes from the team's seed-0 experiment. The post-hoc control uses final images and has no early selection role.
 
+## Additional controls
+
+The [preview plan](preview_protocol.json) uses the team's class-error routine from `f8e801d`. At steps 201 and 300 it scores the denoiser's own clamped, 8-bit clean preview. All ten class labels see identical noise for each of two draws at DDPM indices 100 and 250. The risk margin equals target noise MSE minus the lowest competing MSE. A positive margin means another digit explains the preview better by this criterion. The external LeNet control consumes the floating-point preview. Neither classifier contributes to the internal margin.
+
+The separate post-hoc diagnostic uses the completed floating-point output, one Gaussian noise vector shared across indices 150 down to 100 inclusive and a 51-estimate variance window. This implements the project's local sanity check. It uses no early selection budget. Do not interpret it as a future-blind predictor or as a reproduction of a published numerical result.
+
 ## Reproduction
 
 Run in a clean project checkout with the existing MNIST data, virtual environment, tracked seed-33 weights and fixed split. Use an empty `results/mnist_robustness/` output folder with the frozen `protocol.json` in place. Preserve the published outputs elsewhere in the project. The GPU commands refuse to overwrite runs. A new run may differ numerically across GPU environments.
@@ -40,6 +46,12 @@ foreach ($phase in @('fit','evaluation')) {
 }
 python -m scripts.mnist_robustness_report --smoke
 python -m scripts.mnist_robustness_report
+python -u -m scripts.mnist_preview_check smoke
+foreach ($modelSeed in @(33,43,53)) {
+    python -u -m scripts.mnist_preview_check $modelSeed
+    if ($LASTEXITCODE) { throw "Preview check failed." }
+}
+python -m scripts.mnist_preview_report
 ```
 
 The [training smoke](smoke_resnet18.json) included checkpoint restoration and [three DDPM updates](smoke_ddpm_93.json). The [sampling smoke](seed33_smoke.json) used 100 paths. Recording scores left all 100 floating-point final images unchanged. Each model receives the same 2,000 fitting seeds 831000–832999 and 3,000 held-out seeds 834000–836999. Each digit receives 200 and 300 paths, respectively. The per-trajectory CUDA RNG stream drives initialization and stochastic updates. Perturbations use a separate CUDA stream seeded by the first generation seed in each 100-path batch plus 839000.
