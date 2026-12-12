@@ -93,6 +93,8 @@ Last updated: 2026-12-13
 
 - Replayed the [Gaussian trajectories](../results/gmm_pilot/commitment/README.md) with exact endpoints and Hal for both arms. The learned paths reached half first crossings at 43 and half persistent confidence at 52. At the Hal warning step 60, 24/936 eventual gap paths had stabilized. The known-boundary control outperformed Hal in all 12 runs. Both timing tests passed.
 
+- Trained two additional base-32 DDPMs for 5,000 steps each and a validation-selected ResNet-18. The [matched study](../results/mnist_robustness/README.md) records the commands and hashes. Epoch 5 reached 98.96% on validation after restoration. A 100-path sampling smoke produced identical floating-point outputs with and without measurements. The new data collection uses separate fitting and evaluation seeds.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.

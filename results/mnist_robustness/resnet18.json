@@ -1,0 +1,56 @@
+{
+  "command": "python -u -m scripts.mnist_robustness judge",
+  "started": "2026-12-13T03:06:01",
+  "protocol_sha256": "1aa8c92189541a577737ec0f5d72cdd03b81cc19586931ea901baab96f6482cc",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "python": "3.10.10",
+  "numpy": "1.26.4",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "restored_validation_accuracy": 0.9896,
+  "checkpoint_sha256": "c8bac57fda69fec33d66d31143f9234359603bcb95904c0d85796da801f907a5",
+  "training_seed": 73,
+  "metrics": {
+    "name": "resnet18",
+    "steps": 2145,
+    "train_seconds": 199.7191262999986,
+    "val_acc": 0.9896,
+    "best_epoch": 5,
+    "epoch_history": [
+      {
+        "epoch": 1,
+        "steps": 429,
+        "train_loss": 0.10383954644203186,
+        "val_acc": 0.984
+      },
+      {
+        "epoch": 2,
+        "steps": 858,
+        "train_loss": 0.03845875710248947,
+        "val_acc": 0.9796
+      },
+      {
+        "epoch": 3,
+        "steps": 1287,
+        "train_loss": 0.029759254306554794,
+        "val_acc": 0.988
+      },
+      {
+        "epoch": 4,
+        "steps": 1716,
+        "train_loss": 0.021375879645347595,
+        "val_acc": 0.987
+      },
+      {
+        "epoch": 5,
+        "steps": 2145,
+        "train_loss": 0.021338045597076416,
+        "val_acc": 0.9896
+      }
+    ]
+  },
+  "elapsed_seconds": 202.1757773999998,
+  "peak_reserved_bytes": 1382023168,
+  "peak_allocated_bytes": 716013056,
+  "finished": "2026-12-13T03:09:23"
+}
