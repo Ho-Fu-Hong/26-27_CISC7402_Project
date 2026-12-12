@@ -4,6 +4,27 @@ Course project for CISC 7402 (direction 3.1.2). For a fixed condition, only the 
 the question is whether signals computed inside the model early in the reverse process predict
 whether the final sample will fail.
 
+## Experiment results
+
+| Study | Evidence in this branch |
+|---|---|
+| 2D Gaussian mixture | [Analytic and learned samplers](results/gmm_pilot/README.md), [warning rule](results/gmm_pilot/warning_protocol.md) and [timing comparison](results/gmm_pilot/speciation/comparison.png) |
+| MNIST reproduction | [Seed-33 setup and checkpoints](results/mnist_reproduction/README.md) and [onsets by outcome](results/mnist_reproduction/seed33/onsets.csv) |
+| MNIST on new generation seeds | [Three cohorts, paired selection and condition strength](results/mnist_reproduction/fresh/README.md), [figure](results/mnist_reproduction/fresh/fresh_mnist.png) and [individual decisions](results/mnist_reproduction/fresh/selection_pairs.csv) |
+| CIFAR-10 extension | [Sampling and recognizability results](results/cifar10_pilot/README.md) and [ten-class protocol](results/cifar10_pilot/quality_protocol_ten_class.json). Human review packets and individual exports stay local. |
+
+The fresh MNIST cohorts share the same trained weights. Hal predicted wrong digits in all three
+cohorts. The primary paired interval for the improvement from selecting the lower-Hal candidate
+included zero. See the [paired estimates](results/mnist_reproduction/fresh/selection.json).
+
+After setup, run the checks below from the project root. They use the tracked tables and
+synthetic fixtures without GPU sampling, local trajectory archives or human review exports.
+
+```powershell
+. .\env.ps1
+python -m unittest discover -s tests -v
+```
+
 ## Layout
 
 | Path | Content |

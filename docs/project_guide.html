@@ -246,7 +246,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">12/14 18:00 前結束實驗</div><div class="d">若首輪人評未齊或未達標，停止新增鳥圖。Airbench96 的類別與信心另報，不能代替人評。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">起草 12/15 期末報告</div><div class="d">先用已完成的 2D Gaussian 和隊友的 MNIST 結果寫正文，並列明各自的預警規則、團隊分工和 AI 使用。CIFAR-10 若放入附錄，須交代各 CFG 設定的 AUC 涵蓋不同類別。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">看 speciation 和 Hal 的時間差</div><div class="d">在<a href="../results/gmm_pilot/speciation/comparison.png">同一張圖</a>找第 48、60 和 70 個去噪步，分別是理論參考、Hal 首次達標和確認點。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">審閱實驗結果的草稿 PR</div><div class="d">新分支已推送，<a href="https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/4">PR #4</a> 的目標是 <code>max-branch</code>，包含 2D Gaussian、MNIST 和 CIFAR-10 的實驗結果及重跑工具。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">PR #4 已合入 max-branch</div><div class="d">合併版本 <code>cfccff4</code> 的 24 項測試全部通過。從<a href="../README.md">實驗結果索引</a>可找到 2D Gaussian、MNIST 和 CIFAR-10 的結果及驗證指令。團隊的 <code>master</code> 尚未整合這批更新。</div></div></div>
       <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">學習單元 1：先回答 Q1</div><div class="d">到<a href="#papers">「論文」分頁</a>上方看評分機制，先用自己的話解釋 MNIST 的最終評分。逐題確認後，再對照 Hal 公式和程式。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認計劃書是否已在 10/25 提交，交的是哪一版</div><div class="d">指南目前顯示的是 <code>proposal_2page.tex</code>；交出的版本若不同，請給我最終 PDF 或 .tex。</div></div></div>
     </div>
@@ -312,6 +312,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T02:59+08:00">2026-12-13 02:59</time>
+      <ul>
+        <li>確認 PR #4 已合入 <code>max-branch</code>，合併後的檔案與來源分支一致。</li>
+        <li>只用 Git 收錄的檔案及專案環境重跑 24 項測試，全部通過。</li>
+        <li>兩個 MNIST 權重與固定資料切分的 SHA-256 均符合實驗設定。</li>
+        <li>根目錄 README 新增結果索引及 CPU 驗證指令。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T02:47+08:00">2026-12-13 02:47</time>
       <ul>
