@@ -1,5 +1,49 @@
 # Generalization across training seeds and judges
 
+**Causal Hal predicts some wrong digits across three trained generators and two classifiers.** With 3,000 fresh paths per generator, the first qualifying grid point was 151 for LeNet-5 and 126 for ResNet-18 in each run. Changing the classifier moves the estimated onset even though the images and Hal values are identical. The sample size and seed panel also differ from the [previous 1,000-path cohorts](../mnist_reproduction/fresh/README.md). Earlier detection here does not imply that retraining caused a shift in the underlying dynamics.
+
+## Fixed-step results
+
+Within-digit wrong-digit AUROC at reverse step 201, with pointwise 95% intervals for Hal. Each cell compares failures and successes within the requested digit before taking the unweighted mean over all ten digits.
+
+| DDPM seed | LeNet failures | Hal, LeNet endpoint | ResNet failures | Hal, ResNet endpoint | Both wrong |
+|---|---:|---:|---:|---:|---:|
+| 33 | 266 | 0.631 (0.600–0.663) | 276 | 0.617 (0.578–0.658) | 177 |
+| 43 | 265 | 0.615 (0.579–0.650) | 267 | 0.624 (0.584–0.663) | 172 |
+| 53 | 284 | 0.595 (0.554–0.635) | 275 | 0.607 (0.566–0.647) | 190 |
+
+The judges agreed on the exact digit for 2,766, 2,775 and 2,783 of 3,000 samples respectively. Their similar error rates mask substantial disagreement on which outputs fail. Each digit contained 4–59 errors per 300 images across the six model and judge combinations. See [agreement counts](analysis.json) and [support per digit](digits.csv).
+
+| DDPM seed | Positive RMS | Perturbation | Logistic | MLP | LeNet preview | LeNet preview vs ResNet labels |
+|---|---:|---:|---:|---:|---:|---:|
+| 33 | 0.686 | 0.594 | 0.619 | 0.596 | 0.840 | 0.815 |
+| 43 | 0.635 | 0.602 | 0.533 | 0.584 | 0.875 | 0.825 |
+| 53 | 0.611 | 0.605 | 0.595 | 0.580 | 0.858 | 0.848 |
+
+The first five columns of scores use LeNet labels. Reversing the proposal's weak-condition sign continues to help, but the paired interval for positive RMS minus Hal excludes zero only for seed 33 with either judge. The probes show no consistent advantage over Hal. The LeNet preview is an **external** reference that also performs well against the second judge. It cannot establish that the denoiser has access to this classification signal on its own. Within-digit Spearman correlations with negative LeNet target probability ranged from 0.140 to 0.162 for Hal and 0.184 to 0.234 for RMS. The [full estimates](estimates.csv) include paired differences, Spearman, onset and interval width. See also [individual scores](step201.csv).
+
+## Onset depends on the endpoint
+
+| DDPM seed | Hal wrong | Hal reject | Hal fragment | Positive RMS wrong | Logistic wrong |
+|---|---:|---:|---:|---:|---:|
+| 33 | 151 | 151 | 226 | 126 | 176 |
+| 43 | 151 | 126 | 201 | 151 | 300 |
+| 53 | 151 | 126 | 226 | 176 | 201 |
+
+These are LeNet-based grid estimates. Hal detected fragmented strokes later in all three runs. The original weak-condition score for fragmentation met the rule at step 1 on seed 33 only. This prevents a general claim that detail failures are always detectable later. Rejection includes low target confidence and wrong digits. Fragmentation requires the predicted digit to be correct and the off-component area to exceed the original digit-specific floor. Do not sum these overlapping counts. See [all time points](grid.csv).
+
+## Two-candidate retention
+
+At step 201 the Hal policy reduced errors relative to both the exact uniform expectation and one fixed random draw on this new panel. Each generator used the same 1,500 within-digit pairs. Intervals below resample pairs and condition on each fitted generator. They do not quantify variation over future training seeds.
+
+| DDPM seed | Hal wrong | Expected uniform wrong | Reduction in percentage points (95% interval) | Seeded random wrong | Gains / losses | Net saved |
+|---|---:|---:|---:|---:|---:|---:|
+| 33 | 111 | 133 | 1.47 (0.47–2.47) | 136 | 72 / 47 | 25 |
+| 43 | 115 | 132.5 | 1.17 (0.13–2.20) | 139 | 69 / 45 | 24 |
+| 53 | 115 | 142 | 1.80 (0.77–2.87) | 147 | 81 / 49 | 32 |
+
+These counts use LeNet. Under ResNet the reductions against uniform expectation were 1.47, 1.57 and 1.50 points. The earlier inconclusive result on other generation seeds still stands. The comparisons here were frozen before generating these new evaluation paths. Replaying both 201-step prefixes and one 299-step suffix costs 701 conditional calls per return for Hal. RMS adds two null calls. An unselected sample costs 500. The offline evaluation completed both paths and collected additional measurements. These are simulated policy budgets, not timed speedups. See [all selection results](policy.csv).
+
 ## Frozen design
 
 The [protocol](protocol.json) was committed before evaluation. All models share the same real MNIST split, diffusion schedule, weight averaging and stochastic sampler. The proposal's seed-33 generator and LeNet-5 stay frozen. Seeds 43 and 53 change generator initialization, training batches, condition dropout and diffusion noise. Using spaced seeds avoids overlapping epoch shuffle seeds. These are three fitted models. Generation seeds repeat across them for paired comparison, so we report models separately.

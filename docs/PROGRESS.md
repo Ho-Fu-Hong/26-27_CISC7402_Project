@@ -99,6 +99,8 @@ Last updated: 2026-12-13
 
 - Generated the three fitting archives (2,000 trajectories each) with distinct fit and evaluation ranges. Three CPU checks passed for class competition, noise pairing and causal prefix replay. The held-out sampling phase uses seeds 834000–836999 for each model.
 
+- Completed the [9,000-image held-out comparison](../results/mnist_robustness/README.md) on a common seed panel. Hal first qualified at 151 for LeNet and 126 for ResNet on each generator. LeNet Hal AUROC at 201 ranged from 0.595 to 0.631. Hal selection reduced LeNet error by 1.17–1.80 percentage points versus exact uniform expectation. The original separate seeded comparison remains inconclusive.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.

@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">重訓後仍能預警，判讀方式會影響時間</div><div class="d"><a href="../results/mnist_robustness/README.md">每個生成模型 3,000 張</a>，Hal 對 LeNet-5 錯字的首次達標均為第 151 步，對 ResNet-18 均為第 126 步。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">獨立訓練樣本已備妥</div><div class="d">三個生成模型各保留 2,000 張專供 probe 訓練。額外的候選數字比較不使用分類器來計分。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">配對評估與監督式 probe 檢查</div><div class="d">以獨立訓練樣本試跑統計程式，未使用正式評估樣本。另固定第 201 和 300 步的候選數字比較。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">重訓兩個 DDPM，加入第二個判讀模型</div><div class="d"><a href="../results/mnist_robustness/README.md">跨模型驗證</a>保留原本的 seed 33，另外訓練 seed 43 和 53。ResNet-18 的 validation 準確率為 98.96%。</div></div></div>
@@ -317,6 +318,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T03:34+08:00">2026-12-13 03:34</time>
+      <ul>
+        <li>第 201 步的 Hal 在三個模型、兩個評分器下都有高於隨機的排序能力。</li>
+        <li>每個模型的 1,500 對二選一，相對均勻隨機期望值，LeNet-5 錯誤率降低 1.17 至 1.80 個百分點。</li>
+        <li>新一輪配對樣本支持小幅改善，先前不同樣本未能確立改善的結果仍保留。</li>
+        <li>三個模型的筆畫碎片預警都比錯字晚，但只適用於 Hal。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T03:22+08:00">2026-12-13 03:22</time>
       <ul>
