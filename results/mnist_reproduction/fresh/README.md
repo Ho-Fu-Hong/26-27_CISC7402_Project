@@ -14,6 +14,23 @@ The fresh sample contains 237 wrong digits in 3,000 images. Every cohort support
 
 All ten digits contributed to each macro average. There were 2–24 errors per 100 samples in individual digit strata. Conditional bootstrap intervals cannot capture unobserved types of failure in such small strata. The simultaneous lower bounds at 201 were 0.5104, 0.4897 and 0.4695. The last two cohorts had isolated crossings at 176 that did not persist at the next checkpoint. The simultaneous bands cover the grid within a method and cohort only. See [per-digit support](hal_digits.csv), [grid estimates](hal_grid.csv), [sample scores](labels.csv) and [summary](hal.json).
 
+## 2. Matched selection at step 201
+
+The **primary comparison** reduced observed wrong-digit risk from 107/1,500 (7.13%) to 101/1,500 (6.73%). The paired interval includes zero. The evidence for an advantage over this seeded random policy remains inconclusive.
+
+| Cohort | Pairs | Random wrong | Hal wrong | Gains | Losses | Net saved | Reduction in percentage points (95% interval) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 500 | 31 | 28 | 17 | 14 | 3 | 0.60 (−1.60, 2.80) |
+| B | 500 | 41 | 39 | 16 | 14 | 2 | 0.40 (−1.80, 2.60) |
+| C | 500 | 35 | 34 | 18 | 17 | 1 | 0.20 (−2.20, 2.60) |
+| All | 1,500 | 107 | 101 | 51 | 45 | 6 | 0.40 (−0.87, 1.67) |
+
+Each pair contains consecutive seeds within the same cohort and requested digit. Retain the lower Hal at the fixed step regardless of the measured onset. Independent RNGs resolve ties (none occurred) and draw one uniform baseline choice. A gain switches a wrong random choice to a correct Hal choice. A loss reverses this change. The 10,000 bootstrap draws resample whole pairs within each digit and cohort, preserving the actual baseline decisions.
+
+For a **secondary comparison**, average over both possible random choices per pair. This gives 118.5 expected errors (7.90%) and a 1.17 percentage point reduction (95% paired interval 0.23 to 2.10). This expectation removes random choice noise. It is separate from the 107 observed baseline failures. Only 213 pairs had one correct and one wrong candidate. Hal chose correctly in 124 of them. Both candidates failed in 12 pairs, the oracle error count.
+
+The offline replay charges each policy 2 × 201 + 299 = 701 conditional denoiser evaluations per output. A single unselected path costs 500. Finishing both for an oracle costs 1,000. Actual archive generation completed both paths and measured RMS at 21 steps on each, totaling 1,042 per pair including null predictions. These budgets count per-sample evaluations, with no measured speedup claim. See [all decisions](selection_pairs.csv), [per-digit results](selection_digits.csv) and [intervals](selection.json).
+
 ## Frozen design
 
 [Protocol](protocol.json) lists the split and checkpoint hashes, ranges, grid and bootstrap settings. Each range gives a unique CUDA RNG stream to each trajectory, with requested digit equal to the zero-based offset modulo ten. The historical sequence was 100033–102032. A technical smoke check uses 810000–810019. Validation uses 814000–814999. Cohorts A, B and C use 811000–811999, 812000–812999 and 813000–813999, respectively. Each evaluation cohort contains 100 samples per digit.
@@ -45,6 +62,7 @@ python -u scripts/mnist_fresh.py sample A
 python -u scripts/mnist_fresh.py sample B
 python -u scripts/mnist_fresh.py sample C
 python scripts/mnist_fresh_report.py hal
+python -m scripts.mnist_pair_selection
 ```
 
 The initial snapshot integrity check stopped before sampling due to Windows line endings. Normalizing CRLF for the Git blob check resolved this. The [smoke run](smoke_run.json) took 4.98 seconds for 20 paths and 14.18 seconds including comparison to the original full observer. Images, class predictions, target probabilities, IDs, all Hal values and every recorded RMS value matched exactly. The compressed archive used 44,381 bytes. Linear smoke projections per 1,000 trajectories were about 249 seconds and 2.22 MB, within the planned 30 minutes and 1 GiB. These are estimates. The optional [regression check](regression.json) needs the original local parent archives and reproduces the archived onset, AUROC and simultaneous width.

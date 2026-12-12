@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">同等算力選圖</div><div class="d">第 201 步以較低 Hal 選圖，對比固定隨機選擇，1,500 對淨少 6 張錯字。<a href="../results/mnist_reproduction/fresh/selection.json">主要比較的信賴區間</a>跨過零，仍不能斷言選圖可靠。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">對照中期簡報第 14 頁</div><div class="d">已核對兩次 MNIST 的三種失敗及五種方法，見<a href="../results/mnist_reproduction/report_gap_audit.md">主線缺口與結果對照表</a>。先前兩輪使用相同生成 seeds，另列本輪的獨立樣本。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">三批全新 MNIST 生成 seeds</div><div class="d">三批均能預警，首次達標為第 176、250、250 步。第 201 步有預測力，不能當作固定起點。詳見<a href="../results/mnist_reproduction/fresh/README.md">結果與規則</a>。只更換生成 seeds，沒有重新訓練。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">最新盲審：CIFAR-10 十類共 44 張</div><div class="d">只分享<a href="../results/cifar10_pilot/quality_improvement/ten_class_share/review.html">十類離線盲審表</a>。你選 Reviewer A，隊友選 Reviewer B。三種尺寸是同一張圖，拿不準選 Unrecognizable。兩人分開評完後按 Download ratings，交回 ten-class-review-A.json 和 ten-class-review-B.json。</div></div></div>
@@ -310,6 +311,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T01:59+08:00">2026-12-13 01:59</time>
+      <ul>
+        <li>第 201 步同數字二選一共 1,500 對，隨機選圖錯 107 張，低 Hal 錯 101 張。</li>
+        <li>改善 51 對、退步 45 對，淨少 6 張錯字，錯誤率降低 0.40 個百分點。</li>
+        <li>主要比較的 95% 區間為 −0.87 至 +1.67 個百分點，選圖效益尚未確立。</li>
+        <li>兩種策略的模擬成本均為 701 次條件預測，實驗實際完成所有候選供比較。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T01:58+08:00">2026-12-13 01:58</time>
       <ul>
