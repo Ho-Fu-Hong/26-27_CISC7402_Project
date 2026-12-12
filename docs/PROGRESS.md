@@ -89,6 +89,8 @@ Last updated: 2026-12-13
 
 - PR #4 merged into `max-branch` at `cfccff4`. Its tree matches the reviewed head `a6add9b`. A clean Git archive of the merge passed all 24 tests using the project environment. The SHA-256 checks for the two seed-33 checkpoints and fixed MNIST split matched the [frozen protocol](../results/mnist_reproduction/fresh/protocol.json). The [results index](../README.md#experiment-results) links the tracked evidence and CPU checks.
 
+- Fixed the [matched training and evaluation plan](../results/mnist_robustness/protocol.json) and [Gaussian path protocol](../results/gmm_pilot/commitment_protocol.md). The classifier now restores the earliest best validation state. CUDA smoke runs completed for three updates each using seeds 103 and 93. Three CPU checks cover validation ties, RNG isolation and label definitions. Commands: `python -u -m scripts.mnist_robustness smoke` and `python -m unittest discover -s tests -p test_robustness.py -v` after environment activation.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.
