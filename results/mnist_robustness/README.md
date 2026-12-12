@@ -32,6 +32,18 @@ The first five columns of scores use LeNet labels. Reversing the proposal's weak
 
 These are LeNet-based grid estimates. Hal detected fragmented strokes later in all three runs. The original weak-condition score for fragmentation met the rule at step 1 on seed 33 only. This prevents a general claim that detail failures are always detectable later. Rejection includes low target confidence and wrong digits. Fragmentation requires the predicted digit to be correct and the off-component area to exceed the original digit-specific floor. Do not sum these overlapping counts. See [all time points](grid.csv).
 
+### Exploratory sensitivity to panel size
+
+After seeing the consistent full-panel onsets, we split each evaluation panel into its three consecutive blocks of 1,000 seeds. Each contains 100 samples per digit. The columns below follow the same order, starting at 834000, 835000 and 836000.
+
+| DDPM seed | LeNet onsets by block | ResNet onsets by block |
+|---|---|---|
+| 33 | 151, 176, 176 | None, 201, 176 |
+| 43 | 151, 226, 226 | 151, 226, 176 |
+| 53 | 151, 226, 201 | 226, 325, 176 |
+
+The simultaneous half-widths span 0.0835–0.1072 for these smaller blocks versus 0.0585–0.0634 for the full panels. In the first block for seed 33, nine digits qualified under ResNet. Its pointwise AUROC interval at 201 still cleared chance but the simultaneous rule found no onset. This [sensitivity check](panels.csv) reuses the exact same trajectories. The results illustrate how sampling variation and interval width affect detection. No settings were changed.
+
 ## Two-candidate retention
 
 At step 201 the Hal policy reduced errors relative to both the exact uniform expectation and one fixed random draw on this new panel. Each generator used the same 1,500 within-digit pairs. Intervals below resample pairs and condition on each fitted generator. They do not quantify variation over future training seeds.
@@ -90,6 +102,8 @@ foreach ($phase in @('fit','evaluation')) {
 }
 python -m scripts.mnist_robustness_report --smoke
 python -m scripts.mnist_robustness_report
+python -m scripts.mnist_onset_panels --smoke
+python -m scripts.mnist_onset_panels
 python -u -m scripts.mnist_preview_check smoke
 foreach ($modelSeed in @(33,43,53)) {
     python -u -m scripts.mnist_preview_check $modelSeed

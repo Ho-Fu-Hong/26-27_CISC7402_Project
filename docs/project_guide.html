@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">小批樣本的預警時間波動較大</div><div class="d">在同一批 3,000 張內，固定每 1,000 張重算一次。這是事後敏感度分析，不能當作新的獨立實驗。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">重訓後仍能預警，判讀方式會影響時間</div><div class="d"><a href="../results/mnist_robustness/README.md">每個生成模型 3,000 張</a>，Hal 對 LeNet-5 錯字的首次達標均為第 151 步，對 ResNet-18 均為第 126 步。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">獨立訓練樣本已備妥</div><div class="d">三個生成模型各保留 2,000 張專供 probe 訓練。額外的候選數字比較不使用分類器來計分。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">配對評估與監督式 probe 檢查</div><div class="d">以獨立訓練樣本試跑統計程式，未使用正式評估樣本。另固定第 201 和 300 步的候選數字比較。</div></div></div>
@@ -318,6 +319,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T03:38+08:00">2026-12-13 03:38</time>
+      <ul>
+        <li>18 種分組和評分器組合中，17 種在第 151 至 325 步達標，1 種沒有達標。</li>
+        <li>每批只用 1,000 張時，同時信賴帶比 3,000 張時寬。</li>
+        <li>單點有預測力和連續兩個檢查點達標要分開陳述。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T03:34+08:00">2026-12-13 03:34</time>
       <ul>
