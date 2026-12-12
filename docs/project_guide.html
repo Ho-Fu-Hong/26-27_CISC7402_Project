@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">相同預算下的選圖通過確認</div><div class="d"><a href="../results/mnist_equal_budget/comparison.png">每張保留圖 781 次預測</a>，第 279 步選較低 RMS，LeNet 錯字率由隨機期望 9.13% 降至 6.08%。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">分類器分歧時，圖像常難判讀</div><div class="d"><a href="../results/mnist_visual_audit/README.md">AI 遮蔽判讀</a>遇到兩個分類器只有一個答對的 60 張圖，當中 30 張無法清楚辨認。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">AI 判讀已封存</div><div class="d">六頁圖片均以數字或無法辨認記錄，尚未開啟對照表。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">加入 MNIST 遮蔽判讀</div><div class="d">在相同模型的樣本中，分開抽取兩個分類器一致、分歧和筆畫分裂的案例，混入 30 張真實驗證圖。</div></div></div>
@@ -326,6 +327,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T04:08+08:00">2026-12-13 04:08</time>
+      <ul>
+        <li>在三個模型共用的 2,500 組全新配對中，選圖減少 3.05 個百分點的 LeNet 錯字，95% 區間為 2.49–3.62。</li>
+        <li>相對固定隨機抽選，400 次改善、195 次退步，淨少 205 次錯字。</li>
+        <li>ResNet 亦比隨機期望少 2.80 個百分點；兩種分類器都不能代替人評。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T04:04+08:00">2026-12-13 04:04</time>
       <ul>

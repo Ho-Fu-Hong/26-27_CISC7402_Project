@@ -5,8 +5,8 @@ import numpy as np
 import torch
 from torch import nn
 
-from scripts.mnist_budget import B, P, Q, DC, POLICIES, prefix, select, suffix, validate_plan
-from scripts.mnist_budget_report import bootstrap, verify_outcomes
+from scripts.mnist_budget import B, P, Q, DC, POLICIES, prefix, read_rows, select, suffix, validate_plan
+from scripts.mnist_budget_report import analyze, bootstrap, verify_outcomes
 from scripts.mnist_robustness_sample import record
 from src.diffusion import Diffusion
 
@@ -56,3 +56,18 @@ class BudgetTests(unittest.TestCase):
         self.assertEqual(len(digits), 50)
         self.assertEqual(set(picks), {"random", *POLICIES})
         self.assertEqual(errors["lenet"].shape, (1, 50, 2))
+
+    def test_frozen_choices_and_published_contrasts(self):
+        saved = read_rows("effects")
+        rebuilt = analyze()
+        self.assertEqual(len(saved), 32)
+        self.assertEqual(len(rebuilt), len(saved))
+        for row, expected in zip(rebuilt, saved):
+            self.assertEqual(row.keys(), expected.keys())
+            for key, value in row.items():
+                if isinstance(value, str):
+                    self.assertEqual(value, expected[key])
+                else:
+                    self.assertAlmostEqual(value, float(expected[key]), places=9)
+            self.assertEqual(row["net"], row["gains"] - row["losses"])
+            self.assertEqual(row["net"], row["random_wrong"] - row["wrong"])

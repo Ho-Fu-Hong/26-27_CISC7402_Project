@@ -101,7 +101,7 @@ The separate post-hoc diagnostic uses the completed floating-point output, one G
 
 ## Reproduction
 
-Run in a clean project checkout with the existing MNIST data, virtual environment, tracked seed-33 weights and fixed split. Use an empty `results/mnist_robustness/` output folder with the frozen `protocol.json` in place. Preserve the published outputs elsewhere in the project. The GPU commands refuse to overwrite runs. A new run may differ numerically across GPU environments.
+Run in a separate clean project copy with the existing MNIST data, virtual environment, tracked seed-33 weights and fixed split. Start the new `results/mnist_robustness/` output folder with both frozen plans, `protocol.json` and `preview_protocol.json`. Preserve the published outputs in the original checkout. The GPU commands refuse to overwrite runs. A new run may differ numerically across GPU environments.
 
 ```powershell
 . .\env.ps1

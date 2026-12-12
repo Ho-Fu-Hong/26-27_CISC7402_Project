@@ -111,6 +111,7 @@ def analyze():
     selected = verify_gate()
     digits, picks, labels = verify_outcomes("confirmation")
     rows = []
+    columns = []
     for judge, all_errors in labels.items():
         values = chosen_errors(all_errors, picks)
         for model in ["combined", *SEEDS]:
@@ -122,7 +123,7 @@ def analyze():
                 wrong = values[key][idx]
                 vs_random = values["random"][idx] - wrong
                 contrasts = np.stack([uniform - wrong, vs_random, values["hal"][idx] - wrong], axis=-1)
-                boot = bootstrap(contrasts, digits, B["bootstrap_repeats"], B["bootstrap_seed"])
+                columns.append(contrasts.mean(axis=0))
                 step, extra = B["policies"][key]
                 row = dict(judge=judge, model=model, policy=key, validation_choice=int(key == selected),
                            decision_step=step, cost=B["timesteps"] + step + 2 * extra,
@@ -130,10 +131,14 @@ def analyze():
                            expected_wrong=uniform.sum(), oracle_wrong=int(oracle.sum()),
                            random_wrong=int(values["random"][idx].sum()),
                            gains=int((vs_random > 0).sum()), losses=int((vs_random < 0).sum()), net=int(vs_random.sum()))
-                for j, name in enumerate(("uniform", "random", "hal")):
-                    row[name + "_gain_pp"] = 100 * contrasts[:, :, j].mean()
-                    row[name + "_low"], row[name + "_high"] = bounds(boot[:, j])
                 rows.append(row)
+    # Each column has one observation per shared seed pair. Use the same draws for every contrast.
+    matrix = np.concatenate(columns, axis=1)[None, :, :]
+    draws = bootstrap(matrix, digits, B["bootstrap_repeats"], B["bootstrap_seed"])
+    for i, row in enumerate(rows):
+        for j, name in enumerate(("uniform", "random", "hal")):
+            row[name + "_gain_pp"] = 100 * columns[i][:, j].mean()
+            row[name + "_low"], row[name + "_high"] = bounds(draws[:, 3 * i + j])
     return rows
 
 
