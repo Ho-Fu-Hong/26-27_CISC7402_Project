@@ -34,8 +34,9 @@ def main():
         model, metrics = train_classifier(args.name, dev, epochs=args.epochs, batch_size=args.batch_size,
                                           lr=args.lr, seed=args.seed, evaluate_test=not args.validation_only,
                                           on_epoch=print_epoch)
+        weights = model.cpu().state_dict()
     CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
-    torch.save(model.state_dict(), CHECKPOINT_DIR / f"{args.name}_seed{args.seed}.pt")
+    torch.save(weights, CHECKPOINT_DIR / f"{args.name}_seed{args.seed}.pt")
     info["metrics"] = metrics
     write_json(RESULTS_DIR / "classifiers" / f"{args.name}_seed{args.seed}.json", info)
     summary = f"{args.name}: best_epoch={metrics['best_epoch']} val_acc={metrics['val_acc']:.4f}"

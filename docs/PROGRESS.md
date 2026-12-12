@@ -121,6 +121,8 @@ Last updated: 2026-12-13
 
 - Checked the locked policy by requested digit and generator. Both judges showed fewer errors than the uniform expectation in each of the [30 cells](../results/mnist_equal_budget/per_digit.csv). Within-cell mean squared image distance fell by 3.13% on average. This post hoc check is descriptive. Eight budget tests passed.
 
+- The [continuation smoke](../results/mnist_continuations/smoke.json) matched all 100 uninterrupted originals. It took 48.36 seconds and reserved 822 MiB. Started the separate 2,000-parent study with 16 continuations per checkpoint. The standalone judge command also moves selected weights to the CPU before releasing the GPU lock.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.
