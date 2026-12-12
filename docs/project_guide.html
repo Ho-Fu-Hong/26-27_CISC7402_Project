@@ -201,7 +201,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
 
   <section>
     <h2>你現在在哪裡</h2>
-    <p class="small muted">正文以 2D Gaussian mixture 和 MNIST 為主。CIFAR-10 延伸先看兩位評審能否認出鳥，期末報告於澳門時間 12/15 23:59 截止。</p>
+    <p class="small muted">正文以 2D Gaussian mixture 和 MNIST 為主。CIFAR-10 延伸已包含十類，等待兩位評審獨立盲審。期末報告於澳門時間 12/15 23:59 截止。</p>
     <div class="flow">
       <div class="node"><b>① 計劃書</b><span>題目、三篇精讀、方法</span><span class="tag ok">完成</span></div>
       <div class="arrow" aria-hidden="true">→</div>
@@ -209,9 +209,9 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="arrow" aria-hidden="true">→</div>
       <div class="node"><b>③ 訓練評分器和 DDPM</b><span>MNIST seed 33 權重已核對</span><span class="tag ok">完成</span></div>
       <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><b>④ 生成並記錄訊號</b><span>MNIST 已記錄 2,000 條軌跡</span><span class="tag ok">完成</span></div>
+      <div class="node"><b>④ 生成並記錄訊號</b><span>另有 1,000 張驗證、3,000 張新評估樣本</span><span class="tag ok">完成</span></div>
       <div class="arrow" aria-hidden="true">→</div>
-      <div class="node"><b>⑤ 可預測度曲線與上限</b><span>MNIST Hal 第 201 步達標</span><span class="tag ok">完成</span></div>
+      <div class="node"><b>⑤ 可預測度曲線與上限</b><span>Hal 舊批第 201 步，新批第 176 至 250 步</span><span class="tag ok">完成</span></div>
       <div class="arrow" aria-hidden="true">→</div>
       <div class="node here"><b>⑥ 簡報與報告</b><span>簡報已完成，整理期末證據</span><span class="tag run">進行中</span></div>
     </div>
@@ -235,13 +235,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">對照中期簡報第 14 頁</div><div class="d">已核對兩次 MNIST 的三種失敗及五種方法，見<a href="../results/mnist_reproduction/report_gap_audit.md">主線缺口與結果對照表</a>。先寫已有結果，再補新 seeds 與同等算力選圖。</div></div></div>
-      <div class="step"><span><span class="tag run">進行中</span></span><div><div class="t">三批全新 MNIST 生成 seeds</div><div class="d">已固定<a href="../results/mnist_reproduction/fresh/protocol.json">驗證規則</a>。依序檢驗 Hal 預警、同等算力二選一及 condition strength 的方向。獨立 validation 不計入正式結果。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">對照中期簡報第 14 頁</div><div class="d">已核對兩次 MNIST 的三種失敗及五種方法，見<a href="../results/mnist_reproduction/report_gap_audit.md">主線缺口與結果對照表</a>。先前兩輪使用相同生成 seeds，另列本輪的獨立樣本。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">三批全新 MNIST 生成 seeds</div><div class="d">三批均能預警，首次達標為第 176、250、250 步。第 201 步有預測力，不能當作固定起點。詳見<a href="../results/mnist_reproduction/fresh/README.md">結果與規則</a>。只更換生成 seeds，沒有重新訓練。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">最新盲審：CIFAR-10 十類共 44 張</div><div class="d">只分享<a href="../results/cifar10_pilot/quality_improvement/ten_class_share/review.html">十類離線盲審表</a>。你選 Reviewer A，隊友選 Reviewer B。三種尺寸是同一張圖，拿不準選 Unrecognizable。兩人分開評完後按 Download ratings，交回 ten-class-review-A.json 和 ten-class-review-B.json。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">十類生成後選圖</div><div class="d">160 張候選圖分成 40 組，每組比較第一張和模型自選。AI 先評完所有入選圖片及真圖參照。這次測試生成後選圖，與 Hal 預警分開。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">AI 已完成獨立批次盲評</div><div class="d">AI 評完 64 張新成品和 16 張遮蔽圖後才執行 Airbench96。這次沒有更新權重，兩位人評的條件和門檻保持不變。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">上輪鳥圖另計</div><div class="d">舊 40 張的 A 檔尚未核對，隊友口頭評價不代替 B 檔。原定確認批仍須兩份逐圖評分通過<a href="../results/cifar10_pilot/bird_human_plan.md">原有門檻</a>。</div></div></div>
-      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">12/14 18:00 前結束實驗</div><div class="d">若首輪人評未齊或未達標，停止新增鳥圖。時間允許才以固定 MNIST 權重和新 seeds 檢查第 201 步預警。Airbench96 的類別與信心另報，不能代替人評。</div></div></div>
+      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">12/14 18:00 前結束實驗</div><div class="d">若首輪人評未齊或未達標，停止新增鳥圖。Airbench96 的類別與信心另報，不能代替人評。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">起草 12/15 期末報告</div><div class="d">先用已完成的 2D Gaussian 和隊友的 MNIST 結果寫正文，並列明各自的預警規則、團隊分工和 AI 使用。CIFAR-10 若放入附錄，須交代各 CFG 設定的 AUC 涵蓋不同類別。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">看 speciation 和 Hal 的時間差</div><div class="d">在<a href="../results/gmm_pilot/speciation/comparison.png">同一張圖</a>找第 48、60 和 70 個去噪步，分別是理論參考、Hal 首次達標和確認點。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">確認下一個驗證 PR</div><div class="d">PR 草稿已整理好，包含驗證、probe、cloning 和 LeNet-5 可視化，等你確認後推送及開 PR。</div></div></div>
@@ -310,6 +310,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T01:58+08:00">2026-12-13 01:58</time>
+      <ul>
+        <li>三批全新生成 seeds 共 3,000 張，LeNet-5 判錯 237 張。</li>
+        <li>第 201 步的 Hal AUROC 為 0.622、0.597、0.573，三批的逐點 95% 區間下限均高於 0.5。</li>
+        <li>按連續兩個檢查點的同時信賴帶判定，首次達標依序是第 176、250、250 步。</li>
+        <li>部分數字只有兩張錯字，個別數字的預測力仍不穩定。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T01:50+08:00">2026-12-13 01:50</time>
       <ul>

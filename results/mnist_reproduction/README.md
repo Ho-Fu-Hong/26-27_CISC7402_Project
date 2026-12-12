@@ -1,5 +1,7 @@
 # MNIST proposal reproduction
 
+The [fresh-seed follow-up](fresh/README.md) uses the frozen checkpoints from this run. It tests replication across generation seeds, matched two-candidate retention and a separate hypothesis about condition strength.
+
 The December 8 run starts from random weights and uses the teammate's implementation at commit `f8e801d`. A local snapshot contains the original `scripts`, `src`, and fixed MNIST split. Its split hash matches the split on `max-branch`. The snapshot uses the existing project MNIST download, virtual environment, and shared GPU lock.
 
 ## Protocol

@@ -81,8 +81,10 @@ Last updated: 2026-12-13
 
 - Froze the [fresh MNIST protocol](../results/mnist_reproduction/fresh/protocol.json), verified exact observer parity on 20 paths and replicated the original analysis on archived parents. The independent 1,000-path validation passed the positive RMS gate at step 201 with AUROC 0.6656 and pointwise 95% interval 0.6068 to 0.7233. The original negative score remains in scope.
 
+- Evaluated 3,000 [fresh MNIST generations](../results/mnist_reproduction/fresh/README.md) with 237 wrong digits. Hal AUROC at step 201 was 0.6222, 0.5965 and 0.5726. First qualifying grid steps were 176, 250 and 250. Some digit strata have only two errors. The GPU lock was released.
+
 ## In progress
-- Generate cohorts A, B and C with fixed weights, then analyze Hal, matched selection and the condition direction in that order.
+- Analyze matched selection and then the condition direction on the frozen A, B and C archives.
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.
 - The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
@@ -101,7 +103,7 @@ Last updated: 2026-12-13
 ## Next
 - Start the main report with the 2D Gaussian results and both seed-33 MNIST executions. Compare warning times by outcome, report matched uncertainty and distinguish the pooled covariance reference from trajectory commitment. The Gaussian scripts and evidence still need a reviewed integration path. Do not push or open a PR without approval.
 - Join the two ten-class exports to packet `fbdf3a881f3f1156` and compare individual and joint recognition, paired changes, real controls and Airbench96. For the separate bird comparison, retain the original December 13 at 18:00 Macau decision deadline. Keep the bird-only confirmation closed unless both exports pass its gates. Freeze experiments by December 14 at 18:00 for the December 15 23:59 deadline.
-- Combine the fresh generation-seed check with an equal-budget within-digit two-candidate comparison of causal Hal and random selection. Keep the original grid and onset rule. Freeze decisions on validation before a fresh evaluation. Preserve the original weak-condition sign and label any alternative direction as a separate hypothesis.
+- Keep the fixed step 201 separate from data-dependent warning times and distinguish generation randomness from variability across trained models.
 - Before the December 15 submission, record team contributions and AI use. Include any fresh MNIST results only once verified, and describe pending replication as a limitation if it remains incomplete.
 - Prepare the later local commits for a separate validation PR. Get approval before pushing or opening it.
 - Before any confirmed LeNet-5 training, verify best-validation checkpoint selection on a smoke run. Train with `--validation-only`, monitor epoch metrics in PowerShell, and plot them in the notebook.

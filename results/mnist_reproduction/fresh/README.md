@@ -2,6 +2,18 @@
 
 The follow-up varies only generation randomness. Both [seed-33 weights](../README.md) stay fixed throughout. No training or real MNIST test images are used. The endpoint is LeNet-5 disagreement with the requested digit on the unquantized, clamped final sample. This is a classifier proxy for failure.
 
+## 1. Replication across generation seeds
+
+The fresh sample contains 237 wrong digits in 3,000 images. Every cohort supports above-chance ranking at the prespecified step 201 by its individual pointwise interval. The exact warning time varies. None of these cohorts first crosses at 201.
+
+| Cohort | Wrong / 1,000 | Hal AUROC at 201 | Pointwise 95% interval | Onset → confirmation | Sampling seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [A](A_run.json) | 71 | 0.6222 | 0.5478–0.6884 | 176 → 201 | 141.61 |
+| [B](B_run.json) | 83 | 0.5965 | 0.5334–0.6658 | 250 → 275 | 136.00 |
+| [C](C_run.json) | 83 | 0.5726 | 0.5195–0.6183 | 250 → 275 | 135.14 |
+
+All ten digits contributed to each macro average. There were 2–24 errors per 100 samples in individual digit strata. Conditional bootstrap intervals cannot capture unobserved types of failure in such small strata. The simultaneous lower bounds at 201 were 0.5104, 0.4897 and 0.4695. The last two cohorts had isolated crossings at 176 that did not persist at the next checkpoint. The simultaneous bands cover the grid within a method and cohort only. See [per-digit support](hal_digits.csv), [grid estimates](hal_grid.csv), [sample scores](labels.csv) and [summary](hal.json).
+
 ## Frozen design
 
 [Protocol](protocol.json) lists the split and checkpoint hashes, ranges, grid and bootstrap settings. Each range gives a unique CUDA RNG stream to each trajectory, with requested digit equal to the zero-based offset modulo ten. The historical sequence was 100033–102032. A technical smoke check uses 810000–810019. Validation uses 814000–814999. Cohorts A, B and C use 811000–811999, 812000–812999 and 813000–813999, respectively. Each evaluation cohort contains 100 samples per digit.
