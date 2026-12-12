@@ -95,6 +95,8 @@ Last updated: 2026-12-13
 
 - Trained two additional base-32 DDPMs for 5,000 steps each and a validation-selected ResNet-18. The [matched study](../results/mnist_robustness/README.md) records the commands and hashes. Epoch 5 reached 98.96% on validation after restoration. A 100-path sampling smoke produced identical floating-point outputs with and without measurements. The new data collection uses separate fitting and evaluation seeds.
 
+- Verified the matched analysis on disjoint halves of fitting data only. The fast stratified bootstrap reproduced the previous published pointwise interval. Four CPU checks passed. Fixed a [supplementary preview protocol](../results/mnist_robustness/preview_protocol.json) and reused the team class-error routine at f8e801d before collecting evaluation paths.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.

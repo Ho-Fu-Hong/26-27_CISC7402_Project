@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">配對評估與監督式 probe 檢查</div><div class="d">以獨立訓練樣本試跑統計程式，未使用正式評估樣本。另固定第 201 和 300 步的候選數字比較。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">重訓兩個 DDPM，加入第二個判讀模型</div><div class="d"><a href="../results/mnist_robustness/README.md">跨模型驗證</a>保留原本的 seed 33，另外訓練 seed 43 和 53。ResNet-18 的 validation 準確率為 98.96%。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D 軌跡何時穩定？</div><div class="d"><a href="../results/gmm_pilot/commitment/paths.png">軌跡圖</a>顯示半數路徑第 43 步曾越線，第 52 步才維持在最後一側。第 48 步是整體理論參考。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">固定跨模型驗證與軌跡判定規則</div><div class="d">新 DDPM 和 ResNet-18 的訓練檢查通過。2D 實驗沿用 0.90 的信心門檻，區分首次越線和其後持續穩定。</div></div></div>
@@ -315,6 +316,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T03:18+08:00">2026-12-13 03:18</time>
+      <ul>
+        <li>用第 201 步的既有 AUROC 和區間核對重抽樣實作。</li>
+        <li>分析 smoke test 僅拆分用於訓練 probe 的 2,000 張成品。</li>
+        <li>另固定比較指定數字和最強替代數字，並分開評估完成後才取得的 Hal。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T03:15+08:00">2026-12-13 03:15</time>
       <ul>
