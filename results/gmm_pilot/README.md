@@ -1,5 +1,7 @@
 # Two-dimensional Gaussian mixture pilot
 
+The [trajectory replay](commitment/README.md) compares the covariance reference and Hal warning with first and persistent mode confidence on the same paths.
+
 ## Setup
 
 The target has two equally likely Gaussian components at `(-2, 0)` and `(2, 0)`, each with

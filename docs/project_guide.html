@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">2D 軌跡何時穩定？</div><div class="d"><a href="../results/gmm_pilot/commitment/paths.png">軌跡圖</a>顯示半數路徑第 43 步曾越線，第 52 步才維持在最後一側。第 48 步是整體理論參考。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">固定跨模型驗證與軌跡判定規則</div><div class="d">新 DDPM 和 ResNet-18 的訓練檢查通過。2D 實驗沿用 0.90 的信心門檻，區分首次越線和其後持續穩定。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">條件訊號的方向</div><div class="d">看<a href="../results/mnist_reproduction/fresh/fresh_mnist.png">三項結果圖</a>右欄。正向 RMS 三批均能預警，負向均未達標。這是另經驗證的新假設，不能推論加強引導會造成錯字，也未證明勝過 Hal。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">同等算力選圖</div><div class="d">第 201 步以較低 Hal 選圖，對比固定隨機選擇，1,500 對淨少 6 張錯字。<a href="../results/mnist_reproduction/fresh/selection.json">主要比較的信賴區間</a>跨過零，仍不能斷言選圖可靠。</div></div></div>
@@ -313,6 +314,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T03:11+08:00">2026-12-13 03:11</time>
+      <ul>
+        <li>兩種取樣共重播 120,000 條路徑，成品座標與原始 Hal 完全吻合。</li>
+        <li>在第 60 步，最終落入中間區的 936 條學習模型路徑中只有 24 條已穩定。</li>
+        <li>同一時間點，已知分界線的距離在全部 12 個模型都比 Hal 更能預測落入中間區。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T03:08+08:00">2026-12-13 03:08</time>
       <ul>

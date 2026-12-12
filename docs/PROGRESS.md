@@ -91,6 +91,8 @@ Last updated: 2026-12-13
 
 - Fixed the [matched training and evaluation plan](../results/mnist_robustness/protocol.json) and [Gaussian path protocol](../results/gmm_pilot/commitment_protocol.md). The classifier now restores the earliest best validation state. CUDA smoke runs completed for three updates each using seeds 103 and 93. Three CPU checks cover validation ties, RNG isolation and label definitions. Commands: `python -u -m scripts.mnist_robustness smoke` and `python -m unittest discover -s tests -p test_robustness.py -v` after environment activation.
 
+- Replayed the [Gaussian trajectories](../results/gmm_pilot/commitment/README.md) with exact endpoints and Hal for both arms. The learned paths reached half first crossings at 43 and half persistent confidence at 52. At the Hal warning step 60, 24/936 eventual gap paths had stabilized. The known-boundary control outperformed Hal in all 12 runs. Both timing tests passed.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.
