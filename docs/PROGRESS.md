@@ -109,6 +109,8 @@ Last updated: 2026-12-13
 
 - Fixed the [continuation protocol](../results/mnist_continuations/protocol.json) for seed 33 before collecting any new parents or siblings. Five CPU tests cover stream timing, parent-level resampling, label separation and explicit pair enumeration.
 
+- Froze [all picks](../results/mnist_equal_budget/confirmation_choices.csv) for 2,500 shared seed pairs on three generators before running any confirmation suffix. Rebuilt every pick from its own scalar risks and tie seed. No confirmation outcome file existed at that check.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.

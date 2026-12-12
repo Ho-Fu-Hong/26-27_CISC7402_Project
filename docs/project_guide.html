@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">確認批已封存所有選擇</div><div class="d">每個策略各有 7,500 個決定，來自三個模型共用的 2,500 組 seed 配對。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">固定 MNIST 後續雜訊實驗</div><div class="d">從同一狀態獨立續跑，檢查第 115、201、279 步之後還有多少結果會因隨機性而改變。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">四種選圖方法採相同預算</div><div class="d">每張成品都分配 781 次預測。<a href="../results/mnist_equal_budget/selected.json">獨立驗證</a>選出第 279 步採較低 RMS 的方法，再用全新 seeds 確認。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">生成模型如何辨認錯字</div><div class="d"><a href="../results/mnist_robustness/ranking.png">同一時間點比較</a>顯示，在第 201 步，重加雜訊後只查指定數字的預測誤差比扣除最佳替代數字的誤差更有預測力。</div></div></div>
@@ -322,6 +323,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T03:59+08:00">2026-12-13 03:59</time>
+      <ul>
+        <li>第 281 步後將確認批暫停，保存數值狀態和隨機數狀態。</li>
+        <li>核對四個策略和隨機對照的配對與決定時，確認批尚未產生成品或分類結果。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T03:57+08:00">2026-12-13 03:57</time>
       <ul>
