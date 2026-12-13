@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">640 張確認圖與 20 張真圖均完成 AI 盲評</div><div class="d">22 頁評分已在對照答案及分類器前保存。另有獨立的 90 張人評表。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">完成確認批的選圖決定</div><div class="d">640 條路徑均在第 350 步暫停。二、四、八選一的全部 560 組決定已保存。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">驗證選出的方向與 MNIST 相反</div><div class="d">第 279 步取較低 RMS 為 57/80。次要對照固定第 201 步取較高 RMS，驗證為 63/80。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">驗證批的 AI 判讀已封存</div><div class="d">已遮蔽類別、模型及 seed，逐張評完 260 張，包含 20 張真圖。</div></div></div>
@@ -326,6 +327,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T12:49+08:00">2026-12-13 12:49</time>
+      <ul>
+        <li>確認資料按各自 seed 續跑，對照每張打亂順序的 PNG，像素均一致。</li>
+        <li>兩名真人評審只使用獨立表格，與 AI 評分及舊的人評分開統計。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T12:45+08:00">2026-12-13 12:45</time>
       <ul>

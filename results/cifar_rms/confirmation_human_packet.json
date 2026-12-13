@@ -1,0 +1,9 @@
+{
+  "packet_id": "d021e800169059c2",
+  "sample_count": 90,
+  "page_sha256": "266eab770625a42dc20d7ca6349fdf30e386e50950c52ad6d1307b4b96279a3b",
+  "order_seed": 905000,
+  "key_sha256": "ea0ece923403e3b05c262891a14ef71340cd95133368a7569f4a4c1b153691c0",
+  "protocol_sha256": "045438dbdd7d729f01276db8650a2383ca46832600dc2eadbb94f63af2348992",
+  "command": "python -m scripts.cifar_rms_review confirmation prepare"
+}
