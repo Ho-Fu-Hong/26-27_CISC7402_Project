@@ -157,6 +157,8 @@ Last updated: 2026-12-13
 
 - 2026-12-14 05:54 Macau. Rebuilt the [matched timing and direction comparison](../results/report_checks/README.md). The 320 RGB pairs gained two AI matches when changing time alone and another 22 from reversing direction at 201. This is a post hoc decomposition. The original choices and human packet are unchanged.
 
+- 2026-12-14 05:56 Macau. Completed [nine step-201 ablations](../results/report_checks/ablation.csv) with 36 CPU fits. Conditional-only and original bottleneck both scored 94/100. Null-only scored 93/100. No replacement selected from the previously seen confirmation panel.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
