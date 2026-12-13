@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">同類彩圖多樣性已核對兩個尺度</div><div class="d">四選一時，probe 相對均勻隨機選圖的原圖平均平方距離減少 0.61%，縮至 8×8 後減少 4.08%。像素距離也會受到背景影響。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">九組特徵消融已完成</div><div class="d">共訓練 36 組設定。只用條件分支已命中 94/100，與原本雙分支相同。只用無條件分支命中 93/100。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">跨資料集比較已拆開時間與 RMS 方向</div><div class="d">固定第 279 步，較低 RMS 在 MNIST 有一對一錯的配對中選對 832/1,207，在 CIFAR-10 的 AI 盲讀中只選對 24/74。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">兩項額外訓練完成，保留 45k 與原本的真人盲審表</div><div class="d">AI 盲讀下，probe 四選一命中 94/100，較高 RMS 為 90/100。續訓 51k 只淨增 1/120。兩項均未達門檻。請兩位評審先各自完成<a href="../results/cifar_rms/local/share/review.html">原 90 張盲審表</a>，再看<a href="../results/cifar_probe/paired_changes.png">比較圖</a>。</div></div></div>
@@ -335,6 +336,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-14T05:57+08:00">2026-12-14 05:57</time>
+      <ul>
+        <li>已核對 1,040 張生成圖的像素雜湊，保存 27,960 組同類圖片距離。</li>
+        <li>同批四選一較高 RMS 比隨機選圖增加 9.38% 原圖距離，與 probe 的變化方向不同。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-14T05:56+08:00">2026-12-14 05:56</time>
       <ul>

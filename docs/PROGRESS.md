@@ -159,6 +159,8 @@ Last updated: 2026-12-13
 
 - 2026-12-14 05:56 Macau. Completed [nine step-201 ablations](../results/report_checks/ablation.csv) with 36 CPU fits. Conditional-only and original bottleneck both scored 94/100. Null-only scored 93/100. No replacement selected from the previously seen confirmation panel.
 
+- 2026-12-14 05:57 Macau. Verified all 1,040 RGB images against the archived hashes and computed [two-scale diversity](../results/report_checks/diversity.csv) from 27,960 within-class pairs. Against exact uniform retention, K=4 probe dispersion changed by −0.61% at 32×32 and −4.08% at 8×8. No claim of semantic diversity.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.

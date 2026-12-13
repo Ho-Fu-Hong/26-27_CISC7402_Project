@@ -48,6 +48,22 @@ The conditional branch alone matched the original two-branch hit count. The null
 
 Fit seed 914000 and sample ranges follow the [parent plan](../cifar_probe/protocol.json). To reproduce from new output paths use the ablation smoke, fit, score and check actions in that order. The local CPU run executed these four actions in one process.
 
+## 3. Does selection reduce within-class variation?
+
+The [36 comparisons](diversity.csv) use both RGB panels separately. Each pair of distinct pools contributes one selected distance. Its uniform expectation averages over all K² ways to choose one candidate per pool. Averaging those expectations excludes impossible pairs from the same pool. Each class has equal weight. Percent changes compare the mean distance across ten classes with its uniform mean. All images enter, even misses.
+
+| Panel and rule | K | AI hits / returns | Full RGB change | Coarse RGB change |
+|---|---:|---:|---:|---:|
+| Transfer, lower RMS 279 | 2 | 235 / 320 | −6.69% | −6.11% |
+| Transfer, higher RMS 201 | 2 | 259 / 320 | +3.85% | +3.26% |
+| Transfer, higher RMS 201 | 4 | 134 / 160 | +7.10% | +5.81% |
+| Probe panel, higher RMS 201 | 4 | 90 / 100 | +9.38% | +9.96% |
+| Probe panel, learned selector | 4 | 94 / 100 | −0.61% | −4.08% |
+
+On the 400-image panel the learned rule returned four more AI matches than high RMS at K=4. Its outputs had less variation on both scales than those chosen by high RMS. Against uniform retention its full-resolution change was small, and [five of ten classes](diversity_classes.csv) showed a decrease. Coarser averaging showed a larger reduction. Color, background, noise and object position can all move these distances. The numbers do not establish loss of semantic diversity. K=8 on this panel leaves just five returns per class.
+
+The local image check verified every 8-bit RGB hash for 1,040 generated candidates against the masked readings. The [27,960 distance rows](pixel_distances.csv) contain integer squared differences for full images and for 4 × 4 block sums. Divide by the [recorded denominators](diversity.json) for per-element squared distances on the unit scale. Standard replay needs no images. With the local pixel archives, run the additional check-images action.
+
 ## CPU replay
 
 Run from the project root with the existing environment. Each analysis has a smoke command and an immutable save mode in its JSON record. Use check mode on the committed outputs.
@@ -56,4 +72,5 @@ Run from the project root with the existing environment. Each analysis has a smo
 . .\env.ps1
 python -m scripts.audit.direction check
 python -m scripts.audit.ablation check
+python -m scripts.audit.diversity check
 ~~~
