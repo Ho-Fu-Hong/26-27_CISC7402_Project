@@ -167,6 +167,8 @@ Last updated: 2026-12-13
 
 - 2026-12-14 06:06 Macau. Completed all six requested follow-ups. Rendered and inspected five [report figures and LaTeX captions](../results/report_checks/README.md#6-figures-for-the-report) with local PDFs, PNGs and a verified ZIP. All 81 CPU tests passed. The original review page SHA-256 is unchanged. The hosted notebook and final TeX document have not been run.
 
+- 2026-12-14 06:11 Macau. Checked the 20 follow-up commits through `82f8ea5` for draft PR #5 into `max-branch`. Preserved the protocol, decision and ballot commits in order. Verified the clean Git export with 81 CPU tests and the six replay tasks. Model weights, review pages, raw human exports and local bundles remain outside the update. Start with the [results summary](RESULTS.md) and [follow-up guide](../results/report_checks/README.md).
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
@@ -183,7 +185,7 @@ Last updated: 2026-12-13
 ## Next
 - Use the [portable notebook](../notebooks/diffusion_evidence.ipynb) to verify the evidence. Consider plots 1–3 for the main text and 4–5 for the appendix. Keep the AI-only checks separate from pending human evidence and retain the December 15 23:59 Macau submission deadline.
 - Keep the 45k reference and current human packet. The step-201 learned ranker and flip continuation both missed their prespecified improvement criteria. Treat the new comparisons as AI-only exploratory evidence. The pending packet cannot directly validate either new comparison.
-- Join both new human exports using the [CIFAR-10 transfer protocol](../results/cifar_rms/README.md). Keep the new and historical human reviews separate. Obtain approval before pushing the local CIFAR-10 commits.
+- Join both new human exports using the [CIFAR-10 transfer protocol](../results/cifar_rms/README.md). Keep the new and historical human reviews separate. Leave PR #5 in draft until the project owner decides how to proceed.
 - Review draft PR #5 into `max-branch` and use the [results summary](RESULTS.md) to draft the report. Prioritize the Gaussian timing distinction, matched MNIST risk rankings, continuation uncertainty and the prospective retention result.
 - Join the two ten-class exports to packet `fbdf3a881f3f1156` and compare individual and joint recognition, paired changes, real controls and Airbench96. For the separate bird comparison, retain the original December 13 at 18:00 Macau decision deadline. Keep the bird-only confirmation closed unless both exports pass its gates. Freeze experiments by December 14 at 18:00 for the December 15 23:59 deadline.
 - Keep the fixed step 201 separate from data-dependent warning times and distinguish generation randomness from variability across trained models.
