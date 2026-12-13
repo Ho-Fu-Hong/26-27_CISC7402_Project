@@ -143,6 +143,8 @@ Last updated: 2026-12-13
 
 - Locked the [pre-review training protocol](../results/cifar_probe/protocol.json). The 45k probe and a separate augmentation run exclude the earlier confirmation set. The 90-image human review remains unchanged.
 
+- Finished [the 6,000-update flip continuation](../results/cifar_probe/flip_full.json) in 376.134 seconds at 772 MiB peak reserved. Reloaded the 51k EMA. The 40-image sampling smoke reproduced the uninterrupted paths and guided Hal exactly. Seven new CPU design tests passed. The two endpoints remain unscored.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.

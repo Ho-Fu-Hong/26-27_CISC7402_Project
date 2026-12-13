@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">51k 生成器完成續訓，分段取樣通過驗證</div><div class="d">訓練 6,000 步共 376 秒，GPU 峰值預留 772 MiB。40 張取樣的像素和 Hal 均可重現。是否提升辨認度仍待配對評估。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">盲審前鎖定兩項獨立訓練</div><div class="d">以新 seeds 訓練第 201 步的選圖 probe，另外用水平翻轉續訓生成器。保留現有 90 張盲審圖和全部舊確認資料。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">CIFAR-10 主檢驗未通過，驗證選出的次要方法有改善</div><div class="d"><a href="../results/cifar_rms/cifar_rms.png">十類比較圖</a>顯示，第 279 步較低 RMS 二選一比隨機期望少 4.06 個百分點。第 201 步較高 RMS 增加 3.44 個百分點。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">CIFAR-10 新版十類盲審，共 90 張</div><div class="d">只分享<a href="../results/cifar_rms/local/share/review.html">本機離線盲審表</a>。兩位評審各自選 Reviewer A 或 B，無法清楚辨認時選 Unrecognizable，完成後交回 <code>cifar-rms-review-A.json</code> 和 <code>cifar-rms-review-B.json</code>。先各自評完才對照結果。</div></div></div>
@@ -327,6 +328,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T14:20+08:00">2026-12-13 14:20</time>
+      <ul>
+        <li>51k 權重已重新載入驗證，訓練共讀取 384,000 個樣本，其中 191,952 次水平翻轉。</li>
+        <li>分段取樣可在第 201 步暫停，40 張圖全部與原取樣結果相同。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T14:12+08:00">2026-12-13 14:12</time>
       <ul>
