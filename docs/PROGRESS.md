@@ -135,6 +135,8 @@ Last updated: 2026-12-13
 
 - Decoded validation. On the same 80 seeds the original and continued models yielded 62 and 63 visual matches. Lower RMS at 279 gave 57/80 pairs. The [locked secondary](../results/cifar_rms/selected.json) is higher RMS at 201 with 63/80. The original direct test remains primary.
 
+- Froze all [560 same-class pool decisions](../results/cifar_rms/choices.csv) under all three policies after the 640 paths reached step 350. Independently rebuilt choices from the score table. No final confirmation outputs had been generated at this point.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.

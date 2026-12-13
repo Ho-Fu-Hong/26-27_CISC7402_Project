@@ -1,0 +1,6 @@
+{
+  "command": "python -m scripts.cifar_rms_analysis choices",
+  "choices_sha256": "53e80501cbd15ef636daa27df28f7a1d449096d98bea43aa5f1b465da3d77a1e",
+  "selected_sha256": "b0691265e2c9b1106b50c3bb7a0fda7b139910cde23e5bf288082c72e799aeb8",
+  "count": 560
+}
