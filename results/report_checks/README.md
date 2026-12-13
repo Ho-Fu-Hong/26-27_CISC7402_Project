@@ -64,6 +64,21 @@ On the 400-image panel the learned rule returned four more AI matches than high 
 
 The local image check verified every 8-bit RGB hash for 1,040 generated candidates against the masked readings. The [27,960 distance rows](pixel_distances.csv) contain integer squared differences for full images and for 4 × 4 block sums. Divide by the [recorded denominators](diversity.json) for per-element squared distances on the unit scale. Standard replay needs no images. With the local pixel archives, run the additional check-images action.
 
+## 4. Do the effects depend on a single class?
+
+[All 40 single-class omissions](omissions.csv) preserve their respective aggregate directions. The probe advantage drops to +1.11 points without airplanes. Removing deer reduces the high-RMS gain to +2.08. Leaving out one of the three fitted MNIST models gives +2.98 to +3.17 points. Neither check measures uncertainty over new training runs.
+
+| Contrast | Estimate (pp) | Omit one class | Pointwise 95% | Joint 95% |
+|---|---:|---:|---:|---:|
+| MNIST low 279 vs uniform | +3.05 | +2.63 to +3.20 | +2.49 to +3.60 | −1.95 to +8.05 |
+| RGB low 279 vs uniform | −4.06 | −4.69 to −2.60 | −6.72 to −1.25 | −9.06 to +0.94 |
+| RGB high 201 vs uniform | +3.44 | +2.08 to +3.82 | +1.25 to +5.63 | −1.56 to +8.44 |
+| RGB probe vs high 201, K=4 | +4.00 | +1.11 to +4.44 | −1.00 to +9.00 | −1.00 to +9.00 |
+
+The first three contrasts use K=2. [10,000 resamples](sensitivity.json) draw within each class. Each MNIST pair index keeps all three DDPMs together. Each RGB octet keeps both policies and all four pairs together. Each probe quartet keeps both selections. The two RGB experiments use disjoint seeds. Pointwise percentile intervals can vary slightly from earlier runs due to the bootstrap seed.
+
+For a descriptive four-comparison family, take the 95th percentile of the largest absolute deviation from the observed effects across each joint resample. The common half-width of 5.00 points is driven by the less precise estimates. All four joint bands include zero. This deliberately conservative, unstandardized summary compares changes in the same units. It does not replace the individual studies' prespecified primary tests or account for AI reader uncertainty. See the [numeric table](sensitivity.csv).
+
 ## CPU replay
 
 Run from the project root with the existing environment. Each analysis has a smoke command and an immutable save mode in its JSON record. Use check mode on the committed outputs.
@@ -73,4 +88,5 @@ Run from the project root with the existing environment. Each analysis has a smo
 python -m scripts.audit.direction check
 python -m scripts.audit.ablation check
 python -m scripts.audit.diversity check
+python -m scripts.audit.sensitivity check
 ~~~
