@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">可攜式 Colab Notebook 已完成本機重跑</div><div class="d"><a href="../notebooks/diffusion_evidence.ipynb">下載 Notebook</a> 後可在 Colab 或 Jupyter 依序執行。已內附數值資料，無需連線私人 repo，未上傳雲端。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">逐類移除和聯合不確定性檢查已完成</div><div class="d">逐一移除類別後四項結果都維持原方向，但拿掉飛機後 probe 只多 1.11 個百分點。四項合併檢查的保守區間均包含零。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">同類彩圖多樣性已核對兩個尺度</div><div class="d">四選一時，probe 相對均勻隨機選圖的原圖平均平方距離減少 0.61%，縮至 8×8 後減少 4.08%。像素距離也會受到背景影響。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">九組特徵消融已完成</div><div class="d">共訓練 36 組設定。只用條件分支已命中 94/100，與原本雙分支相同。只用無條件分支命中 93/100。</div></div></div>
@@ -337,6 +338,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-14T06:03+08:00">2026-12-14 06:03</time>
+      <ul>
+        <li>全部 10 個程式格都已在本機從頭跑過，包含重新訓練 36 組小型 probe。</li>
+        <li>重算從已保存的實驗資料開始，不重訓 DDPM，也沒有內附真人評分或盲審圖片。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-14T05:59+08:00">2026-12-14 05:59</time>
       <ul>

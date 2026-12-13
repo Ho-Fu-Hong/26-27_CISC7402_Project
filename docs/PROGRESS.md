@@ -163,6 +163,8 @@ Last updated: 2026-12-13
 
 - 2026-12-14 05:59 Macau. Completed the [deletion and simultaneous interval audit](../results/report_checks/sensitivity.csv). All 40 class deletions preserve sign. Omitting airplanes reduces the probe difference to +1.11 points. All four post hoc family bands cover zero. Seven new CPU tests passed.
 
+- 2026-12-14 06:03 Macau. Built the [self-contained notebook](../notebooks/diffusion_evidence.ipynb). All ten code cells ran locally from the serialized file with a clean Python namespace. It includes 32 numeric arrays and refits the probes. No hosted execution or upload.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.

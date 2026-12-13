@@ -11,6 +11,12 @@ test, the validation-selected RMS rule reduced LeNet-5 error from an expected 9.
 uniform retention to 6.08%. The 95% paired interval for the reduction was 2.49–3.62
 percentage points, conditional on three fitted generators.
 
+For a CPU walkthrough, open the [portable notebook](notebooks/diffusion_evidence.ipynb) in
+Colab or Jupyter and run all cells. It includes numerical observations, refits the small
+RGB probes and recomputes the main estimates without a private repository connection.
+The [follow-up analysis](results/report_checks/README.md) covers score direction,
+feature removal, diversity and sensitivity to the choice of classes.
+
 | Study | Evidence in this branch |
 |---|---|
 | 2D Gaussian mixture | [Analytic and learned samplers](results/gmm_pilot/README.md), [warning rule](results/gmm_pilot/warning_protocol.md) and [timing comparison](results/gmm_pilot/speciation/comparison.png) |

@@ -79,6 +79,14 @@ The first three contrasts use K=2. [10,000 resamples](sensitivity.json) draw wit
 
 For a descriptive four-comparison family, take the 95th percentile of the largest absolute deviation from the observed effects across each joint resample. The common half-width of 5.00 points is driven by the less precise estimates. All four joint bands include zero. This deliberately conservative, unstandardized summary compares changes in the same units. It does not replace the individual studies' prespecified primary tests or account for AI reader uncertainty. See the [numeric table](sensitivity.csv).
 
+## 5. Portable verification notebook
+
+Open [diffusion_evidence.ipynb](../../notebooks/diffusion_evidence.ipynb) in Colab or Jupyter and run all cells with a CPU runtime. No repository checkout, GPU, file upload within the notebook, package installation or authentication code is required. The notebook itself contains project data. Share it only with the intended audience.
+
+The embedded archive contains 32 numeric arrays and no image files, review identifiers, credentials or human responses. It covers Gaussian path counts, within-digit Hal, disagreement of fresh continuations, validation and equal-budget selection, RGB direction, all nine probe refits, retention diversity and the blocked bootstrap. The notebook starts from saved evidence and does not repeat DDPM training. The ten Python cells ran locally in an empty namespace, then ran again from the serialized notebook. The hosted Colab interface was not used. [Execution record and input digests](notebook.json).
+
+The editable cells are in [replay_cells.txt](../../scripts/audit/replay_cells.txt). The builder creates the numeric payload from the original tables, records the stdout and embeds the chart. The smoke, build and check actions ran locally in sequence.
+
 ## CPU replay
 
 Run from the project root with the existing environment. Each analysis has a smoke command and an immutable save mode in its JSON record. Use check mode on the committed outputs.
@@ -89,4 +97,5 @@ python -m scripts.audit.direction check
 python -m scripts.audit.ablation check
 python -m scripts.audit.diversity check
 python -m scripts.audit.sensitivity check
+python -m scripts.audit.notebook check
 ~~~
