@@ -131,6 +131,8 @@ Last updated: 2026-12-13
 
 - Completed 10,000 additional updates from the verified 35k EMA (613.347 seconds, 772 MiB peak reserved). Saved the [45k training record](../results/cifar_rms/train_full.json) and local weights. All 40 stochastic samples exactly matched the uninterrupted reference. Six CPU tests passed before validation review.
 
+- Verified all 260 shuffled validation PNGs against originals and recorded the complete masked AI ballot before decoding. The previous and continued EMA share 80 seeds. The second 80 generated validation images come only from the continued model.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.

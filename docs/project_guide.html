@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">驗證批的 AI 判讀已封存</div><div class="d">已遮蔽類別、模型及 seed，逐張評完 260 張，包含 20 張真圖。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">完成十類續訓及取樣重播</div><div class="d">本機模型已達 45,000 步，訓練耗時 613.35 秒。40 張試跑圖均精確重現未暫停的原取樣結果。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">CIFAR-10 十類 RMS 實驗已固定</div><div class="d">從本機 35,000 步 EMA 續訓 10,000 步，主檢驗固定第 279 步保留較低 RMS。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">期末報告的實驗材料已整理</div><div class="d">從<a href="RESULTS.md">英文實驗摘要</a>可查看四個研究問題、主要圖表、各項限制和原始紀錄。</div></div></div>
@@ -323,6 +324,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T12:42+08:00">2026-12-13 12:42</time>
+      <ul>
+        <li>80 組續訓前後配對、另 80 張新模型圖及真圖混合隨機顯示。</li>
+        <li>先保存完整評分，才對照要求類別和 RMS 分數。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T12:39+08:00">2026-12-13 12:39</time>
       <ul>
