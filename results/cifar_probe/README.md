@@ -14,6 +14,8 @@ The [protocol](protocol.json) was committed before collecting new outcomes. Two 
 
 ## Reproduction
 
+The first `python -m scripts.cifar_probe_review fit classify` attempt stopped before writing predictions. On the first 32 inputs, cold and repeated TorchScript probabilities differed by up to 0.000792325. The repeat using an explicit warm-up recorded zero top-class changes and identical warmed probabilities. The fit packet and its ballot preceded this classifier-only change. The same warm-up and repeat check apply to all saved classifier outputs. Airbench96 is never an input to the ranker.
+
 Run from the project root. The recorded commands, seeds, digests and timings are in the adjacent JSON files. Use the existing project environment with no package changes. Each GPU entry point acquires the exclusive project lock. Sampling requires the pinned RGB source, the prior 45k model, the unchanged review page, local data and Airbench96 from the [parent run](../cifar_rms/README.md). The raw arrays, full RNG states and sheets stay under the ignored `local/` directory. The weights are local. Commands that create run artifacts refuse to replace existing files. Use fresh output locations for a new study.
 
 ```powershell

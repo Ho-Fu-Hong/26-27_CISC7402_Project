@@ -126,6 +126,7 @@ def classify(phase):
         start = time.perf_counter()
         info = log_start(f"python -m scripts.cifar_probe_review {phase} classify", __file__)
         net = torch.jit.load(str(ckpt), map_location="cuda").eval()
+        cold = net(pixels[:32].cuda()).float().softmax(1).cpu()
         trial = net(pixels[:32].cuda()).float().softmax(1).cpu()
         if trial.shape != (32, 10) or not torch.isfinite(trial).all():
             raise ValueError("Airbench smoke failed.")
@@ -137,6 +138,9 @@ def classify(phase):
                           confidence=float(v.max()), target_probability=float(v[NAMES.index(r["target"])]))
                      for v, r in zip(prob, table)])
         info.update(smoke_count=len(trial), count=len(table), visual_sha256=sha(visual),
+                    cold_max_change=float((cold-trial).abs().max()),
+                    cold_class_changes=int((cold.argmax(1) != trial.argmax(1)).sum()),
+                    warmed_max_change=float((trial-prob[:32]).abs().max()),
                     airbench_sha256=sha(ckpt), csv_sha256=sha(dest))
         finish(info, start, dest.with_suffix(".json"))
 
