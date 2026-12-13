@@ -153,6 +153,8 @@ Last updated: 2026-12-13
 
 - Finished all 400 confirmation images and 120 independent paired comparisons. Froze the 420 and 270 masked readings, including 50 controls, before decoding or classifier inference. Matched images could look very similar.
 
+- Completed the [early RGB probe and separate 51k comparison](../results/cifar_probe/README.md). On fresh pools the probe beat higher RMS by four matches (6 gains, 2 losses, 95% interval −1 to 9 points). The 51k model gained 1/120 (0 to 2.5 points). Neither cleared its threshold. All 74 CPU tests passed. The refit and interval replay matched. Verified the unchanged 90-image packet digest and released the GPU lock.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
@@ -167,6 +169,7 @@ Last updated: 2026-12-13
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
+- Keep the 45k reference and current human packet. The step-201 learned ranker and flip continuation both missed their prespecified improvement criteria. Treat the new comparisons as AI-only exploratory evidence. The pending packet cannot directly validate either new comparison.
 - Join both new human exports using the [CIFAR-10 transfer protocol](../results/cifar_rms/README.md). Keep the new and historical human reviews separate. Obtain approval before pushing the local CIFAR-10 commits.
 - Review draft PR #5 into `max-branch` and use the [results summary](RESULTS.md) to draft the report. Prioritize the Gaussian timing distinction, matched MNIST risk rankings, continuation uncertainty and the prospective retention result.
 - Join the two ten-class exports to packet `fbdf3a881f3f1156` and compare individual and joint recognition, paired changes, real controls and Airbench96. For the separate bird comparison, retain the original December 13 at 18:00 Macau decision deadline. Keep the bird-only confirmation closed unless both exports pass its gates. Freeze experiments by December 14 at 18:00 for the December 15 23:59 deadline.

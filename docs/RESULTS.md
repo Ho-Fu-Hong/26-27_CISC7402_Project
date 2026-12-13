@@ -66,6 +66,12 @@ Higher RMS at 201 was chosen separately on validation. It gave 259/320, 134/160 
 
 ![Pool-size comparison and class-specific disagreement](../results/cifar_rms/cifar_rms.png)
 
+## 6. Can learned RGB features beat the validation-selected rule?
+
+In the [separate follow-up](../results/cifar_probe/README.md), the frozen 45k denoiser supplied step-201 internal features. A pairwise logistic probe used 400 fresh AI-labelled training candidates and the earlier 160-image validation subset. On 100 fresh four-way pools the learned method yielded 94 visual matches versus 90 for higher RMS. There were six gains and two losses. The paired interval for the four-point difference included zero (−1 to 9). Only two classes supported within-class AUC. Airbench96 matched 97 versus 98 of the selected targets.
+
+Separately, 6,000 additional updates with horizontal flips improved one of 120 matched seeds and regressed on none. Both comparisons fell short of the prespecified criteria. A single AI reader supplied the visual labels. The pending human review remains a separate audit of the 45k reference.
+
 ## Scope and provenance
 
 In the [earlier CIFAR-10 EDM study](../results/cifar10_pilot/README.md#december-12-ten-class-results), a single AI reviewer recognized the target in 31 first draws and 35 selected draws across 40 ten-class validation pools (five gains, one loss). Airbench96 matched 40 in both arms. That study used a different generator and scoring procedure.

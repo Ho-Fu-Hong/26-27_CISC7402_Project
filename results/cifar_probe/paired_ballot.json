@@ -1,0 +1,6 @@
+{
+  "command": "python -m scripts.cifar_probe_review paired freeze",
+  "packet_sha256": "d99752ad86708b54ef258120dd4fcb8d9be3ffb32f728f67f2c10aa42b5a370f",
+  "ai_sha256": "58477f6f5e06a301b61cf9a1bea6513afb9a38353ce4a04ece5b229fa9f5291a",
+  "visual_sha256": "a963cf16743403d46bc4bcafad40cb2ae3569184abb838d740a8443da913bd39"
+}

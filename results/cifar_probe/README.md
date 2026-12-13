@@ -2,6 +2,34 @@
 
 The [protocol](protocol.json) was committed before collecting new outcomes. Two questions use disjoint new samples. Can a trained early selector beat the previous validation winner? Does an additional 6,000 updates with horizontal flips improve recognition? Neither analysis changes the prior [90-image human review](../cifar_rms/README.md).
 
+## Results on December 13
+
+**Neither comparison cleared its prespecified improvement threshold.** Keep the original 45k reference and the existing independent human packet. Do not use that packet to claim confirmation of either new comparison. The [full results](report.json) are conditional on one AI reader.
+
+![Paired gains and losses by requested class](paired_changes.png)
+
+### Can internal features improve selection?
+
+The 400 fit images produced 344 matches and 56 misses. Six classes contributed 1,378 same-class success–failure pairs. Reusing images across these pairs does not create 1,378 independent observations. The [validation grid](selected.json) selected the bottleneck alone with C = 0.01 and 34/40 hits. The [locked choices](choices.csv) were made at step 201 before completing the 400 new paths.
+
+| K | Pools | First | Uniform expected | Low Hal | High RMS | Probe | Gains / losses / net vs RMS | Change vs RMS in percentage points (95% interval) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 200 | 178 | 177 | 175 | 178 | 182 | 5 / 1 / +4 | +2.0 (0.0 to 4.5) |
+| **4** | **100** | **87** | **88.5** | **85** | **90** | **94** | **6 / 2 / +4** | **+4.0 (−1.0 to 9.0)** |
+| 8 | 50 | 43 | 44.25 | 43 | 46 | 46 | 2 / 2 / 0 | 0.0 (−8.0 to 6.0) |
+
+In the primary four-way comparison, [airplanes contributed three of the four net gains](per_class.csv), and birds contributed one (9/10 to 10/10). Deer showed one gain and one loss. The paired 95% interval includes zero. The secondary probe comparison against uniform expectation yielded +5.5 points (1.75 to 9.0). This cannot replace the prespecified comparison with RMS. All K values reuse the same 400 candidates.
+
+Only airplanes (12 successes, 28 failures) and deer (31 successes, 9 failures) met the AUC support rule. Their unweighted mean within-class AUC was 0.634 for the probe, 0.586 for higher RMS and 0.435 for lower Hal. On airplanes the probe scored 0.702 versus 0.443 for RMS. On deer it scored 0.566 versus 0.728. The AUC results have no ten-class interpretation. In particular, only three bird failures were available.
+
+Across all new confirmation images, the masked AI reader matched 354/400 targets, with 38 unclear and eight wrong. [Airbench96](confirmation_airbench.csv) matched 392/400 at mean top-1 confidence 0.774. Airbench96 matched 97/100 probe returns versus 98/100 RMS returns, with mean confidence 0.772 and 0.774 respectively. The visual and classifier changes have opposite signs. Comparing absolute visual rates to the previous study would confound reader variation and sample composition with any method changes.
+
+### Does flip training help?
+
+The [51k continuation](flip_full.json) took 376.134 seconds with 772 MiB peak reserved on the local GPU. Of 384,000 examples presented, 191,952 were flipped. On 120 matched seeds the visual count went from 107 to 108. The single gain was an airplane, with no regressions and 119 unchanged binary outcomes. Birds stayed at 10/12. The paired change was +0.83 points (0.0 to 2.5). With only one discordant seed the bootstrap gives little information about rare regressions. Similar-looking matched images could be recognized across the shuffled sheets.
+
+[Airbench96](paired_airbench.csv) matched 117/120 at 0.780 mean confidence on the baseline and 118/120 at 0.778 on the continuation. The [class breakdown](recognition.csv) includes all images and real controls. The AI matched 20/20, 16/20 and 26/30 real controls on the fit, confirmation and paired panels, respectively. The new results cannot establish what human readers will recognize.
+
 ## Design
 
 - The frozen 45k EMA and its sampling code come from the [RMS study](../cifar_rms/protocol.json). Each stochastic DDPM path uses 500 steps and CFG 5.5. The requested class is the seed modulo ten. The smoke run checks that interrupting the sampler at reverse step 201 gives exactly the same final pixels and Hal as the uninterrupted sampler. The old 160-image validation subset must replay exactly, including RMS at 201 and the hash of every quantized image.
@@ -45,4 +73,13 @@ python -m scripts.cifar_probe_review confirmation classify
 python -m scripts.cifar_probe_review paired freeze
 python -m scripts.cifar_probe_review paired classify
 python -m scripts.cifar_probe_report save
+python -m scripts.cifar_probe_plot
+```
+
+For a CPU-only replay with the committed files, refit every probe, check the locked choices against the saved prefixes, reconstruct the masked readings and recompute both comparisons and intervals.
+
+```powershell
+. .\env.ps1
+python -m scripts.cifar_probe_report check
+python -m unittest discover -s tests
 ```

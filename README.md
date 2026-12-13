@@ -22,6 +22,7 @@ percentage points, conditional on three fitted generators.
 | Equal-budget retention | [Validation and prospective confirmation](results/mnist_equal_budget/README.md), [policy comparison](results/mnist_equal_budget/comparison.png) and [effects by digit](results/mnist_equal_budget/per_digit.csv) |
 | CIFAR-10 extension | [Sampling and recognizability results](results/cifar10_pilot/README.md) and [ten-class protocol](results/cifar10_pilot/quality_protocol_ten_class.json). Human review packets and individual exports stay local. |
 | CIFAR-10 RMS transfer | [45k local DDPM, paired visual outcomes and candidate counts](results/cifar_rms/README.md), [figure](results/cifar_rms/cifar_rms.png) and [per-class effects](results/cifar_rms/per_class.csv) |
+| CIFAR-10 early probe | [Bottleneck ranking and a separate 51k training check](results/cifar_probe/README.md), [paired changes](results/cifar_probe/paired_changes.png) and [CPU replay](scripts/cifar_probe_report.py) |
 
 The earlier fresh MNIST cohorts share the same trained weights. Hal predicted wrong digits in all three
 cohorts. The primary paired interval for the improvement from selecting the lower-Hal candidate

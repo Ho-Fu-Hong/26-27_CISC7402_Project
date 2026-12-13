@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">兩項額外訓練完成，保留 45k 與原本的真人盲審表</div><div class="d">AI 盲讀下，probe 四選一命中 94/100，較高 RMS 為 90/100。續訓 51k 只淨增 1/120。兩項均未達門檻。請兩位評審先各自完成<a href="../results/cifar_rms/local/share/review.html">原 90 張盲審表</a>，再看<a href="../results/cifar_probe/paired_changes.png">比較圖</a>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">新確認集與獨立續訓比較已完成 AI 盲讀</div><div class="d">420 張與 270 張的兩份判讀先分開保存，包含 50 張真圖對照。兩版成品可能非常相似。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">400 條新軌跡已在第 201 步完成選圖</div><div class="d">先固定 200 組二選一、100 組四選一與 50 組八選一，之後才生成全部成品。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">已固定第 201 步選圖模型</div><div class="d">用 400 張新圖組成 1,378 組同類正反配對。驗證集選出 U-Net bottleneck probe，四選一命中 34/40。</div></div></div>
@@ -332,6 +333,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T14:33+08:00">2026-12-13 14:33</time>
+      <ul>
+        <li>第 201 步的 probe 相對較高 RMS 改善 6 組、退步 2 組，淨增 4 組，95% 區間為 −1 至 +9 個百分點。</li>
+        <li>加上水平翻轉再訓練 6,000 步後，AI 命中從 107/120 增至 108/120，沒有退步，區間下限為零。</li>
+        <li>只有飛機與鹿達到同類 AUC 的樣本要求，不能外推至十類。</li>
+        <li>兩項均採單一 AI 盲讀，原真人盲審表只驗證 45k 基準，檔案雜湊未變。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T14:30+08:00">2026-12-13 14:30</time>
       <ul>
