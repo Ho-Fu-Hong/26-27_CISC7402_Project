@@ -139,8 +139,11 @@ Last updated: 2026-12-13
 
 - Completed 640 stochastic suffixes and verified the decoded 660-image masked packet including real controls. Saved the AI ballot before decoding or running the classifier. A separate 90-image human packet has 80 generated images plus ten real controls.
 
+- Completed [CIFAR-10 transfer, pool and disagreement analyses](../results/cifar_rms/README.md). Direct lower RMS at 279 failed (235/320 versus 248 expected). The validation-selected higher RMS at 201 gave 259/320, 134/160 and 69/80. On 640 confirmation candidates, Airbench matched 627 targets versus 496 masked AI matches. Historical human A matched 5/90 versus 87/90 for Airbench. The new human packet passed synthetic checks. All 67 CPU tests passed and the GPU lock was released.
+
 ## In progress
-- The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
+- The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
+- The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.
 - The CIFAR-10 runs are exploratory. The CFG-4 run has 25 wrong-class outcomes among 500 held-out samples, with five classes eligible for within-class AUC. The run without CFG used a different checkpoint and averaged AUC across ten eligible classes.
 - The CFG 2.5, 4, and 5.5 runs record the same DDPM and Airbench96 checkpoints and sampling seed. The held-out wrong-class counts are 67, 25, and 20 out of 500, respectively. The AUC averages cover eight, five, and four eligible classes, respectively. Interpret the wrong-class counts and the AUC curves separately.
@@ -152,6 +155,7 @@ Last updated: 2026-12-13
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
+- Join both new human exports using the [CIFAR-10 transfer protocol](../results/cifar_rms/README.md). Keep the new and historical human reviews separate. Obtain approval before pushing the local CIFAR-10 commits.
 - Review draft PR #5 into `max-branch` and use the [results summary](RESULTS.md) to draft the report. Prioritize the Gaussian timing distinction, matched MNIST risk rankings, continuation uncertainty and the prospective retention result.
 - Join the two ten-class exports to packet `fbdf3a881f3f1156` and compare individual and joint recognition, paired changes, real controls and Airbench96. For the separate bird comparison, retain the original December 13 at 18:00 Macau decision deadline. Keep the bird-only confirmation closed unless both exports pass its gates. Freeze experiments by December 14 at 18:00 for the December 15 23:59 deadline.
 - Keep the fixed step 201 separate from data-dependent warning times and distinguish generation randomness from variability across trained models.

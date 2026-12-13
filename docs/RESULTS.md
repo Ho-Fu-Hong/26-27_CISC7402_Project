@@ -58,8 +58,16 @@ Separate validation selected lower RMS at 279. All decisions were recorded befor
 
 These results concern lower classifier-defined error under a fixed two-candidate budget. They do not demonstrate faster generation, better human ratings, or a causal effect of changing guidance strength.
 
+## 5. Does the same selection rule transfer to CIFAR-10?
+
+In a [separate RGB experiment](../results/cifar_rms/README.md), a local class-conditional DDPM was continued for 10,000 updates to 45,000. With CFG 5.5, lower RMS at 279 reduced AI visual matches by **4.06 percentage points** relative to uniform retention (95% paired interval −6.72 to −1.25). The direct transfer hypothesis failed. The earlier MNIST experiment used a different sampler configuration and classifier-defined endpoint.
+
+Higher RMS at 201 was chosen separately on validation. It gave 259/320, 134/160 and 69/80 clear target matches when keeping one of two, four and eight candidates, respectively. The eight-versus-four difference was 2.50 points (−2.50 to 7.50). These secondary results use one masked AI reviewer. Across all 640 new candidates, Airbench96 matched 627 requested labels and the AI matched 496. Human validation of this model remains pending.
+
+![Pool-size comparison and class-specific disagreement](../results/cifar_rms/cifar_rms.png)
+
 ## Scope and provenance
 
-The [CIFAR-10 extension](../results/cifar10_pilot/README.md#december-12-ten-class-results) uses a different endpoint. On 40 ten-class validation pools, a single AI reviewer recognized the target in 31 first draws and 35 selected draws (five gains, one loss). Airbench96 matched 40 in both arms. Human validation remains pending. Keep these results separate from the MNIST claims.
+In the [earlier CIFAR-10 EDM study](../results/cifar10_pilot/README.md#december-12-ten-class-results), a single AI reviewer recognized the target in 31 first draws and 35 selected draws across 40 ten-class validation pools (five gains, one loss). Airbench96 matched 40 in both arms. That study used a different generator and scoring procedure.
 
 The linked protocols, scripts and tables record the inputs to each result. AI assistance in this follow-up covered design, coding, running local experiments, the masked visual audit, statistical checks, figures and drafting this summary. The final submission still needs the team's verified contribution statement and an account of AI use across all project stages.

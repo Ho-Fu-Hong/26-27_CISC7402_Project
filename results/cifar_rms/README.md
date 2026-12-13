@@ -2,6 +2,53 @@
 
 This study follows the [MNIST fixed-cost result](../mnist_equal_budget/README.md). It asks three questions in order. Can a lower conditional versus null prediction distance select better CIFAR-10 images? Does a larger candidate pool help? When do classifier matches disagree with visual readings?
 
+## Findings on December 13
+
+**The direct MNIST transfer failed.** On 320 fresh same-class pairs, keeping the lower RMS at 279 gave 235 visual matches (73.44%) against 248 expected under uniform retention (77.50%). The paired change was **−4.06 percentage points** (95% interval −6.72 to −1.25). Against keeping the first candidate, it improved 12 pairs and regressed on 23, a net loss of 11. See the [primary result](transfer.json).
+
+The [validation comparison](selected.json) produced two distinct findings. Continuing training increased masked AI matches on 80 matched seeds from 62 to 63, with one improvement and no regression. Near-duplicate appearances across arms were possible. This small change is weak evidence for a training benefit. On the continued model's 80 validation pairs, lower RMS at 279 yielded 57 matches. **Higher RMS at 201** yielded 63 and was locked in `606ed96` as a secondary rule. It had the highest validation count among six options. The primary rule remained unchanged.
+
+![Transfer and recognition results](cifar_rms.png)
+
+### Candidate pools
+
+All groups use the same 640 fresh images. The first three policy columns count AI matches. The last three columns refer to the validation-selected rule. The oracle counts groups with any matching image.
+
+| K | Groups | First | Uniform expected | Lower RMS 279 | Lower Hal 279 | Oracle | Higher RMS 201 | Gains / losses / net vs first | Calls per return |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 320 | 246 | 248 | 235 | 242 | 285 | 259 (80.94%) | 26 / 13 / +13 | 1,402 |
+| 4 | 160 | 128 | 124 | 119 | 118 | 155 | 134 (83.75%) | 16 / 10 / +6 | 2,206 |
+| 8 | 80 | 65 | 62 | 57 | 56 | 78 | 69 (86.25%) | 12 / 8 / +4 | 3,814 |
+
+Higher RMS at 201 improved over uniform expectation by 3.44 points (1.25–5.63), 6.25 (2.66–9.84) and 8.75 (3.13–14.53) for K of 2, 4 and 8. Eight versus four added 2.50 points (−2.50 to 7.50) at an extra 1,608 calls per return. Eight versus two added 5.31 points (0.63–10.31). The higher-RMS rule changes both the time and direction relative to direct transfer. The data do not isolate the effect of either change or establish an optimal K. All intervals here are descriptive, with no multiple-comparison correction. See the [full paired estimates](pools.json).
+
+The K=2 improvement over the first candidate was concentrated in deer (+7 of the +13 net). Birds went from 17 to 19 matches in 32 pairs, with five improvements and three regressions. For birds, higher RMS tied the first candidate on total matches at K=4 (10/16) and K=8 (6/8). Airplanes remained difficult at K=8 (2/8). The [class table](per_class.csv) gives all decisions by class and policy, including Airbench96 matches and mean top-1 confidence.
+
+### Classifier and visual disagreement
+
+The [confirmation labels](confirmation_visual.csv) contain 496 AI target matches, 134 unclear images and ten clear wrong classes. [Airbench96](confirmation_airbench.csv) matched 627 targets. The judges both matched on 490 images, only Airbench matched on 137, only the visual reviewer matched on six and neither matched on seven.
+
+| Target | AI matches / 64 | Airbench matches / 64 | Unclear | Clear wrong |
+|---|---:|---:|---:|---:|
+| Airplane | 19 | 63 | 45 | 0 |
+| Automobile | 64 | 64 | 0 | 0 |
+| Bird | 36 | 63 | 27 | 1 |
+| Cat | 50 | 59 | 14 | 0 |
+| Deer | 40 | 64 | 24 | 0 |
+| Dog | 33 | 58 | 22 | 9 |
+| Frog | 63 | 64 | 1 | 0 |
+| Horse | 63 | 64 | 1 | 0 |
+| Ship | 64 | 64 | 0 | 0 |
+| Truck | 64 | 64 | 0 | 0 |
+
+Mean Airbench top-1 confidence was 0.773 overall, 0.797 for shared matches and 0.715 for Airbench-only matches. The maximum was 0.855, so no generated confirmation image reached the planned 0.90 threshold. This threshold cannot distinguish strong disagreements on this panel. See [confidence summaries](confidence.csv). The validation real controls gave 17/20 visual and 19/20 classifier matches. Both matched all 20 separate confirmation controls.
+
+**Historical human evidence.** On a separate earlier CFG 4 packet (`30bafee678280531`, 20k checkpoint), one human reviewer matched 5/90 targets, marked 84 unclear and gave one other clear label. Airbench matched 87/90, including 82 without a corresponding human match. For birds, horses and trucks, the human counts were 0, 5 and 0 of 30 versus 27, 30 and 30 for Airbench. This older study used different weights, guidance and class coverage. No human rating was imputed for the new batch. See the [separate comparisons](disagreement.json).
+
+### Audit trail
+
+The [training log](train_full.json) records 613.347 seconds and 772 MiB peak reserved for the 10,000 updates. The [sampling smoke](smoke_both.json) reproduced all 40 uninterrupted images exactly. The [validation ballot](validation_ai.txt) was committed at `0b69f5c`. The [confirmation decisions](choices.csv) at `bee93f8` preceded [completion of the suffixes](confirmation_suffix.json). The [confirmation ballot](confirmation_ai.txt) at `a84aa42` preceded the label joins and all classifier inference. An initial classifier smoke stopped on a missing import before writing predictions. Both packet smoke tests and full classifier passes then completed with the import restored. All generated images and the separate review keys remain local.
+
 ## Design
 
 The [protocol](protocol.json) and training smoke were committed in `b151dd9`. The existing base-64 DDPM has 20,000 initial updates plus 15,000 uniform continuation updates. Its EMA hash matches the local [earlier CFG 5.5 study](../cifar10_pilot/README.md). This model exposes both conditional and null predictions from a single network trained with 10% condition dropout. The separate NVIDIA conditional and unconditional networks are outside this transfer test.
@@ -46,7 +93,11 @@ foreach ($phase in @('validation','confirmation')) {
     if ($LASTEXITCODE) { throw "Classifier run failed." }
 }
 python -m scripts.cifar_rms_analysis disagreement
-python -m unittest discover -s tests -p test_cifar_rms.py -v
+python -m scripts.cifar_rms_classes
+python -m scripts.plot_cifar_rms
+python -m unittest discover -s tests -p 'test_cifar_rms*.py' -v
 ```
+
+With the published output tables, the final two commands rebuild the figure and verify the recorded results on CPU. Recomputing the historical comparison additionally requires the original private human export, prediction CSV and local packet. A synthetic local check confirmed the new form's pixel hashes, both export roles, disagreement accounting and rejection of duplicate reviewer roles.
 
 For human review, share only `local/share/review.html`. It contains one complete octet per class and ten real controls. Provide both separate exports from the same packet to `python -m scripts.cifar_rms_analysis human --reviews results/cifar_rms/local/cifar-rms-review-A.json results/cifar_rms/local/cifar-rms-review-B.json`. The joint criterion requires both reviewers to name the target. A single octet per class supports counts only. Never mix the new packet with previous bird-only, three-class or ten-class packets.

@@ -235,12 +235,9 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">640 張確認圖與 20 張真圖均完成 AI 盲評</div><div class="d">22 頁評分已在對照答案及分類器前保存。另有獨立的 90 張人評表。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">完成確認批的選圖決定</div><div class="d">640 條路徑均在第 350 步暫停。二、四、八選一的全部 560 組決定已保存。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">驗證選出的方向與 MNIST 相反</div><div class="d">第 279 步取較低 RMS 為 57/80。次要對照固定第 201 步取較高 RMS，驗證為 63/80。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">驗證批的 AI 判讀已封存</div><div class="d">已遮蔽類別、模型及 seed，逐張評完 260 張，包含 20 張真圖。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">完成十類續訓及取樣重播</div><div class="d">本機模型已達 45,000 步，訓練耗時 613.35 秒。40 張試跑圖均精確重現未暫停的原取樣結果。</div></div></div>
-      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">CIFAR-10 十類 RMS 實驗已固定</div><div class="d">從本機 35,000 步 EMA 續訓 10,000 步，主檢驗固定第 279 步保留較低 RMS。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">CIFAR-10 主檢驗未通過，驗證選出的次要方法有改善</div><div class="d"><a href="../results/cifar_rms/cifar_rms.png">十類比較圖</a>顯示，第 279 步較低 RMS 二選一比隨機期望少 4.06 個百分點。第 201 步較高 RMS 增加 3.44 個百分點。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">CIFAR-10 新版十類盲審，共 90 張</div><div class="d">只分享<a href="../results/cifar_rms/local/share/review.html">本機離線盲審表</a>。兩位評審各自選 Reviewer A 或 B，無法清楚辨認時選 Unrecognizable，完成後交回 <code>cifar-rms-review-A.json</code> 和 <code>cifar-rms-review-B.json</code>。先各自評完才對照結果。</div></div></div>
+      <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">不要將 AI 辨認率寫成人評</div><div class="d">十類確認批有 640 張新圖，另加 20 張真圖。舊人評來自另一個三類實驗。新表格保留一組各八張的候選圖給每個類別，另加十張真圖。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">期末報告的實驗材料已整理</div><div class="d">從<a href="RESULTS.md">英文實驗摘要</a>可查看四個研究問題、主要圖表、各項限制和原始紀錄。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">審閱 PR #5</div><div class="d">目標是 <code>max-branch</code>，尚未合併。先看<a href="RESULTS.md">實驗結論與限制</a>及<a href="../results/mnist_equal_budget/comparison.png">相同預算的選圖比較</a>。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">報告須區分預警和實際選圖</div><div class="d">第 201 步 Hal 能排序錯字風險，最初的隨機對照仍無定論。新實驗鎖定第 279 步的 RMS，使用獨立確認批和相同的 781 次預測預算。</div></div></div>
@@ -248,7 +245,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">同等算力選圖</div><div class="d">第 201 步以較低 Hal 選圖，對比固定隨機選擇，1,500 對淨少 6 張錯字。<a href="../results/mnist_reproduction/fresh/selection.json">主要比較的信賴區間</a>跨過零，仍不能斷言選圖可靠。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">對照中期簡報第 14 頁</div><div class="d">已核對兩次 MNIST 的三種失敗及五種方法，見<a href="../results/mnist_reproduction/report_gap_audit.md">主線缺口與結果對照表</a>。先前兩輪使用相同生成 seeds，另列本輪的獨立樣本。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">三批全新 MNIST 生成 seeds</div><div class="d">三批均能預警，首次達標為第 176、250、250 步。第 201 步有預測力，不能當作固定起點。詳見<a href="../results/mnist_reproduction/fresh/README.md">結果與規則</a>。只更換生成 seeds，沒有重新訓練。</div></div></div>
-      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">最新盲審：CIFAR-10 十類共 44 張</div><div class="d">只分享<a href="../results/cifar10_pilot/quality_improvement/ten_class_share/review.html">十類離線盲審表</a>。你選 Reviewer A，隊友選 Reviewer B。三種尺寸是同一張圖，拿不準選 Unrecognizable。兩人分開評完後按 Download ratings，交回 ten-class-review-A.json 和 ten-class-review-B.json。</div></div></div>
+      <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">舊版 EDM 十類盲審共 44 張</div><div class="d"><a href="../results/cifar10_pilot/quality_improvement/ten_class_share/review.html">舊表格</a>依原計畫另計，檔名為 ten-class-review-A.json 和 ten-class-review-B.json，與本輪 DDPM 盲審分開。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">十類生成後選圖</div><div class="d">160 張候選圖分成 40 組，每組比較第一張和模型自選。AI 先評完所有入選圖片及真圖參照。這次測試生成後選圖，與 Hal 預警分開。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">AI 已完成獨立批次盲評</div><div class="d">AI 評完 64 張新成品和 16 張遮蔽圖後才執行 Airbench96。這次沒有更新權重，兩位人評的條件和門檻保持不變。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">上輪鳥圖另計</div><div class="d">舊 40 張的 A 檔尚未核對，隊友口頭評價不代替 B 檔。原定確認批仍須兩份逐圖評分通過<a href="../results/cifar10_pilot/bird_human_plan.md">原有門檻</a>。</div></div></div>
@@ -264,6 +261,8 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>進度 <span class="count" id="progress-count"></span></h2>
     <div class="steps" id="progress">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">完成十類續訓及取樣重播</div><div class="d">本機模型已達 45,000 步，訓練耗時 613.35 秒。40 張試跑圖均精確重現未暫停的原取樣結果。</div></div></div>
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">CIFAR-10 不同候選數的成本與收益</div><div class="d">第 201 步取較高 RMS 是驗證選出的次要方法，二、四、八選一在確認批分別認對 259/320、134/160、69/80。八選一的計算量比四選一多，辨認率差距的區間仍涵蓋零。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">選題與文獻精讀</div><div class="d">三篇精讀：Probe-Select、Mode Interpolation、Dynamical Regimes。筆記在 <code>reading_notes.md</code>。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">計劃書兩頁版</div><div class="d"><code>proposal_2page.tex</code>，見「計劃書」分頁。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">計劃書提交</div><div class="d">沒有提交紀錄，等你確認。</div></div></div>
@@ -327,6 +326,15 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T12:55+08:00">2026-12-13 12:55</time>
+      <ul>
+        <li>續訓前後同 seed 只多認對一張，不能據此斷言訓練提高了品質。</li>
+        <li>640 張新圖的 AI 盲評認對 496 張，Airbench96 命中 627 張，另有 137 張只有分類器命中。</li>
+        <li>舊三類實驗的一份真人逐圖評分為 5/90，對應分類器為 87/90，與本批分開統計。</li>
+        <li>已核對新版 90 張離線盲審表與兩位評審輸出流程，67 項 CPU 測試通過。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T12:49+08:00">2026-12-13 12:49</time>
       <ul>

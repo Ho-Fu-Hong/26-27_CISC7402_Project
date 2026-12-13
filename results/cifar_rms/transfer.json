@@ -1,0 +1,26 @@
+{
+  "policy": "direct",
+  "k": 2,
+  "step": 279,
+  "nfe": 1558,
+  "n": 320,
+  "first": 246,
+  "retained": 235,
+  "uniform": 248.0,
+  "oracle": 285,
+  "gains": 12,
+  "losses": 23,
+  "net": -11,
+  "vs_uniform": {
+    "gain_pp": -4.0625,
+    "low": -6.71875,
+    "high": -1.25
+  },
+  "vs_first": {
+    "gain_pp": -3.4375000000000004,
+    "low": -7.5,
+    "high": 0.625
+  },
+  "passed": false,
+  "command": "python -m scripts.cifar_rms_analysis transfer"
+}
