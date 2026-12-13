@@ -155,6 +155,8 @@ Last updated: 2026-12-13
 
 - Completed the [early RGB probe and separate 51k comparison](../results/cifar_probe/README.md). On fresh pools the probe beat higher RMS by four matches (6 gains, 2 losses, 95% interval −1 to 9 points). The 51k model gained 1/120 (0 to 2.5 points). Neither cleared its threshold. All 74 CPU tests passed. The refit and interval replay matched. Verified the unchanged 90-image packet digest and released the GPU lock.
 
+- 2026-12-14 05:54 Macau. Rebuilt the [matched timing and direction comparison](../results/report_checks/README.md). The 320 RGB pairs gained two AI matches when changing time alone and another 22 from reversing direction at 201. This is a post hoc decomposition. The original choices and human packet are unchanged.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.

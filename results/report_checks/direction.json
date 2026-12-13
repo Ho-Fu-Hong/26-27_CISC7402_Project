@@ -1,0 +1,59 @@
+{
+  "command": "python -m scripts.audit.direction save",
+  "sha256": {
+    "results/report_checks/protocol.json": "eb6a1bddbec6010e54326b0c293fe9cbccd67519dd52ca985dab6a050b79f042",
+    "scripts/audit/common.py": "169a578dd7a3c76053900bf2f938ae9aff77edc3b8a6aa0d5e5bdf87bb87c60f",
+    "scripts/audit/direction.py": "5fd30aebdf9653db2c42770131e880d68a9ce7ea4bbc9c1a0f20117005cd5822",
+    "results/mnist_equal_budget/confirmation_choices.csv": "cfb126ea14fec206955eb6c6b1217a9489bbd3ebff45e43a3b4b285dc2082c1a",
+    "results/mnist_equal_budget/confirmation_outcomes.csv": "8aa60bf1edda4730e03957fdf5fe182972fa7bca7b1806603b223ec7d9501a4d",
+    "results/mnist_continuations/evaluation.csv": "b2b23ea7f5d1df362d08029b7c58efbc52127667ffc8d82ff58e222d4621cb1f",
+    "results/cifar_rms/confirmation_scores.csv": "e2576a16333eb3714bb0e7b003a8915ef25a5a5e820953b5ddb737321134087b",
+    "results/cifar_rms/confirmation_airbench.csv": "de5ccc552deb0aa9b7bb2f14ec1533c33ccde9a44389c7aeb4fb5bb3c300806b",
+    "results/cifar_rms/confirmation_visual.csv": "e849986351a7d70b50cc7c7d38c8ec52c12a29f782083b4fd3f64d172eae3e0b",
+    "results/cifar_rms/choices.csv": "53e80501cbd15ef636daa27df28f7a1d449096d98bea43aa5f1b465da3d77a1e"
+  },
+  "timing": [
+    {
+      "panel": "MNIST_parent",
+      "judge": "lenet",
+      "changed": 339,
+      "low201_gains": 22,
+      "low201_losses": 28,
+      "low201_minus_low279_pp": -0.6,
+      "sibling_low201_pp": 1.8375,
+      "sibling_low279_pp": 2.675
+    },
+    {
+      "panel": "MNIST_parent",
+      "judge": "resnet",
+      "changed": 339,
+      "low201_gains": 22,
+      "low201_losses": 32,
+      "low201_minus_low279_pp": -1.0,
+      "sibling_low201_pp": 2.003125,
+      "sibling_low279_pp": 2.3
+    },
+    {
+      "panel": "CIFAR10",
+      "judge": "masked_AI",
+      "changed": 100,
+      "low201_gains": 11,
+      "low201_losses": 9,
+      "low201_minus_low279_pp": 0.625
+    },
+    {
+      "panel": "CIFAR10",
+      "judge": "airbench",
+      "changed": 100,
+      "low201_gains": 1,
+      "low201_losses": 4,
+      "low201_minus_low279_pp": -0.9375
+    }
+  ],
+  "smoke": "python -m scripts.audit.direction smoke",
+  "source_runs": [
+    "mnist_equal_budget/complete.json",
+    "mnist_continuations/evaluation.json",
+    "cifar_rms/confirmation_suffix.json"
+  ]
+}
