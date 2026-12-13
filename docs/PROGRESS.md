@@ -133,6 +133,8 @@ Last updated: 2026-12-13
 
 - Verified all 260 shuffled validation PNGs against originals and recorded the complete masked AI ballot before decoding. The previous and continued EMA share 80 seeds. The second 80 generated validation images come only from the continued model.
 
+- Decoded validation. On the same 80 seeds the original and continued models yielded 62 and 63 visual matches. Lower RMS at 279 gave 57/80 pairs. The [locked secondary](../results/cifar_rms/selected.json) is higher RMS at 201 with 63/80. The original direct test remains primary.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.
