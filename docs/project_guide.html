@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">CIFAR-10 十類 RMS 實驗已固定</div><div class="d">從本機 35,000 步 EMA 續訓 10,000 步，主檢驗固定第 279 步保留較低 RMS。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">期末報告的實驗材料已整理</div><div class="d">從<a href="RESULTS.md">英文實驗摘要</a>可查看四個研究問題、主要圖表、各項限制和原始紀錄。</div></div></div>
       <div class="step"><span><span class="tag wait">等你</span></span><div><div class="t">審閱 PR #5</div><div class="d">目標是 <code>max-branch</code>，尚未合併。先看<a href="RESULTS.md">實驗結論與限制</a>及<a href="../results/mnist_equal_budget/comparison.png">相同預算的選圖比較</a>。</div></div></div>
       <div class="step"><span><span class="tag warn">注意</span></span><div><div class="t">報告須區分預警和實際選圖</div><div class="d">第 201 步 Hal 能排序錯字風險，最初的隨機對照仍無定論。新實驗鎖定第 279 步的 RMS，使用獨立確認批和相同的 781 次預測預算。</div></div></div>
@@ -321,6 +322,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-13T12:28+08:00">2026-12-13 12:28</time>
+      <ul>
+        <li>20 步試跑已核對模型、資料切分與重新載入，峰值預留 772 MiB。</li>
+        <li>後續分開比較二、四、八選一，再核對 Airbench96 與目視判讀。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-13T04:57+08:00">2026-12-13 04:57</time>
       <ul>
