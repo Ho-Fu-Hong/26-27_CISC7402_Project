@@ -149,6 +149,8 @@ Last updated: 2026-12-13
 
 - Fit 12 pairwise logistic probes on 1,378 within-class pairs from six classes. Locked the [step-201 bottleneck probe](../results/cifar_probe/selected.json), C=0.01, with 34/40 validation returns. Airbench cold and repeated probabilities differed slightly. Added a warm-up, verified identical repeated predictions and saved the separate classifier outputs.
 
+- Locked all [350 pool choices](../results/cifar_probe/choices.csv) across K=2,4,8 for 400 new confirmation paths before sampling any steps after 201.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
