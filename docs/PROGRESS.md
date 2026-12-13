@@ -151,6 +151,8 @@ Last updated: 2026-12-13
 
 - Locked all [350 pool choices](../results/cifar_probe/choices.csv) across K=2,4,8 for 400 new confirmation paths before sampling any steps after 201.
 
+- Finished all 400 confirmation images and 120 independent paired comparisons. Froze the 420 and 270 masked readings, including 50 controls, before decoding or classifier inference. Matched images could look very similar.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
