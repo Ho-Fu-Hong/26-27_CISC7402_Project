@@ -1,0 +1,23 @@
+{
+  "command": "python -u -m scripts.cifar_rms_sample smoke both",
+  "started": "2026-12-13T12:38:46",
+  "protocol_sha256": "045438dbdd7d729f01276db8650a2383ca46832600dc2eadbb94f63af2348992",
+  "split_sha256": "247b21e95711ed3e36b9bb34e926e956088e984ba5acfdade72724a9bc386b27",
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "cuda": "12.1",
+  "source": "30f3988b4ac71370cbeafbb4474e0b1639cb0fee",
+  "script_sha256": "573c7db7486fd260fba54181983355073e5b9ced4a0e97ccbdb008d1c1051d41",
+  "seed_start": 900000,
+  "counts": {
+    "trained": 40
+  },
+  "weights": {
+    "trained": "ac9f6d3d0e3675034007d6efb0338864d0a9f2defc0839923a17960952413dc6"
+  },
+  "scores_sha256": "d4c964165a1639619d4f6bed2e4f47b43a8d92509dabeefe225fdc27b408feab",
+  "prefixes": {
+    "trained": "4a817beab262c0a9fff08088c9927afac5c71c1e2fc0c345a40522cf99bd9f70"
+  },
+  "frozen": "2026-12-13T12:38:55"
+}

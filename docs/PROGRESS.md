@@ -129,6 +129,8 @@ Last updated: 2026-12-13
 
 - Verified the local CIFAR-10 35,000-update EMA and froze the [ten-class transfer and retention plan](../results/cifar_rms/protocol.json). The 20-update training smoke restored a valid checkpoint with 772 MiB peak reserved. The confirmation seeds are disjoint from validation.
 
+- Completed 10,000 additional updates from the verified 35k EMA (613.347 seconds, 772 MiB peak reserved). Saved the [45k training record](../results/cifar_rms/train_full.json) and local weights. All 40 stochastic samples exactly matched the uninterrupted reference. Six CPU tests passed before validation review.
+
 ## In progress
 - The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.
