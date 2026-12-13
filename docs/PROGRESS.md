@@ -165,6 +165,8 @@ Last updated: 2026-12-13
 
 - 2026-12-14 06:03 Macau. Built the [self-contained notebook](../notebooks/diffusion_evidence.ipynb). All ten code cells ran locally from the serialized file with a clean Python namespace. It includes 32 numeric arrays and refits the probes. No hosted execution or upload.
 
+- 2026-12-14 06:06 Macau. Completed all six requested follow-ups. Rendered and inspected five [report figures and LaTeX captions](../results/report_checks/README.md#6-figures-for-the-report) with local PDFs, PNGs and a verified ZIP. All 81 CPU tests passed. The original review page SHA-256 is unchanged. The hosted notebook and final TeX document have not been run.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
@@ -179,6 +181,7 @@ Last updated: 2026-12-13
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
+- Use the [portable notebook](../notebooks/diffusion_evidence.ipynb) to verify the evidence. Consider plots 1–3 for the main text and 4–5 for the appendix. Keep the AI-only checks separate from pending human evidence and retain the December 15 23:59 Macau submission deadline.
 - Keep the 45k reference and current human packet. The step-201 learned ranker and flip continuation both missed their prespecified improvement criteria. Treat the new comparisons as AI-only exploratory evidence. The pending packet cannot directly validate either new comparison.
 - Join both new human exports using the [CIFAR-10 transfer protocol](../results/cifar_rms/README.md). Keep the new and historical human reviews separate. Obtain approval before pushing the local CIFAR-10 commits.
 - Review draft PR #5 into `max-branch` and use the [results summary](RESULTS.md) to draft the report. Prioritize the Gaussian timing distinction, matched MNIST risk rankings, continuation uncertainty and the prospective retention result.

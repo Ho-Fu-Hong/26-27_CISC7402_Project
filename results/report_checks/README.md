@@ -87,6 +87,20 @@ The embedded archive contains 32 numeric arrays and no image files, review ident
 
 The editable cells are in [replay_cells.txt](../../scripts/audit/replay_cells.txt). The builder creates the numeric payload from the original tables, records the stdout and embeds the chart. The smoke, build and check actions ran locally in sequence.
 
+## 6. Figures for the report
+
+The [English LaTeX blocks](figures/captions.tex) use graphicx and a figures directory beside the main TeX file. Consider the first three plots for the main text and the last two for the appendix. No image from a review packet appears in the plots.
+
+| Plot | Reading guide |
+|---|---|
+| [1 · Gaussian confidence](figures/01_gaussian.png) | Separate the first crossing from persistent commitment. |
+| [2 · MNIST warning](figures/02_warning.png) | Compare step-201 discrimination with future randomness. |
+| [3 · Retention and transfer](figures/03_selection.png) | The left side is the prospective MNIST result. The right side uses separate matched timing panels. |
+| [4 · RGB ablation and dispersion](figures/04_ablation.png) | All four-way outcomes use a single masked AI reader. |
+| [5 · Sensitivity](figures/05_sensitivity.png) | Read the joint band as a separate retrospective check. |
+
+The [builder](../../scripts/audit/figures.py) creates five 300 dpi PNG files, five local vector PDFs, a five-page preview in local/figures.pdf and a ZIP containing the individual assets and captions in local/report_figures.zip. PDFs and ZIP files are generated locally. The script checks plot extents, caption filenames and ZIP integrity. TeX compilation is separate. Run with the project package versions for matching raster hashes.
+
 ## CPU replay
 
 Run from the project root with the existing environment. Each analysis has a smoke command and an immutable save mode in its JSON record. Use check mode on the committed outputs.
@@ -98,4 +112,6 @@ python -m scripts.audit.ablation check
 python -m scripts.audit.diversity check
 python -m scripts.audit.sensitivity check
 python -m scripts.audit.notebook check
+python -m scripts.audit.figures smoke
+python -m scripts.audit.figures build
 ~~~

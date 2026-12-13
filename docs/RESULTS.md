@@ -74,6 +74,10 @@ Separately, 6,000 additional updates with horizontal flips improved one of 120 m
 
 ## Scope and provenance
 
+The [December 14 checks](../results/report_checks/README.md) decompose the RGB result on identical pairs. Keeping the lower RMS and moving from 279 to 201 increased masked AI matches by two. Reversing the direction at 201 added 22 more. The direction differs under LeNet on MNIST at both steps. Multiple aspects of the experiments changed, so these data cannot identify the cause. Dropping airplanes reduced the four-way probe gain from 4.00 to 1.11 percentage points. The corresponding full-resolution pixel dispersion was 0.61% below the uniform baseline. These checks reuse earlier outcomes.
+
+The [portable CPU notebook](../notebooks/diffusion_evidence.ipynb) replays the main evidence and all nine RGB ablations. [Figure captions](../results/report_checks/figures/captions.tex) and [reproduction commands](../results/report_checks/README.md#cpu-replay) are available for the report.
+
 In the [earlier CIFAR-10 EDM study](../results/cifar10_pilot/README.md#december-12-ten-class-results), a single AI reviewer recognized the target in 31 first draws and 35 selected draws across 40 ten-class validation pools (five gains, one loss). Airbench96 matched 40 in both arms. That study used a different generator and scoring procedure.
 
 The linked protocols, scripts and tables record the inputs to each result. AI assistance in this follow-up covered design, coding, running local experiments, the masked visual audit, statistical checks, figures and drafting this summary. The final submission still needs the team's verified contribution statement and an account of AI use across all project stages.

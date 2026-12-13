@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">六項補充工作完成，已有五張報告圖及可重跑 Notebook</div><div class="d"><a href="../results/report_checks/local/figures.pdf">五圖預覽</a>、<a href="../results/report_checks/local/report_figures.zip">PDF、PNG 與 LaTeX 圖說</a>、<a href="../notebooks/diffusion_evidence.ipynb">Notebook</a>。真人盲審仍使用<a href="../results/cifar_rms/local/share/review.html">原本 90 張表格</a>。期末報告在 12 月 15 日 23:59 截止。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">可攜式 Colab Notebook 已完成本機重跑</div><div class="d"><a href="../notebooks/diffusion_evidence.ipynb">下載 Notebook</a> 後可在 Colab 或 Jupyter 依序執行。已內附數值資料，無需連線私人 repo，未上傳雲端。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">逐類移除和聯合不確定性檢查已完成</div><div class="d">逐一移除類別後四項結果都維持原方向，但拿掉飛機後 probe 只多 1.11 個百分點。四項合併檢查的保守區間均包含零。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">同類彩圖多樣性已核對兩個尺度</div><div class="d">四選一時，probe 相對均勻隨機選圖的原圖平均平方距離減少 0.61%，縮至 8×8 後減少 4.08%。像素距離也會受到背景影響。</div></div></div>
@@ -338,6 +339,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-14T06:06+08:00">2026-12-14 06:06</time>
+      <ul>
+        <li>建議正文採用高斯路徑、MNIST 預警和選圖三張圖，消融及穩健性兩張可放附錄。</li>
+        <li>本機 81 項測試通過，未改動報告分頁、原盲審表、模型或預先固定的結論。</li>
+        <li>圖說已核對檔名，尚未放入正式 LaTeX 報告編譯。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-14T06:03+08:00">2026-12-14 06:03</time>
       <ul>
