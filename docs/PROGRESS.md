@@ -141,6 +141,8 @@ Last updated: 2026-12-13
 
 - Completed [CIFAR-10 transfer, pool and disagreement analyses](../results/cifar_rms/README.md). Direct lower RMS at 279 failed (235/320 versus 248 expected). The validation-selected higher RMS at 201 gave 259/320, 134/160 and 69/80. On 640 confirmation candidates, Airbench matched 627 targets versus 496 masked AI matches. Historical human A matched 5/90 versus 87/90 for Airbench. The new human packet passed synthetic checks. All 67 CPU tests passed and the GPU lock was released.
 
+- Locked the [pre-review training protocol](../results/cifar_probe/protocol.json). The 45k probe and a separate augmentation run exclude the earlier confirmation set. The 90-image human review remains unchanged.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
