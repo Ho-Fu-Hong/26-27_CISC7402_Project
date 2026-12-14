@@ -1,0 +1,7 @@
+{
+  "name": "lenet5",
+  "source": "results/proposal/judge.pt",
+  "reduction": "channel_max",
+  "test_images": 10000,
+  "test_acc": 0.986
+}

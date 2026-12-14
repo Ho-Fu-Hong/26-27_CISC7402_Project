@@ -1,0 +1,11 @@
+outcome,method,first_sustained_step,theory_step,observed_minus_theory_steps,status
+classifier_reject,x0_window_variance,250,37,213,detected
+classifier_reject,weak_condition,,37,,not_detected
+classifier_reject,perturbation_variance,425,37,388,detected
+classifier_reject,internal_probe,201,37,164,detected
+classifier_reject,clone_bad_fraction,25,37,-12,detected
+wrong_class,x0_window_variance,,37,,not_detected
+wrong_class,weak_condition,,37,,not_detected
+wrong_class,perturbation_variance,475,37,438,detected
+wrong_class,internal_probe,250,37,213,detected
+wrong_class,clone_bad_fraction,50,37,13,detected

@@ -1,0 +1,9 @@
+{
+  "name": "cifar10_resnet56",
+  "pretrained": true,
+  "steps": 0,
+  "url": "https://github.com/chenyaofo/pytorch-cifar-models/releases/download/resnet/cifar10_resnet56-187c023a.pt",
+  "sha256": "187c023aee0c9cf3093a682d9447a538cbaf5489f7ae78a7df4edf2246ce380b",
+  "test_images": 5000,
+  "test_acc": 0.9406
+}
