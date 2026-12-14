@@ -173,6 +173,8 @@ Last updated: 2026-12-13
 
 - 2026-12-14 18:02 Macau. Decomposed [opposite picks](../results/final_checks/README.md) at step 201 and at equal cost. Replayed seven endpoints across 210 model and digit cells. The latter comparison saved 106 LeNet and 89 ResNet errors relative to Hal. The primary comparator remains the original uniform expectation.
 
+- 2026-12-14 18:06 Macau. Derived and replayed [prefix risk bounds](../results/final_checks/BOUNDS.md) from 96,000 logged continuations. Verified all 12 table rows and six tests including exact split enumeration and population inequalities. The two endpoints have separate pointwise intervals. No additional paths were sampled.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
