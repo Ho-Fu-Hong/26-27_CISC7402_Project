@@ -1,0 +1,65 @@
+area,check,method,values
+Gaussian,"Schedule length, covariance reference, posterior floor",schedule,100 | 48 | 0.9
+Gaussian,"learned at 48, n, seen, persistent",run totals,60000 | 41310 | 23274
+Gaussian,"learned_gap at 60, n, persistent",run totals,936 | 24
+Gaussian,"learned_outside at 60, n, persistent",run totals,59064 | 42365
+Gaussian,"Runs, adjacent pairs, minimum support, first and confirming steps",exact tail,12 | 9 | 11 | 60 | 70
+Gaussian,"Boundary wins, median boundary and Hal AUROC",run totals,12 | 0.7831 | 0.6843
+MNIST onset,"Training size, covariance eigenvalues using N and N-1, reverse steps, DDPM index",schedule,55000 | 20.44006 | 20.44043 | 115 | 115 | 385
+MNIST onset,"Generated evaluation, rejected, wrong, fragmented",rows,1000 | 186 | 93 | 88
+MNIST onset,"Finite Hal, weak condition, perturbation, logistic steps per endpoint",grid,491 | 500 | 500 | 500
+MNIST onset,"Original wrong Hal, fragment Hal, weak, logistic",grid,201 | 325 | 26 | 76
+MNIST onset,Original Hal minus logistic at 201,grid,0.1126
+MNIST onset,Hal reproduction and three fresh detections,rank replay,201 | 176 | 250 | 250
+MNIST onset,wrong matched Hal detections,rank replay,151 | 151 | 151
+MNIST onset,wrong min and max fixed-step AUROC,rank replay,0.595 | 0.631
+MNIST onset,second_judge matched Hal detections,rank replay,126 | 126 | 126
+MNIST onset,second_judge min and max fixed-step AUROC,rank replay,0.607 | 0.624
+MNIST onset,fragment matched Hal detections,rank replay,226 | 201 | 226
+MNIST judges,"Enriched disagreements, unreadable, shared errors, read as another digit",rows,60 | 30 | 30 | 19
+MNIST judges,"LeNet target-only AUROC above rival margin at 201, models",rows,3
+MNIST continuations,Step 115 disagreement percent,sibling pairs,14.91
+MNIST continuations,Step 115 original AUROC and half-panel Spearman,ranks,0.672 | 0.335
+MNIST continuations,Step 201 disagreement percent,sibling pairs,11.50
+MNIST continuations,Step 201 original AUROC and half-panel Spearman,ranks,0.822 | 0.603
+MNIST continuations,"Step 201 lower RMS versus uniform on 1000 parent pairs, pp",pairs,2.10
+MNIST continuations,Step 279 disagreement percent,sibling pairs,7.60
+MNIST continuations,Step 279 original AUROC and half-panel Spearman,ranks,0.922 | 0.728
+MNIST continuations,"Step 279 lower RMS versus uniform on 1000 parent pairs, pp",pairs,2.70
+MNIST continuations,"Disagreement decrease, parent-level 95 percent limits in pp",bootstrap,7.30 | 6.56 | 8.11
+MNIST continuations,"Fresh completions, extra calls per parent at 279",schedule,96000 | 3536
+MNIST retention,"First Hal vs random, pairs, net saved, interval in pp",bootstrap,1500 | 6 | -0.87 | 1.67
+MNIST retention,Matched Hal reductions vs uniform in pp,pairs,1.47 | 1.17 | 1.80
+MNIST retention,"Policy costs for Hal, RMS, target, margin, full archive, unselected",schedule,781 | 781 | 781 | 781 | 1090 | 500
+MNIST retention,"Validation errors for Hal, RMS, target, margin",rows,105 | 81 | 88 | 104
+MNIST retention,"Distinct pairs, returns, expected errors, RMS, Hal, hindsight, gains, losses, net",pairs,2500 | 7500 | 684.5 | 456 | 562 | 81 | 400 | 195 | 205
+MNIST retention,"LeNet rates where shown, gain and paired limits in pp",bootstrap,9.13 | 6.08 | 3.05 | 2.49 | 3.62
+MNIST retention,"ResNet rates where shown, gain and paired limits in pp",bootstrap,2.80 | 2.21 | 3.40
+MNIST retention,"Mean change in mean squared pixel distance, percent",cell means,-3.13
+RGB transfer,"Training increment, final updates, CFG",logs,10000 | 45000 | 5.5
+RGB transfer,"Validation wins at 279, 201, 350 with lower then higher RMS",rows,57 | 62 | 56 | 63 | 57 | 62
+RGB transfer,"All candidates, AI matches, Airbench96 matches",rows,640 | 496 | 627
+RGB transfer,"Direct pairs, hits, expected uniform hits, low201 minus low279, high minus low at 201",rows,320 | 235 | 248 | 2 | 22
+RGB transfer,Direct AI match gain and octet limits in pp,bootstrap,-4.06 | -6.72 | -1.25
+RGB transfer,"Secondary high201 at K=2, hits and returns",rows,259 | 320
+RGB transfer,"Secondary high201 at K=4, hits and returns",rows,134 | 160
+RGB transfer,"Secondary high201 at K=8, hits and returns",rows,69 | 80
+RGB transfer,K=8 minus K=4 and octet limits in pp,bootstrap,2.50 | -2.50 | 7.50
+RGB probe,"Probe fit, reused validation, confirmation, flip pairs",rows,400 | 160 | 400 | 120
+RGB probe,Classes with at least five matches and five misses,rows,2
+RGB probe,"Four-way pools, AI probe and RMS, Airbench96 probe and RMS, gains, losses",rows,100 | 94 | 90 | 97 | 98 | 6 | 2
+RGB probe,Probe minus high RMS and pool limits in pp,bootstrap,4 | -1 | 9
+RGB probe,"Leaving out airplanes, pp",rows,1.11
+RGB probe,"Flip updates, improved, regressed, matched-seed limits in pp",bootstrap,6000 | 1 | 0 | 0 | 2.5
+RGB diagnostics,"Ablations, conditional hits, two-branch hits",rows,9 | 94 | 94
+RGB diagnostics,"Probe versus uniform full-resolution pixel distance change, percent",distance pairs,-0.61
+RGB diagnostics,"Post hoc joint contrasts, bootstrap draws, intervals covering zero",joint table,4 | 10000 | 4
+Earlier EDM,"AI pools, first, selected, gains, losses",class totals,40 | 31 | 35 | 5 | 1
+Earlier EDM,"Airbench96 pools, first, selected, gains, losses",class totals,40 | 40 | 40 | 0 | 0
+Prefix ranking,Digit panels and matching rows with separate limits,all distinct pairs,60 | 12
+Prefix ranking,"Step 115 lower, upper, RMS",all distinct pairs,0.680 | 0.834 | 0.521
+Prefix ranking,"Step 201 lower, upper, RMS",all distinct pairs,0.843 | 0.922 | 0.635
+Prefix ranking,"Step 279 lower, upper, RMS",all distinct pairs,0.935 | 0.972 | 0.699
+Final comparisons,"Disagreements, both correct, both wrong, only RMS, only Hal, changed, net",rows,2682 | 2228 | 30 | 265 | 159 | 424 | 106
+Final comparisons,"LeNet macro RMS, Hal, pooled RMS, Hal",pair counts,0.644 | 0.614 | 0.600 | 0.623
+Final comparisons,"Reversals, min and max cross-digit shares in percent",pair counts,6 | 90.22 | 90.31

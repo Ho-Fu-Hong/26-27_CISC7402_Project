@@ -16,6 +16,9 @@ Colab or Jupyter and run all cells. It includes numerical observations, refits t
 RGB probes and recomputes the main estimates without a private repository connection.
 The [follow-up analysis](results/report_checks/README.md) covers score direction,
 feature removal, diversity and sensitivity to the choice of classes.
+The [final checks](results/final_checks/README.md) analyze opposing selections,
+attainable ranking and the effect of pooling requested digits. See the
+[proposal checklist](results/final_checks/COVERAGE.md) and [numerical audit](results/final_checks/AUDIT.md).
 
 | Study | Evidence in this branch |
 |---|---|

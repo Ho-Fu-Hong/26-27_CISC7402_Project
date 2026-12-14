@@ -1,0 +1,40 @@
+{
+  "parent": "8663266922f6e80e2438f769f47cb892fba9f61e",
+  "scope": "Final descriptive audit on frozen observations only. No new images, training, policy selection, human labels or test split. Prior aggregate results are known. No changes to earlier endpoints, thresholds or procedures.",
+  "disagreement": {
+    "panels": [
+      "mnist_robustness/step201.csv",
+      "mnist_equal_budget/confirmation_choices.csv"
+    ],
+    "rule": "Keep lower Hal or lower RMS on the same consecutive, same-digit pairs. Use the original tie seeds and picks. Fixed time 201 and equal cost 781 are separate panels. Report all four success cells among opposite picks. Primary proxy LeNet wrong, sensitivity ResNet wrong. Also show rejection and correct-but-fragmented at 201. No pooling across panels.",
+    "bootstrap_seed": 941015,
+    "repeats": 10000,
+    "unit": "Shared seed pair index within digit, keeping all three DDPMs and both policies together. Descriptive pointwise percentile intervals."
+  },
+  "ceiling": {
+    "file": "mnist_continuations/evaluation.csv",
+    "steps": [
+      115,
+      201,
+      279
+    ],
+    "siblings": 16,
+    "selection_counts": [
+      1,
+      4,
+      8,
+      15
+    ],
+    "rule": "Estimate the within-digit Bayes ranking and optimal two-way gain bracket. Average over random disjoint selection and evaluation sibling splits using hypergeometric weights. Use the 15/1 split for the lower endpoint and absolute full-panel differences for the upper. Keep original outcomes separate. Include both judges and all three steps. Report uncertainty on the endpoints, never call a finite clone rate the ceiling.",
+    "bootstrap_seed": 941016,
+    "repeats": 5000,
+    "unit": "Whole parents within requested digit, matched over steps and judges."
+  },
+  "coverage": "Trace the submitted two-page proposal first, separately mark expanded design and outstanding claims.",
+  "cases": {
+    "seed": 941017,
+    "panel": "mnist_equal_budget/confirmation",
+    "rule": "For opposing Hal and RMS picks, show one pair per LeNet outcome cell (RMS only correct, Hal only correct, both correct, both wrong). Choose the lexicographically smallest SHA-256 of seed:model:seed_a within each cell. Show both judges. No screening by appearance. Use archived images only."
+  },
+  "verification": "Recompute report claims independently where archived observations permit it. Distinguish aggregate checks, local pixel checks and unverified items. Verify links, clean-export replay and tests. Keep the report guide tab untouched."
+}

@@ -169,6 +169,20 @@ Last updated: 2026-12-13
 
 - 2026-12-14 06:11 Macau. Checked the 20 follow-up commits through `82f8ea5` for draft PR #5 into `max-branch`. Preserved the protocol, decision and ballot commits in order. Verified the clean Git export with 81 CPU tests and the six replay tasks. Model weights, review pages, raw human exports and local bundles remain outside the update. Start with the [results summary](RESULTS.md) and [follow-up guide](../results/report_checks/README.md).
 
+- 2026-12-14 17:57 Macau. Locked the [final retrospective checks](../results/final_checks/plan.json) on existing MNIST data. All prior decisions stand. No new GPU work, candidate search, test-set use or change to the human packets.
+
+- 2026-12-14 18:02 Macau. Decomposed [opposite picks](../results/final_checks/README.md) at step 201 and at equal cost. Replayed seven endpoints across 210 model and digit cells. The latter comparison saved 106 LeNet and 89 ResNet errors relative to Hal. The primary comparator remains the original uniform expectation.
+
+- 2026-12-14 18:06 Macau. Derived and replayed [prefix risk bounds](../results/final_checks/BOUNDS.md) from 96,000 logged continuations. Verified all 12 table rows and six tests including exact split enumeration and population inequalities. The two endpoints have separate pointwise intervals. No additional paths were sampled.
+
+- 2026-12-14 18:10 Macau. Cross-referenced the [two-page and expanded proposals](../results/final_checks/COVERAGE.md) and slide follow-ups. Recovered 996 grid comparisons and supplied portable ranks. Pooling reverses Hal versus RMS at 201 across all six matched model–judge combinations. Documented the different weights, score directions and missing claims.
+
+- 2026-12-14 18:13 Macau. Selected four [opposing pairs](../results/final_checks/README.md#which-mistakes-survive-selection) by the locked hash. Matched all archived labels and seeds, verified pixels, inspected three new panels and added their [English figure blocks](../results/final_checks/figures/supplement.tex).
+
+- 2026-12-14 18:32 Macau. Completed the [numerical audit](../results/final_checks/AUDIT.md). Recomputed 320 fixed-grid AUROCs and 16 Hal decisions, 30 MNIST pixel comparisons and the main paired limits. Matched all 64 claim groups, verified 118 local references, built an eight-figure packet and passed 93 CPU tests. The offline TeX resource bundle was unavailable. The independent human exports and submission manuscript are still outstanding.
+
+- 2026-12-14 18:36 Macau. Verified a [clean export](../results/final_checks/verification.json) without local archives or review packets. All 93 tests and ten earlier notebook cells passed. Normalized ZIP text line endings and matched both PDF and ZIP hashes across the working copy and export. No push, merge or new data collection.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
@@ -183,6 +197,7 @@ Last updated: 2026-12-13
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
+- Use the [audit](../results/final_checks/AUDIT.md) and optional [methods insert](../results/final_checks/appendix_note.tex) in report preparation. Keep the prospective uniform comparison distinct from the seeded random and Hal contrasts. Compile the team report in the course template and verify contributions, AI disclosure and page count.
 - Use the [portable notebook](../notebooks/diffusion_evidence.ipynb) to verify the evidence. Consider plots 1–3 for the main text and 4–5 for the appendix. Keep the AI-only checks separate from pending human evidence and retain the December 15 23:59 Macau submission deadline.
 - Keep the 45k reference and current human packet. The step-201 learned ranker and flip continuation both missed their prespecified improvement criteria. Treat the new comparisons as AI-only exploratory evidence. The pending packet cannot directly validate either new comparison.
 - Join both new human exports using the [CIFAR-10 transfer protocol](../results/cifar_rms/README.md). Keep the new and historical human reviews separate. Leave PR #5 in draft until the project owner decides how to proceed.
