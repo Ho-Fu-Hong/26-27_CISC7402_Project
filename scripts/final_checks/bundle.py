@@ -51,14 +51,19 @@ def verify_pdf(data, count):
             len(re.findall(rb"/Type\s*/Page\b", data)) == count, "PDF structure.")
 
 
+def text_bytes(path):
+    """Canonical LF makes the packet identical after a Windows checkout or git archive."""
+    return path.read_text(encoding="utf-8").encode("utf-8")
+
+
 def package():
-    files = {"README.txt": NOTE.encode("utf-8"), "claims.csv": (DEST/"claims.csv").read_bytes(),
-             "appendix_note.tex": (DEST/"appendix_note.tex").read_bytes(),
-             "figures/captions.tex": (earlier.FIG/"captions.tex").read_bytes(),
-             "figures/supplement.tex": (later.FOLDER/"supplement.tex").read_bytes()}
+    files = {"README.txt": NOTE.encode("utf-8"), "claims.csv": text_bytes(DEST/"claims.csv"),
+             "appendix_note.tex": text_bytes(DEST/"appendix_note.tex"),
+             "figures/captions.tex": text_bytes(earlier.FIG/"captions.tex"),
+             "figures/supplement.tex": text_bytes(later.FOLDER/"supplement.tex")}
     audit = read(DEST/"audit.json")
     for rel, digest in audit["reviewed_files"].items():
-        text = (ROOT/rel).read_text(encoding="utf-8").encode("utf-8")
+        text = text_bytes(ROOT/rel)
         require(hashlib.sha256(text).hexdigest() == digest, "Reviewed file changed. Check the audit first.")
     registry = {**read(earlier.OUT/"figures.json")["plot_sha256"], **read(DEST/"figures.json")["figures"]}
     pdf = io.BytesIO()
@@ -96,6 +101,8 @@ def verify(path):
         for line in archive.read("SHA256SUMS.txt").decode("ascii").splitlines():
             digest, name = line.split("  ")
             require(hashlib.sha256(archive.read(name)).hexdigest() == digest, "File integrity.")
+            if name.endswith((".tex", ".txt", ".csv")):
+                require(b"\r" not in archive.read(name), "Noncanonical text in packet.")
             covered.add(name)
         require(covered == set(archive.namelist())-{"SHA256SUMS.txt"}, "Incomplete digest list.")
         for tex in ("captions.tex", "supplement.tex"):

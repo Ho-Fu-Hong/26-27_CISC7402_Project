@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">乾淨 Git 副本已驗證，可以整理報告</div><div class="d"><code>results/final_checks/local/eight_figures.pdf</code> 可直接看圖，<code>report_evidence.zip</code> 供排版。兩者在乾淨副本與本機完全一致。人工評分和正式稿仍待確認。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">稽核 64 組數字，整理八張報告圖</div><div class="d"><code>results/final_checks/AUDIT.md</code> 列出對照組、抽樣單位與證據限制。<code>local/report_evidence.zip</code> 含八張圖、英文圖說、方法附錄和數字表。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">補入四對原圖與兩張分析圖</div><div class="d">八張圖來自既有 781 次取樣實驗；列出兩個分類器的判定。另備預測界限及類內／混合曲線的 PDF、PNG 和英文圖說。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">逐項核對 proposal，補上混算與類內比較</div><div class="d">第 201 步，三個模型與兩個分類器的六組比較都出現名次反轉。類內平均為主，混合比較中有九成是不同目標數字。</div></div></div>
@@ -346,6 +347,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-14T18:36+08:00">2026-12-14 18:36</time>
+      <ul>
+        <li>只用 Git 追蹤檔案也能通過 93 項測試，重跑原有 Notebook 的 10 個程式區塊和九組 RGB 特徵比較。</li>
+        <li>已修正 Windows 換行造成的 ZIP 差異，PDF 和 ZIP 的 SHA-256 均一致。</li>
+        <li>本輪只做本機提交，未推送或合併。截止時間是澳門時間 12 月 15 日 23:59。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-14T18:32+08:00">2026-12-14 18:32</time>
       <ul>

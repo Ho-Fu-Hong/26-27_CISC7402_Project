@@ -181,6 +181,8 @@ Last updated: 2026-12-13
 
 - 2026-12-14 18:32 Macau. Completed the [numerical audit](../results/final_checks/AUDIT.md). Recomputed 320 fixed-grid AUROCs and 16 Hal decisions, 30 MNIST pixel comparisons and the main paired limits. Matched all 64 claim groups, verified 118 local references, built an eight-figure packet and passed 93 CPU tests. The offline TeX resource bundle was unavailable. The independent human exports and submission manuscript are still outstanding.
 
+- 2026-12-14 18:36 Macau. Verified a [clean export](../results/final_checks/verification.json) without local archives or review packets. All 93 tests and ten earlier notebook cells passed. Normalized ZIP text line endings and matched both PDF and ZIP hashes across the working copy and export. No push, merge or new data collection.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.

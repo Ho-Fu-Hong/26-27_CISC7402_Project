@@ -1,0 +1,59 @@
+{
+  "finished": "2026-12-14T18:35:52+08:00",
+  "base_commit": "f9829e7dab216846f107004aa38e2389da213781",
+  "tree_checked": "96a0e4b1fdf6de0ef8739b0246aab2040b288a50",
+  "change_from_base": "Canonical LF for text in the report ZIP. Rechecked without any ignored model archives. This receipt and the handoff entries were written after the replay.",
+  "bundle_script_git_blob": "3cc999534a6c800bbede5d83e397edb1540ed467",
+  "environment": {
+    "python": "3.10.10",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.5.2",
+    "torch": "2.5.1+cu121",
+    "matplotlib": "3.9.2",
+    "Pillow": "12.3.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "device": "CPU",
+  "commands": [
+    ". .\\env.ps1",
+    "python -u -m scripts.final_checks.replay",
+    "python -m unittest discover -s tests",
+    "git archive --format=zip --output=.cache/final-replay-96a0e4b1fd.zip 96a0e4b1fdf6de0ef8739b0246aab2040b288a50",
+    "Expand-Archive -LiteralPath .cache/final-replay-96a0e4b1fd.zip -DestinationPath .cache/final-replay-96a0e4b1fd",
+    "Push-Location -LiteralPath .cache/final-replay-96a0e4b1fd",
+    "python -u -m scripts.final_checks.replay",
+    "python -m unittest discover -s tests",
+    "python -u -c \"from scripts.audit import direction, ablation, diversity, sensitivity, notebook, figures; direction.main('check'); ablation.main('check'); diversity.main('check'); sensitivity.main('check'); notebook.main('check'); figures.build('smoke'); figures.build('build')\"",
+    "Pop-Location"
+  ],
+  "status": {
+    "working_copy_tests": 93,
+    "clean_export_tests": 93,
+    "failures": 0,
+    "local_references": 118,
+    "claim_groups": 64,
+    "onset_checks": 16,
+    "fixed_grid_hal_aurocs": 320,
+    "training_free_grid_aurocs": 996,
+    "continuation_endpoints_by_step_judge_metric": 12,
+    "opposite_pick_summaries": 7,
+    "plots": 8,
+    "zip_files_including_digest_list": 23,
+    "earlier_notebook_cells": 10,
+    "earlier_notebook_arrays": 32,
+    "earlier_probe_arms": 9,
+    "clean_replay_passed": true
+  },
+  "identical_local_and_clean_sha256": {
+    "eight_figures.pdf": "3e94bcd748c0eaac25b18ed0fffa4b38e90f165a75d11553b54d29e275f0a2a0",
+    "report_evidence.zip": "dd11fba249232326f68e889954bdc4bd40b5fdddc4b63dd5de054da0e9269ff2"
+  },
+  "unchanged_review_html_sha256": "266eab770625a42dc20d7ca6349fdf30e386e50950c52ad6d1307b4b96279a3b",
+  "scope": "No new data, diffusion training or model choice. The earlier CPU probe checks refit the frozen diagnostic procedures. Artifact hashes describe this local environment. No external distribution.",
+  "limitations": [
+    "No human responses evaluated.",
+    "No team manuscript to verify.",
+    "Figure PDFs are standalone. TeX inserts were structurally checked only. The project did not have a cached TeX resource bundle."
+  ]
+}
