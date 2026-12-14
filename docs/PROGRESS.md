@@ -169,6 +169,8 @@ Last updated: 2026-12-13
 
 - 2026-12-14 06:11 Macau. Checked the 20 follow-up commits through `82f8ea5` for draft PR #5 into `max-branch`. Preserved the protocol, decision and ballot commits in order. Verified the clean Git export with 81 CPU tests and the six replay tasks. Model weights, review pages, raw human exports and local bundles remain outside the update. Start with the [results summary](RESULTS.md) and [follow-up guide](../results/report_checks/README.md).
 
+- 2026-12-14 17:57 Macau. Locked the [final retrospective checks](../results/final_checks/plan.json) on existing MNIST data. All prior decisions stand. No new GPU work, candidate search, test-set use or change to the human packets.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
