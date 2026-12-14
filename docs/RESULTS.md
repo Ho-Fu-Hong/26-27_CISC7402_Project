@@ -4,9 +4,9 @@
 
 ## What the experiments measure
 
-A reverse step counts from the noisy end of sampling. At step s, the denoiser sees DDPM index T − s. Hal averages the pixelwise variance of its ten most recent clean estimates, including the current estimate. Condition RMS measures the root mean squared difference between conditional and null noise predictions on the same state. Both scores are available during sampling. A higher score means higher estimated risk in the new comparisons. The original weak-condition hypothesis used the opposite sign. The change of direction was motivated by earlier data and [validated separately](../results/mnist_reproduction/fresh/README.md).
+A reverse step counts from the noisy end of sampling. At step s, the denoiser sees DDPM index T − s. Hal averages the pixelwise variance of its ten most recent clean estimates, including the current estimate. Condition RMS measures the root mean squared difference between conditional and null noise predictions on the same state. Both scores are available during sampling. The MNIST comparisons treat higher Hal and higher positive RMS as higher risk. The original weak-condition hypothesis used the opposite sign for RMS. The change of direction was motivated by earlier data and [validated separately](../results/mnist_reproduction/fresh/README.md).
 
-For MNIST, the primary proxy is a LeNet-5 prediction different from the requested digit. Compute AUROC within each requested digit, then average over eligible digits. An AUROC of 0.60 means the score correctly orders about six in ten failure–success comparisons, with half credit for ties. The first of two adjacent simultaneous lower bounds above 0.50 defines a detected onset on a grid. A pointwise interval at a fixed step answers a separate question.
+For MNIST, the original proposal used classifier rejection. In the [reproduction](../results/mnist_reproduction/seed33/labels.csv), LeNet-5 rejected 186 of 1,000 held-out generations, including 93 wrong digits. The later policy experiments target the narrower wrong-digit outcome. Compute AUROC within each requested digit, then average over eligible digits. An AUROC of 0.60 means the score correctly orders about six in ten failure–success comparisons, with half credit for ties. The first of two adjacent simultaneous lower bounds above 0.50 defines a detected onset on a grid. A pointwise interval at a fixed step answers a separate question.
 
 ## 1. Does the warning align with mode separation?
 
@@ -20,13 +20,15 @@ At the same step, proximity to the known decision boundary ranked gap outcomes b
 
 Two [original executions](../results/mnist_reproduction/report_gap_audit.md) shared the generation seed schedule and first detected a Hal wrong-digit warning at 201 of 500. With the same trained weights and three [new panels](../results/mnist_reproduction/fresh/README.md) of 1,000 images each, the first detections were 176, 250 and 250. All three fixed-step intervals at 201 cleared chance.
 
-The [training-seed check](../results/mnist_robustness/README.md) used 3,000 shared evaluation seeds for each of three DDPMs. At 201, Hal AUROC ranged from 0.595 to 0.631 with LeNet-5 and 0.607 to 0.624 with ResNet-18. All six pointwise intervals cleared chance. With larger panels the first qualifying checkpoint was 151 for LeNet-5 and 126 for ResNet-18 on each model. Both estimates are later than the [pooled covariance reference](../results/speciation/mnist_train.json) at 115. Keeping the generated images fixed and changing the judge moved the detected onset by one grid interval.
+The [training-seed check](../results/mnist_robustness/README.md) used 3,000 shared evaluation seeds for each of three DDPMs. At 201, Hal AUROC ranged from 0.595 to 0.631 with LeNet-5 and 0.607 to 0.624 with ResNet-18. All six pointwise intervals cleared chance. With larger panels the first qualifying checkpoint was 151 for LeNet-5 and 126 for ResNet-18 on each model. Both estimates are later than the [pooled covariance reference](../results/speciation/mnist_train.json) at 115. Keeping the generated images fixed and changing the judge moved the detected onset by one grid interval. An [independent replay](../results/final_checks/onset_replay.csv) reproduced the grid decisions and pointwise limits.
 
 ![Matched within-digit rankings and model comparisons](../results/mnist_robustness/ranking.png)
 
 Fragmentation, defined using disconnected foreground on correctly recognized digits, had later Hal onsets of 226, 201 and 226. Other scores and the original results prevent a universal claim about detail failures. Neither a logistic nor a small nonlinear probe consistently surpassed Hal. LeNet applied to the current preview ranked failures especially well, but it requires an external classifier. The model's own target denoising error at 201 outperformed the rival margin under LeNet in all three runs. These secondary comparisons share samples.
 
 The two judges disagreed on many individual failures even with similar aggregate rates. In a [masked AI reading](../results/mnist_visual_audit/README.md), 30 of 60 deliberately sampled disagreements were unreadable. Among 30 shared errors, 19 were read as a different digit. This small enriched sample cannot estimate human accuracy.
+
+**Why hold the digit fixed?** At 201 the mean of the three LeNet within-digit AUROCs was 0.644 for positive RMS and 0.614 for Hal. Pooling digits within each generator gave 0.600 and 0.623. The ordering reversed in all six generator–judge combinations. Over 90% of the pooled comparisons crossed requested digits. The [pair breakdown](../results/final_checks/COVERAGE.md#why-conditioning-matters) also separates the effect of weighting the digits differently.
 
 ## 3. What can still change after the warning?
 
@@ -42,6 +44,8 @@ The paired decrease from 115 to 279 was 7.30 percentage points (95% interval 6.5
 
 ![Continuation variability and finite risk rankings](../results/mnist_continuations/continuations.png)
 
+**How much could a prefix reveal?** A [retrospective calculation](../results/final_checks/BOUNDS.md) uses fresh sibling outcomes as labels and excludes the original path. At 279 the estimated lower and upper endpoints for optimal within-digit LeNet AUROC were 0.935 and 0.972. RMS scored 0.699 on those same sibling outcomes. The lower estimate uses 15 siblings to score and one to evaluate. The upper estimate uses the absolute difference between noisy risk estimates. Each endpoint has its own sampling uncertainty. These estimates condition on a single fitted generator and independent stochastic futures. The three checkpoints cannot locate a sharp transition.
+
 ## 4. Does an early decision improve what we keep?
 
 The first [step-201 Hal trial](../results/mnist_reproduction/fresh/README.md) saved six mistakes over one seeded random choice in 1,500 pairs. Its primary interval included zero. The later [matched panel](../results/mnist_robustness/README.md) used an exact uniform expectation as its prespecified control, removing the random draw's own noise. Hal reduced LeNet errors by 1.17–1.80 percentage points across the three models. The different control and seeds matter when comparing the conclusions.
@@ -53,7 +57,7 @@ The [equal-budget trial](../results/mnist_equal_budget/README.md) let cheaper sc
 Separate validation selected lower RMS at 279. All decisions were recorded before completing the held-out candidates. The 2,500 shared seed pairs yield 7,500 returns across three generators. The paired analysis resamples each seed pair with all three models together within digit.
 
 - **Primary result.** LeNet-5 expected uniform error was 9.13%. RMS made 456 mistakes (6.08%), a reduction of **3.05 percentage points** (95% interval 2.49–3.62).
-- **Realized comparison.** Against one seeded random draw, the policy corrected 400 mistakes and introduced 195, saving 205 in total. Hal at 281 made 562 mistakes.
+- **Realized comparison.** Against one seeded random draw, the policy corrected 400 mistakes and introduced 195, saving 205 in total. Hal at 281 made 562 mistakes. Against Hal, RMS corrected 265 and introduced 159, saving 106. Only 424 of [2,682 opposite picks](../results/final_checks/README.md) changed LeNet correctness.
 - **Sensitivity.** ResNet-18 gave a 2.80-point reduction against uniform expectation (2.21–3.40). Each model-by-digit cell showed a positive observed change for both judges. Within-cell mean squared pixel distance fell by 3.13% on average in a [post hoc check](../results/mnist_equal_budget/per_digit.csv). This measure combines changes in strokes, styles and errors.
 
 These results concern lower classifier-defined error under a fixed two-candidate budget. They do not demonstrate faster generation, better human ratings, or a causal effect of changing guidance strength.
@@ -76,7 +80,9 @@ Separately, 6,000 additional updates with horizontal flips improved one of 120 m
 
 The [December 14 checks](../results/report_checks/README.md) decompose the RGB result on identical pairs. Keeping the lower RMS and moving from 279 to 201 increased masked AI matches by two. Reversing the direction at 201 added 22 more. The direction differs under LeNet on MNIST at both steps. Multiple aspects of the experiments changed, so these data cannot identify the cause. Dropping airplanes reduced the four-way probe gain from 4.00 to 1.11 percentage points. The corresponding full-resolution pixel dispersion was 0.61% below the uniform baseline. These checks reuse earlier outcomes.
 
-The [portable CPU notebook](../notebooks/diffusion_evidence.ipynb) replays the main evidence and all nine RGB ablations. [Figure captions](../results/report_checks/figures/captions.tex) and [reproduction commands](../results/report_checks/README.md#cpu-replay) are available for the report.
+The [four-contrast sensitivity analysis](../results/report_checks/sensitivity.csv) uses a common, unstandardized simultaneous half-width of 5.00 percentage points. All four joint intervals include zero. This post hoc family addresses a different question from the original study-specific primary tests. All RGB intervals condition on the observed AI labels and omit reader variability.
+
+The [portable CPU notebook](../notebooks/diffusion_evidence.ipynb) replays the earlier evidence and all nine RGB ablations. The final retrospective checks have separate [replay commands and numerical audit](../results/final_checks/AUDIT.md). See the [original figure captions](../results/report_checks/figures/captions.tex), [additional figure captions](../results/final_checks/figures/supplement.tex) and [proposal checklist](../results/final_checks/COVERAGE.md).
 
 In the [earlier CIFAR-10 EDM study](../results/cifar10_pilot/README.md#december-12-ten-class-results), a single AI reviewer recognized the target in 31 first draws and 35 selected draws across 40 ten-class validation pools (five gains, one loss). Airbench96 matched 40 in both arms. That study used a different generator and scoring procedure.
 

@@ -8,9 +8,60 @@ from sklearn.metrics import roc_auc_score
 from scipy.stats import spearmanr
 
 from scripts.final_checks import ceiling as c, opposite as o, pooling as p
+from scripts.final_checks import audit_mnist, audit_rgb, cases, onsets
+from scripts.final_checks.audit import Ledger
 
 
 class FinalCheckTests(unittest.TestCase):
+    def test_audit_rejects_loss_of_fractional_expectations(self):
+        book = Ledger()
+        book.start("Fixture")
+        with self.assertRaises(ValueError):
+            book.test("Uniform", [684.5], [684.5])
+        with self.assertRaises(ValueError):
+            book.test("Integer count", [684.2], [684])
+        book.test("Uniform", [684.5, 90], [684.5, 90], decimals=1)
+        self.assertEqual(book.tests[-1]["values"], "684.5 | 90")
+
+    def test_onset_grid_preserves_paired_times_and_ties(self):
+        x = np.array([[1, 1], [1, 2], [1, 2], [0, 3], [0, 3], [3, 1], [0, 3], [0, 0]])
+        y = np.array([1, 0, 1, 0, 0, 1, 1, 0], bool)
+        d = np.repeat([0, 1], 4)
+        got = onsets.auc_grid(x, d, y, 13, 743)
+        rng = np.random.default_rng(743)
+        need = np.zeros_like(got)
+        for label in (0, 1):
+            pos = np.flatnonzero((d == label) & y)
+            neg = np.flatnonzero((d == label) & ~y)
+            a, b = (np.vstack([idx, rng.choice(idx, (13, len(idx)))]) for idx in (pos, neg))
+            for i, (u, v) in enumerate(zip(a, b)):
+                pairs = [np.sign(x[k]-x[j]) for k, j in product(u, v)]
+                need[i] += .25*(1+np.mean(pairs, axis=0))
+        np.testing.assert_allclose(got, need)
+
+    def test_pairwise_pixel_spread_excludes_same_pool(self):
+        values = np.arange(5*2*6).reshape(5, 2, 3, 2)
+        values[2] = 0
+        for x in (values, values[:, :1]):
+            distances = [np.square(a-b).mean() for left, right in combinations(x, 2) for a, b in product(left, right)]
+            self.assertAlmostEqual(audit_mnist.spread(x), np.mean(distances))
+
+    def test_rgb_limits_preserve_the_class(self):
+        v = np.repeat([1, -1], 50)
+        np.testing.assert_array_equal(audit_rgb.limits(v, dict(seed=41, repeats=100)), [0, 0])
+        groups = audit_rgb.pools(50, 80, 4)
+        np.testing.assert_array_equal(np.sort(groups.flatten()), np.arange(50, 130))
+        self.assertTrue((np.diff(groups, axis=1) == 10).all())
+        with self.assertRaises(ValueError):
+            audit_rgb.pools(50, 79, 4)
+
+    def test_cases_include_every_outcome_once(self):
+        sample = cases.choose()
+        self.assertEqual([r["cell"] for r in sample], list(cases.CELLS))
+        self.assertEqual(sum(r["population"] for r in sample), 2682)
+        self.assertTrue(all(r["hal_seed"] != r["rms_seed"] for r in sample))
+        self.assertEqual(cases.display_arrays(sample).shape, (4, 2, 28, 28))
+
     def test_pooled_pair_identity_and_midranks(self):
         digits = np.repeat([0, 1], [4, 5])
         bad = np.array([0, 1, 1, 1, 0, 0, 0, 1, 1])

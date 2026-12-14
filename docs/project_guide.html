@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">稽核 64 組數字，整理八張報告圖</div><div class="d"><code>results/final_checks/AUDIT.md</code> 列出對照組、抽樣單位與證據限制。<code>local/report_evidence.zip</code> 含八張圖、英文圖說、方法附錄和數字表。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">補入四對原圖與兩張分析圖</div><div class="d">八張圖來自既有 781 次取樣實驗；列出兩個分類器的判定。另備預測界限及類內／混合曲線的 PDF、PNG 和英文圖說。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">逐項核對 proposal，補上混算與類內比較</div><div class="d">第 201 步，三個模型與兩個分類器的六組比較都出現名次反轉。類內平均為主，混合比較中有九成是不同目標數字。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">由 96,000 次續跑估計理想排序的上下界</div><div class="d">第 279 步 LeNet 的 AUROC 下界估計 0.935、上界估計 0.972，同批 RMS 為 0.699。上下界各有抽樣誤差，限單一模型。</div></div></div>
@@ -345,6 +346,14 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-14T18:32+08:00">2026-12-14 18:32</time>
+      <ul>
+        <li>用獨立算法重算 320 個 Hal AUROC 和 16 組預警判斷，固定步區間與預警結果吻合。</li>
+        <li>正式對照是錯字率平均下降 3.05 個百分點。相對一次隨機抽取淨少 205 張，相對 Hal 淨少 106 張。</li>
+        <li>本機 93 項測試通過。TeX 引擎缺離線資源包，已核對圖片與引用，正式報告仍要在課程模板編譯。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-14T18:13+08:00">2026-12-14 18:13</time>
       <ul>

@@ -1,6 +1,6 @@
 # Final checks on frozen evidence
 
-[Analysis plan](plan.json) · [Report summary](../../docs/RESULTS.md) · [Earlier diagnostics](../report_checks/README.md)
+[Numerical audit and replay](AUDIT.md) · [Analysis plan](plan.json) · [Report summary](../../docs/RESULTS.md) · [Earlier diagnostics](../report_checks/README.md)
 
 These checks reuse the observations frozen on December 14. Prior aggregate results were known when the [plan](plan.json) was saved. All comparisons here are descriptive. No new training, labels, tuning or test-set access occurred. The earlier prospective contrast and the pending human ballots retain their original status.
 
