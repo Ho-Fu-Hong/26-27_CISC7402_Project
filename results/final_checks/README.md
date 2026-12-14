@@ -38,3 +38,7 @@ python -m scripts.final_checks.opposite check
 ## What can be predicted before the future noise is drawn?
 
 At reverse steps 115, 201 and 279 the [within-digit calculation](BOUNDS.md) estimates lower and upper endpoints for optimal LeNet wrong-digit AUROC of 0.680–0.834, 0.843–0.922 and 0.935–0.972. These endpoints have separate sampling errors. A split of 15 scoring and one held-out sibling gives the lower estimate. A noisy absolute difference gives the upper estimate. At 279 RMS scored 0.699 on the same sibling outcomes. The gap suggests useful information remains beyond this cheap statistic, conditional on one trained model. The independent continuations cost far more than RMS. The [original 16-sibling score](../mnist_continuations/README.md) remains a separate comparison.
+
+## Does the choice of evaluation change the answer?
+
+The [proposal checklist](COVERAGE.md) traces the research questions and optional extensions. On the step-201 matched panels, positive RMS ranked wrong digits above Hal by macro within-digit AUROC in all six model–judge combinations. Pooling digits reversed the ordering in all six. The [pair decomposition](composition.csv) shows how different the comparisons are. Over 90% of pooled pairs cross requested digits.

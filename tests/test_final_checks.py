@@ -5,11 +5,27 @@ from math import comb
 
 import numpy as np
 from sklearn.metrics import roc_auc_score
+from scipy.stats import spearmanr
 
-from scripts.final_checks import ceiling as c, opposite as o
+from scripts.final_checks import ceiling as c, opposite as o, pooling as p
 
 
 class FinalCheckTests(unittest.TestCase):
+    def test_pooled_pair_identity_and_midranks(self):
+        digits = np.repeat([0, 1], [4, 5])
+        bad = np.array([0, 1, 1, 1, 0, 0, 0, 1, 1])
+        scores = np.array([1, 1, 3, 2, 2, 1, 4, 1, 2])
+        conf = np.array([.5, .99, .8, .8, .9, .4, .5, .6, .5])
+        a = p.measures(scores[:, None], bad, conf)[0]
+        self.assertAlmostEqual(a[0], roc_auc_score(bad, scores))
+        self.assertAlmostEqual(a[1], spearmanr(bad, scores).statistic)
+        self.assertAlmostEqual(a[2], spearmanr(-conf, scores).statistic)
+        comp = p.composition(scores, digits, bad)
+        same = [roc_auc_score(bad[digits == d], scores[digits == d]) for d in (0, 1)]
+        self.assertAlmostEqual(np.mean(same), comp["macro_auc"])
+        self.assertAlmostEqual(np.average(same, weights=[3, 6]), comp["same_weighted_auc"])
+        self.assertAlmostEqual(a[0], (9*comp["same_weighted_auc"]+11*comp["cross_auc"])/20)
+
     def test_selection_cells_and_ties(self):
         choices = o.lower(np.ones((3, 10, 4, 2)), 41)
         np.testing.assert_array_equal(choices[1], choices[0])

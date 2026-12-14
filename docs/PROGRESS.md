@@ -175,6 +175,8 @@ Last updated: 2026-12-13
 
 - 2026-12-14 18:06 Macau. Derived and replayed [prefix risk bounds](../results/final_checks/BOUNDS.md) from 96,000 logged continuations. Verified all 12 table rows and six tests including exact split enumeration and population inequalities. The two endpoints have separate pointwise intervals. No additional paths were sampled.
 
+- 2026-12-14 18:10 Macau. Cross-referenced the [two-page and expanded proposals](../results/final_checks/COVERAGE.md) and slide follow-ups. Recovered 996 grid comparisons and supplied portable ranks. Pooling reverses Hal versus RMS at 201 across all six matched model–judge combinations. Documented the different weights, score directions and missing claims.
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
