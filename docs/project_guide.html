@@ -235,6 +235,7 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
   <section>
     <h2>下一步</h2>
     <div class="steps">
+      <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">Hal 與 RMS 選到不同圖的影響</div><div class="d">同成本 781 次的 7,500 對中，LeNet 錯字淨少 106 張，ResNet 淨少 89 張；固定第 201 步的差異小。這是補充性比較。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">最後一輪分析範圍已固定</div><div class="d">只重用已保存的 MNIST 結果。先拆解 Hal 與 RMS 的相反選擇，再估計未來雜訊限制，最後核對計劃書和報告證據。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">PR #5 審閱資料已整理</div><div class="d">草稿目標為 <code>max-branch</code>，先看<a href="RESULTS.md">主要結果及限制</a>，再看<a href="../results/report_checks/README.md">補充分析</a>。權重、盲審表及真人評分檔保留在本機。</div></div></div>
       <div class="step"><span><span class="tag ok">完成</span></span><div><div class="t">六項補充工作完成，已有五張報告圖及可重跑 Notebook</div><div class="d"><a href="../results/report_checks/local/figures.pdf">五圖預覽</a>、<a href="../results/report_checks/local/report_figures.zip">PDF、PNG 與 LaTeX 圖說</a>、<a href="../notebooks/diffusion_evidence.ipynb">Notebook</a>。真人盲審仍使用<a href="../results/cifar_rms/local/share/review.html">原本 90 張表格</a>。期末報告在 12 月 15 日 23:59 截止。</div></div></div>
@@ -341,6 +342,13 @@ details > div { padding: 0 14px 14px; display: grid; gap: 10px; }
     <p class="lede">每次更新新增一個區塊，最新的在最上面。</p>
   </section>
   <section class="log" id="log">
+    <div class="entry">
+      <time datetime="2026-12-14T18:02+08:00">2026-12-14 18:02</time>
+      <ul>
+        <li>同成本時兩者選擇相反的 2,682 對中，有 424 對改變 LeNet 判定，RMS 救回 265 張、退步 159 張。</li>
+        <li>相同判斷時間與相同計算成本採用不同樣本，不能把差別全部歸因於延後判斷。</li>
+      </ul>
+    </div>
     <div class="entry">
       <time datetime="2026-12-14T17:57+08:00">2026-12-14 17:57</time>
       <ul>
