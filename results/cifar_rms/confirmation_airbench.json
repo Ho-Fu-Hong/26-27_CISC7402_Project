@@ -1,0 +1,20 @@
+{
+  "command": "python -m scripts.cifar_rms_review confirmation airbench",
+  "started": "2026-12-13T12:51:10",
+  "protocol_sha256": "045438dbdd7d729f01276db8650a2383ca46832600dc2eadbb94f63af2348992",
+  "split_sha256": "247b21e95711ed3e36b9bb34e926e956088e984ba5acfdade72724a9bc386b27",
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "cuda": "12.1",
+  "source": "30f3988b4ac71370cbeafbb4474e0b1639cb0fee",
+  "script_sha256": "2acaa0e079239fa42d2b56d5d784eed61c8b78799987ed59e1522b5e368e418a",
+  "checkpoint_sha256": "402f59e693e330a02cdc6f8df030bea70624d19135d748f7809eba3673538486",
+  "packet_id": "3ad435e474ed49e7",
+  "count": 660,
+  "visual_sha256": "e849986351a7d70b50cc7c7d38c8ec52c12a29f782083b4fd3f64d172eae3e0b",
+  "csv_sha256": "de5ccc552deb0aa9b7bb2f14ec1533c33ccde9a44389c7aeb4fb5bb3c300806b",
+  "elapsed_seconds": 6.751,
+  "reserved_mib": 64.0,
+  "allocated_mib": 45.3388671875,
+  "finished": "2026-12-13T12:51:17"
+}

@@ -87,37 +87,112 @@ Last updated: 2026-12-13
 
 - Verified the positive condition-strength hypothesis in all three fresh cohorts. At step 201 the original negative RMS score yielded 0.3789, 0.3556 and 0.3940 AUROC. Positive RMS yielded 0.6211, 0.6444 and 0.6060. All paired differences from Hal included zero in their pointwise 95% intervals. The [figure](../results/mnist_reproduction/fresh/fresh_mnist.png) and [reproduction commands](../results/mnist_reproduction/fresh/README.md) cover all three questions. All 24 tests passed, including direct checks from the tracked tables.
 
+- PR #4 merged into `max-branch` at `cfccff4`. Its tree matches the reviewed head `a6add9b`. A clean Git archive of the merge passed all 24 tests using the project environment. The SHA-256 checks for the two seed-33 checkpoints and fixed MNIST split matched the [frozen protocol](../results/mnist_reproduction/fresh/protocol.json). The [results index](../README.md#experiment-results) links the tracked evidence and CPU checks.
+
+- Fixed the [matched training and evaluation plan](../results/mnist_robustness/protocol.json) and [Gaussian path protocol](../results/gmm_pilot/commitment_protocol.md). The classifier now restores the earliest best validation state. CUDA smoke runs completed for three updates each using seeds 103 and 93. Three CPU checks cover validation ties, RNG isolation and label definitions. Commands: `python -u -m scripts.mnist_robustness smoke` and `python -m unittest discover -s tests -p test_robustness.py -v` after environment activation.
+
+- Replayed the [Gaussian trajectories](../results/gmm_pilot/commitment/README.md) with exact endpoints and Hal for both arms. The learned paths reached half first crossings at 43 and half persistent confidence at 52. At the Hal warning step 60, 24/936 eventual gap paths had stabilized. The known-boundary control outperformed Hal in all 12 runs. Both timing tests passed.
+
+- Trained two additional base-32 DDPMs for 5,000 steps each and a validation-selected ResNet-18. The [matched study](../results/mnist_robustness/README.md) records the commands and hashes. Epoch 5 reached 98.96% on validation after restoration. A 100-path sampling smoke produced identical floating-point outputs with and without measurements. The new data collection uses separate fitting and evaluation seeds.
+
+- Verified the matched analysis on disjoint halves of fitting data only. The fast stratified bootstrap reproduced the previous published pointwise interval. Four CPU checks passed. Fixed a [supplementary preview protocol](../results/mnist_robustness/preview_protocol.json) and reused the team class-error routine at f8e801d before collecting evaluation paths.
+
+- Generated the three fitting archives (2,000 trajectories each) with distinct fit and evaluation ranges. Three CPU checks passed for class competition, noise pairing and causal prefix replay. The held-out sampling phase uses seeds 834000–836999 for each model.
+
+- Completed the [9,000-image held-out comparison](../results/mnist_robustness/README.md) on a common seed panel. Hal first qualified at 151 for LeNet and 126 for ResNet on each generator. LeNet Hal AUROC at 201 ranged from 0.595 to 0.631. Hal selection reduced LeNet error by 1.17–1.80 percentage points versus exact uniform expectation. The original separate seeded comparison remains inconclusive.
+
+- Ran a post hoc [panel-size sensitivity check](../results/mnist_robustness/panels.csv) on all three contiguous 1,000-seed blocks per generator and judge. Of 18 overlapping comparisons, 17 showed onsets at 151–325 and one had no onset. The simultaneous bands widened. This check adds no independent samples.
+
+- Verified both early preview checkpoints exactly on all 9,000 paths and separated the post-hoc control. The [comparison figures](../results/mnist_robustness/ranking.png) and score tables passed 40 CPU checks. The [equal-budget follow-up](../results/mnist_equal_budget/protocol.json) uses new validation and confirmation seeds with an explicit policy lock.
+
+- Completed the [equal-budget validation](../results/mnist_equal_budget/README.md) after smoke and CPU checks. Locked lower RMS at 279 on 81/1,500 validation errors versus 105 for Hal, 88 for target error and 104 for rival margin. Independently reconstructed the choice from the frozen validation CSV files before confirmation.
+
+- Fixed the [continuation protocol](../results/mnist_continuations/protocol.json) for seed 33 before collecting any new parents or siblings. Five CPU tests cover stream timing, parent-level resampling, label separation and explicit pair enumeration.
+
+- Froze [all picks](../results/mnist_equal_budget/confirmation_choices.csv) for 2,500 shared seed pairs on three generators before running any confirmation suffix. Rebuilt every pick from its own scalar risks and tie seed. No confirmation outcome file existed at that check.
+
+- Prepared six [masked sheets](../results/mnist_visual_audit/protocol.json) with 150 stratified MNIST outputs and 30 validation controls. No per-image key was written. The exploratory AI audit is separate from the frozen policy and classifier evaluation.
+
+- Committed [all 180 AI reads](../results/mnist_visual_audit/ai.txt) before decoding the shuffled group, requested digit, classifier labels or real-control status for individual items.
+
+- Decoded the [masked audit](../results/mnist_visual_audit/README.md) after freezing all readings. In the two disagreement strata, 30/60 outputs were unclear to the AI reviewer. All 30 real controls matched. Two CPU tests verified the sheets, ballot, source strata and counts.
+
+- The [budget confirmation](../results/mnist_equal_budget/README.md) passed its locked criterion. Expected uniform LeNet error was 9.13%, versus 6.08% for lower RMS, down 3.05 percentage points (95% paired interval 2.49–3.62). The seeded comparison saved 205 errors. ResNet reduction was 2.80 points. All 53 current tests passed, including reconstruction of the 32 published contrasts.
+
+- Checked the locked policy by requested digit and generator. Both judges showed fewer errors than the uniform expectation in each of the [30 cells](../results/mnist_equal_budget/per_digit.csv). Within-cell mean squared image distance fell by 3.13% on average. This post hoc check is descriptive. Eight budget tests passed.
+
+- The [continuation smoke](../results/mnist_continuations/smoke.json) matched all 100 uninterrupted originals. It took 48.36 seconds and reserved 822 MiB. Started the separate 2,000-parent study with 16 continuations per checkpoint. The standalone judge command also moves selected weights to the CPU before releasing the GPU lock.
+
+- Completed [96,000 independent continuations](../results/mnist_continuations/README.md) of 2,000 new parents. LeNet same-prefix disagreement decreased by 7.30 points from 115 to 279 (95% interval 6.56–8.11). Split-half rank correlations rose from 0.335 to 0.728. Six tests passed, including explicit enumeration of sibling pairs from the saved labels. The GPU lock was released.
+
+- Prepared [report-ready empirical findings](RESULTS.md), refreshed the evidence index, verified 109 local links across seven Markdown files and passed all 56 CPU tests. The personal guide's report tab is unchanged. PR #5 targets `max-branch` and remains a draft for review. No further GPU jobs are running.
+
+- Verified the local CIFAR-10 35,000-update EMA and froze the [ten-class transfer and retention plan](../results/cifar_rms/protocol.json). The 20-update training smoke restored a valid checkpoint with 772 MiB peak reserved. The confirmation seeds are disjoint from validation.
+
+- Completed 10,000 additional updates from the verified 35k EMA (613.347 seconds, 772 MiB peak reserved). Saved the [45k training record](../results/cifar_rms/train_full.json) and local weights. All 40 stochastic samples exactly matched the uninterrupted reference. Six CPU tests passed before validation review.
+
+- Verified all 260 shuffled validation PNGs against originals and recorded the complete masked AI ballot before decoding. The previous and continued EMA share 80 seeds. The second 80 generated validation images come only from the continued model.
+
+- Decoded validation. On the same 80 seeds the original and continued models yielded 62 and 63 visual matches. Lower RMS at 279 gave 57/80 pairs. The [locked secondary](../results/cifar_rms/selected.json) is higher RMS at 201 with 63/80. The original direct test remains primary.
+
+- Froze all [560 same-class pool decisions](../results/cifar_rms/choices.csv) under all three policies after the 640 paths reached step 350. Independently rebuilt choices from the score table. No final confirmation outputs had been generated at this point.
+
+- Completed 640 stochastic suffixes and verified the decoded 660-image masked packet including real controls. Saved the AI ballot before decoding or running the classifier. A separate 90-image human packet has 80 generated images plus ten real controls.
+
+- Completed [CIFAR-10 transfer, pool and disagreement analyses](../results/cifar_rms/README.md). Direct lower RMS at 279 failed (235/320 versus 248 expected). The validation-selected higher RMS at 201 gave 259/320, 134/160 and 69/80. On 640 confirmation candidates, Airbench matched 627 targets versus 496 masked AI matches. Historical human A matched 5/90 versus 87/90 for Airbench. The new human packet passed synthetic checks. All 67 CPU tests passed and the GPU lock was released.
+
+- Locked the [pre-review training protocol](../results/cifar_probe/protocol.json). The 45k probe and a separate augmentation run exclude the earlier confirmation set. The 90-image human review remains unchanged.
+
+- Finished [the 6,000-update flip continuation](../results/cifar_probe/flip_full.json) in 376.134 seconds at 772 MiB peak reserved. Reloaded the 51k EMA. The 40-image sampling smoke reproduced the uninterrupted paths and guided Hal exactly. Seven new CPU design tests passed. The two endpoints remain unscored.
+
+- Collected 400 fresh training candidates and froze the 420 masked AI readings before decoding. Verified all 160 reused validation pixel hashes and RMS values against the prior run.
+
+- Fit 12 pairwise logistic probes on 1,378 within-class pairs from six classes. Locked the [step-201 bottleneck probe](../results/cifar_probe/selected.json), C=0.01, with 34/40 validation returns. Airbench cold and repeated probabilities differed slightly. Added a warm-up, verified identical repeated predictions and saved the separate classifier outputs.
+
+- Locked all [350 pool choices](../results/cifar_probe/choices.csv) across K=2,4,8 for 400 new confirmation paths before sampling any steps after 201.
+
+- Finished all 400 confirmation images and 120 independent paired comparisons. Froze the 420 and 270 masked readings, including 50 controls, before decoding or classifier inference. Matched images could look very similar.
+
+- Completed the [early RGB probe and separate 51k comparison](../results/cifar_probe/README.md). On fresh pools the probe beat higher RMS by four matches (6 gains, 2 losses, 95% interval −1 to 9 points). The 51k model gained 1/120 (0 to 2.5 points). Neither cleared its threshold. All 74 CPU tests passed. The refit and interval replay matched. Verified the unchanged 90-image packet digest and released the GPU lock.
+
+- 2026-12-14 05:54 Macau. Rebuilt the [matched timing and direction comparison](../results/report_checks/README.md). The 320 RGB pairs gained two AI matches when changing time alone and another 22 from reversing direction at 201. This is a post hoc decomposition. The original choices and human packet are unchanged.
+
+- 2026-12-14 05:56 Macau. Completed [nine step-201 ablations](../results/report_checks/ablation.csv) with 36 CPU fits. Conditional-only and original bottleneck both scored 94/100. Null-only scored 93/100. No replacement selected from the previously seen confirmation panel.
+
+- 2026-12-14 05:57 Macau. Verified all 1,040 RGB images against the archived hashes and computed [two-scale diversity](../results/report_checks/diversity.csv) from 27,960 within-class pairs. Against exact uniform retention, K=4 probe dispersion changed by −0.61% at 32×32 and −4.08% at 8×8. No claim of semantic diversity.
+
+- 2026-12-14 05:59 Macau. Completed the [deletion and simultaneous interval audit](../results/report_checks/sensitivity.csv). All 40 class deletions preserve sign. Omitting airplanes reduces the probe difference to +1.11 points. All four post hoc family bands cover zero. Seven new CPU tests passed.
+
+- 2026-12-14 06:03 Macau. Built the [self-contained notebook](../notebooks/diffusion_evidence.ipynb). All ten code cells ran locally from the serialized file with a clean Python namespace. It includes 32 numeric arrays and refits the probes. No hosted execution or upload.
+
+- 2026-12-14 06:06 Macau. Completed all six requested follow-ups. Rendered and inspected five [report figures and LaTeX captions](../results/report_checks/README.md#6-figures-for-the-report) with local PDFs, PNGs and a verified ZIP. All 81 CPU tests passed. The original review page SHA-256 is unchanged. The hosted notebook and final TeX document have not been run.
+
+- 2026-12-14 06:11 Macau. Checked the 20 follow-up commits through `82f8ea5` for draft PR #5 into `max-branch`. Preserved the protocol, decision and ballot commits in order. Verified the clean Git export with 81 CPU tests and the six replay tasks. Model weights, review pages, raw human exports and local bundles remain outside the update. Start with the [results summary](RESULTS.md) and [follow-up guide](../results/report_checks/README.md).
+
 ## In progress
-- [Draft PR #4](https://github.com/Ho-Fu-Hong/26-27_CISC7402_Project/pull/4) proposes the December 13 experiment snapshot from `codex/dec13-experiment-results` into `max-branch`. All 24 tests passed before publication.
-- The current human review uses the standalone `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both ten-class exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
+- The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
+- The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
 - The earlier bird review is separate. The supplied A export is outside the project and has not been validated. The teammate's qualitative agreement does not constitute a second image-level export. Seeds 801000–801031 remain unused.
-- The validation, probe, cloning, and LeNet-5 visualization work remains local on `max-branch`. A validation PR draft is available in `.cache/pr-mnist-validation.md`.
-- Rechecked branch trees, Releases, Actions artifacts, and the local workspace on November 29. The trained MNIST checkpoints remain unavailable through those sources. The local `checkpoints/proposal/protocol.json` records the seed-33 run from `f8e801d` and matches the loader's 500-step, base-32 schedule.
-- The December 7 check found no trained checkpoint files in the remote branch trees or the local `checkpoints/` directory. The workspace contains the proposal LaTeX sources. A final-report draft was not found.
 - The CIFAR-10 runs are exploratory. The CFG-4 run has 25 wrong-class outcomes among 500 held-out samples, with five classes eligible for within-class AUC. The run without CFG used a different checkpoint and averaged AUC across ten eligible classes.
 - The CFG 2.5, 4, and 5.5 runs record the same DDPM and Airbench96 checkpoints and sampling seed. The held-out wrong-class counts are 67, 25, and 20 out of 500, respectively. The AUC averages cover eight, five, and four eligible classes, respectively. Interpret the wrong-class counts and the AUC curves separately.
 - The first CIFAR-10 reviewer reported marking all 100 images unrecognizable. The raw export is pending. Under the fixed consensus rule, this batch cannot supply any jointly recognizable images if the export confirms the report. Hal AUROC and a supervised probe are unsupported by this batch.
 - The base-64 follow-up blind form is ready at `results/cifar10_pilot/blind_hal_seed751000/review.html`. Both independent label exports are pending. The follow-up measures recognizability and class support before allocating a larger batch.
 - The first independent review of the 90-image packet is saved. The similar impression from the second reviewer was reported without a second export. The color work has shifted to improving recognizability before collecting another pair of human reviews.
 - The project owner informally recognized about 60% of the mixed bird packet. Treat the report as an informal impression pending the two image-level exports.
-- Reviewed complementary directions for MNIST. ResNet-18 can serve as a second judge on matched samples. A small MLP probe can test whether nonlinear predictions improve on the existing logistic probe.
 - Learning Unit 1 covers the scoring methods from proposal sections 3.4 and 3.5. The project owner's explanation of Q1 is pending.
 - The HTML memo is available locally. ChatGPT Library upload is on hold at the project owner's request.
 
 ## Next
-- Start the main report with the 2D Gaussian results and both seed-33 MNIST executions. Compare warning times by outcome, report matched uncertainty and distinguish the pooled covariance reference from trajectory commitment. The Gaussian scripts and evidence still need a reviewed integration path. Do not push or open a PR without approval.
+- Use the [portable notebook](../notebooks/diffusion_evidence.ipynb) to verify the evidence. Consider plots 1–3 for the main text and 4–5 for the appendix. Keep the AI-only checks separate from pending human evidence and retain the December 15 23:59 Macau submission deadline.
+- Keep the 45k reference and current human packet. The step-201 learned ranker and flip continuation both missed their prespecified improvement criteria. Treat the new comparisons as AI-only exploratory evidence. The pending packet cannot directly validate either new comparison.
+- Join both new human exports using the [CIFAR-10 transfer protocol](../results/cifar_rms/README.md). Keep the new and historical human reviews separate. Leave PR #5 in draft until the project owner decides how to proceed.
+- Review draft PR #5 into `max-branch` and use the [results summary](RESULTS.md) to draft the report. Prioritize the Gaussian timing distinction, matched MNIST risk rankings, continuation uncertainty and the prospective retention result.
 - Join the two ten-class exports to packet `fbdf3a881f3f1156` and compare individual and joint recognition, paired changes, real controls and Airbench96. For the separate bird comparison, retain the original December 13 at 18:00 Macau decision deadline. Keep the bird-only confirmation closed unless both exports pass its gates. Freeze experiments by December 14 at 18:00 for the December 15 23:59 deadline.
 - Keep the fixed step 201 separate from data-dependent warning times and distinguish generation randomness from variability across trained models.
 - Use the fresh MNIST figure to distinguish risk prediction from policy utility. State that the sign reversal was motivated by older results and validated separately. Record team contributions and AI use before the December 15 submission.
-- Review draft PR #4 on `max-branch`. Get separate approval for any merge or subsequent PR into the team integration branch.
-- Before any confirmed LeNet-5 training, verify best-validation checkpoint selection on a smoke run. Train with `--validation-only`, monitor epoch metrics in PowerShell, and plot them in the notebook.
-- Run a small pilot with fresh generated validation seeds and the verified checkpoints. Start with wrong-digit labels, review the blind audit sheet, and check failure counts and within-digit AUC for the training-free signals. Use only validation samples to assess any confidence cutoff. Compare the curves with the fixed training-covariance reference when the noise schedule matches.
+- The validation, probe, cloning and LeNet-5 visualization tools are now on `max-branch`. Review the remaining changes relative to `master` before proposing team integration. Obtain approval for that separate PR and any merge.
 - Start with Q1 on the final-image judge, then give feedback on the remaining answers before the project owner works through the Hal equation and implementation.
-- Use the optional cloning check near the covariance reference on generated validation trajectories. Revisit the number of continuations if the estimated ranking is unstable.
-- Generate a separate `--split probe-train` archive and run the logistic probe against the validation archive using the frozen validation label rule.
-- Reproduce the post-hoc MNIST Hal setting of Aithal et al. as a sanity check.
-- Review the Gaussian chart with the project owner. If needed for the theory section, measure per-trajectory commitment times separately from the analytic per-step posterior fraction.
-- Consider the small MLP probe comparison once trained MNIST trajectories are available.
+- Describe the final-image Hal diagnostic as a local implementation. Exact reproduction of an external numerical result remains outside the completed checks.
 
 ## Notes
 - The seed-33 reproduction checkpoints are available on `master` through PR #3. The MNIST covariance reference describes the data and schedule. MNIST smoke-test outputs verify that the pipeline runs.

@@ -1,0 +1,33 @@
+{
+  "question": "How much of wrong-digit variation is still due to future DDPM noise at fixed decision points? Are eight continuations a reliable risk ranking?",
+  "model_seed": 33,
+  "checkpoints": [
+    115,
+    201,
+    279
+  ],
+  "rationale": "Pooled covariance reference, fixed Hal comparison and validation-selected RMS step. No onset search or method selection.",
+  "parent_batch": 100,
+  "siblings_per_forward": 4,
+  "smoke": {
+    "start": 850000,
+    "count": 100,
+    "siblings": 4,
+    "noise_base": 860000
+  },
+  "evaluation": {
+    "start": 851000,
+    "count": 2000,
+    "siblings": 16,
+    "noise_base": 870000
+  },
+  "parent": "Same per-path CUDA stream and stochastic DDPM as mnist_robustness. Requested digit is offset modulo 10. Before drawing the step's fresh noise, save the FP32 reverse mean, ten-estimate Hal and conditional versus null RMS. Carry the unmodified path to its terminal image.",
+  "continuations": "Each block of 100 parents has one independent CUDA RNG stream per step and group of four siblings. Seed = noise_base + 1000 * checkpoint_index + 10 * block_index + group_index. Draw independent Gaussian tensors in parent-major order, starting with the reverse transition at the recorded step. Keep all final images. Never include the original path in its estimated risk.",
+  "endpoint": "LeNet wrong digit. ResNet-18 is descriptive. Both use final clamped floats. One frozen generator. No human outcomes.",
+  "primary": "Average probability of disagreement of two random continuations from the same prefix over all parents, at each checkpoint. Estimate by the fraction of distinct unordered sibling pairs with different binary outcomes. Contrast 115 minus 279 with a paired interval. No tuning.",
+  "reference": "For each digit, estimate disagreement between two different parents, using all sibling pairs across distinct parents. Macro average within and across-parent disagreement separately. Their ratio estimates remaining within-digit variance due to future noise. Do not clip finite-sample estimates.",
+  "rank": "Evaluate AUROC of sibling error fractions (first eight, last eight and all sixteen), Hal and RMS on the original paths by digit. Macro average over digits with both labels. Record per-digit support, half-panel ties at zero and rank correlation of half-panel risks. Descriptive only. A finite continuation count is not an oracle.",
+  "bootstrap": "Resample complete parents within requested digit, matched across steps. Percentile 95% intervals for disagreement, ratio and paired disagreement contrast. Use all original parent indices once for point estimates. No inference over training seeds.",
+  "bootstrap_seed": 889001,
+  "bootstrap_repeats": 5000
+}

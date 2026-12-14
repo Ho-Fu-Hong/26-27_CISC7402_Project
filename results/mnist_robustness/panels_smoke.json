@@ -1,0 +1,5 @@
+{
+  "command": "python -m scripts.mnist_onset_panels --smoke",
+  "split": "fit",
+  "checked_panels": 4
+}

@@ -1,0 +1,6 @@
+{
+  "command": "python -m scripts.cifar_probe_review fit freeze",
+  "packet_sha256": "4e60a149e1990d366250de88484b4ffa2bb13e210d4be70c0d82ca17cb23d6d1",
+  "ai_sha256": "85a07f98ed81bf9c6c83f8af7d7e8b3d52fee5e5b31dcf5f3080e5ba78f0edf7",
+  "visual_sha256": "635c883b22dc8dc51183d467a802a3841300446c60c7d7911919d34073dc16d2"
+}

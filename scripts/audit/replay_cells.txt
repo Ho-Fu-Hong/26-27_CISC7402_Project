@@ -1,0 +1,286 @@
+# %% markdown
+# Can a diffusion model recognize its own bad generations?
+
+**A CPU replay of the evidence** · CISC 7402
+
+Choose **Runtime → Run all** in Google Colab, or **Run All Cells** in Jupyter. Python, NumPy, Matplotlib and scikit-learn are required. All numeric inputs are inside this notebook. No Drive mount, repository credentials, downloads or GPU are needed.
+
+The replay starts from archived trajectories, features, decisions and labels. It refits the small probes and checks the reported estimates. It does not retrain the diffusion models, generate images or collect new judgments. The CIFAR-10 labels come from a single masked AI reader. None are human votes.
+
+| Question | Evidence |
+|---|---|
+| When does a path commit to a mode? | Gaussian path counts |
+| Can risk be ranked before completion? | Within-digit Hal AUROC and independent continuations |
+| Does this improve a decision? | Fixed-cost MNIST pairs and the RGB transfer check |
+| Are the findings robust? | Feature removal, pixel dispersion and blocked resampling |
+
+# %% code
+#@title Load and verify the embedded numeric archive
+import base64
+import hashlib
+import io
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+from threadpoolctl import threadpool_limits
+
+encoded = (
+NUMERIC_INPUTS
+)
+blob = base64.b64decode(encoded, validate=True)
+assert hashlib.sha256(blob).hexdigest() == "INPUT_HASH"
+with np.load(io.BytesIO(blob), allow_pickle=False) as archive:
+    D = dict(archive)
+del blob, encoded
+assert all(a.dtype.kind in "ifu" and np.isfinite(a).all() for a in D.values())
+print(len(D), "numeric arrays verified. No files to download.")
+
+# %% markdown
+## 1 · A confidence crossing can be temporary
+
+A path is counted as persistent from its last uninterrupted run of at least 90% posterior confidence in its final mode. This uses future information, so it is a retrospective reference. Reverse steps increase as noise falls. The 2D experiment has 100 steps, while the image experiments have 500. Their numeric steps are not interchangeable.
+
+# %% code
+def at(group, step):
+    curves = D[group]
+    row, = curves[curves[:, 0] == step]
+    return tuple(map(int, row[1:]))
+
+n, seen, stable = at("learned", 48)
+print(f"Step 48: {seen:,} ever confident and {stable:,} persistently committed among {n:,} paths.")
+assert (n, seen, stable) == (60000, 41310, 23274)
+for group in ("learned_gap", "learned_outside"):
+    total, _, persistent = at(group, 60)
+    print(f"{group:16s}  persistent by 60: {persistent:5d} / {total:5d}  ({persistent/total:.2%})")
+
+# %% markdown
+## 2 · Early warning and remaining randomness on MNIST
+
+Hal is the average pixel variance of the ten latest clean estimates. Higher Hal predicts more errors. Compute AUROC **inside each digit** at step 201, then average the ten values. Each DDPM used the same 3,000 generation seeds. A fixed-step comparison is distinct from detecting the first significant warning.
+
+For a separate set of 2,000 parent paths each with 16 completions, the probability of disagreement between two distinct siblings is $2h(16-h)/(16\cdot15)$ when $h$ completions succeed.
+
+# %% code
+for j, model in enumerate((33, 43, 53)):
+    aucs = []
+    for endpoint in ("wrong", "second_judge"):
+        aucs.append(np.mean([roc_auc_score(D[endpoint][j, d::10], D["hal"][j, d::10])
+                             for d in range(10)]))
+    print(f"DDPM {model}   Hal at 201   LeNet {aucs[0]:.4f}   ResNet {aucs[1]:.4f}")
+    assert 0.59 < min(aucs) <= max(aucs) < 0.64
+
+disagree = []
+for step in (115, 201, 279):
+    h = D[f"siblings{step}"].astype(float)
+    p = np.mean(2*h*(16-h)/(16*15))
+    disagree.append(p)
+    print(f"Step {step}   sibling disagreement {100*p:.2f}%")
+np.testing.assert_allclose(disagree, [.1491, .1150, .0760], atol=.000051)
+
+# %% markdown
+## 3 · Select one of two at a fixed cost
+
+MNIST archives cover three trained generators, 500 validation pairs and 2,500 independent confirmation pair indices per generator. The same indices appear across models. Each policy has 781 denoiser evaluations per return. Selecting at step $s$ with $q$ extra calls per candidate costs $500+s+2q$. Uniform expectation credits a mixed pair with half a success.
+
+# %% code
+policies = ["Hal", "RMS", "target", "margin"]
+assert {500+s+2*q for s, q in ((281, 0), (279, 1), (273, 4), (201, 40))} == {781}
+
+def retained(values, decision):
+    return np.take_along_axis(values, decision[..., None], axis=-1)[..., 0]
+
+errors = D["validation_lenet"]
+val_wrong = [int(retained(errors, sel).sum()) for sel in D["validation_choices"]]
+chosen = int(np.argmin(val_wrong))
+print("Validation errors", dict(zip(policies, val_wrong)))
+assert chosen == 1
+select_low = D["budget_rms"].argmin(axis=-1)
+np.testing.assert_array_equal(select_low, D["confirmation_choices"][chosen])
+for judge in ("lenet", "resnet"):
+    errors = D["confirmation_"+judge]
+    keep = retained(errors, select_low)
+    effect = errors.mean(axis=-1) - keep
+    print(f"{judge:8s}   uniform errors {errors.sum()/2:6.1f}   RMS errors {keep.sum():3d}   gain {100*effect.mean():.2f} pp")
+    if judge == "lenet":
+        mn_effect = effect.mean(axis=0)
+        assert keep.sum() == 456 and errors.sum() == 1369
+
+# %% markdown
+## 4 · Separate timing from direction
+
+Pair adjacent generation seeds within each requested class. The MNIST parents here are from the continuation experiment. The 640 RGB candidates come from a 45k DDPM with CFG 5.5. Only pairs containing exactly one success can change the outcome. For $W$ lower-RMS wins among $M$ mixed pairs and $N$ total pairs, the gain over uniform retention is $(W-M/2)/N$.
+
+# %% code
+def pools(n, k):
+    return np.arange(n).reshape(-1, 10).T.reshape(10, -1, k)
+
+def best(s, g):
+    return retained(g, s[g].argmax(axis=-1))
+
+rgb_effects = {}
+for panel, target, prefix in (("MNIST", "parent_ok", "parent"), ("RGB AI", "visual", "rgb"),
+                              ("RGB classifier", "air", "rgb")):
+    y = D[target]
+    pair = pools(len(y), 2)
+    mixed = np.abs(np.diff(y[pair], axis=-1)).sum()
+    for t in (201, 279):
+        s = D[prefix+str(t)]
+        low, high = y[best(-s, pair)], y[best(s, pair)]
+        wins = int((low > high).sum())
+        delta = low-y[pair].mean(axis=-1)
+        np.testing.assert_allclose(delta.mean(), (wins-mixed/2)/low.size)
+        print(f"{panel:15s} {t}   low wins {wins:3d}/{mixed:3d} mixed   gain {100*delta.mean():+5.2f} pp")
+        if panel == "RGB AI":
+            rgb_effects[t] = delta.reshape(10, 8, 4).mean(axis=-1)
+np.testing.assert_allclose([rgb_effects[279].mean(), -rgb_effects[201].mean()], [-13/320, 11/320])
+
+# %% markdown
+The sign differs under the two visual tasks even at the same step. A fixed direction cannot be carried over unchanged. Resolution, guidance, weights and failure definition vary across datasets. Airbench96 and the AI reader see identical RGB images but have different numbers of informative pairs.
+
+## 5 · Refit the small early-warning models
+
+At step 201 the inputs are eight log signals, 128 conditional channels and 128 null channels. Create all positive-minus-negative differences within each fit class and their reversals. Eligible classes receive equal total weight. Choose C separately per arm by validation hits, then supported macro AUC, then smaller C. The final comparison reuses an earlier evaluation panel and cannot select a new winner.
+
+# %% code
+def parts(tag):
+    x = D[tag+"_x"].astype(float)
+    s, c, u = np.log(x[:, :8]), x[:, 8:136], x[:, 136:]
+    return dict(last_rms=s[:, 6:7], hal=s[:, 7:8], rms_history=s[:, :7], signals=s,
+                conditional=c, null=u, contrast=c-u, bottleneck=x[:, 8:], combined=np.c_[s, c, u])
+
+def train_pairs(x, y):
+    by_class = x.reshape(-1, 10, x.shape[1])
+    sd = (by_class-by_class.mean(axis=0)).reshape(x.shape).std(axis=0)
+    sd[sd == 0] = 1
+    pairs, weights = [], []
+    for d in range(10):
+        which = y[d::10].astype(bool)
+        z = x[d::10]/sd
+        diff = (z[which, None, :]-z[~which][None, :, :]).reshape(-1, x.shape[1])
+        if len(diff):
+            pairs.append(diff)
+            weights.append(np.full(len(diff), 1/len(diff)))
+    p = np.vstack(pairs)
+    w = np.tile(np.concatenate(weights), 2)
+    assert len(p) == 1378
+    return np.vstack([p, -p]), np.repeat([1., 0.], len(p)), w*(len(y)/w.sum()), sd
+
+def supported_auc(y, score):
+    slices = [(y[d::10], score[d::10]) for d in range(10)]
+    return np.mean([roc_auc_score(a, b) for a, b in slices if min(a.sum(), len(a)-a.sum()) >= 5])
+
+def fit_arms():
+    train, val = parts("train"), parts("val")
+    y, vy = D["train_y"], D["val_y"]
+    locked = {}
+    for key, x in train.items():
+        p, z, w, sd = train_pairs(x, y)
+        grid = []
+        for C in (.001, .01, .1, 1.):
+            lr = LogisticRegression(C=C, fit_intercept=False, tol=1e-8, solver="lbfgs",
+                                    max_iter=1000, random_state=914000)
+            lr.fit(p, z, sample_weight=w)
+            coef = lr.coef_[0]/sd
+            s = val[key] @ coef
+            hits = int(vy[best(s, pools(len(vy), 4))].sum())
+            grid.append((hits, supported_auc(vy, s), -C, coef))
+        locked[key] = max(grid, key=lambda r: r[:3])
+    return locked
+
+with threadpool_limits(limits=1):
+    models = fit_arms()
+print("36 fits complete. All nine regularization choices are fixed.")
+
+# %% code
+eval_x, y = parts("eval"), D["eval_y"]
+g = pools(len(y), 4)
+rms_ids = best(eval_x["last_rms"].ravel(), g)
+for name, (valid, _, neg_c, coef) in models.items():
+    score = eval_x[name] @ coef
+    idx = best(score, g)
+    print(f"{name:14s} C={-neg_c:5g}  validation {valid}/40   evaluation {y[idx].sum()}/100")
+    if name == "bottleneck":
+        probe_ids = idx
+probe_delta = y[probe_ids] - y[rms_ids]
+print("Matched gains / losses", int((probe_delta > 0).sum()), int((probe_delta < 0).sum()))
+assert (int(y[probe_ids].sum()), int(y[rms_ids].sum())) == (94, 90)
+
+# %% markdown
+## 6 · Recognition and diversity are different outcomes
+
+Compute the average pixelwise squared difference between selected images in each class. Compare with the exact uniform expectation across the same **distinct** pools. Each archived triangle stores integer sums of squares for raw RGB and 4 × 4 block sums. The latter corresponds to an 8 × 8 image after dividing by block size. These are pixel statistics. They cannot establish semantic diversity.
+
+# %% code
+def dispersion(which, selected, k):
+    n = selected.shape[1]*k
+    tri = np.triu_indices(n, 1)
+    i, j = np.triu_indices(n//k, 1)
+    scales = np.array([32*32*3*255**2, 8*8*3*(16*255)**2], dtype=float)
+    observed, expected = [], []
+    for label, raw in enumerate(D[which+"_dist"]):
+        matrix = np.zeros((n, n, 2))
+        matrix[tri] = raw/scales
+        matrix += matrix.transpose(1, 0, 2).copy()
+        idx = selected[label]//10
+        np.testing.assert_array_equal(idx//k, np.arange(n//k))
+        observed.append(matrix[idx[i], idx[j]].mean(axis=0))
+        expected.append(matrix.reshape(n//k, k, n//k, k, 2).mean(axis=(1, 3))[i, j].mean(axis=0))
+    return 100*(np.mean(observed, axis=0)/np.mean(expected, axis=0)-1)
+
+for name, idx in (("higher RMS", rms_ids), ("probe", probe_ids)):
+    diff = dispersion("probe", idx, 4)
+    print(f"{name:11s} K=4   RGB {diff[0]:+.2f}%   coarse {diff[1]:+.2f}%")
+np.testing.assert_allclose(diff, [-.61, -4.08], atol=.005)
+for k in (2, 4, 8):
+    diff = dispersion("transfer", best(D["rgb201"], pools(640, k)), k)
+    print(f"Transfer, higher RMS  K={k}   RGB {diff[0]:+.2f}%   coarse {diff[1]:+.2f}%")
+
+# %% markdown
+## 7 · Does one class drive the result?
+
+Resample complete blocks within class. Preserve paired training seeds on MNIST, adjacent same-class octets for the original RGB comparisons, and four-way pools for the probe. A joint stress test uses the 95th percentile of the maximum absolute deviation across the four effects. The common width is conservative for more precise estimates. This family was assembled after the primary experiments.
+
+# %% code
+panels = [mn_effect[None], np.stack([rgb_effects[279], -rgb_effects[201]]), probe_delta[None]]
+names = ["MNIST low 279", "RGB low 279", "RGB high 201", "Probe vs RMS"]
+rng = np.random.default_rng(920140)
+bootstrap, strata = [], []
+for values in panels:
+    _, c, n = values.shape
+    strata.extend(100*values.mean(axis=-1))
+    batches = []
+    for _ in range(100):
+        indices = rng.integers(n, size=(100, c, n))
+        batches.append(100*values[:, np.arange(c)[:, None], indices].mean(axis=(2, 3)))
+    bootstrap.extend(np.concatenate(batches, axis=1))
+strata = np.array(strata)
+effect = strata.mean(axis=1)
+deleted = (strata.sum(axis=1, keepdims=True)-strata)/9
+bounds = np.percentile(bootstrap, [2.5, 97.5], axis=1)
+radius = np.percentile(np.max(abs(np.asarray(bootstrap)-effect[:, None]), axis=0), 95)
+for label, e, d in zip(names, effect, deleted):
+    print(f"{label:15s} {e:+5.2f} pp   omit one class [{d.min():+.2f}, {d.max():+.2f}]")
+print(f"Simultaneous half-width {radius:.2f} pp")
+np.testing.assert_allclose(radius, 5)
+assert (np.sign(deleted) == np.sign(effect[:, None])).all()
+
+# %% code
+fig, ax = plt.subplots(figsize=(8, 3.4))
+pos = np.arange(4)[::-1]
+ax.axvline(0, color="#7e8794", linestyle="--", linewidth=1)
+ax.hlines(pos, effect-radius, effect+radius, color="#b4bfcc", lw=2, label="Joint 95%")
+ax.hlines(pos, *bounds, color="#145d73", lw=6, label="Pointwise 95%")
+ax.scatter(effect, pos, s=44, color="#f09a36", edgecolor="#323f4b", zorder=3)
+ax.set(yticks=pos, yticklabels=names, ylim=(-.6, 3.6), xlabel="Gain in matches (percentage points)")
+ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(.5, 1.24), frameon=False)
+fig.tight_layout()
+verified = True
+print("All replay checks passed.")
+
+# %% markdown
+## Interpretation and provenance
+
+The MNIST selector improves the fixed-cost outcome. Under masked RGB readings the same direction fails. The four-way learned selector records more AI matches than high RMS, with an interval that includes zero. Each result is conditional on the fitted models and the chosen definition of failure.
+
+Inputs are derived from the project tables in results/gmm_pilot/commitment, mnist_robustness, mnist_continuations, mnist_equal_budget, cifar_rms, cifar_probe and report_checks. Within each panel the row order and class blocks are preserved. The builder records input digests in results/report_checks/notebook.json. The numeric payload omits images, review IDs, human ratings, model checkpoints and private repository credentials. This notebook contains experimental data and can be run locally without publishing it.

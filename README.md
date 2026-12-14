@@ -4,6 +4,45 @@ Course project for CISC 7402 (direction 3.1.2). For a fixed condition, only the 
 the question is whether signals computed inside the model early in the reverse process predict
 whether the final sample will fail.
 
+## Experiment results
+
+Start with the [results summary and figures](docs/RESULTS.md). In a prospective two-candidate
+test, the validation-selected RMS rule reduced LeNet-5 error from an expected 9.13% under
+uniform retention to 6.08%. The 95% paired interval for the reduction was 2.49–3.62
+percentage points, conditional on three fitted generators.
+
+For a CPU walkthrough, open the [portable notebook](notebooks/diffusion_evidence.ipynb) in
+Colab or Jupyter and run all cells. It includes numerical observations, refits the small
+RGB probes and recomputes the main estimates without a private repository connection.
+The [follow-up analysis](results/report_checks/README.md) covers score direction,
+feature removal, diversity and sensitivity to the choice of classes.
+
+| Study | Evidence in this branch |
+|---|---|
+| 2D Gaussian mixture | [Analytic and learned samplers](results/gmm_pilot/README.md), [warning rule](results/gmm_pilot/warning_protocol.md) and [timing comparison](results/gmm_pilot/speciation/comparison.png) |
+| Gaussian path dynamics | [First and persistent mode confidence](results/gmm_pilot/commitment/README.md) and [boundary control](results/gmm_pilot/commitment/paths.png) |
+| MNIST reproduction | [Seed-33 setup and checkpoints](results/mnist_reproduction/README.md) and [onsets by outcome](results/mnist_reproduction/seed33/onsets.csv) |
+| MNIST on new generation seeds | [Three cohorts, paired selection and condition strength](results/mnist_reproduction/fresh/README.md), [figure](results/mnist_reproduction/fresh/fresh_mnist.png) and [individual decisions](results/mnist_reproduction/fresh/selection_pairs.csv) |
+| Training seeds, judges and previews | [Matched experiments](results/mnist_robustness/README.md), [rankings](results/mnist_robustness/ranking.png) and [masked AI audit](results/mnist_visual_audit/README.md) |
+| Stochastic continuations | [Remaining outcome variance](results/mnist_continuations/README.md) and [finite-panel rankings](results/mnist_continuations/continuations.png) |
+| Equal-budget retention | [Validation and prospective confirmation](results/mnist_equal_budget/README.md), [policy comparison](results/mnist_equal_budget/comparison.png) and [effects by digit](results/mnist_equal_budget/per_digit.csv) |
+| CIFAR-10 extension | [Sampling and recognizability results](results/cifar10_pilot/README.md) and [ten-class protocol](results/cifar10_pilot/quality_protocol_ten_class.json). Human review packets and individual exports stay local. |
+| CIFAR-10 RMS transfer | [45k local DDPM, paired visual outcomes and candidate counts](results/cifar_rms/README.md), [figure](results/cifar_rms/cifar_rms.png) and [per-class effects](results/cifar_rms/per_class.csv) |
+| CIFAR-10 early probe | [Bottleneck ranking and a separate 51k training check](results/cifar_probe/README.md), [paired changes](results/cifar_probe/paired_changes.png) and [CPU replay](scripts/cifar_probe_report.py) |
+
+The earlier fresh MNIST cohorts share the same trained weights. Hal predicted wrong digits in all three
+cohorts. The primary paired interval for the improvement from selecting the lower-Hal candidate
+included zero. Its [paired estimates](results/mnist_reproduction/fresh/selection.json) use one
+seeded random draw and a different generation panel from the prospective confirmation.
+
+After setup, run the checks below from the project root. They use the tracked tables and
+synthetic fixtures without GPU sampling, local trajectory archives or human review exports.
+
+```powershell
+. .\env.ps1
+python -m unittest discover -s tests -v
+```
+
 ## Layout
 
 | Path | Content |

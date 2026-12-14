@@ -1,0 +1,25 @@
+{
+  "source": "f8e801d:src/diffusion_classifier.py",
+  "timing": "Supplementary design fixed during generation of probe fitting data, before generating the matched evaluation cohort.",
+  "primary_step": 201,
+  "secondary_step": 300,
+  "noise_steps": [
+    100,
+    250
+  ],
+  "repeats": 2,
+  "noise_seed": 7402,
+  "batch": 8,
+  "candidates": 10,
+  "question": "Can the generating DDPM identify the eventual error from its own clean preview? Does comparing the target to the best alternative help over target error alone?",
+  "procedure": "Replay the same seed streams up to step 300 only. For each preview, compare conditional noise MSE across all classes on identical corruptions of the clamped, rounded 8-bit preview. Use target error minus lowest alternative error as risk. Confirm matching Hal, RMS and external preview scores against archived paths.",
+  "controls": "Compare at fixed 201 and 300 to causal Hal, +RMS, target error, and the frozen LeNet preview judge. Score each against both LeNet and ResNet final labels. Report counts of the best rival matching the final judge on wrong digits only. External preview is a reference, never an input to the internal margin.",
+  "retention": "Within the same fixed pairs use minimum margin versus exact uniform expectation and seeded random. Charge 40 additional conditional calls per candidate. At each decision point the random control uses the same budget. Do not interpret differences across policies with different costs as compute matched.",
+  "posthoc": {
+    "start_t": 150,
+    "end_t": 100,
+    "seed": 839200,
+    "rule": "Separate local diagnostic only. Re-noise each unquantized final output with one fixed standard normal draw per seed shared over the 51 inclusive DDPM indices. Compute pixel-averaged population variance of the conditional raw x0 estimates. This score cannot be used by an early policy."
+  },
+  "inference": "Use the main protocol's disjoint evaluation seeds, within-digit AUROC, paired pointwise intervals and selection bootstrap for each trained DDPM. No selection of methods or steps on outcomes. Report descriptive effects without family-wide claims."
+}

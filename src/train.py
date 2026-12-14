@@ -30,6 +30,7 @@ def train_classifier(name: str, dev, epochs: int = 5, batch_size: int = 128, lr:
     opt = torch.optim.Adam(model.parameters(), lr=lr)
     steps = 0
     epoch_history = []
+    best_acc, best_epoch, best_state = -1.0, None, None
     val_loader = loader(val_set, 512, shuffle=False)
     with Timer() as tm:
         for epoch in range(epochs):
@@ -47,19 +48,26 @@ def train_classifier(name: str, dev, epochs: int = 5, batch_size: int = 128, lr:
                     examples += y.numel()
                 if max_steps and steps >= max_steps:
                     break
+            val_acc = accuracy(model, val_loader, dev)
+            if val_acc > best_acc:
+                best_acc, best_epoch = val_acc, epoch + 1
+                best_state = {key: value.detach().to("cpu", copy=True) for key, value in model.state_dict().items()}
             if loss_sum is not None and examples:
                 record = {
                     "epoch": epoch + 1, "steps": steps,
                     "train_loss": float(loss_sum / examples),
-                    "val_acc": accuracy(model, val_loader, dev),
+                    "val_acc": val_acc,
                 }
                 epoch_history.append(record)
                 on_epoch(record)
             if max_steps and steps >= max_steps:
                 break
-    val_acc = epoch_history[-1]["val_acc"] if epoch_history else accuracy(model, val_loader, dev)
+    if best_state is None:
+        raise ValueError("Training requires at least one epoch.")
+    model.load_state_dict(best_state)
     metrics = {
-        "name": name, "steps": steps, "train_seconds": tm.seconds, "val_acc": val_acc,
+        "name": name, "steps": steps, "train_seconds": tm.seconds, "val_acc": best_acc,
+        "best_epoch": best_epoch,
     }
     if on_epoch is not None:
         metrics["epoch_history"] = epoch_history

@@ -1,0 +1,48 @@
+{
+  "command": "python -u -m scripts.cifar_rms_train smoke",
+  "started": "2026-12-13T12:27:52",
+  "protocol_sha256": "045438dbdd7d729f01276db8650a2383ca46832600dc2eadbb94f63af2348992",
+  "split_sha256": "247b21e95711ed3e36b9bb34e926e956088e984ba5acfdade72724a9bc386b27",
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "cuda": "12.1",
+  "source": "30f3988b4ac71370cbeafbb4474e0b1639cb0fee",
+  "script_sha256": "bff1ed2bca8ecea7c2310e1a9775af9c997dc04aad5dcb5b9ecc7d47b089d373",
+  "base_sha256": "e10947e70bd6711ebbe721fcbdac534955795b1cf3ec701a075314bcfb225e39",
+  "checkpoint_sha256": "4c11459ef09fe68f47e45007d89e4d2e060bd3327e687005c7b90d72549ced0e",
+  "seed": 137,
+  "updates": 20,
+  "samples_by_class": [
+    112,
+    122,
+    110,
+    140,
+    122,
+    127,
+    160,
+    130,
+    135,
+    122
+  ],
+  "losses": [
+    {
+      "step": 20,
+      "loss": 0.05095578730106354,
+      "next_lr": 4.999960521712275e-05
+    }
+  ],
+  "restored": true,
+  "training_examples": 50000,
+  "config": {
+    "timesteps": 500,
+    "beta_start": 0.0001,
+    "beta_end": 0.02,
+    "p_uncond": 0.1,
+    "base_channels": 64,
+    "image_channels": 3
+  },
+  "elapsed_seconds": 2.304,
+  "reserved_mib": 772.0,
+  "allocated_mib": 572.83984375,
+  "finished": "2026-12-13T12:27:54"
+}
