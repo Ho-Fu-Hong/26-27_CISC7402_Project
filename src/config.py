@@ -14,6 +14,11 @@ SEED = 0
 NUM_CLASSES = 10
 NULL_CLASS = NUM_CLASSES  # label used for the unconditional branch
 VAL_SIZE = 5000
+MNIST_RGB = ("mnist_rgb", "mnist_color")
+IMAGE_SHAPES = {"mnist": (1, 28, 28), "fashionmnist": (1, 28, 28),
+                **{name: (3, 28, 28) for name in MNIST_RGB},
+                "cifar10": (3, 32, 32), "svhn": (3, 32, 32)}
+OBJECT_DATASETS = ("cifar10", "fashionmnist")
 
 
 @dataclass
@@ -24,3 +29,8 @@ class DiffusionConfig:
     beta_end: float = 0.02
     p_uncond: float = 0.1  # condition dropout for classifier-free guidance
     base_channels: int = 64
+    dataset: str = "mnist"
+
+    @property
+    def image_shape(self):
+        return IMAGE_SHAPES[self.dataset]

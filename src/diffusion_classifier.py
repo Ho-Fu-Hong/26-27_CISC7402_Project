@@ -17,7 +17,10 @@ def class_errors(model, diffusion, pixels, sample_ids, steps, repeats, batch_siz
     digits = torch.arange(NUM_CLASSES, device=device)
     for start in range(0, len(pixels), batch_size):
         batch = slice(start, start + batch_size)
-        clean = torch.as_tensor(pixels[batch], device=device).float().unsqueeze(1) / 127.5 - 1
+        clean = torch.as_tensor(pixels[batch], device=device).float() / 127.5 - 1
+        clean = clean.unsqueeze(1) if clean.ndim == 3 else clean.movedim(-1, 1)
+        if clean.shape[1:] != diffusion.cfg.image_shape:
+            raise ValueError("Image dimensions do not match the DDPM checkpoint.")
         generators = [np.random.default_rng([seed, int(i)]) for i in sample_ids[batch]]
         size = len(clean)
         candidate = digits.repeat(size)
@@ -25,12 +28,12 @@ def class_errors(model, diffusion, pixels, sample_ids, steps, repeats, batch_siz
         for step in steps:
             t = torch.full((size,), step, device=device, dtype=torch.long)
             for _ in range(repeats):
-                draw = np.stack([g.standard_normal((1, 28, 28), dtype=np.float32) for g in generators])
+                draw = np.stack([g.standard_normal(clean.shape[1:], dtype=np.float32) for g in generators])
                 noise = torch.as_tensor(draw, device=device)
                 noisy = diffusion.q_sample(clean, t, noise)
                 prediction = model(noisy.repeat_interleave(NUM_CLASSES, dim=0),
                                    t.repeat_interleave(NUM_CLASSES), candidate)
-                residual = prediction.reshape(size, NUM_CLASSES, 1, 28, 28) - noise[:, None]
+                residual = prediction.reshape(size, NUM_CLASSES, *clean.shape[1:]) - noise[:, None]
                 total += residual.square().mean(dim=(2, 3, 4))
         errors[batch] = (total / (len(steps) * repeats)).cpu().numpy()
     return errors

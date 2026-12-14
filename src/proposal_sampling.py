@@ -5,7 +5,8 @@ import numpy as np
 import torch
 
 from src.config import NULL_CLASS
-from src.proposal_measurements import measure
+from src.diffusion import to_pixels
+from src.proposal_measurements import measure, outcomes
 
 
 def generator(device, seed):
@@ -25,7 +26,7 @@ def observe(model, judge, d, ids, cfg, ref):
     streams = [generator(dev, s) for s in seeds]
     # Each trajectory has its own sampling RNG. Probe noise never advances it.
     def draw():
-        return torch.stack([torch.randn((1, 28, 28), device=dev, generator=g) for g in streams])
+        return torch.stack([torch.randn(d.cfg.image_shape, device=dev, generator=g) for g in streams])
 
     x = draw()
     auxiliary = generator(dev, cfg.seed + 200000000 + int(ids[0]))
@@ -55,16 +56,17 @@ def observe(model, judge, d, ids, cfg, ref):
     final = x.clamp(-1, 1)
     labels, pred, probability, area = measure(judge, final, y, ref)
     return dict(ids=ids, seeds=seeds, digits=ids % 10, labels=labels, pred=pred,
-                probability=probability, area=area, images=((final[:, 0]+1)*127.5).round().byte().cpu().numpy(),
+                probability=probability, images=to_pixels(final).cpu().numpy(),
+                **({"area": area} if area is not None else {}),
                 signals=torch.stack(signals, dim=1).cpu().numpy(),
                 features=torch.stack(features, dim=1).cpu().numpy(),
-                clone_ids=ids[archived], states=np.stack(states))
+                **(dict(clone_ids=ids[archived], states=np.stack(states)) if states else {}))
 
 
 @torch.inference_mode()
 def continue_clones(model, judge, d, states, ids, step, cfg, ref):
     """Redo the update at this state with new random noise, independent of the original outcome."""
-    totals = np.zeros((len(ids), 3), dtype=int)
+    totals = np.zeros((len(ids), len(outcomes(cfg.dataset))), dtype=int)
     parents = np.repeat(np.arange(len(ids)), cfg.clones)
     for start in range(0, len(parents), cfg.batch):
         selected = parents[start:start + cfg.batch]
@@ -76,7 +78,7 @@ def continue_clones(model, judge, d, states, ids, step, cfg, ref):
         ).generate_state(1, dtype=np.uint64)[0]) for i, parent in enumerate(selected)]
         for t in reversed(range(d.T - step + 1)):
             eps = model(x, torch.full_like(y, t), y)
-            noise = (torch.stack([torch.randn((1, 28, 28), device=d.device, generator=g)
+            noise = (torch.stack([torch.randn(d.cfg.image_shape, device=d.device, generator=g)
                                   for g in streams]) if t else None)
             x = advance(d, x, t, eps, noise)
         labels, _, _, _ = measure(judge, x.clamp(-1, 1), y, ref)

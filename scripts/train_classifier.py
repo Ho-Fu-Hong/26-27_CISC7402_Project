@@ -1,4 +1,4 @@
-"""Train a judge classifier on the fixed MNIST train split and log validation/test accuracy.
+"""Train a grayscale judge and log validation/test accuracy.
 
     python -m scripts.train_classifier --name lenet5 --epochs 5
 """
@@ -13,6 +13,7 @@ from src.utils import device, gpu_lock, run_info, seed_everything, write_json
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", choices=["mnist", "fashionmnist"], default="mnist")
     ap.add_argument("--name", choices=["lenet5", "resnet18"], required=True)
     ap.add_argument("--epochs", type=int, default=5)
     ap.add_argument("--batch-size", type=int, default=128)
@@ -27,11 +28,12 @@ def main():
     info = run_info({"args": vars(args)})
     with gpu_lock(f"train_classifier:{args.name}"):
         model, metrics = train_classifier(args.name, dev, epochs=args.epochs, batch_size=args.batch_size,
-                                          lr=args.lr, seed=args.seed)
+                                          lr=args.lr, seed=args.seed, dataset=args.dataset)
     CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
-    torch.save(model.state_dict(), CHECKPOINT_DIR / f"{args.name}_seed{args.seed}.pt")
+    name = ("" if args.dataset == "mnist" else f"{args.dataset}_") + f"{args.name}_seed{args.seed}"
+    torch.save(model.state_dict(), CHECKPOINT_DIR / f"{name}.pt")
     info["metrics"] = metrics
-    write_json(RESULTS_DIR / "classifiers" / f"{args.name}_seed{args.seed}.json", info)
+    write_json(RESULTS_DIR / "classifiers" / f"{name}.json", info)
     print(f"{args.name}: val_acc={metrics['val_acc']:.4f} test_acc={metrics['test_acc']:.4f}")
 
 

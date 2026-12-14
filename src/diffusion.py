@@ -7,6 +7,12 @@ import torch.nn.functional as F
 from .config import NULL_CLASS, DiffusionConfig
 
 
+def to_pixels(images):
+    """Store clipped images as uint8, with trailing H,W (grayscale) or H,W,3 (RGB)."""
+    pixels = ((images + 1) * 127.5).round().byte()
+    return pixels.movedim(-3, -1).squeeze(-1)
+
+
 class Diffusion:
     def __init__(self, cfg: DiffusionConfig, device):
         self.cfg = cfg
@@ -42,7 +48,7 @@ class Diffusion:
         generators = [torch.Generator(device=self.device).manual_seed(int(s)) for s in seeds]
 
         def noise():
-            return torch.stack([torch.randn((1, 28, 28), generator=g, device=self.device)
+            return torch.stack([torch.randn(self.cfg.image_shape, generator=g, device=self.device)
                                 for g in generators])
 
         x = noise()
@@ -65,6 +71,6 @@ class Diffusion:
                 x = x + self.betas[t].sqrt() * noise()
         final = x.clamp(-1, 1)
         images.append(final)
-        pixels = ((torch.stack(images, dim=1).squeeze(2) + 1) * 127.5).round().byte()
+        pixels = to_pixels(torch.stack(images, dim=1))
         return {"a": torch.stack(a, 1), "b": torch.stack(b, 1),
                 "images": pixels, "predicted": judge(final).argmax(1)}

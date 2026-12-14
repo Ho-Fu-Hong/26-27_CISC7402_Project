@@ -6,7 +6,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torchvision.models import resnet18
 
-from .config import NUM_CLASSES
+from .config import NUM_CLASSES, DiffusionConfig
 
 
 # ---------------------------------------------------------------- classifiers
@@ -30,6 +30,20 @@ class LeNet5(nn.Module):
 
     def forward(self, x):
         return self.fc3(self.features(x))
+
+
+def digit_intensity(images):
+    """Invert both RGB digit encodings without using the target or source color."""
+    return images.amax(dim=1, keepdim=True)
+
+
+class RGBDigitJudge(nn.Module):
+    def __init__(self, lenet):
+        super().__init__()
+        self.lenet = lenet
+
+    def forward(self, images):
+        return self.lenet(digit_intensity(images))
 
 
 class ResNet18MNIST(nn.Module):
@@ -82,27 +96,31 @@ class ResBlock(nn.Module):
 
 
 class ConditionalUNet(nn.Module):
-    """U-Net for 28x28 images (28 -> 14 -> 7). Class index NUM_CLASSES means 'no condition'."""
+    """Two spatial halvings for 28x28 or 32x32. Class NUM_CLASSES means 'no condition'."""
 
-    def __init__(self, base: int = 64, num_classes: int = NUM_CLASSES):
+    def __init__(self, base: int = 64, num_classes: int = NUM_CLASSES, channels: int = 1):
         super().__init__()
         c1, c2, c3 = base, base * 2, base * 2
         emb_dim = base * 4
         self.base = base
         self.time_mlp = nn.Sequential(nn.Linear(base, emb_dim), nn.SiLU(), nn.Linear(emb_dim, emb_dim))
         self.class_emb = nn.Embedding(num_classes + 1, emb_dim)
-        self.inp = nn.Conv2d(1, c1, 3, padding=1)
+        self.inp = nn.Conv2d(channels, c1, 3, padding=1)
         self.down1 = ResBlock(c1, c1, emb_dim)
-        self.pool1 = nn.Conv2d(c1, c2, 3, stride=2, padding=1)    # 28 -> 14
+        self.pool1 = nn.Conv2d(c1, c2, 3, stride=2, padding=1)
         self.down2 = ResBlock(c2, c2, emb_dim)
-        self.pool2 = nn.Conv2d(c2, c3, 3, stride=2, padding=1)    # 14 -> 7
+        self.pool2 = nn.Conv2d(c2, c3, 3, stride=2, padding=1)
         self.mid1 = ResBlock(c3, c3, emb_dim)
         self.mid2 = ResBlock(c3, c3, emb_dim)
-        self.up2 = nn.ConvTranspose2d(c3, c2, 4, stride=2, padding=1)  # 7 -> 14
+        self.up2 = nn.ConvTranspose2d(c3, c2, 4, stride=2, padding=1)
         self.dec2 = ResBlock(c2 * 2, c2, emb_dim)
-        self.up1 = nn.ConvTranspose2d(c2, c1, 4, stride=2, padding=1)  # 14 -> 28
+        self.up1 = nn.ConvTranspose2d(c2, c1, 4, stride=2, padding=1)
         self.dec1 = ResBlock(c1 * 2, c1, emb_dim)
-        self.out = nn.Sequential(nn.GroupNorm(8, c1), nn.SiLU(), nn.Conv2d(c1, 1, 3, padding=1))
+        self.out = nn.Sequential(nn.GroupNorm(8, c1), nn.SiLU(), nn.Conv2d(c1, channels, 3, padding=1))
+
+    @classmethod
+    def from_config(cls, cfg):
+        return cls(base=cfg.base_channels, channels=cfg.image_shape[0])
 
     def forward(self, x, t, y, return_features: bool = False):
         emb = self.time_mlp(timestep_embedding(t, self.base)) + self.class_emb(y)
@@ -116,3 +134,12 @@ class ConditionalUNet(nn.Module):
             # Mean-pooled bottleneck activation: the input of the per-step probe.
             return eps, mid.mean(dim=(2, 3))
         return eps
+
+
+def load_ddpm(path, dev):
+    """Accept both the standalone trainer and proposal EMA checkpoint formats."""
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    cfg = DiffusionConfig(**checkpoint["config"])
+    model = ConditionalUNet.from_config(cfg)
+    model.load_state_dict(checkpoint["state_dict"] if "state_dict" in checkpoint else checkpoint["weights"])
+    return model.to(dev).eval(), cfg

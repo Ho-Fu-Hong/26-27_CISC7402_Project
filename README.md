@@ -1,7 +1,100 @@
 # 26-27_CISC7402_Project
 Can a diffusion model recognize its own bad generations?
 
-## 按正式 proposal 从零运行（Group 33）
+## 三通道灰度与随机彩色 MNIST 对照
+
+在项目根目录用 PowerShell 依次跑两组实验。默认跳过 Cloning。每组训练自己的三通道 DDPM，自动完成校准、采样、探针拟合和报告。
+
+~~~powershell
+$py = 'D:\conda\envs\ad\python.exe'
+& $py -m scripts.proposal --dataset mnist_rgb
+& $py -m scripts.proposal --dataset mnist_color
+~~~
+
+| 参数 | 输入 | 输出 |
+|---|---|---|
+| `mnist_rgb` | 复制灰度，R、G、B 完全相同 | `results/proposal_mnist_rgb/` |
+| `mnist_color` | 每张图一个固定随机色相，黑色背景 | `results/proposal_mnist_color/` |
+
+两组都直接读取本地 MNIST，沿用原始 55,000/5,000 划分和官方测试集。图像均为 3×28×28，基础通道 32，种子 33，训练 5,000 次，反向采样 500 步，每个数字 200 条轨迹。相同种子配对初始化、数据顺序和采样噪声。与单通道 MNIST 比较时，输入输出层尺寸和噪声维度也会改变。
+
+彩色组在训练集和测试集分别使用固定随机流，按原始索引分配均匀色相，饱和度 0.8，明度等于原像素强度。颜色不依赖数字标签，也不会每轮重抽。两组均取逐像素 RGB 最大值还原灰度后再判类、校准和测量笔画碎片。真实图可精确还原，生成图上的颜色偏差不计为单独的失败。波动、条件响应、扰动信号、探针和理论时间都使用三通道模型或数据。
+
+程序优先复用 `results/proposal/judge.pt` 中的原 MNIST LeNet。若该文件缺失，会按原设置在灰度 MNIST 上训练裁判。每个结果目录保留裁判快照，并把来源和真实测试准确率写入 `judge_training.json`。
+
+可先给两条命令各加 `--preview-only`，查看独立种子的 `preview.png` 和 `preview.json`。去掉该参数重跑即可复用权重。正式实验对比 `counts.csv`、`curves.csv`、`onsets.csv`、`wrong_digit.png`、`classifier_reject.png` 和 `fragmented_stroke.png`。先检查生成命中率是否相近，再解释预警差异。若另做分叉对照，用 `--cloning --out results/proposal_mnist_color_clones` 等新目录。其他旧数据集仍沿用分叉默认值，可显式加 `--no-cloning` 并另选目录。
+
+## 在 branch_chen 试跑 Fashion-MNIST
+
+先用 200 张独立样本检查生成质量。预览和正式实验共享 `results/proposal_fashionmnist/` 中的权重。预览使用独立种子，不参与探针拟合和测试。
+
+~~~powershell
+$py = 'D:\conda\envs\ad\python.exe'
+& $py -m scripts.proposal --dataset fashionmnist --preview-only
+~~~
+
+先查看 `preview.png` 和 `preview.json`。每行从左到右依次为 T 恤、长裤、套头衫、连衣裙、外套、凉鞋、衬衫、运动鞋、包、短靴。命中率表示裁判预测与目标类别一致的比例。正式实验去掉预览参数即可继续。
+
+~~~powershell
+& $py -m scripts.proposal --dataset fashionmnist
+~~~
+
+使用 28×28 灰度服饰图，与 MNIST 共用固定的 55,000/5,000 训练和验证索引。独立训练 5 轮 LeNet 和 5,000 次 DDPM 更新，基础通道 32，反向采样 500 步。裁判测试准确率见 `judge_training.json`。正式实验报告 `wrong_class` 和 `classifier_reject`，不计算笔画碎片。采样、分叉和预警判据同下文 MNIST 方案。
+
+## 在 branch_chen 运行 SVHN 彩色门牌数字实验
+
+在项目根目录运行以下 PowerShell 命令。正式实验写入 `results/proposal_svhn/`，重复同一命令会复用已完成的阶段和分片。加 `--smoke` 可单独检查流程，输出到 `results/proposal_svhn_smoke/`。
+
+~~~powershell
+$py = 'D:\conda\envs\ad\python.exe'
+& $py -m scripts.proposal --dataset svhn
+~~~
+
+使用 [SVHN](https://ufldl.stanford.edu/housenumbers/) 的 32×32 RGB 裁剪图，以中心数字为目标。torchvision 将原始标签 10 映射到 0。DDPM 只用 73,257 张训练图，默认基础通道 32、训练 5,000 步，反向采样 500 步，每个数字 200 条轨迹。保持与 MNIST 相同的分叉、探针和 bootstrap 设置。相同更新次数下各数据集的训练轮数不同。
+
+裁判使用冻结的 [SVHN ResNet-18](https://huggingface.co/edadaltocg/resnet18_svhn)，无需训练 LeNet。程序从官方测试集按种子 0 每个数字抽 500 张校准置信度阈值，剩余 21,032 张测裁判准确率，记录在 `judge_training.json`。数据文件为 `data/raw/train_32x32.mat` 和 `data/raw/test_32x32.mat`，权重为 `.cache/resnet18_svhn.bin`。缺失时自动下载并校验。
+
+先看 `label_audit.png` 和 `counts.csv`，检查相邻数字是否干扰判断。查看 `wrong_digit.png`、`classifier_reject.png` 和 `onsets.csv` 对比错类和裁判拒绝的预警表现。自然背景下不计算 MNIST 的笔画碎片指标。若理论判据在采样区间内没有交点，理论步数留空。
+
+以下独立实验可复用正式实验权重，输出在 `results/svhn/`。
+
+~~~powershell
+& $py -m scripts.sample --ddpm results/proposal_svhn/ddpm.pt --per-class 100
+& $py -m scripts.evaluate --samples results/svhn/samples.npz
+& $py -m scripts.self_recognition --samples results/svhn/samples.npz
+~~~
+
+## 在 branch_chen 运行 CIFAR-10 实验
+
+在项目根目录的 PowerShell 中执行。第一条 Python 命令用于检查流程，第二条运行正式实验，两者的结果分别写入 `results/proposal_cifar10_smoke/` 和 `results/proposal_cifar10/`。只跑正式实验可以跳过第一条。
+
+~~~powershell
+$py = 'D:\conda\envs\ad\python.exe'
+& $py -m scripts.proposal --dataset cifar10 --smoke
+& $py -m scripts.proposal --dataset cifar10
+~~~
+
+首次运行自动下载 [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) 到 `data/raw/`。分类裁判使用 [chenyaofo 发布的 CIFAR-10 ResNet-56](https://github.com/chenyaofo/pytorch-cifar-models#cifar-10)，自动下载到 `.cache/cifar10_resnet56-187c023a.pt` 并校验 SHA-256。模型参数保持冻结，无需训练 LeNet。扩散模型接收范围为 [-1, 1] 的 32×32 RGB 图像，裁判内部先将像素还原到 [0, 1]，再按[预训练配置](https://github.com/chenyaofo/image-classification-codebase/blob/master/conf/cifar10.conf)标准化。
+
+**数据划分与判定。** 条件 DDPM 使用全部 50,000 张训练图。为避免用预训练裁判可能见过的图片校准阈值，按种子 0 将官方测试集的每类 1,000 张随机平分。每类 500 张用于校准，另外 500 张用于测裁判准确率和抽样检查 DDPM 自识别。查看 `judge_training.json` 中的 `test_acc` 可核对这 5,000 张上的实测准确率。类别 0–9 依次为飞机、汽车、鸟、猫、鹿、狗、蛙、马、船、卡车。
+
+**与 MNIST 的对照。** 默认保持 5,000 次 DDPM 更新、基础通道 32、500 个反向步、每类 200 条轨迹和下文的分叉、探针及 bootstrap 设置。保留错类（`wrong_class`）和判错或低置信度（`classifier_reject`），去掉不适用于自然图像的笔画碎片指标。理论时间使用 3,072 维 RGB 像素的训练集协方差。查看 `label_audit.png`、`counts.csv`、`wrong_class.png`、`classifier_reject.png` 和 `onsets.csv`。若某类全部判错或全部判对，该类无法计算 AUROC，注意查看 `curves.csv` 的 `eligible_classes`。
+
+5,000 步是与 MNIST 对照的预算，可能不足以生成可辨认的自然图像。可用 `--train-steps 50000 --base 64 --out results/proposal_cifar10_long` 单独尝试更长训练。中断后原命令可复用已完成的阶段和分片，训练中断需从头训练该阶段。
+
+### 可选的波动、外部裁判和自识别实验
+
+下面的命令复用正式实验的 DDPM，再采一批独立轨迹。结果保存在 `results/cifar10/` 下。
+
+~~~powershell
+& $py -m scripts.sample --ddpm results/proposal_cifar10/ddpm.pt --per-class 100
+& $py -m scripts.evaluate --samples results/cifar10/samples.npz
+& $py -m scripts.self_recognition --samples results/cifar10/samples.npz
+~~~
+
+如果只做这一组实验，可先执行 `& $py -m scripts.train_ddpm --dataset cifar10 --steps 5000 --base-channels 32 --batch-size 64`，然后将采样命令中的权重路径换为 `checkpoints/cifar10_ddpm_base32_steps5000_seed0.pt`。采样自动从权重配置识别数据集并加载裁判。
+
+## 按正式 proposal 从零运行 MNIST（Group 33）
 
 已装依赖的 Windows / VS Code PowerShell 直接执行：
 

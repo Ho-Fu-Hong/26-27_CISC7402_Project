@@ -23,8 +23,8 @@ def accuracy(model, data_loader, dev):
 
 
 def train_classifier(name: str, dev, epochs: int = 5, batch_size: int = 128, lr: float = 1e-3,
-                     max_steps: int | None = None, seed: int = 0):
-    train_set, val_set, test_set = get_subsets()
+                     max_steps: int | None = None, seed: int = 0, dataset: str = "mnist"):
+    train_set, val_set, test_set = get_subsets(dataset)
     model = CLASSIFIERS[name]().to(dev)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
     steps = 0
@@ -60,8 +60,10 @@ def train_classifier(name: str, dev, epochs: int = 5, batch_size: int = 128, lr:
 
 def train_ddpm(cfg: DiffusionConfig, dev, steps: int, batch_size: int = 128, lr: float = 2e-4,
                ema_decay: float = 0.999, seed: int = 0, log_every: int = 100):
-    train_set, _, _ = get_subsets()
-    model = ConditionalUNet(base=cfg.base_channels).to(dev)
+    train_set, _, _ = get_subsets(cfg.dataset)
+    if not 1 <= batch_size <= len(train_set):
+        raise ValueError(f"Batch size must be between 1 and {len(train_set)}.")
+    model = ConditionalUNet.from_config(cfg).to(dev)
     ema = copy.deepcopy(model).eval()
     diffusion = Diffusion(cfg, dev)
     opt = torch.optim.Adam(model.parameters(), lr=lr)

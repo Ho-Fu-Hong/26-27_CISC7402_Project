@@ -12,7 +12,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from src.config import RESULTS_DIR
+from src.config import RESULTS_DIR, OBJECT_DATASETS
 
 
 def macro_auc(scores, target, bad, resamples):
@@ -107,17 +107,17 @@ def evaluate(data, out, resamples):
                 line, = ax.plot(progress, runs[0], marker="o", label=name)
                 ax.fill_between(progress, lo, hi, color=line.get_color(), alpha=0.12)
     else:
-        print("AUROC undefined: no test digit contains both outcomes. Increase --per-class.")
+        print("AUROC undefined: no test class contains both outcomes. Increase --per-class.")
     write_rows(out / "auc.csv", ["progress_pct", "method", "estimate", "ci_low", "ci_high",
-                                 "eligible_digits"], rows)
+                                 "eligible_classes" if data.get("dataset") in OBJECT_DATASETS else "eligible_digits"], rows)
     ax.axhline(0.5, color="gray", linestyle="--", label="Chance")
-    ax.set(xlabel="Denoising completed (%)", ylabel="Within-digit macro AUROC",
-           xticks=progress, ylim=(0, 1), title=f"Held-out seeds | {coverage}/10 eligible digits")
+    ax.set(xlabel="Denoising completed (%)", ylabel="Within-class macro AUROC",
+           xticks=progress, ylim=(0, 1), title=f"Held-out seeds | {coverage}/10 eligible classes")
     ax.legend()
     fig.tight_layout()
     fig.savefig(out / "auc.png", dpi=160)
     plt.close(fig)
-    print(f"Test failures: {bad[test].sum()}/{test.sum()}; eligible digits: {coverage}/10. Results: {out}")
+    print(f"Test failures: {bad[test].sum()}/{test.sum()}; eligible classes: {coverage}/10. Results: {out}")
 
 
 def main():
