@@ -42,3 +42,31 @@ At reverse steps 115, 201 and 279 the [within-digit calculation](BOUNDS.md) esti
 ## Does the choice of evaluation change the answer?
 
 The [proposal checklist](COVERAGE.md) traces the research questions and optional extensions. On the step-201 matched panels, positive RMS ranked wrong digits above Hal by macro within-digit AUROC in all six model–judge combinations. Pooling digits reversed the ordering in all six. The [pair decomposition](composition.csv) shows how different the comparisons are. Over 90% of pooled pairs cross requested digits.
+
+## Which mistakes survive selection?
+
+![Four pairs with different retained images and both judge predictions](figures/06_examples.png)
+
+One example per LeNet outcome group, sampled before any pixel inspection by taking the minimum SHA-256 digest of the ASCII string `941017:model:seed_a` within that group. Pair counts refer to all target digits in the group. The specific target shown belongs to the sampled pair. The groups have very different frequencies, so the four columns cannot estimate prevalence.
+
+In the second column, LeNet reads the RMS pick as 7 and ResNet as 8. In the last column LeNet calls the Hal pick a 2 and ResNet calls it a 3. Only LeNet defines the four columns. These cases illustrate the limits of treating an evaluator as ground truth. No human digit labels were collected.
+
+[Seeds, full hashes and both predictions](cases.csv) · [Display pixels](case_pixels.csv) · [Source verification](cases.json)
+
+The plots below use **different** samples. The first uses 2,000 parents with 16 independent continuations at each checkpoint. The second uses 3,000 completed paths per generator and the existing grid of 21 times.
+
+![Attainable ranking and two-way gain on the continuation sample](figures/07_bounds.png)
+
+![Within and pooled LeNet metrics over reverse time](figures/08_pooling.png)
+
+[LaTeX figure blocks](figures/supplement.tex) · [Figure hashes](figures.json)
+
+```powershell
+. .\env.ps1
+python -m scripts.final_checks.cases smoke
+python -m scripts.final_checks.cases check
+python -m scripts.final_checks.figures smoke
+python -m scripts.final_checks.figures check
+```
+
+The case replay reselects all examples from the full logged trial and verifies the eight display arrays. With all three original local archives, it also re-extracts the images after checking all 15,000 seed, digit and prediction records. Display rounds the original clamped floats to 8-bit grayscale. The figure replay emits local PDFs and compares rendered pixels with the tracked PNGs in the project environment.

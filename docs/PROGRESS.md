@@ -177,6 +177,8 @@ Last updated: 2026-12-13
 
 - 2026-12-14 18:10 Macau. Cross-referenced the [two-page and expanded proposals](../results/final_checks/COVERAGE.md) and slide follow-ups. Recovered 996 grid comparisons and supplied portable ranks. Pooling reverses Hal versus RMS at 201 across all six matched model–judge combinations. Documented the different weights, score directions and missing claims.
 
+- 2026-12-14 18:13 Macau. Selected four [opposing pairs](../results/final_checks/README.md#which-mistakes-survive-selection) by the locked hash. Matched all archived labels and seeds, verified pixels, inspected three new panels and added their [English figure blocks](../results/final_checks/figures/supplement.tex).
+
 ## In progress
 - The new 45k DDPM human review uses only `results/cifar_rms/local/share/review.html` (packet `d021e800169059c2`). Both independent exports are pending. The 80 generated images are the first confirmation octet of each class. Ten real controls are interleaved.
 - The earlier EDM review uses `results/cifar10_pilot/quality_improvement/ten_class_share/review.html`. Both exports are pending. The study uses a subset of the AI validation images and 10 real controls. It has its own key and export names.
