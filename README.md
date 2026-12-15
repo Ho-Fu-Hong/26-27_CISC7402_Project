@@ -1,6 +1,6 @@
 # Can a diffusion model recognize its own bad generations?
 
-**CISC 7402 · Mathematics for Artificial Intelligence · Group 33**
+**CISC7402 · Mathematics for Artificial Intelligence · Group 33**
 
 For a fixed requested digit, can a diffusion model tell which of two noisy trajectories is more likely to go wrong? **On MNIST, yes.** At a fixed budget, a rule chosen on validation pairs reduced wrong-digit errors on fresh seeds. On CIFAR-10, the same rule selected fewer recognizable images according to one masked AI reader.
 
@@ -34,3 +34,6 @@ Hal measures variation across recent clean predictions. RMS measures the root me
 - **Scope.** This branch collects code and evidence for the course report. The dated notes, proposal text and figure inserts document earlier research stages. Figure numbers in those working files can differ from the submitted manuscript. See the [history](EXPERIMENT_HISTORY.md) for the mapping.
 
 The tables support CPU checks without access to training hardware. They do not include every raw trajectory, model or image. The [reproduction guide](REPRODUCIBILITY.md) distinguishes table checks from rerunning generation.
+
+
+Last update: 22:13 15/12/2026
