@@ -1,0 +1,21 @@
+{
+  "command": "python -u scripts/mnist_fresh.py sample validation",
+  "started": "2026-12-13T01:47:12",
+  "python": "3.10.10",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "cohort": "validation",
+  "protocol_sha256": "dde266b61037739d6d83edcb929a6d6fb4092cbaea68f48a692350837e772785",
+  "sampler_sha256": "e8dc27d791de28fa88e7578b0c385c370c80002bac1373997be8bd7d264ba5f5",
+  "seed_first": 814000,
+  "seed_last": 814999,
+  "count": 1000,
+  "numpy": "1.26.4",
+  "sample_seconds": 140.8634613000031,
+  "peak_allocated_bytes": 31086080,
+  "peak_reserved_bytes": 52428800,
+  "archive_sha256": "0b2bbb7bc243e63a238ff8464e77dc4547a1d115210fd63c0a03d0473f33429f",
+  "archive_bytes": 2150839,
+  "finished": "2026-12-13T01:49:33"
+}

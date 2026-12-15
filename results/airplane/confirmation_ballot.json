@@ -1,0 +1,6 @@
+{
+  "command": "python -u -m scripts.airplane_review confirmation freeze",
+  "packet_sha256": "d352bd5322ba0f5d8881fbd54648b14cada792a7122470b25b9d5948304aa072",
+  "ai_sha256": "debcdd8305a5958ee55d3ecc700ecd45c5f6da9ebc54aea6178603972fc286c9",
+  "visual_sha256": "81fa59ecd8b97a74716a95b069ecba10be481a9dcfee9210a8e374d7cbde8e8c"
+}

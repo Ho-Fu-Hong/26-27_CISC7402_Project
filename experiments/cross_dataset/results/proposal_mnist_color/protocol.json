@@ -1,0 +1,18 @@
+{
+  "dataset": "mnist_color",
+  "seed": 33,
+  "timesteps": 500,
+  "base": 32,
+  "train_steps": 5000,
+  "classifier_epochs": 0,
+  "classifier_max_steps": null,
+  "per_digit": 200,
+  "clone_per_digit": 0,
+  "clones": 0,
+  "clone_steps": [],
+  "window": 10,
+  "perturb_scale": 0.05,
+  "perturbations": 2,
+  "batch": 32,
+  "bootstrap": 500
+}

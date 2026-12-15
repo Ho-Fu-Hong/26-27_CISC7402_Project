@@ -1,0 +1,17 @@
+{
+  "command": "python -m scripts.mnist_robustness_report --smoke",
+  "protocol_sha256": "1aa8c92189541a577737ec0f5d72cdd03b81cc19586931ea901baab96f6482cc",
+  "results": {
+    "smoke": {
+      "fit_wrong": 93,
+      "evaluation_n": 1000,
+      "lenet_wrong": 98,
+      "resnet_wrong": 112,
+      "both_wrong": 73,
+      "lenet_only": 25,
+      "resnet_only": 39,
+      "identical_prediction": 924
+    }
+  },
+  "seconds": 1.3109489999988
+}

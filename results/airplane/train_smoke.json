@@ -1,0 +1,54 @@
+{
+  "command": "python -u -m scripts.airplane_train smoke",
+  "started": "2026-12-15T12:44:20",
+  "protocol_sha256": "867ffd9402d6ea802cf5ff6a33967f9b216ae9ec817737c19618ba7896c958b3",
+  "split_sha256": "247b21e95711ed3e36b9bb34e926e956088e984ba5acfdade72724a9bc386b27",
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "cuda": "12.1",
+  "source": "30f3988b4ac71370cbeafbb4474e0b1639cb0fee",
+  "base_sha256": "ac9f6d3d0e3675034007d6efb0338864d0a9f2defc0839923a17960952413dc6",
+  "script_sha256": "bedb905bb7ce04a0a92340725e309d62a4f4e560cd49151b7c8f70010df5cdb4",
+  "weights": {
+    "20": "42b0d157538c7f63a39e180f93474903eb929978455dfd953e5b07bb62d80bd4"
+  },
+  "training": {
+    "seed": 961001,
+    "airplane_weight": 4,
+    "batch": 64,
+    "lr": 5e-05,
+    "end_lr": 1e-05,
+    "ema": 0.999,
+    "updates": [
+      5000,
+      10000
+    ],
+    "smoke": 20,
+    "rule": "Continue the frozen 45k EMA with a fresh Adam and one cosine schedule. Draw with replacement from the official 50k train partition, weight 4 for each airplane and 1 otherwise. Do not change the class dropout, augmentation or reverse sampler."
+  },
+  "exposures": {
+    "20": [
+      370,
+      121,
+      94,
+      112,
+      104,
+      102,
+      90,
+      97,
+      94,
+      96
+    ]
+  },
+  "trace": [
+    {
+      "step": 20,
+      "loss": 0.04055393859744072,
+      "next_lr": 4.999960521712275e-05
+    }
+  ],
+  "elapsed_seconds": 3.638,
+  "reserved_mib": 772.0,
+  "allocated_mib": 572.83984375,
+  "finished": "2026-12-15T12:44:24"
+}

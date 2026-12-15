@@ -1,0 +1,13 @@
+{
+  "training_protocol": "base64_protocol.json",
+  "smoke_output": "blind_smoke_seed752000",
+  "cfg_scale": 4.0,
+  "hal_window": 10,
+  "reverse_step_interval": 10,
+  "validation_seed_start": 751000,
+  "smoke_seed_start": 752000,
+  "samples_per_class": 2,
+  "sampling_batch_size": 20,
+  "review_order_seed": 751100,
+  "classes": ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"]
+}

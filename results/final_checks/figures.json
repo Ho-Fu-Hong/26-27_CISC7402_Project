@@ -1,0 +1,20 @@
+{
+  "command": "python -m scripts.final_checks.figures save",
+  "inputs": {
+    "results/final_checks/plan.json": "08760c219e2103c50fac57a8463154749be70c16eb44f0618230c55aec0a02c4",
+    "scripts/final_checks/support.py": "1a740b1b3e89ec32293d10f1fb107607ee78851cc6439e63e89de85fc165fb4b",
+    "scripts/final_checks/figures.py": "b7d0ca993c4050f957ecae477f2591a8e5e7c7a1fa23410a8a0f117996b98605",
+    "results/final_checks/cases.csv": "266589924f091e3fa209168f39f5c9bae63e69240616edbf4d61b9cd8ecc38de",
+    "results/final_checks/case_pixels.csv": "f67e61d3fe936a2e5a390a6670abe5e97ad0da1377abe865ef6404aa968f385a",
+    "results/final_checks/ceiling.csv": "e5af7ba2907057ca6e04e8fbc1e21d59ad509a001b05045edbc929330735e34e",
+    "results/final_checks/pooling.csv": "b35126a8b59065506c9778bc5316b3944336e3daa819d8c9856cd4027f1a2345",
+    "scripts/final_checks/cases.py": "63ed749c354c09f1ed03f24889b5bdab83d4e8e7b6a874c37aee7fccd1b0fabf",
+    "scripts/audit/figures.py": "8255b57e86a7d6843e7279b245fab7884ded5cbad29be64c04b543c799cbc382"
+  },
+  "smoke": "python -m scripts.final_checks.figures smoke",
+  "figures": {
+    "06_examples": "7f0e6e5840792a64e0399be14bf344a29b9db39379e8ef2519e1e3b18dffaa42",
+    "07_bounds": "b0d37bd431a0b380c83b5c1e5335abe2bb33ec6fb4c26329151c6a5f1efadd07",
+    "08_pooling": "300720747926865bb39af8c2883e163227cc3519d5e67b2fb1275bf412b89457"
+  }
+}

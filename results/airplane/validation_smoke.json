@@ -1,0 +1,19 @@
+{
+  "command": "python -u -m scripts.airplane_review validation smoke",
+  "started": "2026-12-15T13:06:00",
+  "protocol_sha256": "867ffd9402d6ea802cf5ff6a33967f9b216ae9ec817737c19618ba7896c958b3",
+  "split_sha256": "247b21e95711ed3e36b9bb34e926e956088e984ba5acfdade72724a9bc386b27",
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "cuda": "12.1",
+  "source": "30f3988b4ac71370cbeafbb4474e0b1639cb0fee",
+  "base_sha256": "ac9f6d3d0e3675034007d6efb0338864d0a9f2defc0839923a17960952413dc6",
+  "script_sha256": "f5a2719d2ae9de6c65e530a2121e6a3dcbd51c27207efa2332fbcf10e16429aa",
+  "visual_sha256": "8e763dee41fdca90e957d574181412a36f6fb8e39f4ea956c5cf3d6b2cde5a6f",
+  "judge_sha256": "402f59e693e330a02cdc6f8df030bea70624d19135d748f7809eba3673538486",
+  "count": 32,
+  "elapsed_seconds": 0.951,
+  "reserved_mib": 64.0,
+  "allocated_mib": 44.7763671875,
+  "finished": "2026-12-15T13:06:01"
+}

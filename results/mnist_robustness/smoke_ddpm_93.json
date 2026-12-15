@@ -1,0 +1,26 @@
+{
+  "command": "python -u -m scripts.mnist_robustness smoke",
+  "started": "2026-12-13T03:05:47",
+  "protocol_sha256": "1aa8c92189541a577737ec0f5d72cdd03b81cc19586931ea901baab96f6482cc",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "python": "3.10.10",
+  "numpy": "1.26.4",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "training_seed": 93,
+  "metrics": {
+    "steps": 3,
+    "batch_size": 64,
+    "train_seconds": 0.5143266000013682,
+    "loss_log": [
+      {
+        "step": 3,
+        "loss": 0.8658331632614136
+      }
+    ]
+  },
+  "elapsed_seconds": 0.5896305999995093,
+  "peak_reserved_bytes": 1394606080,
+  "peak_allocated_bytes": 233776128,
+  "finished": "2026-12-13T03:05:47"
+}

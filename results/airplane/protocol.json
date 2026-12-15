@@ -1,0 +1,54 @@
+{
+  "base": "results/cifar_rms/train_full.pt",
+  "sha256": "ac9f6d3d0e3675034007d6efb0338864d0a9f2defc0839923a17960952413dc6",
+  "training": {
+    "seed": 961001,
+    "airplane_weight": 4,
+    "batch": 64,
+    "lr": 0.00005,
+    "end_lr": 0.00001,
+    "ema": 0.999,
+    "updates": [
+      5000,
+      10000
+    ],
+    "smoke": 20,
+    "rule": "Continue the frozen 45k EMA with a fresh Adam and one cosine schedule. Draw with replacement from the official 50k train partition, weight 4 for each airplane and 1 otherwise. Do not change the class dropout, augmentation or reverse sampler."
+  },
+  "guidance": [
+    3,
+    4,
+    5.5
+  ],
+  "reference": [
+    0,
+    5.5
+  ],
+  "timesteps": 500,
+  "batch": 32,
+  "smoke": {
+    "start": 961100,
+    "count": 4
+  },
+  "validation": {
+    "start": 962000,
+    "count": 32,
+    "other_start": 962100,
+    "per_other": 8,
+    "shuffle": 962901
+  },
+  "confirmation": {
+    "start": 963000,
+    "count": 64,
+    "other_start": 963100,
+    "per_other": 16,
+    "shuffle": 963901
+  },
+  "review": "All trajectories kept. Shuffle anonymous 32px images enlarged by nearest neighbor. One AI reader knows the study, but not the requested class, arm, pair, seed or classifier decision per tile. Label from 0 to 9 only if clear, otherwise ?. Freeze complete ballots before joining or running Airbench96. No human claims. Validation includes other classes from the reference as masking items. Confirmation compares all classes and adds the unchanged 45k EMA at the chosen scale for airplanes if it differs from 5.5.",
+  "sampling": "Stochastic DDPM. Per-seed CUDA streams. First count sequential seeds for airplanes, then separate seeds in rounds of classes 1 to 9. Validation tests 45k, 50k, 55k at each scale. No reuse of main study seeds.",
+  "selection": "Lock the continued model with most clear airplane matches on the 32 validation requests. Ties favor fewer updates, then smaller guidance. Include all three 45k controls separately. Always test the locked continuation on new seeds, even if validation did not improve. No reselection.",
+  "primary": "Paired change in masked AI airplane matches against 45k CFG 5.5. Require at least 8 net gains in 64 and positive lower 95% paired percentile bootstrap limit. Flag if combined other-class change is below -5 percentage points. Also report same-scale airplane contrast to distinguish guidance from continuation. One paired draw per class and seed. No reuse as the main experiment.",
+  "bootstrap_seed": 964001,
+  "draws": 10000,
+  "figure": "If reporting examples, display the first 8 confirmation airplane seeds in order for the reference and the locked continuation regardless of outcomes. Keep Figure 4 unchanged."
+}

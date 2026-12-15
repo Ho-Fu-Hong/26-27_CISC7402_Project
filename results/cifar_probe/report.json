@@ -1,0 +1,479 @@
+{
+  "command": "python -m scripts.cifar_probe_report save",
+  "protocol_sha256": "0e71e87f4251a6e2d6b5851ec5dac722d75c716f22e8892c35f11785696018ac",
+  "script_sha256": "267d96d272daee4a5d8e3fdca9be0cd25e6b4b6c2ea7116735840c052315d65a",
+  "selected": {
+    "model": "bottleneck",
+    "C": 0.01,
+    "matches": 34,
+    "macro": 0.7252344877344877,
+    "iterations": 51
+  },
+  "primary": {
+    "n": 100,
+    "hits": 94,
+    "reference": 90.0,
+    "difference_pp": 4.0,
+    "interval_pp": [
+      -1.0,
+      9.0
+    ],
+    "gains": 6,
+    "losses": 2,
+    "net": 4
+  },
+  "primary_pass": false,
+  "all_images": {
+    "fit": {
+      "baseline": {
+        "n": 400,
+        "visual": 344,
+        "unclear": 47,
+        "airbench": 396,
+        "mean_confidence": 0.7775401017814875
+      },
+      "real": {
+        "n": 20,
+        "visual": 20,
+        "unclear": 0,
+        "airbench": 19,
+        "mean_confidence": 0.8206427156925201
+      }
+    },
+    "confirmation": {
+      "baseline": {
+        "n": 400,
+        "visual": 354,
+        "unclear": 38,
+        "airbench": 392,
+        "mean_confidence": 0.7740806933492422
+      },
+      "real": {
+        "n": 20,
+        "visual": 16,
+        "unclear": 2,
+        "airbench": 18,
+        "mean_confidence": 0.7565536871552467
+      }
+    },
+    "paired": {
+      "baseline": {
+        "n": 120,
+        "visual": 107,
+        "unclear": 13,
+        "airbench": 117,
+        "mean_confidence": 0.7799267470836639
+      },
+      "flip": {
+        "n": 120,
+        "visual": 108,
+        "unclear": 11,
+        "airbench": 118,
+        "mean_confidence": 0.7775186014672121
+      },
+      "real": {
+        "n": 30,
+        "visual": 26,
+        "unclear": 1,
+        "airbench": 29,
+        "mean_confidence": 0.7995181500911712
+      }
+    }
+  },
+  "auc": {
+    "probe": {
+      "by_class": {
+        "airplane": 0.7023809523809524,
+        "deer": 0.5663082437275986
+      },
+      "macro": 0.6343445980542755
+    },
+    "rms": {
+      "by_class": {
+        "airplane": 0.44345238095238104,
+        "deer": 0.7275985663082438
+      },
+      "macro": 0.5855254736303124
+    },
+    "hal": {
+      "by_class": {
+        "airplane": 0.3571428571428571,
+        "deer": 0.5125448028673836
+      },
+      "macro": 0.43484383000512034
+    }
+  },
+  "retention": {
+    "2": {
+      "returns": 200,
+      "oracle": 187,
+      "policy": {
+        "probe": {
+          "n": 200,
+          "visual": 182,
+          "unclear": 13,
+          "airbench": 195,
+          "mean_confidence": 0.775702269077301
+        },
+        "rms": {
+          "n": 200,
+          "visual": 178,
+          "unclear": 18,
+          "airbench": 196,
+          "mean_confidence": 0.7782420606911182
+        },
+        "hal": {
+          "n": 200,
+          "visual": 175,
+          "unclear": 23,
+          "airbench": 196,
+          "mean_confidence": 0.7687746196985245
+        },
+        "first": {
+          "n": 200,
+          "visual": 178,
+          "unclear": 18,
+          "airbench": 198,
+          "mean_confidence": 0.7749196994304657
+        }
+      },
+      "probe_vs": {
+        "first": {
+          "n": 200,
+          "hits": 182,
+          "reference": 178.0,
+          "difference_pp": 2.0,
+          "interval_pp": [
+            -1.0,
+            5.0
+          ],
+          "gains": 7,
+          "losses": 3,
+          "net": 4
+        },
+        "rms": {
+          "n": 200,
+          "hits": 182,
+          "reference": 178.0,
+          "difference_pp": 2.0,
+          "interval_pp": [
+            0.0,
+            4.5
+          ],
+          "gains": 5,
+          "losses": 1,
+          "net": 4
+        },
+        "hal": {
+          "n": 200,
+          "hits": 182,
+          "reference": 175.0,
+          "difference_pp": 3.5000000000000004,
+          "interval_pp": [
+            0.0,
+            7.000000000000001
+          ],
+          "gains": 11,
+          "losses": 4,
+          "net": 7
+        },
+        "uniform": {
+          "n": 200,
+          "hits": 182,
+          "reference": 177.0,
+          "difference_pp": 2.5,
+          "interval_pp": [
+            0.5,
+            4.5
+          ]
+        }
+      },
+      "rms_vs_uniform": {
+        "n": 200,
+        "hits": 178,
+        "reference": 177.0,
+        "difference_pp": 0.5,
+        "interval_pp": [
+          -1.7500000000000002,
+          2.75
+        ]
+      }
+    },
+    "4": {
+      "returns": 100,
+      "oracle": 98,
+      "policy": {
+        "probe": {
+          "n": 100,
+          "visual": 94,
+          "unclear": 3,
+          "airbench": 97,
+          "mean_confidence": 0.7721892386674881
+        },
+        "rms": {
+          "n": 100,
+          "visual": 90,
+          "unclear": 8,
+          "airbench": 98,
+          "mean_confidence": 0.7741922417283058
+        },
+        "hal": {
+          "n": 100,
+          "visual": 85,
+          "unclear": 14,
+          "airbench": 98,
+          "mean_confidence": 0.7684067565202714
+        },
+        "first": {
+          "n": 100,
+          "visual": 87,
+          "unclear": 11,
+          "airbench": 100,
+          "mean_confidence": 0.7725787299871445
+        }
+      },
+      "probe_vs": {
+        "first": {
+          "n": 100,
+          "hits": 94,
+          "reference": 87.0,
+          "difference_pp": 7.000000000000001,
+          "interval_pp": [
+            0.0,
+            14.000000000000002
+          ],
+          "gains": 10,
+          "losses": 3,
+          "net": 7
+        },
+        "rms": {
+          "n": 100,
+          "hits": 94,
+          "reference": 90.0,
+          "difference_pp": 4.0,
+          "interval_pp": [
+            -1.0,
+            9.0
+          ],
+          "gains": 6,
+          "losses": 2,
+          "net": 4
+        },
+        "hal": {
+          "n": 100,
+          "hits": 94,
+          "reference": 85.0,
+          "difference_pp": 9.0,
+          "interval_pp": [
+            4.0,
+            14.000000000000002
+          ],
+          "gains": 10,
+          "losses": 1,
+          "net": 9
+        },
+        "uniform": {
+          "n": 100,
+          "hits": 94,
+          "reference": 88.5,
+          "difference_pp": 5.5,
+          "interval_pp": [
+            1.7500000000000002,
+            9.0
+          ]
+        }
+      },
+      "rms_vs_uniform": {
+        "n": 100,
+        "hits": 90,
+        "reference": 88.5,
+        "difference_pp": 1.5,
+        "interval_pp": [
+          -2.75,
+          5.75
+        ]
+      }
+    },
+    "8": {
+      "returns": 50,
+      "oracle": 50,
+      "policy": {
+        "probe": {
+          "n": 50,
+          "visual": 46,
+          "unclear": 1,
+          "airbench": 48,
+          "mean_confidence": 0.7655588400363922
+        },
+        "rms": {
+          "n": 50,
+          "visual": 46,
+          "unclear": 3,
+          "airbench": 49,
+          "mean_confidence": 0.7719087189435959
+        },
+        "hal": {
+          "n": 50,
+          "visual": 43,
+          "unclear": 7,
+          "airbench": 50,
+          "mean_confidence": 0.7763671576976776
+        },
+        "first": {
+          "n": 50,
+          "visual": 43,
+          "unclear": 5,
+          "airbench": 50,
+          "mean_confidence": 0.7677291762828827
+        }
+      },
+      "probe_vs": {
+        "first": {
+          "n": 50,
+          "hits": 46,
+          "reference": 43.0,
+          "difference_pp": 6.0,
+          "interval_pp": [
+            -4.0,
+            16.0
+          ],
+          "gains": 5,
+          "losses": 2,
+          "net": 3
+        },
+        "rms": {
+          "n": 50,
+          "hits": 46,
+          "reference": 46.0,
+          "difference_pp": 0.0,
+          "interval_pp": [
+            -8.0,
+            6.0
+          ],
+          "gains": 2,
+          "losses": 2,
+          "net": 0
+        },
+        "hal": {
+          "n": 50,
+          "hits": 46,
+          "reference": 43.0,
+          "difference_pp": 6.0,
+          "interval_pp": [
+            0.0,
+            12.0
+          ],
+          "gains": 4,
+          "losses": 1,
+          "net": 3
+        },
+        "uniform": {
+          "n": 50,
+          "hits": 46,
+          "reference": 44.25,
+          "difference_pp": 3.5000000000000004,
+          "interval_pp": [
+            -2.25,
+            9.0
+          ]
+        }
+      },
+      "rms_vs_uniform": {
+        "n": 50,
+        "hits": 46,
+        "reference": 44.25,
+        "difference_pp": 3.5000000000000004,
+        "interval_pp": [
+          0.0,
+          7.75
+        ]
+      }
+    }
+  },
+  "augmentation": {
+    "n": 120,
+    "hits": 108,
+    "reference": 107.0,
+    "difference_pp": 0.8333333333333334,
+    "interval_pp": [
+      0.0,
+      2.5
+    ],
+    "gains": 1,
+    "losses": 0,
+    "net": 1,
+    "classes": {
+      "airplane": {
+        "baseline": 5,
+        "flip": 6,
+        "gains": 1,
+        "losses": 0,
+        "net": 1
+      },
+      "automobile": {
+        "baseline": 12,
+        "flip": 12,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      },
+      "bird": {
+        "baseline": 10,
+        "flip": 10,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      },
+      "cat": {
+        "baseline": 12,
+        "flip": 12,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      },
+      "deer": {
+        "baseline": 8,
+        "flip": 8,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      },
+      "dog": {
+        "baseline": 12,
+        "flip": 12,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      },
+      "frog": {
+        "baseline": 12,
+        "flip": 12,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      },
+      "horse": {
+        "baseline": 12,
+        "flip": 12,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      },
+      "ship": {
+        "baseline": 12,
+        "flip": 12,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      },
+      "truck": {
+        "baseline": 12,
+        "flip": 12,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      }
+    }
+  },
+  "augmentation_pass": false
+}

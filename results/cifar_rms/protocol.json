@@ -1,0 +1,74 @@
+{
+  "source": "30f3988b4ac71370cbeafbb4474e0b1639cb0fee",
+  "base": "results/cifar10_pilot/quality_improvement/models/plus15000/ddpm.pt",
+  "base_sha256": "e10947e70bd6711ebbe721fcbdac534955795b1cf3ec701a075314bcfb225e39",
+  "airbench": "checkpoints/cifar10_airbench96_upstream_seed0.pt",
+  "airbench_sha256": "402f59e693e330a02cdc6f8df030bea70624d19135d748f7809eba3673538486",
+  "train": {
+    "seed": 137,
+    "updates": 10000,
+    "smoke_updates": 20,
+    "batch": 64,
+    "initial_lr": 0.00005,
+    "final_lr": 0.00001,
+    "ema": 0.999,
+    "data": "Official 50000 training images, shuffled without class reweighting. Fixed split in data/splits/cifar10_split.json. No test access. Start from the verified 35000-update EMA. Use final 45000-update EMA."
+  },
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "sampling": {
+    "timesteps": 500,
+    "cfg": 5.5,
+    "batch": 40,
+    "rms_steps": [
+      279,
+      201,
+      350
+    ],
+    "hal_window": 10,
+    "rule": "Stochastic DDPM. One stream per seed, digit-free class cycle by offset modulo ten. RMS of conditional minus null predicted noise on the same state before CFG. Record guided Hal at 279."
+  },
+  "smoke": [
+    900000,
+    40
+  ],
+  "validation": [
+    901000,
+    160
+  ],
+  "confirmation": [
+    902000,
+    640
+  ],
+  "visual": {
+    "shuffle": 903000,
+    "real_seed": 904000,
+    "controls_per_class": 2,
+    "human_shuffle": 905000,
+    "rating": "One masked AI review of every candidate, shared images once. Read only a clear matching class, otherwise a different clear class or ?. Include real controls from the Airbench validation indices, disjoint across panels. Freeze ballots before classifier inference. Separate clear errors and abstentions. Human reviews require two independent exports, with both correct for joint success."
+  },
+  "direct": "Primary transfer test is always minimum RMS at 279 for K=2 on new confirmation seeds using the final EMA. Positive is a clear AI class match. Success requires the lower limit of the paired 95% bootstrap interval for gain over exact uniform retention above zero. Same rule evaluated regardless of validation result. No substitution.",
+  "validation_rule": "Compare pre- and post-continuation first 80 images on identical seeds. For a separate secondary rule choose the highest number of AI matches over all 80 trained-model validation pairs. Try lower then higher RMS at 279, 201 and 350, in that order with ties going to first policy. Lock before confirmation. No classifier input.",
+  "pools": [
+    2,
+    4,
+    8
+  ],
+  "comparison": "Within each requested class, group consecutive seeds into disjoint eight-image blocks, then contiguous subgroups of K. Return one per subgroup. Compare each policy with first, exact uniform, guided Hal at 279 and final-label oracle. Break score ties by seed order. Report gains, losses and net versus first. For K contrasts average within the shared eight-image block. Costs count conditional and null evaluations. Complete all candidates for audit.",
+  "bootstrap": {
+    "seed": 906000,
+    "repeats": 10000,
+    "unit": "Resample whole eight-image blocks within class, keeping checkpoints and K together. Two-sided percentile intervals. All endpoints except the direct K=2 AI comparison are descriptive."
+  },
+  "airbench_rule": "Score the same quantized PNGs. Report predicted class, top-1 confidence, target matches versus visual matches, strong disagreements at >=0.90 confidence and ten-class counts. Summarize historical human data separately without pooling or calling AI ratings human labels."
+}

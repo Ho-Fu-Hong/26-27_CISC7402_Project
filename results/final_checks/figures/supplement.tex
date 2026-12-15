@@ -1,0 +1,22 @@
+% Place the figures directory beside the main TeX file and load graphicx.
+% The three blocks can be used independently. Prefer the appendix for detailed diagnostic plots.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/06_examples.pdf}
+  \caption{Opposite selections at equal cost. The two rows retain different members of the same pair in each column. Counts cover the four LeNet outcome groups among 2,682 disagreements across all requested digits. The displayed target belongs to the single example chosen by the smallest prespecified hash in each group. On the right, Hal's selection is labeled 2 by LeNet and 3 by ResNet for target 3. These are classifier predictions.}
+  \label{fig:opposing-picks}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/07_bounds.pdf}
+  \caption{How much wrong-digit risk can the prefix reveal? We use 200 parents per digit, 16 fresh stochastic completions per parent at each checkpoint, one generator and LeNet. The lower estimate averages all splits using 15 completions to score and one to evaluate. The upper estimate uses absolute differences of noisy failure fractions across parents. Panel B gives percentage points saved relative to uniform selection in a same-digit pair. Each bar is a separate pointwise 95\% parent-bootstrap interval. The gap between the endpoints reflects partial identification. The policies have different computational costs.}
+  \label{fig:prefix-bounds}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/08_pooling.pdf}
+  \caption{MNIST score trajectories averaged over three fitted generators. Within-digit metrics give equal weight to each requested digit. Pooled metrics mix the ten digits within each generator. The top row ranks LeNet wrong digits. The bottom row correlates each risk signal with negative final target probability. Dots and squares mark step 201. The Hal and positive RMS ordering reverses under pooling at that step. Hal requires ten past and current estimates and is undefined at the first grid point.}
+  \label{fig:conditional-rankings}
+\end{figure}

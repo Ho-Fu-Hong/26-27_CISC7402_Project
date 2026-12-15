@@ -1,0 +1,23 @@
+{
+  "command": "python -u -m scripts.airplane_review confirmation prepare",
+  "protocol_sha256": "867ffd9402d6ea802cf5ff6a33967f9b216ae9ec817737c19618ba7896c958b3",
+  "pixel_count": 480,
+  "sheets": {
+    "sheet_01.png": "dfdee3c2f62ffddee6468c9debcc69b8fab635a1f71bc4c2a380fc261aea9414",
+    "sheet_02.png": "cef16a11c9b8865c0c1a4cab787b86ce104e37bf693c6a23ae75ef1823078ad2",
+    "sheet_03.png": "a6ce7f2ec02ae2d1b5cb3bff34602dbf0e0999bbed968032a0509aaeb830453c",
+    "sheet_04.png": "7c6acbe8e85adb5813e4c147da03a2e3bffd75b10f6879245cf0cec21ae3f321",
+    "sheet_05.png": "96d15ccd150cf9a0f16e9530e337f03bd748166dea1387ecdaa9b4c4921b01d1",
+    "sheet_06.png": "801b6150e21c97f08ed10412cd9fc47c3d66f85278abefb512d8c88bd6349d79",
+    "sheet_07.png": "3b91445c824921d3b038b61f6137938a792cb240d8ad3b757e8acb0e181252b7",
+    "sheet_08.png": "17a18435bbe4d236c6680e20dc7501a12c73c951352b31db04873545af9a12d5",
+    "sheet_09.png": "f954e34f24bffc31198a86f2be936696c050bdcf68ba0f4a6caee7082e61e92c",
+    "sheet_10.png": "7b3576871a6e280070f33f04965390da7cbf6287715b35e16b75714b2e251fd8",
+    "sheet_11.png": "26c3e598316a3ed6330dc06ca69ec015de4c611cc82100bf56d1284d869e0321",
+    "sheet_12.png": "95668a303bb00c1d22ffb16862327c8e227b836388b5eafe50a44d87bbe11654",
+    "sheet_13.png": "de4a3b9a26d632f6524304d774b1ef46beb6c2be382eadf8cfa90c3deda7c13e",
+    "sheet_14.png": "5396aeac6548d61fbd845dd2c4caf2b2406f26b4c82d923a6f514742d31e4741",
+    "sheet_15.png": "98c0bb1d541e92473b6e522049a89188d7633884f6ce35cd589875aca2ce5387",
+    "sheet_16.png": "f48c905c9ae1bb3ebad7c1dfaac3091f823184ad87b33aa787b2464db193cbe7"
+  }
+}

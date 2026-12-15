@@ -1,0 +1,53 @@
+{
+  "both_correct_unflagged": {
+    "n": 30,
+    "target": 27,
+    "other": 0,
+    "unclear": 3,
+    "lenet": 27,
+    "resnet": 27,
+    "neither_clear": 0
+  },
+  "both_correct_fragment": {
+    "n": 30,
+    "target": 22,
+    "other": 1,
+    "unclear": 7,
+    "lenet": 22,
+    "resnet": 22,
+    "neither_clear": 1
+  },
+  "lenet_only_wrong": {
+    "n": 30,
+    "target": 9,
+    "other": 6,
+    "unclear": 15,
+    "lenet": 4,
+    "resnet": 9,
+    "neither_clear": 2
+  },
+  "resnet_only_wrong": {
+    "n": 30,
+    "target": 3,
+    "other": 12,
+    "unclear": 15,
+    "lenet": 3,
+    "resnet": 9,
+    "neither_clear": 3
+  },
+  "both_wrong": {
+    "n": 30,
+    "target": 1,
+    "other": 19,
+    "unclear": 10,
+    "lenet": 19,
+    "resnet": 17,
+    "neither_clear": 1
+  },
+  "real": {
+    "n": 30,
+    "target": 30,
+    "other": 0,
+    "unclear": 0
+  }
+}

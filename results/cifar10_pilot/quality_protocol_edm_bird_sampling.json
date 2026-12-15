@@ -1,0 +1,35 @@
+{
+  "work_dir": "quality_improvement/edm_bird_sampling",
+  "airbench_sha256": "402f59e693e330a02cdc6f8df030bea70624d19135d748f7809eba3673538486",
+  "checkpoint_source_commit": "008a4e5316c8e3bfe61a62f874bddba254295afb",
+  "checkpoint_sha256": "b27385e4f2f8d4d1e2e2c03864c5a9574a0c58ba81eb11625ae6d15c401f4796",
+  "checkpoint_url": "https://nvlabs-fi-cdn.nvidia.com/edm/pretrained/edm-cifar10-32x32-cond-vp.pkl",
+  "unconditional_checkpoint": {
+    "filename": "edm-cifar10-32x32-uncond-vp.pkl",
+    "sha256": "4d5dcc1f1d0d41c8934ad21626eeddbdc0460182becf9fc059a0631b1eedb4da",
+    "url": "https://nvlabs-fi-cdn.nvidia.com/edm/pretrained/edm-cifar10-32x32-uncond-vp.pkl"
+  },
+  "edm_sampler": {"num_steps": 40, "S_churn": 3.0, "S_min": 0.05, "S_max": 50.0, "S_noise": 1.0},
+  "variants": [
+    {"name": "edm_cond_vp", "guidance_scale": 1.0},
+    {"name": "edm_80_steps", "edm_sampler": {"num_steps": 80}, "guidance_scale": 1.0},
+    {"name": "edm_cfg_15", "edm_sampler": {}, "guidance_scale": 1.5},
+    {"name": "edm_cfg_20", "edm_sampler": {}, "guidance_scale": 2.0}
+  ],
+  "smoke_seed_start": 776000,
+  "smoke_samples_per_class": 3,
+  "validation_seed_start": 777000,
+  "validation_samples_per_class": 12,
+  "visual_samples_per_class": 12,
+  "review_seed_start": 778000,
+  "review_samples_per_class": 12,
+  "review_order_seed": 779000,
+  "review_packet_order_seed": 779100,
+  "quality_gates": {
+    "validation": {"additional_bird_matches": 2, "min_bird_matches": 9},
+    "holdout": {"additional_bird_matches": 2, "min_bird_matches": 10}
+  },
+  "sampling_batch_size": 6,
+  "classes": ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"],
+  "requested_classes": ["bird"]
+}

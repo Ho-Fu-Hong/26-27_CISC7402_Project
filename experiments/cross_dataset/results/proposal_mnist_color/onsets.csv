@@ -1,0 +1,13 @@
+outcome,method,first_sustained_step,theory_step,observed_minus_theory_steps,status
+classifier_reject,x0_window_variance,176,98,78,detected
+classifier_reject,weak_condition,,98,,not_detected
+classifier_reject,perturbation_variance,,98,,not_detected
+classifier_reject,internal_probe,101,98,3,detected
+wrong_digit,x0_window_variance,250,98,152,detected
+wrong_digit,weak_condition,,98,,not_detected
+wrong_digit,perturbation_variance,,98,,not_detected
+wrong_digit,internal_probe,176,98,78,detected
+fragmented_stroke,x0_window_variance,,98,,not_detected
+fragmented_stroke,weak_condition,,98,,not_detected
+fragmented_stroke,perturbation_variance,,98,,not_detected
+fragmented_stroke,internal_probe,76,98,-22,detected

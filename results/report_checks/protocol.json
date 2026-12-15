@@ -1,0 +1,43 @@
+{
+  "scope": "Post hoc diagnostics of previously scored data. No new confirmation claim, policy replacement, threshold tuning or human data. No test split access.",
+  "parent": "7c72ea3",
+  "transfer": "Choose within consecutive same-class pairs. Compare low and high RMS at steps 201 and 279 using identical paths, judges and mixed-pair counts within each panel. Also check the original 781-call selections and the independent MNIST sibling means. Ties keep the first candidate in the descriptive panels.",
+  "ablation": {
+    "arms": [
+      "last_rms",
+      "hal",
+      "rms_history",
+      "signals",
+      "conditional",
+      "null",
+      "contrast",
+      "bottleneck",
+      "combined"
+    ],
+    "selection": "Training only on the original 400 fit examples. Within each arm maximize 40 validation K=4 matches then eligible macro AUC then prefer smaller C. Use parent grid, seed, weighting and feature transforms. Freeze all arms. Report every arm on previously seen 400-image confirmation as descriptive only. No selection between arms."
+  },
+  "diversity": {
+    "k": [
+      2,
+      4,
+      8
+    ],
+    "features": [
+      "rgb",
+      "coarse"
+    ],
+    "rule": "Mean pairwise per-element squared distance within class among returns from distinct pools. Compare with exact uniform selection from those same pools. RGB uses 8-bit pixels scaled into [0,1]. Coarse uses 4 by 4 non-overlapping mean pooling to 8 by 8 RGB. Include all outcomes."
+  },
+  "robustness": {
+    "seed": 920140,
+    "repeats": 10000,
+    "rule": "Leave out each class. Also omit one fitted MNIST model at a time. Within-class stratified block bootstrap with simultaneous max-absolute-deviation bands for the four fixed descriptive contrasts. Keep shared models, judges and nested RGB choices together. Conditional on observed labels and fitted models.",
+    "contrasts": [
+      "mnist_low279_vs_uniform",
+      "rgb_low279_vs_uniform",
+      "rgb_high201_vs_uniform",
+      "probe_vs_high201_k4"
+    ]
+  },
+  "assets": "Portable notebook computes from embedded anonymized statistics. Figures use committed data, local English labels and no candidate images."
+}

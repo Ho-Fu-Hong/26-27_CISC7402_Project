@@ -1,0 +1,21 @@
+{
+  "frozen_at": "2026-12-13T01:49:58",
+  "protocol_sha256": "dde266b61037739d6d83edcb929a6d6fb4092cbaea68f48a692350837e772785",
+  "validation_sha256": "0b2bbb7bc243e63a238ff8464e77dc4547a1d115210fd63c0a03d0473f33429f",
+  "command": "python scripts/mnist_fresh_report.py gate",
+  "validation_positive_rms": {
+    "n": 1000,
+    "wrong": 84,
+    "eligible_digits": 10,
+    "auc_201": 0.665611347610769,
+    "pointwise_95": [
+      0.6067584432197252,
+      0.7233028327465179
+    ],
+    "simultaneous_half_width": 0.08992559760371938,
+    "onset": 176,
+    "status": "detected"
+  },
+  "test_positive_rms": true,
+  "preserve_negative_rms": true
+}

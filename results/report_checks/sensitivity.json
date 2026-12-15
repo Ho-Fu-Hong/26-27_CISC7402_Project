@@ -1,0 +1,39 @@
+{
+  "command": "python -m scripts.audit.sensitivity save",
+  "sha256": {
+    "results/report_checks/protocol.json": "eb6a1bddbec6010e54326b0c293fe9cbccd67519dd52ca985dab6a050b79f042",
+    "scripts/audit/common.py": "169a578dd7a3c76053900bf2f938ae9aff77edc3b8a6aa0d5e5bdf87bb87c60f",
+    "scripts/audit/sensitivity.py": "ec2f68284dbb74b884fbc47bebde1a58e7177dfc7a4811fa78dda22a20470aa4",
+    "results/report_checks/direction.json": "2028c2d460bdc38a7261b3252a3345bdc4b3f686f08183edae53efc0a1daae86",
+    "results/cifar_rms/choices.csv": "53e80501cbd15ef636daa27df28f7a1d449096d98bea43aa5f1b465da3d77a1e",
+    "results/cifar_probe/choices.csv": "ccb6ef7e5264420b3367292db02913edf3c6a76204520c6680d3a557a8818bbf",
+    "results/cifar_probe/confirmation_visual.csv": "1223480e76f6827646024a2d9120df239bf14ecdde168a2663df11d6d8749d22",
+    "scripts/audit/direction.py": "5fd30aebdf9653db2c42770131e880d68a9ce7ea4bbc9c1a0f20117005cd5822"
+  },
+  "seed": 920140,
+  "repeats": 10000,
+  "simultaneous_radius_pp": 5.0,
+  "model_omissions": [
+    {
+      "omitted": 33,
+      "model_pp": 3.16,
+      "remaining_pp": 2.99
+    },
+    {
+      "omitted": 43,
+      "model_pp": 3.18,
+      "remaining_pp": 2.9800000000000004
+    },
+    {
+      "omitted": 53,
+      "model_pp": 2.8000000000000003,
+      "remaining_pp": 3.17
+    }
+  ],
+  "smoke": "python -m scripts.audit.sensitivity smoke",
+  "blocks_per_class": {
+    "shared_mnist_pairs": 250,
+    "rgb_octets": 8,
+    "probe_quartets": 10
+  }
+}

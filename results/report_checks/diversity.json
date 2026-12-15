@@ -1,0 +1,21 @@
+{
+  "command": "python -m scripts.audit.diversity save",
+  "sha256": {
+    "results/report_checks/protocol.json": "eb6a1bddbec6010e54326b0c293fe9cbccd67519dd52ca985dab6a050b79f042",
+    "scripts/audit/common.py": "169a578dd7a3c76053900bf2f938ae9aff77edc3b8a6aa0d5e5bdf87bb87c60f",
+    "scripts/audit/diversity.py": "beadf0e1d8e7f02bc08239dd54daba4ff24bb0f60437f4fca9fe3425d8b86570",
+    "results/cifar_rms/local/confirmation/trained_images.npz": "a36e42e078dbfbcd152fe3b626154329a35dcd8812b6fcb32da14763888d44e3",
+    "results/cifar_probe/local/confirmation/baseline.npz": "e55c9794132a3db2138a0b9fa944e7b56c4ea90feb212243f7ff55cd46245d17",
+    "results/cifar_rms/choices.csv": "53e80501cbd15ef636daa27df28f7a1d449096d98bea43aa5f1b465da3d77a1e",
+    "results/cifar_rms/confirmation_visual.csv": "e849986351a7d70b50cc7c7d38c8ec52c12a29f782083b4fd3f64d172eae3e0b",
+    "results/cifar_probe/choices.csv": "ccb6ef7e5264420b3367292db02913edf3c6a76204520c6680d3a557a8818bbf",
+    "results/cifar_probe/confirmation_visual.csv": "1223480e76f6827646024a2d9120df239bf14ecdde168a2663df11d6d8749d22"
+  },
+  "denominators": {
+    "rgb": 199756800,
+    "coarse": 3196108800
+  },
+  "distances_sha256": "dc3a7c85df0f1d8260209a06f9c22528f21f583c2f837b89e3482b112481d46e",
+  "smoke": "python -m scripts.audit.diversity smoke",
+  "pairs": 27960
+}

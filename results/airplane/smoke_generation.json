@@ -1,0 +1,28 @@
+{
+  "command": "python -u -m scripts.airplane_sample smoke",
+  "started": "2026-12-15T12:57:01",
+  "protocol_sha256": "867ffd9402d6ea802cf5ff6a33967f9b216ae9ec817737c19618ba7896c958b3",
+  "split_sha256": "247b21e95711ed3e36b9bb34e926e956088e984ba5acfdade72724a9bc386b27",
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "cuda": "12.1",
+  "source": "30f3988b4ac71370cbeafbb4474e0b1639cb0fee",
+  "base_sha256": "ac9f6d3d0e3675034007d6efb0338864d0a9f2defc0839923a17960952413dc6",
+  "script_sha256": "c66be19b74f346ddeab46a49de890bff31626927b369b3281806db356dfaa05b",
+  "weights": {
+    "0": "ac9f6d3d0e3675034007d6efb0338864d0a9f2defc0839923a17960952413dc6"
+  },
+  "plan": {
+    "start": 961100,
+    "count": 4
+  },
+  "batch": 32,
+  "matched_main_sampler": true,
+  "count": 4,
+  "archive_sha256": "a5c6a987c09d062b55dba394363b1639fd9b8aacb4c00af2faa3c0bf32df84c0",
+  "manifest_sha256": "5c35253272cd9e976a9cc2e3cea9555364cf134e7726faf6571125e2e4a37e39",
+  "elapsed_seconds": 13.905,
+  "reserved_mib": 36.0,
+  "allocated_mib": 26.08349609375,
+  "finished": "2026-12-15T12:57:15"
+}

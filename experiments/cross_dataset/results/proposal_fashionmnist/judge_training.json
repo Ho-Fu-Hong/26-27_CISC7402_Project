@@ -1,0 +1,7 @@
+{
+  "name": "lenet5",
+  "steps": 2145,
+  "train_seconds": 36.86120320000009,
+  "val_acc": 0.8796,
+  "test_acc": 0.8728
+}

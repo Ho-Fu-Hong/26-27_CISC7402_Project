@@ -1,0 +1,197 @@
+{
+  "command": "python -u -m scripts.airplane_report save",
+  "validation": {
+    "45k_3": {
+      "n": 32,
+      "visual": 7,
+      "unclear": 25,
+      "wrong": 0,
+      "classifier": 31,
+      "mean_top1": 0.729314,
+      "mean_target": 0.726511
+    },
+    "45k_4": {
+      "n": 32,
+      "visual": 5,
+      "unclear": 27,
+      "wrong": 0,
+      "classifier": 31,
+      "mean_top1": 0.721101,
+      "mean_target": 0.703213
+    },
+    "45k_5.5": {
+      "n": 32,
+      "visual": 3,
+      "unclear": 29,
+      "wrong": 0,
+      "classifier": 30,
+      "mean_top1": 0.686758,
+      "mean_target": 0.666822
+    },
+    "50k_3": {
+      "n": 32,
+      "visual": 9,
+      "unclear": 23,
+      "wrong": 0,
+      "classifier": 31,
+      "mean_top1": 0.740719,
+      "mean_target": 0.738887
+    },
+    "50k_4": {
+      "n": 32,
+      "visual": 8,
+      "unclear": 24,
+      "wrong": 0,
+      "classifier": 31,
+      "mean_top1": 0.757684,
+      "mean_target": 0.734014
+    },
+    "50k_5.5": {
+      "n": 32,
+      "visual": 5,
+      "unclear": 27,
+      "wrong": 0,
+      "classifier": 31,
+      "mean_top1": 0.735175,
+      "mean_target": 0.734172
+    },
+    "55k_3": {
+      "n": 32,
+      "visual": 10,
+      "unclear": 22,
+      "wrong": 0,
+      "classifier": 31,
+      "mean_top1": 0.74797,
+      "mean_target": 0.740713
+    },
+    "55k_4": {
+      "n": 32,
+      "visual": 7,
+      "unclear": 25,
+      "wrong": 0,
+      "classifier": 32,
+      "mean_top1": 0.745692,
+      "mean_target": 0.745692
+    },
+    "55k_5.5": {
+      "n": 32,
+      "visual": 5,
+      "unclear": 27,
+      "wrong": 0,
+      "classifier": 31,
+      "mean_top1": 0.73365,
+      "mean_target": 0.714406
+    }
+  },
+  "selected": "55k_3",
+  "baseline": "45k_5.5",
+  "confirmation": {
+    "airplane": {
+      "n": 64,
+      "gains": 19,
+      "losses": 5,
+      "ties": 40,
+      "net": 14,
+      "pp": 21.875,
+      "ci95_pp": [
+        7.8125,
+        35.9375
+      ]
+    },
+    "automobile": {
+      "n": 16,
+      "gains": 0,
+      "losses": 0,
+      "ties": 16,
+      "net": 0,
+      "pp": 0.0
+    },
+    "bird": {
+      "n": 16,
+      "gains": 1,
+      "losses": 1,
+      "ties": 14,
+      "net": 0,
+      "pp": 0.0
+    },
+    "cat": {
+      "n": 16,
+      "gains": 1,
+      "losses": 1,
+      "ties": 14,
+      "net": 0,
+      "pp": 0.0
+    },
+    "deer": {
+      "n": 16,
+      "gains": 0,
+      "losses": 2,
+      "ties": 14,
+      "net": -2,
+      "pp": -12.5
+    },
+    "dog": {
+      "n": 16,
+      "gains": 0,
+      "losses": 1,
+      "ties": 15,
+      "net": -1,
+      "pp": -6.25
+    },
+    "frog": {
+      "n": 16,
+      "gains": 0,
+      "losses": 0,
+      "ties": 16,
+      "net": 0,
+      "pp": 0.0
+    },
+    "horse": {
+      "n": 16,
+      "gains": 0,
+      "losses": 1,
+      "ties": 15,
+      "net": -1,
+      "pp": -6.25
+    },
+    "ship": {
+      "n": 16,
+      "gains": 0,
+      "losses": 0,
+      "ties": 16,
+      "net": 0,
+      "pp": 0.0
+    },
+    "truck": {
+      "n": 16,
+      "gains": 0,
+      "losses": 0,
+      "ties": 16,
+      "net": 0,
+      "pp": 0.0
+    }
+  },
+  "other_classes": {
+    "n": 144,
+    "gains": 2,
+    "losses": 6,
+    "ties": 136,
+    "net": -4,
+    "pp": -2.7778
+  },
+  "fixed_scale_control": "45k_3",
+  "fixed_scale_change": {
+    "n": 64,
+    "gains": 5,
+    "losses": 1,
+    "ties": 58,
+    "net": 4,
+    "pp": 6.25,
+    "ci95_pp": [
+      0.0,
+      14.0625
+    ]
+  },
+  "airplane_pass": true,
+  "other_classes_flag": false
+}

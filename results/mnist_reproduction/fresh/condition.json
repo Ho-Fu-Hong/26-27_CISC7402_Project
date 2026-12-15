@@ -1,0 +1,86 @@
+{
+  "A": {
+    "weak_condition": {
+      "n": 1000,
+      "wrong": 71,
+      "eligible_digits": 10,
+      "auc_201": 0.37885440534961135,
+      "pointwise_95": [
+        0.32007944069713035,
+        0.44396333050076653
+      ],
+      "simultaneous_half_width": 0.0968707948101931,
+      "onset": null,
+      "status": "not_detected"
+    },
+    "strong_condition": {
+      "n": 1000,
+      "wrong": 71,
+      "eligible_digits": 10,
+      "auc_201": 0.6211455946503885,
+      "pointwise_95": [
+        0.5560366694992336,
+        0.6799205593028697
+      ],
+      "simultaneous_half_width": 0.09687079481019299,
+      "onset": 176,
+      "status": "detected"
+    }
+  },
+  "B": {
+    "weak_condition": {
+      "n": 1000,
+      "wrong": 83,
+      "eligible_digits": 10,
+      "auc_201": 0.3555722396820197,
+      "pointwise_95": [
+        0.3001662400038478,
+        0.4166836675921546
+      ],
+      "simultaneous_half_width": 0.10923998666762508,
+      "onset": null,
+      "status": "not_detected"
+    },
+    "strong_condition": {
+      "n": 1000,
+      "wrong": 83,
+      "eligible_digits": 10,
+      "auc_201": 0.6444277603179802,
+      "pointwise_95": [
+        0.5833163324078455,
+        0.6998337599961523
+      ],
+      "simultaneous_half_width": 0.10923998666762513,
+      "onset": 176,
+      "status": "detected"
+    }
+  },
+  "C": {
+    "weak_condition": {
+      "n": 1000,
+      "wrong": 83,
+      "eligible_digits": 10,
+      "auc_201": 0.3939656068318006,
+      "pointwise_95": [
+        0.34034274811037035,
+        0.45157923603102673
+      ],
+      "simultaneous_half_width": 0.10367636286978317,
+      "onset": null,
+      "status": "not_detected"
+    },
+    "strong_condition": {
+      "n": 1000,
+      "wrong": 83,
+      "eligible_digits": 10,
+      "auc_201": 0.6060343931681993,
+      "pointwise_95": [
+        0.5484207639689733,
+        0.6596572518896296
+      ],
+      "simultaneous_half_width": 0.10367636286978306,
+      "onset": 250,
+      "status": "detected"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+% Optional methods insert. Use with amsmath and amssymb.
+\subsection{Limits on ranking before the next noise draw}
+We condition on one requested digit, one fitted model and one reverse step.
+Let $p_i$ be the probability of a final wrong digit given prefix $i$.
+Take independent prefixes $i,j$ with identically distributed, conditionally
+independent future draws for each prefix. Define
+\[
+ D = \mathbb{E}[p_i(1-p_j)+p_j(1-p_i)], \qquad
+ T_s = \mathbb{E}[(p_i-p_j)\operatorname{sign}(s_i-s_j)].
+\]
+Here $s$ is a risk score independent of the evaluated future given the prefix.
+The two discordant outcome orderings have conditional probabilities
+$p_i(1-p_j)$ and $p_j(1-p_i)$. Their difference is $p_i-p_j$.
+Giving half credit for ties therefore yields within-digit
+$\operatorname{AUROC}(s)=1/2+T_s/(2D)$ for $D>0$.
+Selecting the lower score in a pair reduces expected error by $T_s/2$
+relative to a fair coin. Ordering the true risks maximizes both targets,
+with $T_*=\mathbb{E}|p_i-p_j|$.
+
+From each recorded state we have 16 independent stochastic completions.
+Let $q_i$ denote their failure fraction. Use 15 outcomes to score and
+the remaining outcome to evaluate each candidate, averaging over all
+independent choices of the held-out index for both candidates.
+This estimates $T_{15}$ without using any outcome in its own score.
+Optimality of the risk ordering and conditional convexity give
+\[
+ T_{15} \le T_* \le \mathbb{E}|q_i-q_j|.
+\]
+The upper endpoint includes variation due to the finite number of completions.
+We average over distinct parent pairs within a digit, estimate $D$ using
+$q_i(1-q_j)+q_j(1-q_i)$ and compute each ratio before averaging over digits.
+
+In this retrospective analysis, the seed-33 MNIST generator provided
+200 parents per digit at three reverse steps. Under LeNet, the lower
+and upper estimates of optimal AUROC were 0.680 and 0.834 at step 115,
+0.843 and 0.922 at 201, and 0.935 and 0.972 at 279.
+At 279 the separate pointwise 95\% bootstrap intervals were
+$[0.920,0.941]$ and $[0.966,0.974]$, respectively, from 5,000 draws
+of whole parents within digit. The gap between endpoint estimates
+does not measure sampling uncertainty. On these same sibling outcomes,
+RMS scored 0.699. Computing the lower-endpoint score requires a judge
+and 15 additional futures per candidate. The analysis quantifies
+information available with auxiliary computation and cannot be interpreted
+as a comparison at equal cost.

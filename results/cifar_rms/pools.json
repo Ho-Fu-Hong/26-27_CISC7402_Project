@@ -1,0 +1,266 @@
+{
+  "command": "python -m scripts.cifar_rms_analysis pools",
+  "results": [
+    {
+      "policy": "direct",
+      "k": 2,
+      "step": 279,
+      "nfe": 1558,
+      "n": 320,
+      "first": 246,
+      "retained": 235,
+      "uniform": 248.0,
+      "oracle": 285,
+      "gains": 12,
+      "losses": 23,
+      "net": -11,
+      "vs_uniform": {
+        "gain_pp": -4.0625,
+        "low": -6.71875,
+        "high": -1.25
+      },
+      "vs_first": {
+        "gain_pp": -3.4375000000000004,
+        "low": -7.5,
+        "high": 0.625
+      }
+    },
+    {
+      "policy": "validated",
+      "k": 2,
+      "step": 201,
+      "nfe": 1402,
+      "n": 320,
+      "first": 246,
+      "retained": 259,
+      "uniform": 248.0,
+      "oracle": 285,
+      "gains": 26,
+      "losses": 13,
+      "net": 13,
+      "vs_uniform": {
+        "gain_pp": 3.4375000000000004,
+        "low": 1.25,
+        "high": 5.625
+      },
+      "vs_first": {
+        "gain_pp": 4.0625,
+        "low": 0.625,
+        "high": 7.5
+      }
+    },
+    {
+      "policy": "hal",
+      "k": 2,
+      "step": 279,
+      "nfe": 1558,
+      "n": 320,
+      "first": 246,
+      "retained": 242,
+      "uniform": 248.0,
+      "oracle": 285,
+      "gains": 16,
+      "losses": 20,
+      "net": -4,
+      "vs_uniform": {
+        "gain_pp": -1.875,
+        "low": -4.53125,
+        "high": 0.78125
+      },
+      "vs_first": {
+        "gain_pp": -1.25,
+        "low": -5.3125,
+        "high": 2.8125
+      }
+    },
+    {
+      "policy": "direct",
+      "k": 4,
+      "step": 279,
+      "nfe": 2674,
+      "n": 160,
+      "first": 128,
+      "retained": 119,
+      "uniform": 124.0,
+      "oracle": 155,
+      "gains": 8,
+      "losses": 17,
+      "net": -9,
+      "vs_uniform": {
+        "gain_pp": -3.125,
+        "low": -7.656250000000001,
+        "high": 1.25
+      },
+      "vs_first": {
+        "gain_pp": -5.625,
+        "low": -11.875,
+        "high": 0.625
+      },
+      "vs_two": {
+        "gain_pp": 0.9375,
+        "low": -2.5,
+        "high": 4.375
+      }
+    },
+    {
+      "policy": "validated",
+      "k": 4,
+      "step": 201,
+      "nfe": 2206,
+      "n": 160,
+      "first": 128,
+      "retained": 134,
+      "uniform": 124.0,
+      "oracle": 155,
+      "gains": 16,
+      "losses": 10,
+      "net": 6,
+      "vs_uniform": {
+        "gain_pp": 6.25,
+        "low": 2.65625,
+        "high": 9.84375
+      },
+      "vs_first": {
+        "gain_pp": 3.75,
+        "low": -2.5,
+        "high": 10.0
+      },
+      "vs_two": {
+        "gain_pp": 2.8125,
+        "low": -0.3125,
+        "high": 5.9375
+      }
+    },
+    {
+      "policy": "hal",
+      "k": 4,
+      "step": 279,
+      "nfe": 2674,
+      "n": 160,
+      "first": 128,
+      "retained": 118,
+      "uniform": 124.0,
+      "oracle": 155,
+      "gains": 8,
+      "losses": 18,
+      "net": -10,
+      "vs_uniform": {
+        "gain_pp": -3.75,
+        "low": -7.656250000000001,
+        "high": 0.0
+      },
+      "vs_first": {
+        "gain_pp": -6.25,
+        "low": -11.875,
+        "high": -0.625
+      },
+      "vs_two": {
+        "gain_pp": -1.875,
+        "low": -4.6875,
+        "high": 0.9375
+      }
+    },
+    {
+      "policy": "direct",
+      "k": 8,
+      "step": 279,
+      "nfe": 4906,
+      "n": 80,
+      "first": 65,
+      "retained": 57,
+      "uniform": 62.0,
+      "oracle": 78,
+      "gains": 3,
+      "losses": 11,
+      "net": -8,
+      "vs_uniform": {
+        "gain_pp": -6.25,
+        "low": -12.65625,
+        "high": 0.0
+      },
+      "vs_first": {
+        "gain_pp": -10.0,
+        "low": -17.5,
+        "high": -2.5
+      },
+      "vs_two": {
+        "gain_pp": -2.1875,
+        "low": -8.125,
+        "high": 3.75
+      },
+      "vs_four": {
+        "gain_pp": -3.125,
+        "low": -8.125,
+        "high": 1.875
+      }
+    },
+    {
+      "policy": "validated",
+      "k": 8,
+      "step": 201,
+      "nfe": 3814,
+      "n": 80,
+      "first": 65,
+      "retained": 69,
+      "uniform": 62.0,
+      "oracle": 78,
+      "gains": 12,
+      "losses": 8,
+      "net": 4,
+      "vs_uniform": {
+        "gain_pp": 8.75,
+        "low": 3.125,
+        "high": 14.531250000000002
+      },
+      "vs_first": {
+        "gain_pp": 5.0,
+        "low": -5.0,
+        "high": 16.25
+      },
+      "vs_two": {
+        "gain_pp": 5.3125,
+        "low": 0.625,
+        "high": 10.3125
+      },
+      "vs_four": {
+        "gain_pp": 2.5,
+        "low": -2.5,
+        "high": 7.5
+      }
+    },
+    {
+      "policy": "hal",
+      "k": 8,
+      "step": 279,
+      "nfe": 4906,
+      "n": 80,
+      "first": 65,
+      "retained": 56,
+      "uniform": 62.0,
+      "oracle": 78,
+      "gains": 3,
+      "losses": 12,
+      "net": -9,
+      "vs_uniform": {
+        "gain_pp": -7.5,
+        "low": -13.28125,
+        "high": -1.8710937500000568
+      },
+      "vs_first": {
+        "gain_pp": -11.25,
+        "low": -18.75,
+        "high": -2.5
+      },
+      "vs_two": {
+        "gain_pp": -5.625,
+        "low": -10.9375,
+        "high": -0.625
+      },
+      "vs_four": {
+        "gain_pp": -3.75,
+        "low": -8.125,
+        "high": 1.25
+      }
+    }
+  ]
+}

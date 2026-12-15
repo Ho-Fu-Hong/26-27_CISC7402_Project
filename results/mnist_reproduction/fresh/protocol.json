@@ -1,0 +1,55 @@
+{
+  "source": "f8e801d5e43e949e98ec7a1986c7dcf00de27a1c",
+  "training_seed": 33,
+  "weights": "results/mnist_reproduction/seed33",
+  "sha256": {
+    "ddpm.pt": "157c9968dbebe044b7c5471f9d00e73a1890c06c6d559fd1eb09f02eef08de4f",
+    "judge.pt": "0480cdda969db60822a408896fa4f974f7216160e7719d8d4dbb85f26d775d1c",
+    "data/splits/mnist_split.json": "97d448c02fab13be89cbc95c1a6b45bdb1d90c641775f169ebe17fc916260ebf"
+  },
+  "updates": 0,
+  "base": 32,
+  "timesteps": 500,
+  "batch": 20,
+  "window": 10,
+  "sampler": "ancestral DDPM, conditional only, beta variance, FP32, one torch.Generator per seed",
+  "cohorts": {
+    "smoke": [
+      810000,
+      20
+    ],
+    "validation": [
+      814000,
+      1000
+    ],
+    "A": [
+      811000,
+      1000
+    ],
+    "B": [
+      812000,
+      1000
+    ],
+    "C": [
+      813000,
+      1000
+    ]
+  },
+  "cohort_format": "[first seed, count], requested digit = zero-based offset modulo 10",
+  "outcome": "argmax of frozen LeNet-5 on clamped unquantized final image differs from requested digit",
+  "primary_step": 201,
+  "reference": 115,
+  "grid_points": 21,
+  "bootstrap": 500,
+  "bootstrap_seed": 7402,
+  "eligibility": "At least one correct and one wrong per digit. Report counts and eligible digits. Interpret sparse digits cautiously.",
+  "onset": "First of two adjacent one-based grid steps with simultaneous 95% lower bound > 0.5 per cohort and score. Exclude undefined windows.",
+  "validation_rule": "Test +RMS as a separate hypothesis only if all 10 digits eligible and its pointwise 95% bootstrap lower limit exceeds 0.5 at step 201 on validation. Always report original -RMS. No optimization on A/B/C.",
+  "pairing": "Consecutive seeds within each cohort and digit. Prefer smaller Hal at step 201. Compare with one uniform draw per pair, exact uniform expectation and best possible outcome.",
+  "selection_rng": "NumPy default_rng with [seed, cohort index] for A=0 B=1 C=2, then draw in digit and seed order",
+  "random_seed": 815000,
+  "tie_seed": 815001,
+  "paired_seed": 815002,
+  "paired_repeats": 10000,
+  "paired_interval": "Resample intact pairs within cohort and digit. Percentile 95% CI for failure risk of baseline minus Hal. Combined seeded random comparison is primary."
+}

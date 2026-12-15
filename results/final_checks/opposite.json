@@ -1,0 +1,74 @@
+{
+  "command": "python -m scripts.final_checks.opposite save",
+  "inputs": {
+    "results/final_checks/plan.json": "08760c219e2103c50fac57a8463154749be70c16eb44f0618230c55aec0a02c4",
+    "scripts/final_checks/support.py": "1a740b1b3e89ec32293d10f1fb107607ee78851cc6439e63e89de85fc165fb4b",
+    "scripts/final_checks/opposite.py": "531fc620f4dac7f6a40649d8bc765a0a0f385e6b5c294b62653f5e48b3b2d027",
+    "results/mnist_robustness/protocol.json": "1aa8c92189541a577737ec0f5d72cdd03b81cc19586931ea901baab96f6482cc",
+    "results/mnist_robustness/step201.csv": "091fe2c87e4028cf2f53c5584bb79e0b854e0fdce656d9a720f30661388738c7",
+    "results/mnist_robustness/policy.csv": "5d1562ca1f24931bc9b9c6b2876d49f537bded6677f3fa54dcb80456cc0c6c4b",
+    "results/mnist_equal_budget/protocol.json": "52b8a4f1a330e75fe430e3a3af0dfb31c8da9f056f74ee522a12ce6b710ea093",
+    "results/mnist_equal_budget/confirmation_choices.csv": "cfb126ea14fec206955eb6c6b1217a9489bbd3ebff45e43a3b4b285dc2082c1a",
+    "results/mnist_equal_budget/confirmation_outcomes.csv": "8aa60bf1edda4730e03957fdf5fe182972fa7bca7b1806603b223ec7d9501a4d",
+    "results/mnist_equal_budget/complete.json": "3e54719103caf3425dc9a1b2a7eb9aad2d4fa08198e99147fcbf56d5057ecae1",
+    "results/mnist_equal_budget/effects.csv": "bedb375f4b746a9044c777030d5abc053213788d8bf38d50f000c5637e0050ec",
+    "results/report_checks/notebook.json": "3376c76703c3e0134de2213b3874d302344a6b41c31ad82f215159aa32566142"
+  },
+  "smoke": "python -m scripts.final_checks.opposite smoke",
+  "settings": {
+    "panels": [
+      "mnist_robustness/step201.csv",
+      "mnist_equal_budget/confirmation_choices.csv"
+    ],
+    "rule": "Keep lower Hal or lower RMS on the same consecutive, same-digit pairs. Use the original tie seeds and picks. Fixed time 201 and equal cost 781 are separate panels. Report all four success cells among opposite picks. Primary proxy LeNet wrong, sensitivity ResNet wrong. Also show rejection and correct-but-fragmented at 201. No pooling across panels.",
+    "bootstrap_seed": 941015,
+    "repeats": 10000,
+    "unit": "Shared seed pair index within digit, keeping all three DDPMs and both policies together. Descriptive pointwise percentile intervals."
+  },
+  "overlap": [
+    {
+      "panel": "step201",
+      "rms_both_judges": 93,
+      "hal_both_judges": 89,
+      "opposite_winners": 4,
+      "one_judge_only": 210
+    },
+    {
+      "panel": "calls781",
+      "rms_both_judges": 180,
+      "hal_both_judges": 107,
+      "opposite_winners": 6,
+      "one_judge_only": 299
+    }
+  ],
+  "post_hoc_both_lenet_correct_opposing_picks": [
+    {
+      "endpoint": "fragment",
+      "pairs": 1450,
+      "opposite": 1450,
+      "shared_fail": 0,
+      "both_pass": 1183,
+      "both_fail": 22,
+      "rms_only_pass": 146,
+      "hal_only_pass": 99,
+      "hal_fail": 168,
+      "rms_fail": 121,
+      "net": 47,
+      "gain_pp": 3.24137931
+    },
+    {
+      "endpoint": "low_conf_correct",
+      "pairs": 1450,
+      "opposite": 1450,
+      "shared_fail": 0,
+      "both_pass": 1148,
+      "both_fail": 23,
+      "rms_only_pass": 154,
+      "hal_only_pass": 125,
+      "hal_fail": 177,
+      "rms_fail": 148,
+      "net": 29,
+      "gain_pp": 2.0
+    }
+  ]
+}

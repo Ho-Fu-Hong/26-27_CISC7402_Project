@@ -1,0 +1,34 @@
+{
+  "command": "python -m scripts.final_checks.ceiling save",
+  "inputs": {
+    "results/final_checks/plan.json": "08760c219e2103c50fac57a8463154749be70c16eb44f0618230c55aec0a02c4",
+    "scripts/final_checks/support.py": "1a740b1b3e89ec32293d10f1fb107607ee78851cc6439e63e89de85fc165fb4b",
+    "scripts/final_checks/ceiling.py": "48a93c7b5755d81b4587ed21abbdbc8caf99e20c13d769e2b30c9d0de44735ab",
+    "results/mnist_continuations/protocol.json": "0c530cd40e62e9f874a5b0e9ad271a53cdabdecb8e533a7f2adffee1dbca9f6f",
+    "results/mnist_continuations/evaluation.json": "c7f35b95c948925445224720682cfebb8dae0f0119e82d3d39674209ebc51293",
+    "results/mnist_continuations/evaluation.csv": "b2b23ea7f5d1df362d08029b7c58efbc52127667ffc8d82ff58e222d4621cb1f"
+  },
+  "smoke": "python -m scripts.final_checks.ceiling smoke",
+  "settings": {
+    "file": "mnist_continuations/evaluation.csv",
+    "steps": [
+      115,
+      201,
+      279
+    ],
+    "siblings": 16,
+    "selection_counts": [
+      1,
+      4,
+      8,
+      15
+    ],
+    "rule": "Estimate the within-digit Bayes ranking and optimal two-way gain bracket. Average over random disjoint selection and evaluation sibling splits using hypergeometric weights. Use the 15/1 split for the lower endpoint and absolute full-panel differences for the upper. Keep original outcomes separate. Include both judges and all three steps. Report uncertainty on the endpoints, never call a finite clone rate the ceiling.",
+    "bootstrap_seed": 941016,
+    "repeats": 5000,
+    "unit": "Whole parents within requested digit, matched over steps and judges."
+  },
+  "bootstrap": "Whole-parent percentiles within digit. Each low and high is pointwise.",
+  "supplemental": "Matched proxy scores use all sibling outcomes. The paired split15 minus RMS diagnostic uses the same resamples. No candidate selection.",
+  "unit": "Uniform macro-average over ten requested digits. Original outcomes excluded."
+}

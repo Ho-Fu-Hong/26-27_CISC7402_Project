@@ -1,0 +1,23 @@
+{
+  "command": "python -u scripts/mnist_fresh.py sample smoke",
+  "started": "2026-12-13T01:46:45",
+  "python": "3.10.10",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "cohort": "smoke",
+  "protocol_sha256": "dde266b61037739d6d83edcb929a6d6fb4092cbaea68f48a692350837e772785",
+  "sampler_sha256": "e8dc27d791de28fa88e7578b0c385c370c80002bac1373997be8bd7d264ba5f5",
+  "seed_first": 810000,
+  "seed_last": 810019,
+  "count": 20,
+  "numpy": "1.26.4",
+  "sample_seconds": 4.983221100002993,
+  "exact_parity": true,
+  "seconds_including_parity": 14.17867159999878,
+  "peak_allocated_bytes": 49351168,
+  "peak_reserved_bytes": 77594624,
+  "archive_sha256": "5160f769f6652d389d8aedeb89653ed688b4420c98384bd714f129f7e0c1a844",
+  "archive_bytes": 44381,
+  "finished": "2026-12-13T01:46:59"
+}
