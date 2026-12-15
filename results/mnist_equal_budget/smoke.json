@@ -1,0 +1,23 @@
+{
+  "command": "python -u -m scripts.mnist_budget smoke",
+  "started": "2026-12-13T03:45:05",
+  "protocol_sha256": "52b8a4f1a330e75fe430e3a3af0dfb31c8da9f056f74ee522a12ce6b710ea093",
+  "script_sha256": "a5fcaaa98d84d413d14af13771e7e78b9aa1f49c8170bd22e82c9350e705a98a",
+  "model_hashes": {
+    "33": "157c9968dbebe044b7c5471f9d00e73a1890c06c6d559fd1eb09f02eef08de4f"
+  },
+  "selected_sha256": null,
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "prefix_33_sha256": "b331979cbdbf585585a5ec8b264422e22fc4fd8e11c1c505cf7eccee589ba94a",
+  "choices_sha256": "99b4f966542395a0d5859abcc16b569742d0ad0eeeeee6bc48624e4d122d0255",
+  "choices_saved_at": "2026-12-13T03:45:10",
+  "suffix_started_at": "2026-12-13T03:45:10",
+  "uninterrupted_equal": true,
+  "target_only_matches_reference": true,
+  "final_33_sha256": "d21e29ade3b1ce02f5fff4796fd9bf367458697bb652b7e067ea181e893a0b07",
+  "outcomes_sha256": "542477e2621192f18ba8ed70a5f6e622ee1907691b4d4e258a25b3e4e0b270cc",
+  "finished": "2026-12-13T03:45:18",
+  "elapsed_seconds": 13.64579319999757,
+  "peak_reserved_bytes": 184549376
+}

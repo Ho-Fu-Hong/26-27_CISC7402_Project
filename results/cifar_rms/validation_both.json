@@ -1,0 +1,35 @@
+{
+  "command": "python -u -m scripts.cifar_rms_sample validation both",
+  "started": "2026-12-13T12:39:25",
+  "protocol_sha256": "045438dbdd7d729f01276db8650a2383ca46832600dc2eadbb94f63af2348992",
+  "split_sha256": "247b21e95711ed3e36b9bb34e926e956088e984ba5acfdade72724a9bc386b27",
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "cuda": "12.1",
+  "source": "30f3988b4ac71370cbeafbb4474e0b1639cb0fee",
+  "script_sha256": "573c7db7486fd260fba54181983355073e5b9ced4a0e97ccbdb008d1c1051d41",
+  "seed_start": 901000,
+  "counts": {
+    "trained": 160,
+    "base": 80
+  },
+  "weights": {
+    "trained": "ac9f6d3d0e3675034007d6efb0338864d0a9f2defc0839923a17960952413dc6",
+    "base": "e10947e70bd6711ebbe721fcbdac534955795b1cf3ec701a075314bcfb225e39"
+  },
+  "scores_sha256": "efe30d85aac11b3d9da8923ed8c46450a2f57167006d15f6dc2e08835f94d798",
+  "prefixes": {
+    "trained": "a0dd8dff0c9c14baf1bb9ece00d21519a6d9cc0dcd67d1a60af7fe68ede0bda1",
+    "base": "19cc5f8c66fb6c5f2eaa25244723bbb809e72f41cfdf8cc122cac228debd7523"
+  },
+  "frozen": "2026-12-13T12:40:17",
+  "suffix_start": "2026-12-13T12:40:17",
+  "outputs": {
+    "trained": "87f798c95c252bfe0918a9a363f1a96bbf834df3c2afca3be8cb7475ff032242",
+    "base": "e228a17d1ce4796fae670e0d9a40d7cdae16df3dd3cf7b1308738030301af214"
+  },
+  "elapsed_seconds": 73.948,
+  "reserved_mib": 200.0,
+  "allocated_mib": 123.853515625,
+  "finished": "2026-12-13T12:40:39"
+}

@@ -1,0 +1,20 @@
+{
+  "packet_id": "924ce0cd23e6bd6f",
+  "sample_count": 260,
+  "page_sha256": "28991a22da07bba30cf2ff6ea7e0880edc0be88aaf06bf0c1282bd2029a07828",
+  "order_seed": 903000,
+  "key_sha256": "0b85d298fb9be12ff7dad85a68f011ba895c403a408651f36adfb49e7d644956",
+  "protocol_sha256": "045438dbdd7d729f01276db8650a2383ca46832600dc2eadbb94f63af2348992",
+  "command": "python -m scripts.cifar_rms_review validation prepare",
+  "sheets": [
+    "3024d6cc35275c7fcac3050526541f7292645dc546cfd72b50dc29ac75e80230",
+    "d13acdbca68d54f028f4931ce94065e36c0cc4b191ac237a088077cd0654818a",
+    "1a29af1df7f8f52a732b317d808b37cfb83ea287270a5e746cc0d039ec53cd87",
+    "92a3257dd42bc2befd8e53393898f6ae43e9b1ce98d69a180fb5ce0185bc8b88",
+    "ff634b42bbf6fbe8ac9bcfd2eb0883adab76e9eed17fbfd4d17786bcc85eeb97",
+    "9bed6e56eda889fc8836caf31684dd8903b89ed79e8ac62765416316b8dabeae",
+    "a108d1c55b5b68b9356a00bd08ee712dab6bfa977aa9ff7a9a927dd0bc747941",
+    "3b43d2fc7f1433752a648ffbb3507e84eb23d973d8f7f645041895f015ff9399",
+    "5fd0b8d14304329fcefcc079d09f2e76c17efa8aa7d1e152a02a7bbbbdeadbb7"
+  ]
+}

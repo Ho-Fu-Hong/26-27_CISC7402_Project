@@ -1,0 +1,6 @@
+{
+  "input": "results/cifar10_pilot/quality_improvement/ten_class/rank/ai/comparison.json",
+  "sha256": "f035c7b635c53318a516fc162bdcd5a33809266913ac739a6aac17e3519a1ec0",
+  "command": "python -m scripts.final_checks.audit save",
+  "scope": "Previously reported class totals."
+}

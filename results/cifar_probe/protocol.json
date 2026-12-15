@@ -1,0 +1,83 @@
+{
+  "source": "results/cifar_rms/train_full.pt",
+  "source_sha256": "ac9f6d3d0e3675034007d6efb0338864d0a9f2defc0839923a17960952413dc6",
+  "parent_protocol_sha256": "045438dbdd7d729f01276db8650a2383ca46832600dc2eadbb94f63af2348992",
+  "protected_page_sha256": "266eab770625a42dc20d7ca6349fdf30e386e50950c52ad6d1307b4b96279a3b",
+  "sampling": "Stochastic RGB DDPM, 500 steps, batch 40, CFG 5.5. Class = seed modulo ten. Same streams as cifar_rms. Complete all images. All probe data come from the frozen 45k EMA. Exclude all previous confirmation seeds.",
+  "smoke": [
+    909000,
+    40
+  ],
+  "fit": [
+    910000,
+    400
+  ],
+  "validation": [
+    901000,
+    160
+  ],
+  "confirmation": [
+    912000,
+    400
+  ],
+  "paired": [
+    913000,
+    120
+  ],
+  "features": {
+    "time": 201,
+    "rms": [
+      50,
+      100,
+      150,
+      175,
+      190,
+      200,
+      201
+    ],
+    "window": 10,
+    "signals": "Log RMS of conditional minus null epsilon at each recorded step and log guided Hal over steps 192-201. Separate conditional and null mean-pooled bottlenecks at 201. No later features."
+  },
+  "ranker": {
+    "models": [
+      "signals",
+      "bottleneck",
+      "combined"
+    ],
+    "C": [
+      0.001,
+      0.01,
+      0.1,
+      1
+    ],
+    "seed": 914000,
+    "rule": "L2 logistic regression without intercept on all same-class positive-minus-negative differences and their reversals. Scale by pooled within-class fit SD. Equal total weight per eligible fit class, weights sum to number of fit images. Fit once on new labels. Pick maximum validation K=4 hits, then maximum eligible macro AUC, then listed model and C order. Use existing 45k validation readings only after exact replay. Lock coefficients and all confirmation choices before suffixes."
+  },
+  "primary": "K=4 learned selector versus higher RMS at 201. A win requires a strictly positive lower two-sided 95% paired interval. No replacement of the earlier study or of the human review. Report first, uniform expectation and lower Hal at 201, plus K=2,8 descriptively. Consecutive nonoverlapping groups within each class. Ties take earliest seed. Compare paired gains, losses, net. Within-class AUC only with at least 5 matches and 5 misses per class. Do not report pooled AUC.",
+  "bootstrap": {
+    "seed": 915000,
+    "repeats": 10000,
+    "unit": "Resample disjoint pools within each class at each K. For the separate generator comparison resample matched seeds within each class. Percentile limits."
+  },
+  "continuation": {
+    "seed": 916000,
+    "updates": 6000,
+    "smoke": 20,
+    "batch": 64,
+    "lr": 0.00003,
+    "end_lr": 0.000005,
+    "ema": 0.999,
+    "flip": 0.5,
+    "description": "Start from 45k EMA with fresh Adam and cosine schedule on the fixed CIFAR-10 DDPM training split. Horizontal flip per image. Final 51k EMA only. Separately compare both checkpoints on 120 paired new seeds, all ten classes. Exploratory bundle of updates plus augmentation. No selection or refit. Retain 45k as reference unless the paired lower 95% limit exceeds zero, pending human evidence."
+  },
+  "reading": {
+    "shuffle": 917000,
+    "real_seed": 918000,
+    "real_per_class": {
+      "fit": 2,
+      "confirmation": 2,
+      "paired": 3
+    },
+    "description": "One masked AI class judgment per shuffled image, including distinct controls from Airbench validation indices excluding prior RMS controls. Clear recognized class or '?' for unclear. Only exact visual target matches count. Freeze before decoding or Airbench96. Report classifier top class and confidence separately. Never mix with human ballots."
+  }
+}

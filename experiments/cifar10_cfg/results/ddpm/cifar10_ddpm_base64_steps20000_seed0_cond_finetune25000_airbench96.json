@@ -1,0 +1,171 @@
+{
+  "baseline_checkpoint": "cifar10_ddpm_base64_steps20000_seed0",
+  "checkpoint": "cifar10_ddpm_base64_steps20000_seed0_cond_finetune25000",
+  "judge": "cifar10_airbench96_seed0",
+  "sampling": "conditional branch only",
+  "hits_by_seed": {
+    "2041": 33,
+    "2042": 31,
+    "2043": 36,
+    "2044": 31
+  },
+  "preview_seed": 2041,
+  "baseline_hits": 113,
+  "hits": 131,
+  "total": 200,
+  "accuracy": 0.655,
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "confusion_matrix": [
+    [
+      14,
+      2,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      1,
+      12,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      6
+    ],
+    [
+      0,
+      0,
+      4,
+      6,
+      7,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      16,
+      0,
+      1,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      13,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      6,
+      4,
+      6,
+      1,
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      18,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      4,
+      0,
+      1,
+      13,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      18,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      17
+    ]
+  ],
+  "hits_by_class": {
+    "airplane": 14,
+    "automobile": 12,
+    "bird": 4,
+    "cat": 16,
+    "deer": 13,
+    "dog": 6,
+    "frog": 18,
+    "horse": 13,
+    "ship": 18,
+    "truck": 17
+  },
+  "preview_size": [
+    1280,
+    720
+  ],
+  "native_sample_size": [
+    32,
+    32
+  ]
+}

@@ -1,0 +1,452 @@
+{
+  "command": "python -m scripts.gmm_warning --runs-dir results/gmm_pilot/warning_runs --output-dir results/gmm_pilot/hal_warning",
+  "checkpoints": [
+    90,
+    80,
+    70,
+    60,
+    50,
+    40,
+    30,
+    20,
+    10,
+    0
+  ],
+  "auc_floor": 0.6,
+  "family_alpha": 0.05,
+  "minimum_support": 11,
+  "median_auc": [
+    0.5014288080833094,
+    0.49011877212831945,
+    0.5309187866080001,
+    0.5621022159830111,
+    0.6222460237213405,
+    0.6842750189115909,
+    0.8047390386803033,
+    0.8813802746477379,
+    0.8368230454944887,
+    0.6074331712294602
+  ],
+  "first_qualifying_pair": {
+    "first_t": 40,
+    "confirming_t": 30,
+    "seeds_above_floor": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "bonferroni_p": 0.002197265625,
+    "qualifies": true
+  },
+  "pair_evidence": [
+    {
+      "first_t": 90,
+      "confirming_t": 80,
+      "seeds_above_floor": [],
+      "bonferroni_p": 1.0,
+      "qualifies": false
+    },
+    {
+      "first_t": 80,
+      "confirming_t": 70,
+      "seeds_above_floor": [],
+      "bonferroni_p": 1.0,
+      "qualifies": false
+    },
+    {
+      "first_t": 70,
+      "confirming_t": 60,
+      "seeds_above_floor": [],
+      "bonferroni_p": 1.0,
+      "qualifies": false
+    },
+    {
+      "first_t": 60,
+      "confirming_t": 50,
+      "seeds_above_floor": [
+        6,
+        13
+      ],
+      "bonferroni_p": 1.0,
+      "qualifies": false
+    },
+    {
+      "first_t": 50,
+      "confirming_t": 40,
+      "seeds_above_floor": [
+        2,
+        5,
+        6,
+        8,
+        9,
+        11,
+        12,
+        13
+      ],
+      "bonferroni_p": 1.0,
+      "qualifies": false
+    },
+    {
+      "first_t": 40,
+      "confirming_t": 30,
+      "seeds_above_floor": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "bonferroni_p": 0.002197265625,
+      "qualifies": true
+    },
+    {
+      "first_t": 30,
+      "confirming_t": 20,
+      "seeds_above_floor": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "bonferroni_p": 0.002197265625,
+      "qualifies": true
+    },
+    {
+      "first_t": 20,
+      "confirming_t": 10,
+      "seeds_above_floor": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "bonferroni_p": 0.002197265625,
+      "qualifies": true
+    },
+    {
+      "first_t": 10,
+      "confirming_t": 0,
+      "seeds_above_floor": [
+        3,
+        5,
+        7,
+        9,
+        10,
+        12,
+        13
+      ],
+      "bonferroni_p": 1.0,
+      "qualifies": false
+    }
+  ],
+  "runs": [
+    {
+      "training_seed": 2,
+      "validation_seed": 1004,
+      "reverse_noise_seed": 1005,
+      "command": "python -m scripts.gmm_pilot --seed 2 --output-dir results/gmm_pilot/warning_runs/validation_seed1004",
+      "direct_gap_count": 5,
+      "analytic_gap_count": 10,
+      "mlp_gap_count": 69,
+      "mlp_auc": [
+        0.5163164716566884,
+        0.4662016993936615,
+        0.5543985257421988,
+        0.5905613407046224,
+        0.6440619682047033,
+        0.707953820696628,
+        0.8154532549178666,
+        0.8686305802685759,
+        0.8224689115592274,
+        0.5950552405808858
+      ],
+      "training_seconds": 5.634757300009369,
+      "sampling_seconds": 0.7333974999928614
+    },
+    {
+      "training_seed": 3,
+      "validation_seed": 1006,
+      "reverse_noise_seed": 1007,
+      "command": "python -m scripts.gmm_pilot --seed 3 --output-dir results/gmm_pilot/warning_runs/validation_seed1006",
+      "direct_gap_count": 3,
+      "analytic_gap_count": 1,
+      "mlp_gap_count": 86,
+      "mlp_auc": [
+        0.5091882708161778,
+        0.5155086085318644,
+        0.496855211971491,
+        0.5108683306357725,
+        0.5305581584651352,
+        0.6305595782339969,
+        0.8109885377327238,
+        0.8918254441510256,
+        0.8556781289339428,
+        0.6586236760655365
+      ],
+      "training_seconds": 5.605425200003083,
+      "sampling_seconds": 0.7537609999999404
+    },
+    {
+      "training_seed": 4,
+      "validation_seed": 1008,
+      "reverse_noise_seed": 1009,
+      "command": "python -m scripts.gmm_pilot --seed 4 --output-dir results/gmm_pilot/warning_runs/validation_seed1008",
+      "direct_gap_count": 4,
+      "analytic_gap_count": 4,
+      "mlp_gap_count": 93,
+      "mlp_auc": [
+        0.45809694730591144,
+        0.4630448930757246,
+        0.532945035729077,
+        0.5331663565983201,
+        0.534270769648801,
+        0.6660728255224597,
+        0.8132139515416862,
+        0.8696485819029651,
+        0.8461096831167237,
+        0.5817692960024191
+      ],
+      "training_seconds": 5.775364200002514,
+      "sampling_seconds": 0.7193279999919469
+    },
+    {
+      "training_seed": 5,
+      "validation_seed": 1010,
+      "reverse_noise_seed": 1011,
+      "command": "python -m scripts.gmm_pilot --seed 5 --output-dir results/gmm_pilot/warning_runs/validation_seed1010",
+      "direct_gap_count": 3,
+      "analytic_gap_count": 6,
+      "mlp_gap_count": 92,
+      "mlp_auc": [
+        0.4882556429609156,
+        0.5683887884908402,
+        0.5334214769143545,
+        0.5318623542751851,
+        0.6131892030757237,
+        0.728967347011091,
+        0.8170467028099642,
+        0.8981011480812161,
+        0.8722028808334219,
+        0.6488319868183269
+      ],
+      "training_seconds": 5.664722400004393,
+      "sampling_seconds": 0.7262977000063984
+    },
+    {
+      "training_seed": 6,
+      "validation_seed": 1012,
+      "reverse_noise_seed": 1013,
+      "command": "python -m scripts.gmm_pilot --seed 6 --output-dir results/gmm_pilot/warning_runs/validation_seed1012",
+      "direct_gap_count": 4,
+      "analytic_gap_count": 9,
+      "mlp_gap_count": 63,
+      "mlp_auc": [
+        0.5024933206014834,
+        0.4781066838996756,
+        0.5578543617838736,
+        0.609138638913806,
+        0.6380232195504628,
+        0.7331455706987406,
+        0.7984895396278828,
+        0.8956309821207533,
+        0.8527895933202799,
+        0.5939536573524825
+      ],
+      "training_seconds": 5.627430599997751,
+      "sampling_seconds": 0.7595004000031622
+    },
+    {
+      "training_seed": 7,
+      "validation_seed": 1014,
+      "reverse_noise_seed": 1015,
+      "command": "python -m scripts.gmm_pilot --seed 7 --output-dir results/gmm_pilot/warning_runs/validation_seed1014",
+      "direct_gap_count": 2,
+      "analytic_gap_count": 12,
+      "mlp_gap_count": 61,
+      "mlp_auc": [
+        0.45006123891807925,
+        0.5340564725719349,
+        0.4804350784488796,
+        0.6131459544143468,
+        0.5197408382263616,
+        0.6757822483478768,
+        0.8191410619392656,
+        0.9081482612462203,
+        0.8253479333109841,
+        0.6069722748681454
+      ],
+      "training_seconds": 5.5572466000012355,
+      "sampling_seconds": 0.7596226999885403
+    },
+    {
+      "training_seed": 8,
+      "validation_seed": 1016,
+      "reverse_noise_seed": 1017,
+      "command": "python -m scripts.gmm_pilot --seed 8 --output-dir results/gmm_pilot/warning_runs/validation_seed1016",
+      "direct_gap_count": 9,
+      "analytic_gap_count": 7,
+      "mlp_gap_count": 104,
+      "mlp_auc": [
+        0.46073914341377575,
+        0.5021308603569633,
+        0.5111806341126194,
+        0.5961911607591754,
+        0.637828368526898,
+        0.7199165723981902,
+        0.7899678701608849,
+        0.8804891748366014,
+        0.7974681058320765,
+        0.5702359068627452
+      ],
+      "training_seconds": 5.645047400001204,
+      "sampling_seconds": 0.8217281000106595
+    },
+    {
+      "training_seed": 9,
+      "validation_seed": 1018,
+      "reverse_noise_seed": 1019,
+      "command": "python -m scripts.gmm_pilot --seed 9 --output-dir results/gmm_pilot/warning_runs/validation_seed1018",
+      "direct_gap_count": 9,
+      "analytic_gap_count": 4,
+      "mlp_gap_count": 94,
+      "mlp_auc": [
+        0.5003642955651352,
+        0.4572798397099514,
+        0.4585028319643337,
+        0.5296293726309945,
+        0.6288153455169961,
+        0.6742612172676098,
+        0.7906471450503508,
+        0.8711304438334301,
+        0.8275364078722538,
+        0.6658217033419782
+      ],
+      "training_seconds": 5.685359700000845,
+      "sampling_seconds": 0.7566479999950388
+    },
+    {
+      "training_seed": 10,
+      "validation_seed": 1020,
+      "reverse_noise_seed": 1021,
+      "command": "python -m scripts.gmm_pilot --seed 10 --output-dir results/gmm_pilot/warning_runs/validation_seed1020",
+      "direct_gap_count": 6,
+      "analytic_gap_count": 12,
+      "mlp_gap_count": 71,
+      "mlp_auc": [
+        0.4551361730945625,
+        0.4699693392654568,
+        0.4798190645189865,
+        0.5715069479567607,
+        0.5819938907129121,
+        0.6815198351806926,
+        0.7891438711391906,
+        0.8718964221523092,
+        0.86044936692584,
+        0.6078940675907749
+      ],
+      "training_seconds": 5.659316300007049,
+      "sampling_seconds": 0.7171277000015834
+    },
+    {
+      "training_seed": 11,
+      "validation_seed": 1022,
+      "reverse_noise_seed": 1023,
+      "command": "python -m scripts.gmm_pilot --seed 11 --output-dir results/gmm_pilot/warning_runs/validation_seed1022",
+      "direct_gap_count": 5,
+      "analytic_gap_count": 10,
+      "mlp_gap_count": 47,
+      "mlp_auc": [
+        0.5653225425381565,
+        0.5610740965071674,
+        0.5697428165178207,
+        0.5526974840092616,
+        0.6380487218148467,
+        0.6442645978581647,
+        0.7685735273270874,
+        0.9124665472462423,
+        0.869316253635235,
+        0.5967885356392644
+      ],
+      "training_seconds": 5.730030899998383,
+      "sampling_seconds": 0.7698589999927208
+    },
+    {
+      "training_seed": 12,
+      "validation_seed": 1024,
+      "reverse_noise_seed": 1025,
+      "command": "python -m scripts.gmm_pilot --seed 12 --output-dir results/gmm_pilot/warning_runs/validation_seed1024",
+      "direct_gap_count": 6,
+      "analytic_gap_count": 11,
+      "mlp_gap_count": 84,
+      "mlp_auc": [
+        0.5321181564570499,
+        0.5303939517222674,
+        0.5288925374869232,
+        0.549321457631059,
+        0.6156767019256848,
+        0.6870302026424892,
+        0.7670628462939285,
+        0.8781771862528575,
+        0.8210580611414622,
+        0.6239901778449377
+      ],
+      "training_seconds": 5.552132900003926,
+      "sampling_seconds": 0.6971887000108836
+    },
+    {
+      "training_seed": 13,
+      "validation_seed": 1026,
+      "reverse_noise_seed": 1027,
+      "command": "python -m scripts.gmm_pilot --seed 13 --output-dir results/gmm_pilot/warning_runs/validation_seed1026",
+      "direct_gap_count": 2,
+      "analytic_gap_count": 7,
+      "mlp_gap_count": 72,
+      "mlp_auc": [
+        0.5085142721861472,
+        0.4400224341630591,
+        0.533499053030303,
+        0.6058717757936508,
+        0.649869227994228,
+        0.7310775162337662,
+        0.8131764069264069,
+        0.8822713744588745,
+        0.8121167027417027,
+        0.6443255095598845
+      ],
+      "training_seconds": 5.604887999987113,
+      "sampling_seconds": 0.7480538000090746
+    }
+  ]
+}

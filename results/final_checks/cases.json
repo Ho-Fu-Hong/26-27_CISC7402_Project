@@ -1,0 +1,22 @@
+{
+  "command": "python -m scripts.final_checks.cases save",
+  "inputs": {
+    "results/final_checks/plan.json": "08760c219e2103c50fac57a8463154749be70c16eb44f0618230c55aec0a02c4",
+    "scripts/final_checks/support.py": "1a740b1b3e89ec32293d10f1fb107607ee78851cc6439e63e89de85fc165fb4b",
+    "scripts/final_checks/cases.py": "63ed749c354c09f1ed03f24889b5bdab83d4e8e7b6a874c37aee7fccd1b0fabf",
+    "results/mnist_equal_budget/protocol.json": "52b8a4f1a330e75fe430e3a3af0dfb31c8da9f056f74ee522a12ce6b710ea093",
+    "results/mnist_equal_budget/complete.json": "3e54719103caf3425dc9a1b2a7eb9aad2d4fa08198e99147fcbf56d5057ecae1",
+    "results/mnist_equal_budget/confirmation_choices.csv": "cfb126ea14fec206955eb6c6b1217a9489bbd3ebff45e43a3b4b285dc2082c1a",
+    "results/mnist_equal_budget/confirmation_outcomes.csv": "8aa60bf1edda4730e03957fdf5fe182972fa7bca7b1806603b223ec7d9501a4d",
+    "results/final_checks/opposite.csv": "24a03f5a38f9a3db9f6d67165d93e7de75396c7dd044f65eb0c1d1931988ca4f",
+    "results/final_checks/case_pixels.csv": "f67e61d3fe936a2e5a390a6670abe5e97ad0da1377abe865ef6404aa968f385a"
+  },
+  "smoke": "python -m scripts.final_checks.cases smoke",
+  "rule": {
+    "seed": 941017,
+    "panel": "mnist_equal_budget/confirmation",
+    "rule": "For opposing Hal and RMS picks, show one pair per LeNet outcome cell (RMS only correct, Hal only correct, both correct, both wrong). Choose the lexicographically smallest SHA-256 of seed:model:seed_a within each cell. Show both judges. No screening by appearance. Use archived images only."
+  },
+  "conversion": "round((x + 1) * 127.5) to uint8 for nearest-neighbor display only.",
+  "local": "Source hashes are in complete.json. Check re-extracts when all NPZ files exist."
+}

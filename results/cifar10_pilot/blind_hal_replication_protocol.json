@@ -1,0 +1,18 @@
+{
+  "training_protocol": "base64_protocol.json",
+  "checkpoint_sha256": "de6f0dd4e849959d1e14430b80474b8c7fcd13573bb5c3fd645047925a97c9ab",
+  "smoke_output": "blind_smoke_seed754000",
+  "cfg_scale": 4.0,
+  "hal_window": 10,
+  "reverse_step_interval": 10,
+  "validation_seed_start": 753000,
+  "smoke_seed_start": 754000,
+  "samples_per_class": 30,
+  "sampling_batch_size": 18,
+  "review_order_seed": 753100,
+  "classes": ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"],
+  "requested_classes": ["bird", "horse", "truck"],
+  "primary_reverse_steps": {"truck": 120, "bird": 190},
+  "bootstrap_seed": 753200,
+  "bootstrap_resamples": 10000
+}

@@ -1,0 +1,61 @@
+% Two-page version of the proposal body (Sections 1-5 + AI statement), written to replace the
+% current draft text one section at a time. About 620 words; Section 4 keeps the draft's four-item
+% numbered list and its length, so the body stays within two pages.
+% Citation keys follow references.bib; rename them if your own .bib uses different keys.
+
+\section{Research Question Planned to Work with}
+
+Our research question will be: \textbf{Can a diffusion model recognize its own bad generations?}
+We fix the condition (a class label or a prompt), vary only the random seed, and ask whether signals computed inside the model early in the reverse process predict whether the final sample will fail.
+We study two sub-questions.
+\textbf{RQ1:} how well do training-free internal signals predict failure, compared with a supervised probe on the same internal states?
+\textbf{RQ2:} at which step does each failure type become predictable, and does this match the step at which theory says a trajectory commits to a class?
+
+\section{The Importance of the Question and the Motivation}
+
+Sample quality varies strongly across random seeds: on Stable Diffusion 2, the average ImageReward of five seeds of a prompt is 0.49, while the best of the five, chosen early, reaches 1.59 \citep{guo2026early}.
+Users therefore generate many candidates and discard most of them, and recognizing failures early would save most of this computation.
+Existing early predictors, however, learn from external evaluators, so they show that an evaluator's judgment can be read off early, not that the model itself signals its failures.
+
+\section{A Thorough Investigation of Relevant Prior Work}
+
+\subsection{Improving Sample Quality of Diffusion Models Using Self-Attention Guidance \citep{hong2023sag}}
+This paper blurs the regions selected by the model's own self-attention maps and guides sampling with the difference, improving sample quality without training.
+It shows that internal attention can serve as a quality signal during sampling.
+
+\subsection{Diffusion Probe: Generated Image Result Prediction Using CNN Probes \citep{huang2026diffusionprobe}}
+This paper trains a small CNN on cross-attention maps from step 5 of 25 to predict the final ImageReward, reaching a Pearson correlation above 0.7 and AUC-ROC above 0.9, and uses it for seed selection and prompt rewriting.
+The probe has to be trained on scores from an external evaluator.
+
+\subsection{Diffusion Model Guided Sampling with Pixel-Wise Aleatoric Uncertainty Estimation \citep{devita2025uncertainty}}
+This paper estimates pixel-wise uncertainty during sampling as the variance of the denoising scores under perturbations designed for diffusion models, relates it to the second-order derivative of the noise distribution, and uses it to filter low-quality samples and to guide sampling on CIFAR-10 and ImageNet.
+It needs no extra quality predictor.
+
+\subsection{Toward Early Quality Assessment of Text-to-Image Diffusion Models \citep{guo2026early}}
+This paper trains one probe per evaluator on denoiser features taken at 20\% of the trajectory.
+ImageReward and BLIP-ITM are predicted with a Spearman correlation of 0.98--0.99 and CLIPScore and HPS with 0.64--0.82, while on SD3.5-Large the correlation for ImageReward is only 0.29 at 5\% of the trajectory.
+Without its text-alignment loss the correlation drops to 0.66, and the paper does not state whether it is computed within a prompt or pooled across prompts.
+
+\subsection{Understanding Hallucinations in Diffusion Models through Mode Interpolation \citep{aithal2024hallucination}}
+This paper shows that diffusion models hallucinate by \emph{mode interpolation}: the learned score smooths the sharp jumps of the true score between modes, so some samples land between modes, which never happens with the true score.
+Such samples are detected by the variance of $\hat{x}_0$ over a window of steps (over 95\% removed on synthetic data, 80\% on images of hands), but the window is chosen by hand for each dataset and the signal is not compared with supervised probes.
+
+\section{Planned Approach}
+
+\begin{enumerate}
+    \item Train a class-conditional DDPM on MNIST; a sample is bad if a classifier rejects it.
+    \item At each step, compute $\hat{x}_0$ variance, condition strength and perturbation sensitivity.
+    \item Compare them with a per-step probe and a cloning ceiling using within-class AUC.
+    \item Match when failures become predictable to the speciation time \citep{biroli2024dynamical}.
+\end{enumerate}
+
+\section{Expectations}
+
+We expect wrong-class MNIST samples to become predictable near the speciation step, where the ceiling rises sharply, and fine-detail failures only late.
+We expect the training-free signals to reach a large part of the probe's accuracy for these early failures.
+If they carry little information, that is also an answer: early recognition would then come from external evaluators, not from the model itself.
+
+\section*{AI Use Statement}
+
+LLMs were used to search for related work, verify citation metadata, summarise papers, and draft parts of this proposal.
+All text and claims were reviewed by the authors against the original papers.

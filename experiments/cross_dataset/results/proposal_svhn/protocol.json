@@ -1,0 +1,30 @@
+{
+  "dataset": "svhn",
+  "seed": 33,
+  "timesteps": 500,
+  "base": 32,
+  "train_steps": 5000,
+  "classifier_epochs": 0,
+  "classifier_max_steps": null,
+  "per_digit": 200,
+  "clone_per_digit": 40,
+  "clones": 8,
+  "clone_steps": [
+    25,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    475
+  ],
+  "window": 10,
+  "perturb_scale": 0.05,
+  "perturbations": 2,
+  "batch": 32,
+  "bootstrap": 500
+}

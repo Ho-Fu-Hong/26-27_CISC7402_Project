@@ -1,0 +1,32 @@
+{
+  "command": "python -m scripts.cifar_rms_analysis validation",
+  "protocol_sha256": "045438dbdd7d729f01276db8650a2383ca46832600dc2eadbb94f63af2348992",
+  "scores_sha256": "efe30d85aac11b3d9da8923ed8c46450a2f57167006d15f6dc2e08835f94d798",
+  "ballot_sha256": "3d71775ee96772c047ba48396fadcf1f432b4320a1e6b92a246febab4613cda9",
+  "same_seeds": {
+    "count": 80,
+    "base": 62,
+    "trained": 63,
+    "gains": 1,
+    "losses": 0,
+    "net": 1
+  },
+  "pairs": 80,
+  "first": 60,
+  "uniform": 59.5,
+  "primary": "low279",
+  "primary_changes": {
+    "gains": 4,
+    "losses": 7,
+    "net": -3
+  },
+  "validation_hits": {
+    "low279": 57,
+    "high279": 62,
+    "low201": 56,
+    "high201": 63,
+    "low350": 57,
+    "high350": 62
+  },
+  "secondary": "high201"
+}

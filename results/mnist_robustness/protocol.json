@@ -1,0 +1,63 @@
+{
+  "baseline": "results/mnist_reproduction/seed33",
+  "baseline_sha_source": "results/mnist_reproduction/fresh/protocol.json",
+  "train_seeds": [
+    33,
+    43,
+    53
+  ],
+  "train_updates": 5000,
+  "base": 32,
+  "train_batch": 64,
+  "learning_rate": 0.0002,
+  "ema_decay": 0.999,
+  "resnet_seed": 73,
+  "resnet_epochs": 5,
+  "resnet_batch": 128,
+  "resnet_lr": 0.001,
+  "judge_rule": "Earliest highest accuracy on fixed validation. No real MNIST test access. Report sensitivity only if validation accuracy >= 0.97.",
+  "smoke": {
+    "model_seed": 93,
+    "judge_seed": 103,
+    "updates": 3,
+    "first_seed": 830000
+  },
+  "sampling_batch": 100,
+  "fit": [
+    831000,
+    2000
+  ],
+  "evaluation": [
+    834000,
+    3000
+  ],
+  "sampler": "FP32 stochastic DDPM with beta variance. Per-trajectory RNG, matched across models. Digit = offset modulo 10. No guidance.",
+  "timesteps": 500,
+  "grid_points": 21,
+  "hal_window": 10,
+  "primary_step": 201,
+  "perturbations": 2,
+  "perturb_scale": 0.05,
+  "perturb_seed": 839000,
+  "primary": "Within-digit wrong-digit AUROC of causal Hal at reverse step 201 for each generator using frozen LeNet-5. Compare same images with validation-selected ResNet-18. Report separately, never pool matched seed blocks as independent images.",
+  "additional": "Raw RMS and original negative direction, perturbation variance, logistic probe, preview LeNet target probability (external). MLP at 201 only. Spearman against negative final target probability. Include rejection and fragmentation with original LeNet floors.",
+  "probe": {
+    "C": 1,
+    "max_iter": 500,
+    "mlp_width": 32,
+    "mlp_epochs": 40,
+    "mlp_seed": 79,
+    "alpha": 0.001,
+    "batch_size": 128,
+    "lr": 0.001,
+    "rule": "Use separate fit seeds and LeNet wrong labels only. Probe features are mean-pooled denoiser bottleneck. Train once per generator. No configuration search."
+  },
+  "bootstrap_seed": 7402,
+  "bootstrap_repeats": 500,
+  "onset": "Same 21 rounded steps and simultaneous 95% deviation rule as in the seed-33 reproduction. Two adjacent lower limits > 0.5. Use digits with both outcomes and report counts. Primary onset is for Hal, other comparisons descriptive.",
+  "selection": "Fixed step 201. Pair consecutive seeds within each digit. Compare lower Hal to random and lower RMS to random. Report each model separately. Primary contrast is exact uniform expected wrong minus Hal error. Seeded random as sensitivity. Paired percentile intervals stratified by digit.",
+  "selection_seed": 839101,
+  "tie_seed": 839102,
+  "policy_bootstrap_seed": 839103,
+  "policy_repeats": 10000
+}

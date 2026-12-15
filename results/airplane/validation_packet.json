@@ -1,0 +1,19 @@
+{
+  "command": "python -u -m scripts.airplane_review validation prepare",
+  "protocol_sha256": "867ffd9402d6ea802cf5ff6a33967f9b216ae9ec817737c19618ba7896c958b3",
+  "pixel_count": 360,
+  "sheets": {
+    "sheet_01.png": "619acf628d3c507e646e8ee52671d07f6710c76e95f27afa99fc37f80c7b6871",
+    "sheet_02.png": "c3d0e045c065c0c9ad3b469d49b96d5358bf6a029d6d65eecd0bf117d2a7e64c",
+    "sheet_03.png": "7c22a8970b084ed0c46ceda8448b0fb2f6faeaceea0850f5d3d4d4b32c0cf852",
+    "sheet_04.png": "7ee1a1eddb7353ecbb6c36b585585490c914b24e842aabb9e68254c09682fc29",
+    "sheet_05.png": "10167066ade07156b36df69b89ab0ba46ce67f71cd6f75cadd36dc2a685678bc",
+    "sheet_06.png": "55227da32b35356a8f0ac38e573456ebf7c39683f0db8a4c568dccee25c57297",
+    "sheet_07.png": "50b9f1708d54dc53887a61dc9ccc487eccb0d4609a92383b140d17e4f277e1ca",
+    "sheet_08.png": "1d0a2eb0cd4613d48776df4e8babd8c0fc86af2ff21cb72020c8394b79565605",
+    "sheet_09.png": "2eaa1c3b44a813749c64a194b8ba748563b942e44046ceb8355c4088706a6781",
+    "sheet_10.png": "d4489b429a25969e69f6c622dbe5c960b56b966b69c6ebd6d793d4c080c04e92",
+    "sheet_11.png": "a48c9fc134958a59894082114e938a6bf82a7b523c5e2b226b388870f0fbe2f1",
+    "sheet_12.png": "7601a36ef0abfff70657ef7b776d48765ca59d068f3f6a9f0c252d7d97ac81f4"
+  }
+}

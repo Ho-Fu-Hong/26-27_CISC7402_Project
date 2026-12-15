@@ -1,0 +1,37 @@
+{
+  "command": "python -m scripts.mnist_robustness_report",
+  "protocol_sha256": "1aa8c92189541a577737ec0f5d72cdd03b81cc19586931ea901baab96f6482cc",
+  "results": {
+    "33": {
+      "fit_wrong": 191,
+      "evaluation_n": 3000,
+      "lenet_wrong": 266,
+      "resnet_wrong": 276,
+      "both_wrong": 177,
+      "lenet_only": 89,
+      "resnet_only": 99,
+      "identical_prediction": 2766
+    },
+    "43": {
+      "fit_wrong": 196,
+      "evaluation_n": 3000,
+      "lenet_wrong": 265,
+      "resnet_wrong": 267,
+      "both_wrong": 172,
+      "lenet_only": 93,
+      "resnet_only": 95,
+      "identical_prediction": 2775
+    },
+    "53": {
+      "fit_wrong": 197,
+      "evaluation_n": 3000,
+      "lenet_wrong": 284,
+      "resnet_wrong": 275,
+      "both_wrong": 190,
+      "lenet_only": 94,
+      "resnet_only": 85,
+      "identical_prediction": 2783
+    }
+  },
+  "seconds": 19.502057500001683
+}

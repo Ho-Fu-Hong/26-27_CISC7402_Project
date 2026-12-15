@@ -1,0 +1,79 @@
+{
+  "command": "python -m scripts.audit.ablation score",
+  "sha256": {
+    "results/report_checks/protocol.json": "eb6a1bddbec6010e54326b0c293fe9cbccd67519dd52ca985dab6a050b79f042",
+    "scripts/audit/common.py": "169a578dd7a3c76053900bf2f938ae9aff77edc3b8a6aa0d5e5bdf87bb87c60f",
+    "scripts/audit/ablation.py": "e1895d2fc78f7aba6aa8085a0e69862d4f834fe8c09135e6ea48e263ee668a7e",
+    "results/report_checks/ablation_lock.json": "a015890d934b8ee4207621bf4785dc0f50f849f4ccc66e0413cfc3f5f5e75eb3",
+    "results/cifar_probe/confirmation_features.csv": "5e19fc573d0708cd2461c2fc79c81400e22943450c20425c477b1bc2e235ca7b",
+    "results/cifar_probe/confirmation_visual.csv": "1223480e76f6827646024a2d9120df239bf14ecdde168a2663df11d6d8749d22",
+    "results/cifar_probe/choices.csv": "ccb6ef7e5264420b3367292db02913edf3c6a76204520c6680d3a557a8818bbf"
+  },
+  "auc": {
+    "last_rms": {
+      "by_class": {
+        "airplane": 0.44345238095238104,
+        "deer": 0.7275985663082438
+      },
+      "macro": 0.5855254736303124
+    },
+    "hal": {
+      "by_class": {
+        "airplane": 0.6428571428571428,
+        "deer": 0.4874551971326165
+      },
+      "macro": 0.5651561699948796
+    },
+    "rms_history": {
+      "by_class": {
+        "airplane": 0.47916666666666663,
+        "deer": 0.6308243727598567
+      },
+      "macro": 0.5549955197132617
+    },
+    "signals": {
+      "by_class": {
+        "airplane": 0.5029761904761905,
+        "deer": 0.6236559139784946
+      },
+      "macro": 0.5633160522273426
+    },
+    "conditional": {
+      "by_class": {
+        "airplane": 0.6220238095238095,
+        "deer": 0.6415770609318996
+      },
+      "macro": 0.6318004352278546
+    },
+    "null": {
+      "by_class": {
+        "airplane": 0.7321428571428572,
+        "deer": 0.5519713261648745
+      },
+      "macro": 0.6420570916538659
+    },
+    "contrast": {
+      "by_class": {
+        "airplane": 0.8690476190476191,
+        "deer": 0.5483870967741935
+      },
+      "macro": 0.7087173579109063
+    },
+    "bottleneck": {
+      "by_class": {
+        "airplane": 0.7023809523809524,
+        "deer": 0.5663082437275986
+      },
+      "macro": 0.6343445980542755
+    },
+    "combined": {
+      "by_class": {
+        "airplane": 0.6755952380952381,
+        "deer": 0.5770609318996416
+      },
+      "macro": 0.6263280849974399
+    }
+  },
+  "reference": 90,
+  "n": 100
+}

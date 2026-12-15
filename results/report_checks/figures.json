@@ -1,0 +1,32 @@
+{
+  "command": "python -m scripts.audit.figures build",
+  "sha256": {
+    "results/report_checks/protocol.json": "eb6a1bddbec6010e54326b0c293fe9cbccd67519dd52ca985dab6a050b79f042",
+    "scripts/audit/common.py": "169a578dd7a3c76053900bf2f938ae9aff77edc3b8a6aa0d5e5bdf87bb87c60f",
+    "scripts/audit/figures.py": "8255b57e86a7d6843e7279b245fab7884ded5cbad29be64c04b543c799cbc382",
+    "results/gmm_pilot/commitment/curves.csv": "cee79c841b86d5226afbaad81b2f7ba24c22706e5f2e25def6edda24e313b28e",
+    "results/mnist_robustness/estimates.csv": "28daf0c24d34a8edd5421fc339cbe10c611ecef9da26da0ed1ffda393c841bc8",
+    "results/mnist_continuations/evaluation_summary.json": "eb83f223d211f38bfcc6e45fc7f7dd49cd11506ce37c8e28be777d3d0a06fcc9",
+    "results/mnist_equal_budget/effects.csv": "bedb375f4b746a9044c777030d5abc053213788d8bf38d50f000c5637e0050ec",
+    "results/report_checks/figures/captions.tex": "9c1bf225d456ccc8fc710f4f3d2ddbee3a7ff668bc99d977328d021213027277",
+    "results/report_checks/direction.csv": "559a77291c325a707ab1d1e6cbf079796723d550f2621348f40093c106e41133",
+    "results/report_checks/ablation.csv": "0ae9b3843f69fc608441b8ecc6c2d8c566a49cd52542885cd64346b41b58d0a8",
+    "results/report_checks/diversity.csv": "866659b05c4de1cf1d000f767732aaf366849cd13abe13b50a888f950e0a2fff",
+    "results/report_checks/sensitivity.csv": "9b945f65622af5ef670dcb66a643e21962755474b8ffa4eedb3de11b1514d8fe"
+  },
+  "smoke": "python -m scripts.audit.figures smoke",
+  "figures": [
+    "01_gaussian",
+    "02_warning",
+    "03_selection",
+    "04_ablation",
+    "05_sensitivity"
+  ],
+  "plot_sha256": {
+    "01_gaussian": "0161806ef1fcb0fa738e3c0ad48be2db69a66f80377cbda7d98be30fbe14fdee",
+    "02_warning": "0ca290a80a1fb75f7489703b7058deffe4b31c547a640a0456517c97a34a938e",
+    "03_selection": "a6d6cb2e9c569d6fdfbdbab8ab5a74f85ea76fb7baa19ab491eb9ace6b1075c9",
+    "04_ablation": "9c933ffc70edaa5f14c57c52e8202f26b9e81dab3840219fb5039813c7c97926",
+    "05_sensitivity": "c04040d1870655ca5eb4ee8f684444d36ed446624420d137de40f5739489eefe"
+  }
+}

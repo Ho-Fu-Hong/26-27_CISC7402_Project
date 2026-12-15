@@ -1,0 +1,32 @@
+{
+  "command": "python -u -m scripts.airplane_sample confirmation",
+  "started": "2026-12-15T13:01:11",
+  "protocol_sha256": "867ffd9402d6ea802cf5ff6a33967f9b216ae9ec817737c19618ba7896c958b3",
+  "split_sha256": "247b21e95711ed3e36b9bb34e926e956088e984ba5acfdade72724a9bc386b27",
+  "torch": "2.5.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "cuda": "12.1",
+  "source": "30f3988b4ac71370cbeafbb4474e0b1639cb0fee",
+  "base_sha256": "ac9f6d3d0e3675034007d6efb0338864d0a9f2defc0839923a17960952413dc6",
+  "script_sha256": "c66be19b74f346ddeab46a49de890bff31626927b369b3281806db356dfaa05b",
+  "lock_sha256": "808f988678e71d22a00596dec5eed334ae7bfc315f75afdaec946fe5fd584ee0",
+  "weights": {
+    "0": "ac9f6d3d0e3675034007d6efb0338864d0a9f2defc0839923a17960952413dc6",
+    "10000": "bfeadf9ed623a6beea82b14dc5152c4f5a82a9b5b828ed1ccb399d76d418a9ff"
+  },
+  "plan": {
+    "start": 963000,
+    "count": 64,
+    "other_start": 963100,
+    "per_other": 16,
+    "shuffle": 963901
+  },
+  "batch": 32,
+  "count": 480,
+  "archive_sha256": "8ead18f43da6c30986614765c9ba7a593410e9ddc88f4a1e06c58fac5e58a634",
+  "manifest_sha256": "27da347abfe75140eb0c8cc60144052655249f6c09238b9195e22c12b8499032",
+  "elapsed_seconds": 197.351,
+  "reserved_mib": 148.0,
+  "allocated_mib": 101.470703125,
+  "finished": "2026-12-15T13:04:29"
+}

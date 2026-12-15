@@ -1,0 +1,6 @@
+{
+  "command": "python -m scripts.cifar_probe_rank choose",
+  "selected_sha256": "568ca2103fe2ae98b4a21dd41bf5d1609a0d1ce9503f5096b427171a090bd2d6",
+  "choices_sha256": "ccb6ef7e5264420b3367292db02913edf3c6a76204520c6680d3a557a8818bbf",
+  "features_sha256": "5e19fc573d0708cd2461c2fc79c81400e22943450c20425c477b1bc2e235ca7b"
+}

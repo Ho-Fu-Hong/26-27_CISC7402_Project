@@ -1,0 +1,6 @@
+{
+  "command": "python -m scripts.cifar_probe_plot",
+  "script_sha256": "cc5c87194afe5428b13c29e7d5451e94107d0cbe4296fa5c09759936053164b8",
+  "report_sha256": "0600d3954818f394f6764588df559685451d6713bf10e276f69c504ff77bad37",
+  "per_class_sha256": "dc804fbc9cab7868f612cbe760be8261522f7df88e0ba45b1a3e41903104fcca"
+}

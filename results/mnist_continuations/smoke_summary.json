@@ -1,0 +1,1025 @@
+{
+  "command": "python -m scripts.mnist_continuations_report smoke",
+  "protocol_sha256": "0c530cd40e62e9f874a5b0e9ad271a53cdabdecb8e533a7f2adffee1dbca9f6f",
+  "input_sha256": "e53587640c649ebf54af0c1e24663bfadaf15c05f58489117c940d6020d61ee8",
+  "lenet": {
+    "early_minus_late": {
+      "value": 0.08499999999999999,
+      "low": 0.030000000000000006,
+      "high": 0.1383333333333333
+    },
+    "checkpoints": [
+      {
+        "step": 115,
+        "same": {
+          "value": 0.15,
+          "low": 0.10500000000000001,
+          "high": 0.195
+        },
+        "across": {
+          "value": 0.17166666666666666,
+          "low": 0.11611111111111112,
+          "high": 0.21334027777777767
+        },
+        "remaining": {
+          "value": 0.8737864077669902,
+          "low": 0.8059597844112767,
+          "high": 1.0045871559633028
+        },
+        "ranking": {
+          "rho": 0.14964394560375988,
+          "rho_digits": 7,
+          "hal": 0.5027777777777778,
+          "hal_digits": 5,
+          "rms": 0.6763888888888889,
+          "rms_digits": 5,
+          "first": 0.44305555555555554,
+          "first_digits": 5,
+          "last": 0.5902777777777778,
+          "last_digits": 5,
+          "all": 0.5493055555555555,
+          "all_digits": 5,
+          "wrong": 8,
+          "first_zero": 86,
+          "last_zero": 82
+        },
+        "digits": [
+          {
+            "digit": 0,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 9,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 1,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 9,
+            "last_zero": 9,
+            "rho": 0.9999999999999999,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 2,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 8,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 3,
+            "n": 10,
+            "wrong": 1,
+            "first_zero": 7,
+            "last_zero": 8,
+            "rho": 0.16265001215808886,
+            "hal": 0.8888888888888888,
+            "rms": 0.8888888888888888,
+            "first": 0.33333333333333337,
+            "last": 1.0,
+            "all": 0.9444444444444445
+          },
+          {
+            "digit": 4,
+            "n": 10,
+            "wrong": 1,
+            "first_zero": 9,
+            "last_zero": 8,
+            "rho": -0.16666666666666666,
+            "hal": 0.0,
+            "rms": 0.5555555555555556,
+            "first": 0.4444444444444444,
+            "last": 0.3888888888888889,
+            "all": 0.33333333333333337
+          },
+          {
+            "digit": 5,
+            "n": 10,
+            "wrong": 2,
+            "first_zero": 7,
+            "last_zero": 6,
+            "rho": 0.6520506636966262,
+            "hal": 0.625,
+            "rms": 0.8125,
+            "first": 0.625,
+            "last": 0.53125,
+            "all": 0.5625
+          },
+          {
+            "digit": 6,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 8,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 7,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 9,
+            "last_zero": 9,
+            "rho": -0.1111111111111111,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 8,
+            "n": 10,
+            "wrong": 2,
+            "first_zero": 8,
+            "last_zero": 7,
+            "rho": -0.3227486121839514,
+            "hal": 0.625,
+            "rms": 0.5,
+            "first": 0.375,
+            "last": 0.65625,
+            "all": 0.59375
+          },
+          {
+            "digit": 9,
+            "n": 10,
+            "wrong": 2,
+            "first_zero": 9,
+            "last_zero": 8,
+            "rho": -0.16666666666666666,
+            "hal": 0.375,
+            "rms": 0.625,
+            "first": 0.4375,
+            "last": 0.375,
+            "all": 0.3125
+          }
+        ]
+      },
+      {
+        "step": 201,
+        "same": {
+          "value": 0.13333333333333336,
+          "low": 0.09166666666666666,
+          "high": 0.17666666666666667
+        },
+        "across": {
+          "value": 0.14472222222222222,
+          "low": 0.09722222222222224,
+          "high": 0.18111111111111108
+        },
+        "remaining": {
+          "value": 0.9213051823416508,
+          "low": 0.8433685863617403,
+          "high": 1.0515463917525771
+        },
+        "ranking": {
+          "rho": 0.16016321743406156,
+          "rho_digits": 6,
+          "hal": 0.6222222222222222,
+          "hal_digits": 5,
+          "rms": 0.7611111111111111,
+          "rms_digits": 5,
+          "first": 0.638888888888889,
+          "first_digits": 5,
+          "last": 0.4840277777777778,
+          "last_digits": 5,
+          "all": 0.5666666666666667,
+          "all_digits": 5,
+          "wrong": 8,
+          "first_zero": 85,
+          "last_zero": 85
+        },
+        "digits": [
+          {
+            "digit": 0,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 9,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 1,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 9,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 2,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 7,
+            "last_zero": 8,
+            "rho": 0.2182178902359924,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 3,
+            "n": 10,
+            "wrong": 1,
+            "first_zero": 8,
+            "last_zero": 8,
+            "rho": -0.25,
+            "hal": 0.8888888888888888,
+            "rms": 1.0,
+            "first": 0.9444444444444444,
+            "last": 0.3888888888888889,
+            "all": 0.8333333333333334
+          },
+          {
+            "digit": 4,
+            "n": 10,
+            "wrong": 1,
+            "first_zero": 10,
+            "last_zero": 10,
+            "rho": null,
+            "hal": 0.2222222222222222,
+            "rms": 0.5555555555555556,
+            "first": 0.5,
+            "last": 0.5,
+            "all": 0.5
+          },
+          {
+            "digit": 5,
+            "n": 10,
+            "wrong": 2,
+            "first_zero": 7,
+            "last_zero": 8,
+            "rho": 0.7637626158259733,
+            "hal": 0.625,
+            "rms": 0.875,
+            "first": 0.625,
+            "last": 0.6875,
+            "all": 0.65625
+          },
+          {
+            "digit": 6,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 7,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 8,
+            "last_zero": 8,
+            "rho": -0.25,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 8,
+            "n": 10,
+            "wrong": 2,
+            "first_zero": 9,
+            "last_zero": 7,
+            "rho": -0.21821789023599233,
+            "hal": 0.5625,
+            "rms": 0.6875,
+            "first": 0.4375,
+            "last": 0.3125,
+            "all": 0.25
+          },
+          {
+            "digit": 9,
+            "n": 10,
+            "wrong": 2,
+            "first_zero": 8,
+            "last_zero": 6,
+            "rho": 0.6972166887783962,
+            "hal": 0.8125,
+            "rms": 0.6875,
+            "first": 0.6875,
+            "last": 0.53125,
+            "all": 0.59375
+          }
+        ]
+      },
+      {
+        "step": 279,
+        "same": {
+          "value": 0.065,
+          "low": 0.03166666666666667,
+          "high": 0.1
+        },
+        "across": {
+          "value": 0.12000000000000002,
+          "low": 0.05750000000000001,
+          "high": 0.17111805555555548
+        },
+        "remaining": {
+          "value": 0.5416666666666666,
+          "low": 0.3907523135836612,
+          "high": 0.8139104815189568
+        },
+        "ranking": {
+          "rho": 0.8020273151724281,
+          "rho_digits": 6,
+          "hal": 0.663888888888889,
+          "hal_digits": 5,
+          "rms": 0.7055555555555555,
+          "rms_digits": 5,
+          "first": 0.8666666666666668,
+          "first_digits": 5,
+          "last": 0.6826388888888889,
+          "last_digits": 5,
+          "all": 0.8604166666666668,
+          "all_digits": 5,
+          "wrong": 8,
+          "first_zero": 89,
+          "last_zero": 92
+        },
+        "digits": [
+          {
+            "digit": 0,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 1,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 9,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 2,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 9,
+            "last_zero": 8,
+            "rho": 0.6666666666666666,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 3,
+            "n": 10,
+            "wrong": 1,
+            "first_zero": 7,
+            "last_zero": 9,
+            "rho": 0.6454972243679028,
+            "hal": 0.7777777777777778,
+            "rms": 1.0,
+            "first": 0.8333333333333334,
+            "last": 0.4444444444444444,
+            "all": 0.8333333333333334
+          },
+          {
+            "digit": 4,
+            "n": 10,
+            "wrong": 1,
+            "first_zero": 9,
+            "last_zero": 9,
+            "rho": 0.9999999999999999,
+            "hal": 0.6666666666666667,
+            "rms": 0.7777777777777778,
+            "first": 1.0,
+            "last": 1.0,
+            "all": 1.0
+          },
+          {
+            "digit": 5,
+            "n": 10,
+            "wrong": 2,
+            "first_zero": 9,
+            "last_zero": 9,
+            "rho": 0.9999999999999999,
+            "hal": 0.875,
+            "rms": 0.8125,
+            "first": 0.75,
+            "last": 0.75,
+            "all": 0.75
+          },
+          {
+            "digit": 6,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 7,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 9,
+            "last_zero": 9,
+            "rho": 0.9999999999999999,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 8,
+            "n": 10,
+            "wrong": 2,
+            "first_zero": 9,
+            "last_zero": 10,
+            "rho": null,
+            "hal": 0.125,
+            "rms": 0.25,
+            "first": 0.75,
+            "last": 0.5,
+            "all": 0.75
+          },
+          {
+            "digit": 9,
+            "n": 10,
+            "wrong": 2,
+            "first_zero": 8,
+            "last_zero": 8,
+            "rho": 0.5000000000000001,
+            "hal": 0.875,
+            "rms": 0.6875,
+            "first": 1.0,
+            "last": 0.71875,
+            "all": 0.96875
+          }
+        ]
+      }
+    ]
+  },
+  "resnet": {
+    "early_minus_late": {
+      "value": 0.09666666666666665,
+      "low": 0.03666666666666668,
+      "high": 0.155
+    },
+    "checkpoints": [
+      {
+        "step": 115,
+        "same": {
+          "value": 0.175,
+          "low": 0.13,
+          "high": 0.22000000000000003
+        },
+        "across": {
+          "value": 0.17750000000000005,
+          "low": 0.1333263888888889,
+          "high": 0.21333333333333332
+        },
+        "remaining": {
+          "value": 0.9859154929577462,
+          "low": 0.9372366157613636,
+          "high": 1.0872499806507967
+        },
+        "ranking": {
+          "rho": -0.018779492798989016,
+          "rho_digits": 5,
+          "hal": 0.6652777777777777,
+          "hal_digits": 5,
+          "rms": 0.5287698412698412,
+          "rms_digits": 5,
+          "first": 0.47242063492063496,
+          "first_digits": 5,
+          "last": 0.6057539682539682,
+          "last_digits": 5,
+          "all": 0.6384920634920634,
+          "all_digits": 5,
+          "wrong": 10,
+          "first_zero": 89,
+          "last_zero": 75
+        },
+        "digits": [
+          {
+            "digit": 0,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 8,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 1,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 2,
+            "n": 10,
+            "wrong": 3,
+            "first_zero": 8,
+            "last_zero": 7,
+            "rho": 0.21821789023599236,
+            "hal": 0.38095238095238093,
+            "rms": 0.4285714285714286,
+            "first": 0.5952380952380952,
+            "last": 0.2857142857142857,
+            "all": 0.42857142857142855
+          },
+          {
+            "digit": 3,
+            "n": 10,
+            "wrong": 1,
+            "first_zero": 7,
+            "last_zero": 7,
+            "rho": 0.047619047619047616,
+            "hal": 0.8888888888888888,
+            "rms": 0.8888888888888888,
+            "first": 0.33333333333333337,
+            "last": 0.8888888888888888,
+            "all": 0.7222222222222222
+          },
+          {
+            "digit": 4,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 7,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 5,
+            "n": 10,
+            "wrong": 1,
+            "first_zero": 8,
+            "last_zero": 4,
+            "rho": 0.2886751345948128,
+            "hal": 1.0,
+            "rms": 0.2222222222222222,
+            "first": 0.3888888888888889,
+            "last": 0.16666666666666669,
+            "all": 0.16666666666666669
+          },
+          {
+            "digit": 6,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 9,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 7,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 9,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 8,
+            "n": 10,
+            "wrong": 3,
+            "first_zero": 8,
+            "last_zero": 6,
+            "rho": -0.3984095364447979,
+            "hal": 0.6190476190476191,
+            "rms": 0.6666666666666666,
+            "first": 0.35714285714285715,
+            "last": 1.0,
+            "all": 1.0
+          },
+          {
+            "digit": 9,
+            "n": 10,
+            "wrong": 2,
+            "first_zero": 8,
+            "last_zero": 8,
+            "rho": -0.25,
+            "hal": 0.4375,
+            "rms": 0.4375,
+            "first": 0.6875,
+            "last": 0.6875,
+            "all": 0.875
+          }
+        ]
+      },
+      {
+        "step": 201,
+        "same": {
+          "value": 0.11000000000000001,
+          "low": 0.075,
+          "high": 0.14666666666666667
+        },
+        "across": {
+          "value": 0.14555555555555555,
+          "low": 0.09666666666666665,
+          "high": 0.1825
+        },
+        "remaining": {
+          "value": 0.7557251908396948,
+          "low": 0.653975911631621,
+          "high": 0.9419378214118748
+        },
+        "ranking": {
+          "rho": 0.2732784505813897,
+          "rho_digits": 5,
+          "hal": 0.6140873015873016,
+          "hal_digits": 5,
+          "rms": 0.6817460317460318,
+          "rms_digits": 5,
+          "first": 0.8277777777777778,
+          "first_digits": 5,
+          "last": 0.6524801587301587,
+          "last_digits": 5,
+          "all": 0.8127976190476189,
+          "all_digits": 5,
+          "wrong": 10,
+          "first_zero": 87,
+          "last_zero": 86
+        },
+        "digits": [
+          {
+            "digit": 0,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 9,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 1,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 9,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 2,
+            "n": 10,
+            "wrong": 3,
+            "first_zero": 7,
+            "last_zero": 7,
+            "rho": 0.6103891839705953,
+            "hal": 0.5238095238095238,
+            "rms": 0.6190476190476191,
+            "first": 1.0,
+            "last": 0.8095238095238095,
+            "all": 0.9761904761904763
+          },
+          {
+            "digit": 3,
+            "n": 10,
+            "wrong": 1,
+            "first_zero": 7,
+            "last_zero": 8,
+            "rho": -0.32732683535398854,
+            "hal": 0.8888888888888888,
+            "rms": 1.0,
+            "first": 0.8888888888888888,
+            "last": 0.3888888888888889,
+            "all": 0.7777777777777778
+          },
+          {
+            "digit": 4,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 5,
+            "n": 10,
+            "wrong": 1,
+            "first_zero": 7,
+            "last_zero": 5,
+            "rho": 0.54894379103355,
+            "hal": 0.6666666666666667,
+            "rms": 0.7777777777777778,
+            "first": 0.8333333333333334,
+            "last": 0.6666666666666667,
+            "all": 0.7222222222222222
+          },
+          {
+            "digit": 6,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 7,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 8,
+            "n": 10,
+            "wrong": 3,
+            "first_zero": 9,
+            "last_zero": 9,
+            "rho": -0.1111111111111111,
+            "hal": 0.4285714285714286,
+            "rms": 0.7619047619047619,
+            "first": 0.6666666666666666,
+            "last": 0.4285714285714286,
+            "all": 0.6190476190476191
+          },
+          {
+            "digit": 9,
+            "n": 10,
+            "wrong": 2,
+            "first_zero": 9,
+            "last_zero": 7,
+            "rho": 0.6454972243679028,
+            "hal": 0.5625,
+            "rms": 0.25,
+            "first": 0.75,
+            "last": 0.96875,
+            "all": 0.96875
+          }
+        ]
+      },
+      {
+        "step": 279,
+        "same": {
+          "value": 0.07833333333333334,
+          "low": 0.043333333333333335,
+          "high": 0.11499999999999999
+        },
+        "across": {
+          "value": 0.18111111111111114,
+          "low": 0.10500000000000001,
+          "high": 0.22889583333333327
+        },
+        "remaining": {
+          "value": 0.43251533742331283,
+          "low": 0.2990929497134145,
+          "high": 0.6583787783289026
+        },
+        "ranking": {
+          "rho": 0.8269498471118312,
+          "rho_digits": 7,
+          "hal": 0.6732142857142857,
+          "hal_digits": 5,
+          "rms": 0.7220238095238096,
+          "rms_digits": 5,
+          "first": 0.7722222222222221,
+          "first_digits": 5,
+          "last": 0.9,
+          "last_digits": 5,
+          "all": 0.8777777777777777,
+          "all_digits": 5,
+          "wrong": 10,
+          "first_zero": 88,
+          "last_zero": 83
+        },
+        "digits": [
+          {
+            "digit": 0,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 1,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 9,
+            "last_zero": 9,
+            "rho": 0.9999999999999999,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 2,
+            "n": 10,
+            "wrong": 3,
+            "first_zero": 7,
+            "last_zero": 7,
+            "rho": 0.9860132971832692,
+            "hal": 0.7142857142857143,
+            "rms": 0.7142857142857142,
+            "first": 1.0,
+            "last": 1.0,
+            "all": 1.0
+          },
+          {
+            "digit": 3,
+            "n": 10,
+            "wrong": 1,
+            "first_zero": 7,
+            "last_zero": 8,
+            "rho": 0.8068715304598784,
+            "hal": 0.7777777777777778,
+            "rms": 1.0,
+            "first": 0.8333333333333334,
+            "last": 0.9444444444444444,
+            "all": 0.8888888888888888
+          },
+          {
+            "digit": 4,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 9,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 5,
+            "n": 10,
+            "wrong": 1,
+            "first_zero": 9,
+            "last_zero": 5,
+            "rho": 0.25660011963983365,
+            "hal": 0.5555555555555556,
+            "rms": 1.0,
+            "first": 0.4444444444444444,
+            "last": 0.7222222222222222,
+            "all": 0.6666666666666667
+          },
+          {
+            "digit": 6,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 10,
+            "last_zero": 10,
+            "rho": null,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 7,
+            "n": 10,
+            "wrong": 0,
+            "first_zero": 9,
+            "last_zero": 9,
+            "rho": 0.9999999999999999,
+            "hal": null,
+            "rms": null,
+            "first": null,
+            "last": null,
+            "all": null
+          },
+          {
+            "digit": 8,
+            "n": 10,
+            "wrong": 3,
+            "first_zero": 8,
+            "last_zero": 8,
+            "rho": 0.9938079899999066,
+            "hal": 0.38095238095238093,
+            "rms": 0.3333333333333333,
+            "first": 0.8333333333333333,
+            "last": 0.8333333333333333,
+            "all": 0.8333333333333333
+          },
+          {
+            "digit": 9,
+            "n": 10,
+            "wrong": 2,
+            "first_zero": 9,
+            "last_zero": 8,
+            "rho": 0.7453559924999299,
+            "hal": 0.9375,
+            "rms": 0.5625,
+            "first": 0.75,
+            "last": 1.0,
+            "all": 1.0
+          }
+        ]
+      }
+    ]
+  }
+}

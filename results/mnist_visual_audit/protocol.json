@@ -1,0 +1,16 @@
+{
+  "purpose": "Exploratory face validity check of the two classifier endpoints and the fragmentation proxy. Reuse the three matched MNIST evaluation panels. No new training, policy choice or population-rate claim.",
+  "seed": 890001,
+  "per_group_per_model": 10,
+  "real_per_digit": 3,
+  "strata": [
+    "both_correct_unflagged",
+    "both_correct_fragment",
+    "lenet_only_wrong",
+    "resnet_only_wrong",
+    "both_wrong"
+  ],
+  "sampling": "Draw without replacement in the listed order within each generator. Add three real MNIST validation digits per class. Shuffle all 180 together. No labels, model, group, real status or generation seeds on the six sheets.",
+  "review": "One AI reviewer, one pass, row-major. Read the digit 0-9 only if sufficiently clear on its own. Use ? for ambiguous or malformed digits. No knowledge of the requested digit or classifier outputs for individual items while reading. Lock all six label rows before revealing any key.",
+  "summary": "Within each stratum, report target matches, unclear and other clear readings. Also count matches to each classifier and neither, without using an AI read as human ground truth. Report real controls separately. Do not reweight this deliberately enriched sample into a population estimate."
+}

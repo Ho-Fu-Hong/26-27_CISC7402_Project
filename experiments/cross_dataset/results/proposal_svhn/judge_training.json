@@ -1,0 +1,9 @@
+{
+  "name": "resnet18_svhn",
+  "pretrained": true,
+  "steps": 0,
+  "url": "https://huggingface.co/edadaltocg/resnet18_svhn/resolve/28bf8db2c4f1829fefd58d9fae811d57fe45b2d1/pytorch_model.bin",
+  "sha256": "b2bdb072775845a515784eecbce09de9f610db8ab04ab232bb158d39d05d3451",
+  "test_images": 21032,
+  "test_acc": 0.9598231266641308
+}

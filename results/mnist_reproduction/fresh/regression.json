@@ -1,0 +1,13 @@
+{
+  "n": 1000,
+  "wrong": 93,
+  "eligible_digits": 10,
+  "auc_201": 0.6291590301742216,
+  "pointwise_95": [
+    0.574878570017595,
+    0.6871106261057821
+  ],
+  "simultaneous_half_width": 0.09130399872252891,
+  "onset": 201,
+  "status": "detected"
+}
